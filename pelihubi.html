@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="fi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🎮 Aakegamez Pelihubi — kaikki pelit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc}
+header{text-align:center;padding:28px 16px 8px}h1{margin:0;font-size:34px}.sub{color:#cbd5e1;margin:8px 0}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px}
+.stat{background:#1e293b;border-radius:14px;padding:10px 18px;font-weight:700}
+main{max-width:980px;margin:auto;padding:12px}
+h2{margin:22px 4px 10px}
+.news{background:#1e293b;border-radius:16px;padding:6px 16px}
+.news div{padding:10px 0;border-bottom:1px solid #334155}.news div:last-child{border:0}
+.news small{color:#94a3b8}.more{width:100%;padding:12px;border:0;border-radius:12px;background:#334155;color:#fff;font-size:16px;margin-top:10px}
+input[type=search]{width:100%;padding:14px;border-radius:14px;border:0;font-size:17px;margin:14px 0 10px}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.cats button{border:0;border-radius:999px;padding:9px 16px;background:#334155;color:#fff;font-size:15px}
+.cats button.on{background:#22c55e;color:#052e16;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:#1e293b;border-radius:18px;padding:16px;border-top:8px solid var(--c)}
+.card h3{margin:4px 0;font-size:23px}.badge{background:#facc15;color:#422006;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;vertical-align:middle}
+.ver{color:#7dd3fc;font-weight:700}.desc{color:#e2e8f0}.upd{background:#0f172a;border-radius:12px;padding:10px;color:#cbd5e1}
+.note{color:#fbbf24}.play{display:block;text-align:center;background:#22c55e;color:#052e16;font-weight:900;
+font-size:18px;text-decoration:none;border-radius:14px;padding:14px;margin-top:10px}
+.cbtn{width:100%;margin-top:10px;padding:12px;border:0;border-radius:12px;background:#334155;color:#fff;font-size:16px}
+.comments{display:none;margin-top:10px}.comments.open{display:block}
+.comments input,.comments textarea{width:100%;padding:11px;border-radius:10px;border:0;margin:5px 0;font-size:16px}
+.send{width:100%;padding:12px;border:0;border-radius:12px;background:#38bdf8;color:#082f49;font-weight:800;font-size:16px}
+.share{width:100%;padding:12px;border:0;border-radius:12px;background:#25d366;color:#052e16;font-weight:800;font-size:16px;margin-top:8px}
+.cmt{background:#0f172a;border-radius:10px;padding:9px;margin:7px 0}.cmt small{color:#94a3b8}
+footer{text-align:center;color:#94a3b8;padding:28px}
+</style></head><body>
+<header><h1>🎮 Aakegamez Pelihubi</h1>
+<p class="sub">Kaikki Akun pelit yhdessä paikassa — pelaa, katso päivitykset ja kommentoi! 🏆</p>
+<div class="stats"><div class="stat">🎴 <span id="gc"></span> peliä</div>
+<div class="stat">🔔 <span id="uc"></span> päivitystä</div></div></header>
+<main>
+<h2>🔔 Uusimmat päivitykset</h2><div class="news" id="news"></div>
+<button class="more" id="moreNews">Näytä kaikki päivitykset</button>
+<input type="search" id="q" placeholder="🔍 Hae peliä…">
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+</main>
+<footer>🎮 Aakegamez Pelihubi · Uudet pelit ja päivitykset lisätään tänne aina automaattisesti</footer>
+<script>
+const DATA={"games": [{"badge": "PÄIVITETTY", "categories": ["Kauppa", "Joulu"], "color": "#16a34a", "date": "25.12.2026", "desc": "1. persoonan 3D-joulukauppasimulaattori, moninpeli 4-numeroisella koodilla, oma kauppa jokaiselle.", "emoji": "🏪", "links": [["▶️ PELAA NETISSÄ", "https://aakegamez.github.io/"]], "name": "Market Pros", "slug": "market-pros", "update": "ANTILAG + iso parannus: piirrettävä määrä -58…-70 %, automaattinen laadun pudotus lagissa, auringonlasku ja tähdet, asiakkaat katselevat ympärilleen.", "version": "Päivitys 29"}, {"badge": "UUSI", "categories": ["Rakentelu"], "color": "#16a34a", "date": "25.12.2026", "desc": "Zoo Tycoon -tyylinen eläintarhapeli: rakenna aitaukset ja polut, adoptoi 23 eläinlajia, hoida vierailijat, kioskit, henkilökunta ja tutkimus.", "emoji": "🦁", "links": [["▶️ PELAA NETISSÄ", "https://aakegamez.github.io/aito-zoo.html"]], "name": "Aito Zoo", "slug": "aito-zoo", "update": "Uusi peli nyt myös netissä! Aitaukset yhdellä napautuksella, 23 eläinlajia, vierailijat, kioskit, henkilökunta ja tutkimus.", "version": "Versio 1"}, {"badge": "PÄIVITETTY", "categories": ["Rakentelu"], "color": "#65a30d", "date": "25.12.2026", "desc": "Rakenna oma eläintarha BUILD-napista: lemmikit, vesieläimet, pedot, dinosaurukset ja Godzilla-hahmot — vierailijat maksavat lipuista.", "emoji": "🦁", "links": [["▶️ PELAA NETISSÄ", "https://aakegamez.github.io/oma-elaintarha.html"]], "name": "Oma Eläintarha", "slug": "oma-elaintarha", "update": "100x aidompi 3D: aidat eläimen mukaan portteineen ja nimikyltteineen, eläimillä liikkuvat jalat, hengitys ja käytös, materiaalit, varjot, helpompi ohjaus ja grafiikka-asetukset + FPS. Nyt myös netissä!", "version": "Versio 4 · 100x aidompi"}, {"badge": "UUSI", "categories": ["Kauppa"], "color": "#0f766e", "date": "25.12.2026", "desc": "Korjaamo: asiakkaat tuovat rikkinäisiä tavaroita, valitse oikea työkalu ja korjaa.", "emoji": "🔧", "links": [], "name": "Korjaus Pros", "note": "🔗 Vain Musessa toistaiseksi — linkki tulossa.", "slug": "korjaus-pros", "update": "Julkaisu: 18 tavaraa, raha/XP/tähdet, kauppa parannuksille.", "version": "Versio 1"}, {"badge": "PÄIVITETTY", "categories": ["Rakentelu"], "color": "#57534e", "date": "25.12.2026", "desc": "Rakenna panssariauto palikoista, tykeistä ja sahoista, taistele aaltoja ja bosseja vastaan.", "emoji": "🚙", "links": [], "name": "Panssariauto", "note": "🔗 Vain Musessa toistaiseksi — linkki tulossa.", "slug": "panssariauto", "update": "Joka 5. aalto bossi, tappeluista rahaa, 3 cratea: Default / Heavy / Robotics.", "version": "Päivitys: bossfight + cratet"}, {"badge": "", "categories": ["Joulu"], "color": "#dc2626", "date": "15.12.2026", "desc": "Tuhma tonttu Joulumaassa: tee tuhmuuksia, ansaitse rahaa, 5 maailmaa, Krampus ja lohikäärme vahtivat.", "emoji": "🎄", "links": [["📱 PELAA (uusin, Päivitys 5)", "https://muse.ai/s/tuhma-tonttu-kn6xm1ts9bqy/C8SFvtEzyrJpH80SB14_L0S85yZpEvPHk3j3RL0o1C0"], ["🌐 PELAA NETISSÄ (Päivitys 4)", "https://tuhma-tonttu.litepage.site"]], "name": "Tuhma Tonttu", "note": "Netissä vielä Päivitys 4 — uusin Päivitys 5 on APK-linkissä.", "slug": "tuhma-tonttu", "update": "Maailmakortit, Krampus ym. hakevat sinut kun tuhmuus on 100, sisä/ulkokulma, taloihin voi mennä, tarinatehtävät.", "version": "Päivitys 5"}, {"badge": "", "categories": ["Autoilu"], "color": "#ea580c", "date": "13.12.2026", "desc": "Ajo- ja tuunauspeli: 25 autoa, 13 moottoria, kisat ja vapaa maailma.", "emoji": "🏎️", "links": [["▶️ PELAA", "https://muse.ai/s/car-tuner-xgxt6xkxw0xyxu4x0u/nAS78chkPhTaoYiHacuOGG1i2SkdFBAysCxPNAZElBI"]], "name": "Car Tuner", "slug": "car-tuner", "update": "Enemmän autoja ja moottoreita (paras 950 hv), parempi sisäkulma ja koristeet.", "version": "Realismi-päivitys"}, {"badge": "", "categories": ["Kauppa", "Autoilu"], "color": "#2563eb", "date": "15.12.2026", "desc": "Oma autokauppa 1. persoonassa: osta autoja, hinnoittele, myy asiakkaille.", "emoji": "🚗", "links": [["▶️ PELAA", "https://muse.ai/s/car-shop-pros-kw6xmxd8gxcixgy/8qYMYqs3rtvCfRVUbSwU3lXUhNoW4vcO1arWuxZYz_Y"]], "name": "Car Shop Pros", "slug": "car-shop-pros", "update": "Koko näyttö korjattu ja peli aidompi.", "version": "Versio 2"}, {"badge": "", "categories": ["Kauppa"], "color": "#db2777", "date": "15.12.2026", "desc": "Oma karkkikauppa: 18 karkkia, hyllytys, työntekijät, asiakkaat.", "emoji": "🍬", "links": [["▶️ PELAA", "https://muse.ai/s/candy-pros-xyxi6xmxsvxgf6xh0/laz18KdBaC3FLYexji3q_IqFwqwY2ucTPCP7K25ivnA"]], "name": "Candy Pros", "slug": "candy-pros", "update": "Realismi: lasipurkit, kiiltävä lattia, aidommat asiakkaat.", "version": "Versio 2"}, {"badge": "", "categories": ["Joulu"], "color": "#9333ea", "date": "15.12.2026", "desc": "Joulukalenteripeli: 32 kalenteria, kaikki 24 luukkua auki heti, palkinnot kokoelmaan.", "emoji": "📅", "links": [], "name": "Kalenteri Pros", "note": "🔗 Linkki tulossa — vain Musessa toistaiseksi.", "slug": "kalenteri-pros", "update": "Julkaisu: 32 kalenteria ja myytävä palkintokokoelma.", "version": "Versio 1"}, {"badge": "", "categories": ["Rakentelu"], "color": "#0891b2", "date": "14.12.2026", "desc": "Pelintekijä: maalaa kenttiä sormella, pelaa heti, AI-apuri tekee pelimallin ideastasi.", "emoji": "🎨", "links": [], "name": "Tee Oma Peli", "note": "🔗 Vain Musessa toistaiseksi — linkki tulossa.", "slug": "tee-oma-peli", "update": "Useita kenttiä, erikoispalikat, tähdet/ennätykset, AI-apuri.", "version": "Päivitys 2"}, {"badge": "", "categories": ["Muut"], "color": "#4d7c0f", "date": "12.2026", "desc": "1. persoonan 3D-sotapeli: 3 maailmaa, asekauppa, tankki ja helikopteri, moninpeli koodilla.", "emoji": "🪖", "links": [["▶️ PELAA", "https://muse.ai/s/ro-wars-xba6xl3vxpxz31t/9Peo9s0PHewUUFqAzEEA5Zw-Nudw5L5GoZAWYMRfyZ4"]], "name": "Ro-WarS", "slug": "ro-wars", "update": "Julkaisu.", "version": "Versio 1"}, {"badge": "", "categories": ["Autoilu"], "color": "#b45309", "date": "12.2026", "desc": "Suomalainen 3D-rallipeli: ura, autot, tuunaus, 3 kameraa, vauriot.", "emoji": "🏁", "links": [["▶️ PELAA", "https://muse.ai/s/ralli-pro-xrd6xl4xd9owsj/cydbASQKPw5-ehkUyf2n7Q0bHWogEEg3wK_rHoFnVrc"]], "name": "Ralli Pro", "slug": "ralli-pro", "update": "Julkaisu.", "version": "Versio 1"}, {"badge": "", "categories": ["Autoilu"], "color": "#15803d", "date": "12.2026", "desc": "Metsärallipeli, toimii 100 % offline APK:na.", "emoji": "🌲", "links": [], "name": "Metsä Ralli 3D", "note": "📴 Offline-APK — ei nettilinkkiä.", "slug": "metsa-ralli-3d", "update": "Julkaisu (offline-APK).", "version": "Versio 1"}, {"badge": "", "categories": ["Kauhu"], "color": "#7c2d12", "date": "18.12.2026", "desc": "3D-animatronic-peli: 48 hahmoa, 12 maailmaa, jumpscaret, yövartija-moodi, robottitaistelu.", "emoji": "🐻", "links": [], "name": "FNaF 3D", "note": "🔗 Vain Musessa toistaiseksi — linkki tulossa.", "slug": "fnaf-3d", "update": "Oma jumpscare-ääni kun animatroniikat hyökkäävät, aidompi peli.", "version": "Päivitys: jumpscare-ääni"}, {"badge": "", "categories": ["Kauhu"], "color": "#312e81", "date": "18.12.2026", "desc": "Selviytymispeli: kaikki 12 jaksoa, kamerat, ovet, akku, selviydy aamuun.", "emoji": "🌙", "links": [], "name": "FNaF: Kaikki Jaksot", "note": "🔗 Vain Musessa toistaiseksi — linkki tulossa.", "slug": "fnaf-kaikki-jaksot", "update": "Aidommat hahmot ja toimisto, nopeampi yö, äänet korjattu.", "version": "Päivitys: aidompi + nopeampi"}], "updates": [["25.12.2026", "🦁 Aito Zoo", "🔗 Aito Zoo on nyt netissä! Pelaa kavereiden kanssa: aakegamez.github.io/aito-zoo.html"], ["25.12.2026", "🏪 Market Pros", "Päivitys 29 ⚡ Antilag ja iso parannus julkaistu nettiin."], ["25.12.2026", "🦁 Oma Eläintarha", "100x aidompi ja nyt netissä: aakegamez.github.io/oma-elaintarha.html"], ["25.12.2026", "🏪 Market Pros", "Päivitys 28 🧱🎄 Seinät korjattu, kalenteri ja joulujutut poistuvat 26.12."], ["25.12.2026", "🦁 Aito Zoo", "UUSI PELI! Zoo Tycoon -tyylinen eläintarha, 23 eläinlajia."], ["25.12.2026", "🔧 Korjaus Pros", "UUSI PELI! Korjaamo: 18 tavaraa, raha/XP/tähdet."], ["25.12.2026", "🚙 Panssariauto", "Bossfight + cratet: joka 5. aalto bossi, 3 cratea."], ["21.12.2026", "🏪 Market Pros", "Päivitys 26: robotti hyllyttää, trukki + paletti."], ["18.12.2026", "🌙 FNaF: Kaikki Jaksot", "Aidompi + nopeampi, äänet korjattu."], ["18.12.2026", "🐻 FNaF 3D", "Jumpscare-ääni kun animatroniikat hyökkäävät."], ["15.12.2026", "🎄 Tuhma Tonttu", "Päivitys 5: maailmakortit, Krampus hakee sinut."], ["15.12.2026", "🍬 Candy Pros", "Versio 2: realismi."], ["15.12.2026", "🚗 Car Shop Pros", "Versio 2: koko näyttö korjattu."], ["15.12.2026", "📅 Kalenteri Pros", "Julkaistu: 32 kalenteria."], ["14.12.2026", "🎨 Tee Oma Peli", "Päivitys 2: AI-apuri ja erikoispalikat."], ["13.12.2026", "🏎️ Car Tuner", "Realismi-päivitys: 25 autoa, 13 moottoria."]]};
+const $=id=>document.getElementById(id);
+$("gc").textContent=DATA.games.length;$("uc").textContent=DATA.updates.length;
+let showAll=false;
+function renderNews(){const list=showAll?DATA.updates:DATA.updates.slice(0,6);
+$("news").innerHTML=list.map(u=>`<div><small>${u[0]}</small><br><b>${u[1]}</b> — ${u[2]}</div>`).join("");
+$("moreNews").textContent=showAll?"Näytä vähemmän":"Näytä kaikki päivitykset ("+DATA.updates.length+")";}
+$("moreNews").onclick=()=>{showAll=!showAll;renderNews()};renderNews();
+const cats=["Kaikki",...new Set(DATA.games.flatMap(g=>g.categories))];
+let cat="Kaikki";
+$("cats").innerHTML=cats.map(c=>`<button data-c="${c}" class="${c==cat?"on":""}">${c}</button>`).join("");
+$("cats").onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;
+document.querySelectorAll("#cats button").forEach(b=>b.classList.toggle("on",b.dataset.c==cat));render();}};
+$("q").oninput=render;
+const KEY="pelihubiComments_v1";
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function commentsHtml(slug){const all=load()[slug]||[];
+return all.length?all.map(c=>`<div class="cmt"><b>${esc(c.n)}</b> <small>${esc(c.d)}</small><br>${esc(c.t)}</div>`).join("")
+:"<p>Ei kommentteja vielä — ole ensimmäinen! 💬</p>";}
+function render(){const q=$("q").value.toLowerCase();
+const games=DATA.games.filter(g=>(cat=="Kaikki"||g.categories.includes(cat))&&
+(g.name+" "+g.desc).toLowerCase().includes(q));
+$("grid").innerHTML=games.length?games.map(g=>`
+<article class="card" style="--c:${g.color}">
+<div style="font-size:44px">${g.emoji}</div>
+<h3>${g.name} ${g.badge?`<span class="badge">${g.badge}</span>`:""}</h3>
+<div class="ver">${g.version} · ${g.date}</div>
+<p class="desc">${g.desc}</p>
+<div class="upd">🔔 <b>Viimeisin päivitys:</b> ${g.update}</div>
+${g.note?`<p class="note">${g.note}</p>`:""}
+${g.links.map(l=>`<a class="play" href="${l[1]}">${l[0]}</a>`).join("")}
+<button class="cbtn" onclick="document.getElementById('cm-${g.slug}').classList.toggle('open')">💬 Kommentit (<span id="cc-${g.slug}">${(load()[g.slug]||[]).length}</span>)</button>
+<div class="comments" id="cm-${g.slug}">
+<div id="cl-${g.slug}">${commentsHtml(g.slug)}</div>
+<input id="cn-${g.slug}" placeholder="Nimimerkkisi" value="${esc(localStorage.getItem("pelihubiNick")||"")}">
+<textarea id="ct-${g.slug}" rows="2" placeholder="Kirjoita kommentti pelistä ${g.name}…"></textarea>
+<button class="send" onclick="sendComment('${g.slug}')">💬 Lähetä kommentti</button>
+<button class="share" onclick="shareComment('${g.slug}','${g.name}')">📲 Lähetä kommentti Akulle WhatsAppilla</button>
+<small>Kommentti tallentuu tälle laitteelle. WhatsApp-napilla kommentti menee suoraan Akulle.</small>
+</div></article>`).join(""):"<p>Peliä ei löytynyt. 🔍</p>";}
+function sendComment(slug){const n=$("cn-"+slug).value.trim()||"Pelaaja",t=$("ct-"+slug).value.trim();
+if(!t){alert("Kirjoita ensin kommentti! 💬");return;}
+localStorage.setItem("pelihubiNick",n);const all=load();(all[slug]=all[slug]||[]).unshift(
+{n,t,d:new Date().toLocaleDateString("fi-FI")});localStorage.setItem(KEY,JSON.stringify(all));
+$("cl-"+slug).innerHTML=commentsHtml(slug);$("cc-"+slug).textContent=all[slug].length;$("ct-"+slug).value="";}
+function shareComment(slug,name){const t=$("ct-"+slug).value.trim();
+const text="💬 Kommentti pelistä "+name+": "+(t||"Hieno peli! 🎮")+" (Pelihubi: aakegamez.github.io/pelihubi.html)";
+if(navigator.share){navigator.share({title:"Kommentti: "+name,text});}
+else{window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");}}
+render();
+</script></body></html>
