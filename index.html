@@ -235,7 +235,7 @@
   .card .btns button{flex:1;min-height:40px;padding:7px 4px;font-size:13.5px;border-radius:11px}
   .toast{position:fixed;left:50%;top:calc(50px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-6px);background:rgba(8,24,18,.48);border:none;color:rgba(255,247,230,.92);font-weight:650;font-size:13px;line-height:1.3;padding:5px 14px;border-radius:999px;z-index:30;opacity:0;transition:opacity .45s,transform .45s;pointer-events:none;max-width:min(94vw,560px);text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.8)}
   .toast.show{opacity:.88;transform:translateX(-50%) translateY(0)}
-  .floaty{position:fixed;z-index:6;font-weight:1000;font-size:24px;color:#7ee787;text-shadow:0 2px 0 #0f4d29,0 4px 14px rgba(0,0,0,.6);pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap}
+  .floaty{position:fixed;left:0;top:0;z-index:6;will-change:transform;font-weight:1000;font-size:24px;color:#7ee787;text-shadow:0 2px 0 #0f4d29,0 4px 14px rgba(0,0,0,.6);pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap}
 
   /* ---------- Sivuttain-näkymä + horror ---------- */
   #stage{position:fixed;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%);overflow:hidden;background:#0a1a24}
@@ -307,7 +307,7 @@
   .mpCodeInput::placeholder{color:rgba(255,247,230,.35);letter-spacing:12px}
   .mpShareRow button{flex:1;font-size:15px;padding:12px 6px}
   #mpChip{cursor:pointer;font:inherit;color:inherit}
-  .peerTag{position:fixed;z-index:6;transform:translate(-50%,-100%);display:none;
+  .peerTag{position:fixed;left:0;top:0;z-index:6;will-change:transform;transform:translate(-50%,-100%);display:none;
     background:rgba(10,32,22,.82);border:1.5px solid #ffd76a;color:#fff7e6;
     font-weight:900;font-size:13px;padding:3px 11px;border-radius:999px;
     pointer-events:none;white-space:nowrap;text-shadow:0 1px 2px #000;
@@ -1112,7 +1112,7 @@
     #forkInfo{font-size:11.5px}.forkActRow button{min-height:46px}
   }
   #staffTags{position:fixed;inset:0;z-index:7;pointer-events:none;overflow:hidden}
-  .staffTag{position:absolute;transform:translate(-50%,-100%);display:none;white-space:nowrap;
+  .staffTag{position:absolute;left:0;top:0;will-change:transform;transform:translate(-50%,-100%);display:none;white-space:nowrap;
     background:rgba(8,28,18,.82);color:#fff7e6;border:1.5px solid rgba(255,215,106,.75);
     border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:900;
     text-shadow:0 1px 2px #000;box-shadow:0 3px 10px rgba(0,0,0,.4)}
@@ -1226,11 +1226,11 @@
 <section id="menu">
   <div class="menu-card">
     <div class="logo">MARKET<br><span class="pros">PROS</span></div>
-    <div class="updateWrap"><span class="update">🌐 NETTI-VERSIO · 4-NUMEROINEN KOODI · PÄIVITYS 28 🧱🎄</span></div>
+    <div class="updateWrap"><span class="update">🌐 NETTI-VERSIO · 4-NUMEROINEN KOODI · PÄIVITYS 29 🚀✨</span></div>
     <p class="subtitle" id="seasonSubtitle">🧱 <b>Seinät on korjattu!</b> Kauppojen seinien läpi ei enää pääse — sisään vain ovesta, ulos portista. 🎄 Joulukalenteri ja joulutapahtuma poistuvat <b>26.12. klo 00.00</b>, mutta ottamattomat lahjat, toive ja luukut jäävät odottamaan, kunnes otat ne 🎁 Rahat ja tallennukset säilyvät.</p>
-    <div class="featureGrid" aria-label="Päivityksen 28 tärkeimmät asiat">
-      <div class="featureCard"><div class="fIcon">🧱</div><div><b>Seinien läpi ei enää pääse</b><span>Kaikki kauppamallit korjattu: klassinen, kauppakeskus, crate-kaupat ja kaikkien pelaajien kaupat, myös yläkerrokset, varasto, lisätila ja etupihan aidat. Seinää pitkin liukuu siististi eikä jumitu — sisään vain oviaukoista.</span></div></div>
-      <div class="featureCard"><div class="fIcon">🚜</div><div><b>Trukkikin pysyy seinien sisällä</b><span>Trukilla ei enää ajeta seinän tai aidan läpi, vaikka paletti liitettäisiin seinän viereen. Peruuttamalla pääsee aina irti esteestä.</span></div></div>
+    <div class="featureGrid" aria-label="Päivityksen 29 tärkeimmät asiat">
+      <div class="featureCard"><div class="fIcon">🚀</div><div><b>ANTILAG — peli on paljon sulavampi</b><span>Näkymättömät seinät ja pinnat jätetään piirtämättä, isot pinnat rakennetaan kevyemmin ja kaupunki kevenee kaupan sisällä. BEST PERFORMANCE säätää laatua nyt nopeammin, ja LOW on oikeasti kevyt vanhallekin puhelimelle. FPS-laskurin saat näkyviin grafiikka-asetuksista 📈</span></div></div>
+      <div class="featureCard"><div class="fIcon">✨</div><div><b>ISO PARANNUS — valo ja tunnelma</b><span>Aidompi valaistus: taivaan ja maan sävyt, pehmeä iltahämärä oranssilla auringonlaskulla, tähdet syttyvät vähitellen ja asiakkaat katselevat ympärilleen hyllyillä ja jonossa. Seinät pysyvät korjattuina 🧱 ja rahat sekä tallennukset säilyvät 💾</span></div></div>
       <div class="featureCard"><div class="fIcon">🎄</div><div><b>Joulu poistuu 26.12. klo 00.00</b><span>Kalenteri, koristeet, joulumusiikki, tervehdykset ja videokohtaus poistuvat automaattisesti. Jos et ole vielä ottanut luukkuja, joululahjaa tai toivetta, ne jäävät lunastettaviksi — ja poistuvat vasta kun otat ne. Jo otetut eivät tule uudestaan 🎁</span></div></div>
     </div>
     <div class="menu-buttons">
@@ -1288,6 +1288,7 @@
         <button type="button" class="ghost gfxBtn" data-gfx="high" onclick="setGfxMode('high')">✨ HIGH<small>Kaunein: tarkin kuva, talven lumi ja tähdet, varjot ja kiiltävät materiaalit, pisin piirtoetäisyys.</small></button>
         <button type="button" class="ghost gfxBtn" data-gfx="auto" onclick="setGfxMode('auto')">🚀 BEST PERFORMANCE<small>Automaattinen 50 FPS -tavoite: peli säätää tarkkuutta, varjoja, heijastuksia, hiukkasia ja yksityiskohtia itse ennen nykimistä.</small></button>
       </div>
+      <button type="button" class="ghost" data-fps-toggle="1" style="width:100%;margin-top:8px" onclick="toggleFps()">📈 FPS-laskuri: POIS</button>
       <div class="gfxStatus gfxStatusAll" id="gfxStatus"></div>
       <div class="mpHint" style="text-align:center">Valinta tallentuu tälle laitteelle ja astuu voimaan heti — ei vaikuta moninpelin muihin pelaajiin.</div>
     </div>
@@ -1330,6 +1331,7 @@
     </div>
     <details class="howto">
       <summary>📖 Ohjeet — näin pelaat</summary>
+      🚀✨ <b>Päivitys 29 — ANTILAG + ISO PARANNUS:</b> Peli piirtää nyt vain näkyvät pinnat, isot seinät ja lattiat rakennetaan kevyemmin, kaukaiset asiakkaat ja kaupunki kevenevät automaattisesti ja BEST PERFORMANCE laskee laatua heti kun FPS putoaa — tavoite vähintään 50 FPS. LOW on oikeasti kevyt. 📈 FPS-laskurin voi laittaa aina näkyviin grafiikka-asetuksista (päävalikko tai ☰-valikko). ✨ Uusi valaistus tekee kaupasta aidomman: iltahämärä on pehmeä ja oranssi, tähdet syttyvät vähitellen ja asiakkaat katselevat ympärilleen. Rahat, kaupat ja tallennukset säilyvät 💾<br>
       🧱🎄 <b>Päivitys 28 — seinät korjattu ja joulu poistuu 26.12.:</b> Kauppojen seinien läpi ei enää pääse mistään: klassinen kauppa, kauppakeskus, crate-kaupat (1-kerroksinen, valmiiksi tehty, 3-kerroksinen, Jättikauppa) ja kaikkien pelaajien kaupat on korjattu, myös yläkerrokset, portaikot, hissi, varasto, lisätila ja etupihan aidat. Sisään pääsee vain oviaukoista ja portista, ja seinää pitkin liukuu siististi jumittumatta. Myös trukilla ei enää ajeta seinän tai aidan läpi. 🎄 <b>Joulukalenteri ja joulutapahtuman jutut</b> (koristeet, joulumusiikki, asiakkaiden tervehdykset ja videokohtaus) <b>poistuvat automaattisesti 26.12. klo 00.00</b>. Jos et ole vielä ottanut kalenteriluukkuja, joululahjaa, toivetta tai joulupukin ruokia, ne <b>jäävät lunastettaviksi 26.12. jälkeenkin</b> kunnes otat ne — ja poistuvat vasta lunastuksen jälkeen. Jo otetut eivät tule uudestaan. Rahat, tokenit, kaupat ja tallennukset säilyvät.<br>
       🎄🎅🎁 <b>Päivitys 27 — JOULUTAPAHTUMA:</b> 🎬 Kun avaat pelin <b>24.12.</b>, näet pienen <b>videokohtauksen</b>: joulupukki ja tonttu kaupan edessä toivottavat <b>“Hyvää joulua! 🎄”</b> lumisateessa ja jouluvaloissa — kohtauksen voi ohittaa <b>⏭️ Ohita</b>-napilla, eikä se jumita peliä. Valikon <b>🎄 JOULUTAPAHTUMA — ALOITA</b> -napista kohtauksen ja tapahtuman voi käynnistää myös testiksi, ja tapahtuman voi <b>lopettaa valikosta</b> (myös ☰-valikosta kesken pelin). 🎅 <b>Joulupukki</b> kävelee 24.12. omaan kauppaasi, huutaa ho-ho-ho ja jättää harvinaisia ruokia ilmaiseksi etupihalle — kerran vuodessa per kauppa. 🎁 Tapahtumassa oman kauppasi <b>etupihalla odottaa iso joululahjapaketti</b>: mene viereen ja avaa se <b>TOIMI</b>-napilla — saat <b>500 € + 50 tokenia 🪙 + harvinaisen ruoan</b> pakettina hyllytettäväksi. Lahja tulee kerran per 24.12. per kauppa eikä tuplaannu uudelleenavauksella. 🎁 <b>Toivo joulupukilta:</b> valikon (ja ☰-valikon) <b>🎁 TOIVO JOULUPUKILTA</b> -napista valitset toiveen listasta (💰 1000 €, 🪙 100 tokenia, 🍖 harvinaisia ruokia, 📦 ilmainen kauppa-crate, 🎄 kultainen joulukuusi, ⭐ +200 XP) tai <b>kirjoitat oman toiveesi</b> — peli tunnistaa sanat kuten raha, token, kinkku, crate, kuusi ja leveli, ja jos toivetta ei tunnisteta, pukki tuo yllätyslahjan. Joulupukki kävelee säkin kanssa etupihaasi, huutaa ”Ho ho ho! Toiveesi on kuultu!” ja jättää <b>toivepaketin etupihan vasemmalle puolelle</b> — avaa se TOIMI-napilla. <b>Yksi toive per 24.12. per kauppa</b>, moninpelissä jokainen toivoo omaan kauppaansa. ✨ Kauppaan ja pihaan syttyvät <b>jouluvalot, kuusi ja lahjat</b>, kaupassa soi <b>joulumusiikki 🎵</b> ja asiakkaat toivottavat puhekuplilla hyvää joulua. 📅 <b>Calendar of Shopin luukku 24</b> aukeaa tänään oikeaan aikaan. Moninpelissä jokainen saa oman lahjansa omaan kauppaansa. Rahat, kaupat, koodit ja tallennukset säilyvät.<br>
       🚜📦🤖 <b>Päivitys 26 — trukki, paletti, robotti ja lomat:</b> 🚜 <b>Trukki</b> ostetaan PC:n 🚜 Työkoneista ja se <b>syntyy ulos etupihalle</b> keltaisen merkin alle (myös jo omistettu trukki löytyy nyt ulkoa). Mene viereen ja paina <b>TOIMI</b>, niin pääset sisään. Aja isoilla napeilla <b>⬆️ ETEEN, ⬇️ TAAKSE, ◀️ VASEN, ▶️ OIKEA</b> ja nosta/laske <b>haarukoita</b> — nappeja pidetään pohjassa. <b>🚪 ULOS</b> nousee pois, ja trukki jää siihen mihin jätit sen (tallentuu). 📦 <b>Paletti</b> odottaa trukin edessä: aja paletin luo haarukat alhaalla ja paina <b>📦 Liitä paletti</b> (irrotus samasta napista). Paletilla kulkee <b>8 eri tavaraa kerralla</b> — lastaan paketteja ajamalla niiden viereen ja painamalla <b>📦 Lastaan paketti</b>, tai kanna paketti paletin luo ja paina TOIMI. Yhdeksäs eri tavara ei mahdu, mutta samaa tavaraa saa lisää. Aja kauppaan ja paina <b>🗄️ Pura hyllyille</b> tai varaston oven luona <b>📦 Pura varastoon</b>. 🤖 <b>Hyllyttäjä-robotti on korjattu:</b> se hakee paketit etupihalta <b>ja varastosta</b> ja täyttää hyllyt taas (myös 🌟 Ultimate-hyllyn ja yläkerrokset, enintään 4 tuotetyyppiä per hylly). Voit ostaa jopa 3 robottia. 👷 <b>Robotit ja työntekijät</b> hallitaan PC:n 🚜 Työkoneista tai ☰-valikon <b>👷 Robotit &amp; työntekijät</b> -napista: jokaiselle voi antaa <b>✏️ nimen</b> (näkyy pään päällä), lähettää <b>🌴 lomalle</b> (ei työskentele, kutsu takaisin ▶️ Töihin) ja <b>🗑️ poistaa</b> vahvistuksen jälkeen. Nimet ja lomat tallentuvat. Moninpelissä kaikki koskee vain omaa kauppaasi. Rahat, kaupat, koodit, Ultimate-hylly ja tallennukset säilyvät.<br>
@@ -3984,11 +3986,13 @@ const GFX_KEY='marketProsGfx_v1';
    Se keventää ensin tarkkuutta/hiukkasia/yksityiskohtia portaattomasti
    (autoScale) ja vasta sitten vaihtaa laatutasoa, jotta kuva ei sahaa. */
 const GFX_TIERS={
-  low:{label:'LOW 🐢',dpr:0.75,fogNear:12,fogFar:34,far:44,snow:70,stars:40,
-    spec:0,shadow:0,detail:0.5,lat:3,lon:5},
-  medium:{label:'MEDIUM ⚖️',dpr:1.1,fogNear:20,fogFar:54,far:66,snow:190,stars:90,
-    spec:0,shadow:0.6,detail:0.75,lat:4,lon:7},
-  high:{label:'HIGH ✨',dpr:1.75,fogNear:28,fogFar:80,far:92,snow:340,stars:150,
+  /* Päivitys 29 ANTILAG: LOW on oikeasti kevyt (matala tarkkuus,
+     lyhyt näkyvyys, vähän hiukkasia, ei varjoja/kiiltoja/vinjettiä) */
+  low:{label:'LOW 🐢',dpr:0.65,fogNear:10,fogFar:30,far:40,snow:40,stars:24,
+    spec:0,shadow:0,detail:0.42,lat:3,lon:5},
+  medium:{label:'MEDIUM ⚖️',dpr:1.0,fogNear:18,fogFar:50,far:62,snow:150,stars:80,
+    spec:0,shadow:0.6,detail:0.72,lat:4,lon:7},
+  high:{label:'HIGH ✨',dpr:1.6,fogNear:26,fogFar:76,far:88,snow:320,stars:150,
     spec:1,shadow:1,detail:1,lat:5,lon:8}
 };
 const GFX_ORDER=['low','medium','high'];
@@ -3999,16 +4003,36 @@ function loadGfxMode(){
 }
 let gfxMode=loadGfxMode(); /* oletus uudelle ja vanhalle tallennukselle: BEST PERFORMANCE */
 let autoTier=1;            /* automaatti aloittaa Mediumista ja säätää siitä */
-let autoScale=0.92;        /* portaaton kevennys 0.62..1.10 */
+let autoScale=0.9;         /* portaaton kevennys 0.55..1.10 */
+/* Päivitys 29: FPS-laskuri näkyviin asetuksista (laitekohtainen) */
+const FPS_KEY='marketProsFps_v1';
+let fpsAlways=false;
+try{ fpsAlways=localStorage.getItem(FPS_KEY)==='1'; }catch(e){}
+function toggleFps(){
+  fpsAlways=!fpsAlways;
+  try{ localStorage.setItem(FPS_KEY,fpsAlways?'1':'0'); }catch(e){}
+  initAudio(); sfx.click();
+  refreshGfxUI();
+  toast(fpsAlways?'📈 FPS-laskuri näkyy nyt aina pelissä!'
+    :'📈 FPS-laskuri piilotettu (BEST PERFORMANCE näyttää sen yhä).',true);
+}
+function antilagInfo(){
+  return {fps:fpsNow(),mode:gfxMode,tier:gfxTierName(),
+    scale:Math.round(autoScale*100),
+    verts:(lastSceneGeo?lastSceneGeo.opaque+lastSceneGeo.transparent:0)};
+}
 let autoGoodChecks=0;
 function gfxTierName(){ return gfxMode==='auto'?GFX_ORDER[autoTier]:gfxMode; }
 let GQ=GFX_TIERS[gfxTierName()];
 function fpsNow(){ return Math.round(1000/Math.max(1,frameMsEma)); }
 function gfxStatusText(){
+  const verts=lastSceneGeo?Math.round((lastSceneGeo.opaque+
+    lastSceneGeo.transparent)/100)/10:0;
   if(gfxMode==='auto')
-    return '🚀 BEST PERFORMANCE: ~'+fpsNow()+' FPS · laatu nyt '+GQ.label+
-      ' · tarkkuus '+Math.round(autoScale*100)+'% — tavoite vähintään 50 FPS';
-  return 'Valittu: '+GQ.label+' · ~'+fpsNow()+' FPS';
+    return '🚀 ANTILAG · BEST PERFORMANCE: ~'+fpsNow()+' FPS · laatu nyt '+GQ.label+
+      ' · tarkkuus '+Math.round(autoScale*100)+'% · piirto '+verts+'k'+
+      ' — tavoite vähintään 50 FPS';
+  return '🚀 ANTILAG · Valittu: '+GQ.label+' · ~'+fpsNow()+' FPS · piirto '+verts+'k';
 }
 function refreshGfxUI(){
   document.querySelectorAll('[data-gfx]').forEach(b=>{
@@ -4016,20 +4040,30 @@ function refreshGfxUI(){
     b.classList.toggle('sel',on);
     b.setAttribute('aria-pressed',on?'true':'false');
   });
+  const status=gfxStatusText();
   document.querySelectorAll('.gfxStatusAll').forEach(el=>{
-    el.textContent=gfxStatusText();
+    if(el.textContent!==status) el.textContent=status;
+  });
+  document.querySelectorAll('[data-fps-toggle]').forEach(b=>{
+    b.classList.toggle('sel',fpsAlways);
+    b.setAttribute('aria-pressed',fpsAlways?'true':'false');
+    const label=fpsAlways?'📈 FPS-laskuri: PÄÄLLÄ':'📈 FPS-laskuri: POIS';
+    if(b.textContent!==label) b.textContent=label;
   });
   const tag=$('fpsTag');
   if(tag){
-    const show=gfxMode==='auto'&&playing&&!moveState;
+    const show=playing&&!moveState&&(fpsAlways||gfxMode==='auto');
     tag.classList.toggle('on',!!show);
-    if(show) tag.textContent='🚀 '+fpsNow()+' FPS · '+GQ.label;
+    if(show){
+      const label='🚀 '+fpsNow()+' FPS · '+GQ.label;
+      if(tag.textContent!==label) tag.textContent=label;
+    }
   }
 }
 function applyGfx(){
   const base=GFX_TIERS[gfxTierName()];
   if(gfxMode==='auto'){
-    const sc=clamp(autoScale,0.62,1.1);
+    const sc=clamp(autoScale,0.55,1.1);
     GQ=Object.assign({},base,{
       dpr:base.dpr*sc,
       fogFar:base.fogFar*(0.82+0.18*sc),
@@ -4069,6 +4103,9 @@ function gfxButtonsHtml(){
     b('medium','⚖️ MEDIUM','Tasapaino kuvaan ja sulavuuteen')+
     b('high','✨ HIGH','Kaunein ja tarkin kuva')+
     b('auto','🚀 BEST PERFORMANCE','Automaattinen 50 FPS -tavoite')+'</div>'+
+    '<button type="button" class="ghost" data-fps-toggle="1" '+
+    'style="width:100%;margin-top:8px" onclick="toggleFps()">'+
+    (fpsAlways?'📈 FPS-laskuri: PÄÄLLÄ':'📈 FPS-laskuri: POIS')+'</button>'+
     '<div class="gfxStatus gfxStatusAll"></div>';
 }
 
@@ -5212,7 +5249,8 @@ function makeAtlas(){
 
 /* ================= WebGL-moottori (oma, ei CDN-riippuvuuksia) ================= */
 const canvas = $('gl');
-const gl = canvas.getContext('webgl', {antialias:true, alpha:false, preserveDrawingBuffer:true});
+const gl = canvas.getContext('webgl', {antialias:true, alpha:false,
+  preserveDrawingBuffer:false, powerPreference:'high-performance'}); /* Päivitys 29 ANTILAG */
 if(!gl){ document.body.innerHTML = '<p style="padding:30px;font-size:18px">😢 Laitteesi selain ei tue WebGL:ää, joten 3D-kauppa ei aukea. Kokeile toista selainta.</p>'; throw new Error('no webgl'); }
 function shader(type, src){ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s);
   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); return s; }
@@ -5223,7 +5261,8 @@ const prog = program(
    uniform mat4 mvp; varying vec2 vUv; varying vec4 vCol; varying float vDist; varying float vEmi; varying vec3 vWorld; varying vec3 vNrm;
    void main(){ vec4 wp = mvp * vec4(pos,1.0); gl_Position = wp; vUv = uv; vCol = col; vDist = wp.w; vEmi = emi; vWorld = pos; vNrm = nrm; }`,
   `precision mediump float; uniform sampler2D tex;
-   uniform vec3 uAmbient; uniform vec3 uFog;
+   uniform vec3 uAmbient; uniform vec3 uGround; uniform vec3 uFog;
+   uniform vec2 uRes; uniform float uVig;
    uniform vec3 uFlashPos; uniform vec3 uFlashDir; uniform float uFlashOn;
    uniform vec3 uCamPos; uniform vec3 uLightPos; uniform vec3 uLightColor; uniform float uSpecOn;
    uniform float uFogNear; uniform float uFogFar;
@@ -5232,7 +5271,10 @@ const prog = program(
      vec4 c = tx * vCol;
      float emissive = step(0.99, vEmi);
      float shine = clamp(vEmi - emissive, 0.0, 0.92);
-     c.rgb *= mix(uAmbient, vec3(1.14), emissive);
+     /* Päivitys 29 ISO PARANNUS: hemisphere-valo — ylöspäin taivaan
+        sävy, alaspäin maan lämmin heijastus. Lähes ilmainen shaderissa. */
+     vec3 amb = mix(uGround, uAmbient, clamp(vNrm.y*0.5+0.5, 0.0, 1.0));
+     c.rgb *= mix(amb, vec3(1.14), emissive);
      if(uSpecOn > 0.5 && shine > 0.015){
        vec3 N = normalize(vNrm);
        vec3 L = normalize(uLightPos - vWorld);
@@ -5251,6 +5293,10 @@ const prog = program(
      }
      float f = smoothstep(uFogNear, uFogFar, vDist);
      c.rgb = mix(c.rgb, uFog, f*0.85);
+     if(uVig > 0.001){
+       vec2 q = gl_FragCoord.xy / uRes - 0.5;
+       c.rgb *= 1.0 - uVig * pow(dot(q,q)*2.6, 1.6);
+     }
      if(c.a < 0.03) discard; gl_FragColor = c; }`);
 const progPts = program(
   `attribute vec3 pos; attribute vec4 col; uniform mat4 mvp; varying vec4 vCol;
@@ -5262,7 +5308,9 @@ const loc = { pos:gl.getAttribLocation(prog,'pos'), uv:gl.getAttribLocation(prog
   col:gl.getAttribLocation(prog,'col'), emi:gl.getAttribLocation(prog,'emi'),
   nrm:gl.getAttribLocation(prog,'nrm'),
   mvp:gl.getUniformLocation(prog,'mvp'), tex:gl.getUniformLocation(prog,'tex'),
-  ambient:gl.getUniformLocation(prog,'uAmbient'), fog:gl.getUniformLocation(prog,'uFog'),
+  ambient:gl.getUniformLocation(prog,'uAmbient'), ground:gl.getUniformLocation(prog,'uGround'),
+  res:gl.getUniformLocation(prog,'uRes'), vig:gl.getUniformLocation(prog,'uVig'),
+  fog:gl.getUniformLocation(prog,'uFog'),
   flashPos:gl.getUniformLocation(prog,'uFlashPos'), flashDir:gl.getUniformLocation(prog,'uFlashDir'),
   flashOn:gl.getUniformLocation(prog,'uFlashOn'),
   camPos:gl.getUniformLocation(prog,'uCamPos'), lightPos:gl.getUniformLocation(prog,'uLightPos'),
@@ -5353,138 +5401,295 @@ function tileShine(tile,o){
   if(tile===TILE.shelfBack||tile===TILE.fridgeIn) return 0.3;
   return 0.06;
 }
+/* ================= Päivitys 29 ANTILAG: geometriaydin =================
+   Ennen: iso laatikko jaettiin nx*ny*nz alilaatikkoon (jokainen 36
+   verteksiä) ja kaikki tahkot piirrettiin aina — ulkona yli 450 000
+   verteksiä ruudussa. Nyt: vain kameralle näkyvät tahkot, ja toisto
+   jaetaan tahkon pinnalla ruudukkona. Ei allokaatioita silmukassa:
+   rotaatiot lasketaan jaetuilla apumuuttujilla, ei taulukoilla. */
+let faceCull=true, cullEye=null, sceneInside=false;
+const EMPTY_O={}, WHITE=[1,1,1];
+let _rx=0,_ry=0,_rz=0,_cX=1,_sX=0,_cY=1,_sY=0,_cZ=1,_sZ=0,_hasRot=false;
+function setRot(rx,ry,rz){
+  _hasRot=!!(rx||ry||rz);
+  _cX=Math.cos(rx);_sX=Math.sin(rx);
+  _cY=Math.cos(ry);_sY=Math.sin(ry);
+  _cZ=Math.cos(rz);_sZ=Math.sin(rz);
+}
+function rot3t(x,y,z){ /* sama järjestys kuin rotPt: rz, rx, ry */
+  let t;
+  if(_sZ){ t=x*_cZ-y*_sZ; y=x*_sZ+y*_cZ; x=t; }
+  if(_sX){ t=y*_cX-z*_sX; z=y*_sX+z*_cX; y=t; }
+  if(_sY){ t=x*_cY+z*_sY; z=-x*_sY+z*_cY; x=t; }
+  _rx=x; _ry=y; _rz=z;
+}
+function invRot3t(x,y,z){ /* käänteisrotaatio: silmä laatikon tilaan */
+  let t;
+  if(_sY){ t=x*_cY-z*_sY; z=x*_sY+z*_cY; x=t; }
+  if(_sX){ t=y*_cX+z*_sX; z=-y*_sX+z*_cX; y=t; }
+  if(_sZ){ t=x*_cZ+y*_sZ; y=-x*_sZ+y*_cZ; x=t; }
+  _rx=x; _ry=y; _rz=z;
+}
 function repeatParts(size,tile,o){
   if(o&&o.rep===false) return 1;
   if(!REPEAT_TILES.has(tile)) return 1;
-  const target=(tile===TILE.floor||tile===TILE.snow||tile===TILE.road)?2.4:1.85;
-  return clamp(Math.ceil(Math.abs(size)/target),1,Math.max(3,Math.round(14*GQ.detail)));
+  let target=(tile===TILE.floor||tile===TILE.snow||tile===TILE.road)?2.4:1.85;
+  target/=(0.5+0.5*GQ.detail); /* kevyt tila: isommat laatat, vähemmän paloja */
+  return clamp(Math.ceil(Math.abs(size)/target),1,
+    Math.max(2,Math.round(11*GQ.detail)));
 }
 /* addBox(cx,cy,cz, sx,sy,sz, {tile|tiles, color, alpha, rot:[rx,ry,rz], emissive, off:[x,y,z], shine}) */
 const BOX_P=[[0,0,0],[0,0,0],[0,0,0],[0,0,0]];
 function addBox(cx,cy,cz,sx,sy,sz,o){
-  o = o||{};
-  const mainTile=o.tile||TILE.plain;
-  if(!o._part){
-    const nx=repeatParts(sx,mainTile,o), ny=repeatParts(sy,mainTile,o), nz=repeatParts(sz,mainTile,o);
-    if(nx*ny*nz>1){
-      const sub=Object.assign({},o,{_part:true});
-      for(let ix=0;ix<nx;ix++)for(let iy=0;iy<ny;iy++)for(let iz=0;iz<nz;iz++){
-        const lx=(ix+0.5)/nx-0.5, ly=(iy+0.5)/ny-0.5, lz=(iz+0.5)/nz-0.5;
-        const off=o.off||[0,0,0];
-        let px=lx*sx+off[0], py=ly*sy+off[1], pz=lz*sz+off[2];
-        const rot=o.rot||[0,0,0];
-        if(rot[0]||rot[1]||rot[2]){ const q=rotPt(px,py,pz,rot[0],rot[1],rot[2]); px=q[0]; py=q[1]; pz=q[2]; }
-        sub.off=[0,0,0];
-        addBox(cx+px,cy+py,cz+pz,sx/nx,sy/ny,sz/nz,sub);
-      }
-      return;
-    }
+  o=o||EMPTY_O;
+  const geo=(o.alpha!==undefined&&o.alpha<1)?geoT:geoO;
+  const col=o.color?rgb(o.color):WHITE;
+  const alpha=o.alpha===undefined?1:o.alpha;
+  const rot=o.rot, off=o.off;
+  const ox=off?off[0]:0, oy=off?off[1]:0, oz=off?off[2]:0;
+  setRot(rot?rot[0]:0,rot?rot[1]:0,rot?rot[2]:0);
+  let cull=faceCull&&!!cullEye;
+  if(cull){
+    /* Silmä laatikon sisällä: sisäpinnatkin piirretään */
+    invRot3t(cullEye[0]-cx,cullEye[1]-cy,cullEye[2]-cz);
+    if(Math.abs(_rx-ox)<sx/2+0.06&&Math.abs(_ry-oy)<sy/2+0.06&&
+       Math.abs(_rz-oz)<sz/2+0.06) cull=false;
   }
-  const geo = (o.alpha!==undefined && o.alpha<1) ? geoT : geoO;
-  const col = o.color ? rgb(o.color) : [1,1,1];
-  const alpha = o.alpha===undefined ? 1 : o.alpha;
-  const rot = o.rot||[0,0,0], off = o.off||[0,0,0];
-  const hasRot=rot[0]||rot[1]||rot[2];
-  for(const f of FACES){
-    const t = o.tiles ? (o.tiles[f.k]!==undefined ? o.tiles[f.k] : (o.tile||TILE.plain)) : (o.tile||TILE.plain);
-    const uv = tileUV(t), u0=uv[0], v0=uv[1], u1=uv[2], v1=uv[3];
-    const n = hasRot ? rotPt(f.n[0],f.n[1],f.n[2], rot[0],rot[1],rot[2]) : f.n;
-    const sh = shade(n[0],n[1],n[2], o.emissive);
-    const r=col[0]*sh, g2=col[1]*sh, b=col[2]*sh;
+  const ex=cull?cullEye[0]:0, ey=cull?cullEye[1]:0, ez=cull?cullEye[2]:0;
+  /* ANTILAG etäisyys-LOD: kaukaisen pinnan tekstuurijako ei näy */
+  let partCap=99;
+  if(faceCull&&cullEye){
+    const ddx=cx-cullEye[0], ddy=cy-cullEye[1], ddz=cz-cullEye[2];
+    const dist2=ddx*ddx+ddy*ddy+ddz*ddz;
+    partCap=dist2>900?1:(dist2>400?2:(dist2>196?3:99));
+  }
+  const d=geo.data, cap=geo.cap; let n=geo.n;
+  for(let fi=0;fi<6;fi++){
+    const f=FACES[fi];
+    const t=o.tiles?(o.tiles[f.k]!==undefined?o.tiles[f.k]
+      :(o.tile||TILE.plain)):(o.tile||TILE.plain);
+    let nx=f.n[0],ny=f.n[1],nz=f.n[2];
+    if(_hasRot){ rot3t(nx,ny,nz); nx=_rx; ny=_ry; nz=_rz; }
+    if(cull){
+      rot3t(ox+f.n[0]*sx/2,oy+f.n[1]*sy/2,oz+f.n[2]*sz/2);
+      if(nx*(ex-(cx+_rx))+ny*(ey-(cy+_ry))+nz*(ez-(cz+_rz))<=0.002)
+        continue; /* takatahko: ei piirretä */
+    }
+    const uv=tileUV(t),u0=uv[0],v0=uv[1],u1=uv[2],v1=uv[3];
+    const sh=shade(nx,ny,nz,o.emissive);
+    const r=col[0]*sh,g=col[1]*sh,b=col[2]*sh;
     const emi=(o.emissive?1:0)+tileShine(t,o);
+    const fw=fi<2?sx:(fi<4?sz:sx), fh=fi<4?sy:sz;
+    const px=Math.min(repeatParts(fw,t,o),partCap),
+          py=Math.min(repeatParts(fh,t,o),partCap);
+    const c=f.c;
     for(let k=0;k<4;k++){
-      const p=f.c[k];
-      let qx=p[0]*sx+off[0], qy=p[1]*sy+off[1], qz=p[2]*sz+off[2];
-      if(hasRot){ const q=rotPt(qx,qy,qz,rot[0],rot[1],rot[2]); qx=q[0]; qy=q[1]; qz=q[2]; }
-      BOX_P[k][0]=cx+qx; BOX_P[k][1]=cy+qy; BOX_P[k][2]=cz+qz;
+      rot3t(c[k][0]*sx+ox,c[k][1]*sy+oy,c[k][2]*sz+oz);
+      BOX_P[k][0]=cx+_rx; BOX_P[k][1]=cy+_ry; BOX_P[k][2]=cz+_rz;
     }
-    geo.v(BOX_P[0][0],BOX_P[0][1],BOX_P[0][2],u0,v0,r,g2,b,alpha,emi,n[0],n[1],n[2]);
-    geo.v(BOX_P[1][0],BOX_P[1][1],BOX_P[1][2],u1,v0,r,g2,b,alpha,emi,n[0],n[1],n[2]);
-    geo.v(BOX_P[2][0],BOX_P[2][1],BOX_P[2][2],u1,v1,r,g2,b,alpha,emi,n[0],n[1],n[2]);
-    geo.v(BOX_P[0][0],BOX_P[0][1],BOX_P[0][2],u0,v0,r,g2,b,alpha,emi,n[0],n[1],n[2]);
-    geo.v(BOX_P[2][0],BOX_P[2][1],BOX_P[2][2],u1,v1,r,g2,b,alpha,emi,n[0],n[1],n[2]);
-    geo.v(BOX_P[3][0],BOX_P[3][1],BOX_P[3][2],u0,v1,r,g2,b,alpha,emi,n[0],n[1],n[2]);
+    const Ax=BOX_P[0][0],Ay=BOX_P[0][1],Az=BOX_P[0][2];
+    const Bx=BOX_P[1][0],By=BOX_P[1][1],Bz=BOX_P[1][2];
+    const Cx=BOX_P[2][0],Cy=BOX_P[2][1],Cz=BOX_P[2][2];
+    const Dx=BOX_P[3][0],Dy=BOX_P[3][1],Dz=BOX_P[3][2];
+    for(let iy=0;iy<py;iy++){
+      const vA=iy/py, vB=(iy+1)/py;
+      const lax=Ax+(Dx-Ax)*vA, lay=Ay+(Dy-Ay)*vA, laz=Az+(Dz-Az)*vA;
+      const rax=Bx+(Cx-Bx)*vA, ray=By+(Cy-By)*vA, raz=Bz+(Cz-Bz)*vA;
+      const lbx=Ax+(Dx-Ax)*vB, lby=Ay+(Dy-Ay)*vB, lbz=Az+(Dz-Az)*vB;
+      const rbx=Bx+(Cx-Bx)*vB, rby=By+(Cy-By)*vB, rbz=Bz+(Cz-Bz)*vB;
+      for(let ix=0;ix<px;ix++){
+        const uA=ix/px, uB=(ix+1)/px;
+        const p00x=lax+(rax-lax)*uA, p00y=lay+(ray-lay)*uA, p00z=laz+(raz-laz)*uA;
+        const p10x=lax+(rax-lax)*uB, p10y=lay+(ray-lay)*uB, p10z=laz+(raz-laz)*uB;
+        const p11x=lbx+(rbx-lbx)*uB, p11y=lby+(rby-lby)*uB, p11z=lbz+(rbz-lbz)*uB;
+        const p01x=lbx+(rbx-lbx)*uA, p01y=lby+(rby-lby)*uA, p01z=lbz+(rbz-lbz)*uA;
+        if(n<cap){const i=n*13;d[i]=p00x;d[i+1]=p00y;d[i+2]=p00z;d[i+3]=u0;d[i+4]=v0;
+          d[i+5]=r;d[i+6]=g;d[i+7]=b;d[i+8]=alpha;d[i+9]=emi;d[i+10]=nx;d[i+11]=ny;d[i+12]=nz;n++;}
+        if(n<cap){const i=n*13;d[i]=p10x;d[i+1]=p10y;d[i+2]=p10z;d[i+3]=u1;d[i+4]=v0;
+          d[i+5]=r;d[i+6]=g;d[i+7]=b;d[i+8]=alpha;d[i+9]=emi;d[i+10]=nx;d[i+11]=ny;d[i+12]=nz;n++;}
+        if(n<cap){const i=n*13;d[i]=p11x;d[i+1]=p11y;d[i+2]=p11z;d[i+3]=u1;d[i+4]=v1;
+          d[i+5]=r;d[i+6]=g;d[i+7]=b;d[i+8]=alpha;d[i+9]=emi;d[i+10]=nx;d[i+11]=ny;d[i+12]=nz;n++;}
+        if(n<cap){const i=n*13;d[i]=p00x;d[i+1]=p00y;d[i+2]=p00z;d[i+3]=u0;d[i+4]=v0;
+          d[i+5]=r;d[i+6]=g;d[i+7]=b;d[i+8]=alpha;d[i+9]=emi;d[i+10]=nx;d[i+11]=ny;d[i+12]=nz;n++;}
+        if(n<cap){const i=n*13;d[i]=p11x;d[i+1]=p11y;d[i+2]=p11z;d[i+3]=u1;d[i+4]=v1;
+          d[i+5]=r;d[i+6]=g;d[i+7]=b;d[i+8]=alpha;d[i+9]=emi;d[i+10]=nx;d[i+11]=ny;d[i+12]=nz;n++;}
+        if(n<cap){const i=n*13;d[i]=p01x;d[i+1]=p01y;d[i+2]=p01z;d[i+3]=u0;d[i+4]=v1;
+          d[i+5]=r;d[i+6]=g;d[i+7]=b;d[i+8]=alpha;d[i+9]=emi;d[i+10]=nx;d[i+11]=ny;d[i+12]=nz;n++;}
+      }
+    }
   }
+  geo.n=n;
 }
 function addQuad(cx,cy,cz,w,h,ry,tile,o){
-  o=o||{};
-  if(!o._part){
-    const nx=repeatParts(w,tile,o), ny=repeatParts(h,tile,o);
-    if(nx*ny>1){
-      const sub=Object.assign({},o,{_part:true});
-      for(let ix=0;ix<nx;ix++)for(let iy=0;iy<ny;iy++){
-        const lx=((ix+0.5)/nx-0.5)*w, ly=((iy+0.5)/ny-0.5)*h;
-        const q=rotPt(lx,ly,0,o.rx||0,ry,0);
-        addQuad(cx+q[0],cy+q[1],cz+q[2],w/nx,h/ny,ry,tile,sub);
-      }
+  o=o||EMPTY_O;
+  const geo=(o.alpha!==undefined&&o.alpha<1)?geoT:geoO;
+  const col=o.color?rgb(o.color):WHITE;
+  const alpha=o.alpha===undefined?1:o.alpha;
+  setRot(o.rx||0,ry,0);
+  rot3t(0,0,1);
+  const nx=_rx,ny=_ry,nz=_rz;
+  /* Takapuoli jätetään piirtämättä (kyltit eivät näy peilikuvana).
+     Lasi ja hehku näkyvät molemmilta puolilta kuten ennen. */
+  if(faceCull&&cullEye&&alpha>=1&&!o.double&&!o.emissive&&
+     tile!==TILE.glass&&tile!==TILE.doorGlass&&tile!==TILE.glow){
+    if(nx*(cullEye[0]-cx)+ny*(cullEye[1]-cy)+nz*(cullEye[2]-cz)<=0.002)
       return;
+  }
+  const uv=tileUV(tile),u0=uv[0],v0=uv[1],u1=uv[2],v1=uv[3];
+  const sh=shade(nx,ny,nz,o.emissive);
+  const r=col[0]*sh,g=col[1]*sh,b=col[2]*sh;
+  const emi=(o.emissive?1:0)+tileShine(tile,o);
+  let partCap=99;
+  if(faceCull&&cullEye){
+    const ddx=cx-cullEye[0], ddy=cy-cullEye[1], ddz=cz-cullEye[2];
+    const dist2=ddx*ddx+ddy*ddy+ddz*ddz;
+    partCap=dist2>900?1:(dist2>400?2:(dist2>196?3:99));
+  }
+  const px=Math.min(repeatParts(w,tile,o),partCap),
+        py=Math.min(repeatParts(h,tile,o),partCap);
+  rot3t(-w/2,-h/2,0); const Ax=cx+_rx,Ay=cy+_ry,Az=cz+_rz;
+  rot3t(w/2,-h/2,0);  const Bx=cx+_rx,By=cy+_ry,Bz=cz+_rz;
+  rot3t(w/2,h/2,0);   const Cx=cx+_rx,Cy=cy+_ry,Cz=cz+_rz;
+  rot3t(-w/2,h/2,0);  const Dx=cx+_rx,Dy=cy+_ry,Dz=cz+_rz;
+  for(let iy=0;iy<py;iy++){
+    const vA=iy/py, vB=(iy+1)/py;
+    const lax=Ax+(Dx-Ax)*vA, lay=Ay+(Dy-Ay)*vA, laz=Az+(Dz-Az)*vA;
+    const rax=Bx+(Cx-Bx)*vA, ray=By+(Cy-By)*vA, raz=Bz+(Cz-Bz)*vA;
+    const lbx=Ax+(Dx-Ax)*vB, lby=Ay+(Dy-Ay)*vB, lbz=Az+(Dz-Az)*vB;
+    const rbx=Bx+(Cx-Bx)*vB, rby=By+(Cy-By)*vB, rbz=Bz+(Cz-Bz)*vB;
+    for(let ix=0;ix<px;ix++){
+      const uA=ix/px, uB=(ix+1)/px;
+      geo.v(lax+(rax-lax)*uA,lay+(ray-lay)*uA,laz+(raz-laz)*uA,u0,v0,r,g,b,alpha,emi,nx,ny,nz);
+      geo.v(lax+(rax-lax)*uB,lay+(ray-lay)*uB,laz+(raz-laz)*uB,u1,v0,r,g,b,alpha,emi,nx,ny,nz);
+      geo.v(lbx+(rbx-lbx)*uB,lby+(rby-lby)*uB,lbz+(rbz-lbz)*uB,u1,v1,r,g,b,alpha,emi,nx,ny,nz);
+      geo.v(lax+(rax-lax)*uA,lay+(ray-lay)*uA,laz+(raz-laz)*uA,u0,v0,r,g,b,alpha,emi,nx,ny,nz);
+      geo.v(lbx+(rbx-lbx)*uB,lby+(rby-lby)*uB,lbz+(rbz-lbz)*uB,u1,v1,r,g,b,alpha,emi,nx,ny,nz);
+      geo.v(lbx+(rbx-lbx)*uA,lby+(rby-lby)*uA,lbz+(rbz-lbz)*uA,u0,v1,r,g,b,alpha,emi,nx,ny,nz);
     }
   }
-  const geo=(o.alpha!==undefined&&o.alpha<1)?geoT:geoO;
-  const col=o.color?rgb(o.color):[1,1,1], alpha=o.alpha===undefined?1:o.alpha;
-  const [u0,v0,u1,v1]=tileUV(tile);
-  const n=rotPt(0,0,1,o.rx||0,ry,0), sh=shade(n[0],n[1],n[2],o.emissive);
-  const emi=(o.emissive?1:0)+tileShine(tile,o);
-  const corners=[[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]];
-  const pts=corners.map(p=>{ const q=rotPt(p[0],p[1],0,o.rx||0,ry,0); return [cx+q[0],cy+q[1],cz+q[2]]; });
-  const uvs=[[u0,v0],[u1,v0],[u1,v1],[u0,v1]];
-  [0,1,2,0,2,3].forEach(i=>geo.v(pts[i][0],pts[i][1],pts[i][2],uvs[i][0],uvs[i][1],
-    col[0]*sh,col[1]*sh,col[2]*sh,alpha,emi,n[0],n[1],n[2]));
 }
 function addCone(cx,cy,cz,r,h,seg,tile,o){
   seg=Math.max(5,Math.round(seg*GQ.detail));
-  o=o||{}; const geo=(o.alpha!==undefined&&o.alpha<1)?geoT:geoO;
-  const col=o.color?rgb(o.color):[1,1,1], alpha=o.alpha===undefined?1:o.alpha;
-  const [u0,v0,u1,v1]=tileUV(tile), ry=o.ry||0;
+  o=o||EMPTY_O;
+  const geo=(o.alpha!==undefined&&o.alpha<1)?geoT:geoO;
+  const col=o.color?rgb(o.color):WHITE;
+  const alpha=o.alpha===undefined?1:o.alpha;
+  const uv=tileUV(tile),u0=uv[0],v0=uv[1],u1=uv[2],v1=uv[3];
+  const ry=o.ry||0;
   const emi=(o.emissive?1:0)+tileShine(tile,o);
+  const cull=faceCull&&!!cullEye&&Math.hypot(cullEye[0]-cx,
+    cullEye[1]-(cy+h/2),cullEye[2]-cz)>Math.abs(r)+Math.abs(h)*0.6;
   for(let i=0;i<seg;i++){
     const a1=ry+i/seg*Math.PI*2, a2=ry+(i+1)/seg*Math.PI*2, am=(a1+a2)/2;
-    const nx=Math.cos(am)*0.8, ny=0.55, nz=Math.sin(am)*0.8;
+    const cam=Math.cos(am), sam=Math.sin(am);
+    const nx=cam*0.8, ny=0.55, nz=sam*0.8;
+    if(cull&&nx*(cullEye[0]-(cx+cam*r*0.55))+
+       ny*(cullEye[1]-(cy+h*0.35))+
+       nz*(cullEye[2]-(cz+sam*r*0.55))<=0) continue;
     const sh=shade(nx,ny,nz,o.emissive);
-    const p1=[cx+Math.cos(a1)*r,cy,cz+Math.sin(a1)*r], p2=[cx+Math.cos(a2)*r,cy,cz+Math.sin(a2)*r];
-    geo.v(p1[0],p1[1],p1[2],u0,v0,col[0]*sh,col[1]*sh,col[2]*sh,alpha,emi,nx,ny,nz);
-    geo.v(p2[0],p2[1],p2[2],u1,v0,col[0]*sh,col[1]*sh,col[2]*sh,alpha,emi,nx,ny,nz);
-    geo.v(cx,cy+h,cz,(u0+u1)/2,v1,col[0]*sh,col[1]*sh,col[2]*sh,alpha,emi,nx,ny,nz);
+    geo.v(cx+Math.cos(a1)*r,cy,cz+Math.sin(a1)*r,u0,v0,
+      col[0]*sh,col[1]*sh,col[2]*sh,alpha,emi,nx,ny,nz);
+    geo.v(cx+Math.cos(a2)*r,cy,cz+Math.sin(a2)*r,u1,v0,
+      col[0]*sh,col[1]*sh,col[2]*sh,alpha,emi,nx,ny,nz);
+    geo.v(cx,cy+h,cz,(u0+u1)/2,v1,
+      col[0]*sh,col[1]*sh,col[2]*sh,alpha,emi,nx,ny,nz);
   }
 }
+let sphKey='', sphSinPhi=null, sphCosPhi=null, sphSinTh=null, sphCosTh=null;
 function addSphere(cx,cy,cz,r,tile,o){
-  o=o||{}; const geo=(o.alpha!==undefined&&o.alpha<1)?geoT:geoO;
-  const col=o.color?rgb(o.color):[1,1,1], alpha=o.alpha===undefined?1:o.alpha;
-  const [u0,v0,u1,v1]=tileUV(tile), sy=o.sy||1, LAT=GQ.lat, LON=GQ.lon;
+  o=o||EMPTY_O;
+  const geo=(o.alpha!==undefined&&o.alpha<1)?geoT:geoO;
+  const col=o.color?rgb(o.color):WHITE;
+  const alpha=o.alpha===undefined?1:o.alpha;
+  const uv=tileUV(tile),u0=uv[0],v0=uv[1],u1=uv[2],v1=uv[3];
+  const sy=o.sy||1, LAT=GQ.lat, LON=GQ.lon;
   const emi=(o.emissive?1:0)+tileShine(tile,o);
-  const pt=(la,lo)=>{ const phi=la/LAT*Math.PI, th=lo/LON*Math.PI*2;
-    return [cx+Math.sin(phi)*Math.cos(th)*r, cy+Math.cos(phi)*r*sy, cz+Math.sin(phi)*Math.sin(th)*r]; };
-  const nrm=(la,lo)=>{ const phi=la/LAT*Math.PI, th=lo/LON*Math.PI*2;
-    return [Math.sin(phi)*Math.cos(th),Math.cos(phi),Math.sin(phi)*Math.sin(th)]; };
+  const key=LAT+'x'+LON;
+  if(key!==sphKey){ /* trig-taulukot kierrätetään, ei lasketa joka kerta */
+    sphKey=key;
+    sphSinPhi=[]; sphCosPhi=[]; sphSinTh=[]; sphCosTh=[];
+    for(let la=0;la<=LAT;la++){ const phi=la/LAT*Math.PI;
+      sphSinPhi.push(Math.sin(phi)); sphCosPhi.push(Math.cos(phi)); }
+    for(let lo=0;lo<=LON;lo++){ const th=lo/LON*Math.PI*2;
+      sphSinTh.push(Math.sin(th)); sphCosTh.push(Math.cos(th)); }
+  }
+  const cull=faceCull&&!!cullEye&&Math.hypot(cullEye[0]-cx,
+    cullEye[1]-cy,cullEye[2]-cz)>r*1.2+0.05;
   for(let la=0;la<LAT;la++)for(let lo=0;lo<LON;lo++){
-    const a=pt(la,lo),b=pt(la,lo+1),c2=pt(la+1,lo+1),d=pt(la+1,lo);
-    const phi=(la+.5)/LAT*Math.PI, th=(lo+.5)/LON*Math.PI*2;
-    const sh=shade(Math.sin(phi)*Math.cos(th),Math.cos(phi),Math.sin(phi)*Math.sin(th),o.emissive);
-    const quad=[[a,u0,v1,nrm(la,lo)],[b,u1,v1,nrm(la,lo+1)],[c2,u1,v0,nrm(la+1,lo+1)],[d,u0,v0,nrm(la+1,lo)]];
-    [0,1,2,0,2,3].forEach(i=>{ const q=quad[i];
-      geo.v(q[0][0],q[0][1],q[0][2],q[1],q[2],col[0]*sh,col[1]*sh,col[2]*sh,alpha,emi,q[3][0],q[3][1],q[3][2]); });
+    const phiM=(la+.5)/LAT*Math.PI, thM=(lo+.5)/LON*Math.PI*2;
+    const mnx=Math.sin(phiM)*Math.cos(thM), mny=Math.cos(phiM),
+          mnz=Math.sin(phiM)*Math.sin(thM);
+    if(cull&&mnx*(cullEye[0]-(cx+mnx*r))+
+       mny*(cullEye[1]-(cy+mny*r*sy))+
+       mnz*(cullEye[2]-(cz+mnz*r))<=0) continue;
+    const sh=shade(mnx,mny,mnz,o.emissive);
+    const rr=col[0]*sh, gg=col[1]*sh, bb=col[2]*sh;
+    const sp0=sphSinPhi[la], cp0=sphCosPhi[la];
+    const sp1=sphSinPhi[la+1], cp1=sphCosPhi[la+1];
+    const st0=sphSinTh[lo], ct0=sphCosTh[lo];
+    const st1=sphSinTh[lo+1], ct1=sphCosTh[lo+1];
+    const ax=cx+sp0*ct0*r, ay=cy+cp0*r*sy, az=cz+sp0*st0*r;
+    const bx=cx+sp0*ct1*r, by=ay,           bz=cz+sp0*st1*r;
+    const qx=cx+sp1*ct1*r, qy=cy+cp1*r*sy, qz=cz+sp1*st1*r;
+    const dx=cx+sp1*ct0*r, dy=qy,          dz=cz+sp1*st0*r;
+    geo.v(ax,ay,az,u0,v1,rr,gg,bb,alpha,emi,sp0*ct0,cp0,sp0*st0);
+    geo.v(bx,by,bz,u1,v1,rr,gg,bb,alpha,emi,sp0*ct1,cp0,sp0*st1);
+    geo.v(qx,qy,qz,u1,v0,rr,gg,bb,alpha,emi,sp1*ct1,cp1,sp1*st1);
+    geo.v(ax,ay,az,u0,v1,rr,gg,bb,alpha,emi,sp0*ct0,cp0,sp0*st0);
+    geo.v(qx,qy,qz,u1,v0,rr,gg,bb,alpha,emi,sp1*ct1,cp1,sp1*st1);
+    geo.v(dx,dy,dz,u0,v0,rr,gg,bb,alpha,emi,sp1*ct0,cp1,sp1*st0);
   }
 }
 function addCyl(cx,cy,cz,r,h,seg,tile,o){
   seg=Math.max(5,Math.round(seg*GQ.detail));
-  o=o||{}; const geo=(o.alpha!==undefined&&o.alpha<1)?geoT:geoO;
-  const col=o.color?rgb(o.color):[1,1,1], alpha=o.alpha===undefined?1:o.alpha;
-  const [u0,v0,u1,v1]=tileUV(tile), rot=o.rot||[0,0,0];
+  o=o||EMPTY_O;
+  const geo=(o.alpha!==undefined&&o.alpha<1)?geoT:geoO;
+  const col=o.color?rgb(o.color):WHITE;
+  const alpha=o.alpha===undefined?1:o.alpha;
+  const uv=tileUV(tile),u0=uv[0],v0=uv[1],u1=uv[2],v1=uv[3];
+  const rot=o.rot;
+  setRot(rot?rot[0]:0,rot?rot[1]:0,rot?rot[2]:0);
   const emi=(o.emissive?1:0)+tileShine(tile,o);
-  const xf=(x,y,z)=>{ const q=rotPt(x,y,z,rot[0],rot[1],rot[2]); return [cx+q[0],cy+q[1],cz+q[2]]; };
+  const cull=faceCull&&!!cullEye&&Math.hypot(cullEye[0]-cx,
+    cullEye[1]-cy,cullEye[2]-cz)>r+Math.abs(h)*0.6+0.05;
+  rot3t(0,1,0);
+  const tnx=_rx,tny=_ry,tnz=_rz;
+  rot3t(0,h/2,0);
+  const tcx=cx+_rx,tcy=cy+_ry,tcz=cz+_rz;
+  const capVisible=!cull||tnx*(cullEye[0]-tcx)+tny*(cullEye[1]-tcy)+
+    tnz*(cullEye[2]-tcz)>0;
+  const sht=shade(tnx,tny,tnz,o.emissive);
   for(let i=0;i<seg;i++){
     const a1=i/seg*Math.PI*2, a2=(i+1)/seg*Math.PI*2, am=(a1+a2)/2;
-    const n=rotPt(Math.cos(am),0,Math.sin(am),rot[0],rot[1],rot[2]);
-    const sh=shade(n[0],n[1],n[2],o.emissive);
-    const b1=xf(Math.cos(a1)*r,-h/2,Math.sin(a1)*r), b2=xf(Math.cos(a2)*r,-h/2,Math.sin(a2)*r);
-    const t2=xf(Math.cos(a2)*r,h/2,Math.sin(a2)*r), t1=xf(Math.cos(a1)*r,h/2,Math.sin(a1)*r);
-    [ [b1,u0,v0],[b2,u1,v0],[t2,u1,v1], [b1,u0,v0],[t2,u1,v1],[t1,u0,v1] ]
-      .forEach(q=>geo.v(q[0][0],q[0][1],q[0][2],q[1],q[2],col[0]*sh,col[1]*sh,col[2]*sh,alpha,emi,n[0],n[1],n[2]));
-    const tc=xf(0,h/2,0), tn=rotPt(0,1,0,rot[0],rot[1],rot[2]);
-    const sht=shade(tn[0],tn[1],tn[2],o.emissive);
-    geo.v(tc[0],tc[1],tc[2],(u0+u1)/2,(v0+v1)/2,col[0]*sht,col[1]*sht,col[2]*sht,alpha,emi,tn[0],tn[1],tn[2]);
-    geo.v(t1[0],t1[1],t1[2],u0,v1,col[0]*sht,col[1]*sht,col[2]*sht,alpha,emi,tn[0],tn[1],tn[2]);
-    geo.v(t2[0],t2[1],t2[2],u1,v1,col[0]*sht,col[1]*sht,col[2]*sht,alpha,emi,tn[0],tn[1],tn[2]);
+    const cam=Math.cos(am), sam=Math.sin(am);
+    rot3t(cam,0,sam);
+    const nx=_rx,ny=_ry,nz=_rz;
+    rot3t(cam*r,0,sam*r);
+    const sideVisible=!cull||nx*(cullEye[0]-(cx+_rx))+
+      ny*(cullEye[1]-(cy+_ry))+nz*(cullEye[2]-(cz+_rz))>0;
+    if(!sideVisible&&!capVisible) continue;
+    const ca1=Math.cos(a1), sa1=Math.sin(a1);
+    const ca2=Math.cos(a2), sa2=Math.sin(a2);
+    rot3t(ca1*r,-h/2,sa1*r); const b1x=cx+_rx,b1y=cy+_ry,b1z=cz+_rz;
+    rot3t(ca2*r,-h/2,sa2*r); const b2x=cx+_rx,b2y=cy+_ry,b2z=cz+_rz;
+    rot3t(ca2*r,h/2,sa2*r);  const t2x=cx+_rx,t2y=cy+_ry,t2z=cz+_rz;
+    rot3t(ca1*r,h/2,sa1*r);  const t1x=cx+_rx,t1y=cy+_ry,t1z=cz+_rz;
+    if(sideVisible){
+      const sh=shade(nx,ny,nz,o.emissive);
+      const rr=col[0]*sh, gg=col[1]*sh, bb=col[2]*sh;
+      geo.v(b1x,b1y,b1z,u0,v0,rr,gg,bb,alpha,emi,nx,ny,nz);
+      geo.v(b2x,b2y,b2z,u1,v0,rr,gg,bb,alpha,emi,nx,ny,nz);
+      geo.v(t2x,t2y,t2z,u1,v1,rr,gg,bb,alpha,emi,nx,ny,nz);
+      geo.v(b1x,b1y,b1z,u0,v0,rr,gg,bb,alpha,emi,nx,ny,nz);
+      geo.v(t2x,t2y,t2z,u1,v1,rr,gg,bb,alpha,emi,nx,ny,nz);
+      geo.v(t1x,t1y,t1z,u0,v1,rr,gg,bb,alpha,emi,nx,ny,nz);
+    }
+    if(capVisible){
+      const rr=col[0]*sht, gg=col[1]*sht, bb=col[2]*sht;
+      geo.v(tcx,tcy,tcz,(u0+u1)/2,(v0+v1)/2,rr,gg,bb,alpha,emi,tnx,tny,tnz);
+      geo.v(t1x,t1y,t1z,u0,v1,rr,gg,bb,alpha,emi,tnx,tny,tnz);
+      geo.v(t2x,t2y,t2z,u1,v1,rr,gg,bb,alpha,emi,tnx,tny,tnz);
+    }
   }
 }
 function shadowBlob(x,z,w,d,alpha){
@@ -7084,13 +7289,25 @@ function buildCustomer(c,t){
   const detail=GQ.detail>=0.8&&lod===0;
   const moving = c.phase==='walk' || c.phase==='enter' || c.phase==='exit' || c.phase==='attack' || c.phase==='toDoor';
   const sw = moving ? Math.sin(c.walkPhase)*0.62 : 0;
-  const bob = moving ? Math.abs(Math.sin(c.walkPhase))*0.05 : Math.sin(t*2+c.seed)*0.012;
+  /* Päivitys 29: jonossa pieni askellus, muuten rauhallinen hengitys */
+  const queueBob=(c.phase==='queue'||c.phase==='payWait'||c.phase==='wait')
+    ? Math.abs(Math.sin(t*2.3+c.seed*2.7))*0.02 : 0;
+  const bob = moving ? Math.abs(Math.sin(c.walkPhase))*0.05
+    : Math.sin(t*2+c.seed)*0.012+queueBob;
   const ry=c.yaw, x=c.x, z=c.z;
   const fall=c.phase==='down'?clamp(c.fall===undefined?1:c.fall,0,1):0;
   const fallRx=-1.45*fall; /* kaatunut hahmo makaa lattialla */
   const baseY=c.y||0;
   const local=(lx,ly,lz)=>{ const q=rotPt(lx,ly,lz,fallRx,ry,0);
     return [x+q[0],baseY+q[1]+0.13*fall+bob*(1-fall),z+q[2]]; };
+  /* Päivitys 29 ISO PARANNUS: asiakas katselee ympärilleen hyllyillä,
+     jonossa ja kassalla — pää kääntyy luonnollisesti puolelta toiselle.
+     Vain piirto, ei vaikutusta pelilogiikkaan tai suorituskykyyn. */
+  const lookYaw=(!moving&&fall<1&&!c.evil&&!c.alien)
+    ? Math.sin(t*0.62+c.seed*3.1)*0.52 : 0;
+  const lookCos=Math.cos(lookYaw), lookSin=Math.sin(lookYaw);
+  const hlocal=(lx,ly,lz)=>local(
+    lx*lookCos+lz*lookSin, ly, -lx*lookSin+lz*lookCos);
   if(baseY<0.1) shadowBlob(x,z,0.85,0.85,0.3);
   else addQuad(x,baseY+0.02,z,0.85,0.85,0,TILE.shadow,
     {color:'#0a1410',alpha:0.3,rx:-Math.PI/2,rep:false,shine:0});
@@ -7196,7 +7413,7 @@ function buildCustomer(c,t){
       addSphere(eye[0],eye[1],eye[2],0.04,TILE.plain,{color:'#ff2213',emissive:true});
       addBox(eye[0],eye[1],eye[2],0.15,0.15,0.15,{tile:TILE.plain,color:'#ff2213',alpha:0.16,emissive:true,rot:[0.6,ry,0.6]});
     } else {
-      const eye=local(lx,1.82,0.19);
+      const eye=hlocal(lx,1.82,0.19);
       addBox(eye[0],eye[1],eye[2],0.05,0.05,0.05,{tile:TILE.dark});
     }
   });
@@ -7215,22 +7432,22 @@ function buildCustomer(c,t){
       addCone(horn[0],horn[1],horn[2],0.055,0.24,7,TILE.plain,{color:'#5c1018',ry});
     });
   }
-  const nose=local(0,1.74,0.21);
+  const nose=hlocal(0,1.74,0.21);
   addBox(nose[0],nose[1],nose[2],0.07,0.07,0.07,{tile:TILE.plain,color:c.skin});
   if(!c.alien&&detail){
     [-0.12,0.12].forEach(lx=>{
-      const cheek=local(lx,1.72,0.185);
+      const cheek=hlocal(lx,1.72,0.185);
       addSphere(cheek[0],cheek[1],cheek[2],0.045,TILE.plain,
         {color:'#f2a0a0',sy:0.72});
-      const ear=local(lx*1.72,1.78,0);
+      const ear=hlocal(lx*1.72,1.78,0);
       addSphere(ear[0],ear[1],ear[2],0.055,TILE.plain,{color:c.skin,sy:1.15});
       if(!c.santa){
-        const hair=local(lx*1.45,1.9,-0.03);
+        const hair=hlocal(lx*1.45,1.9,-0.03);
         addBox(hair[0],hair[1],hair[2],0.09,0.28,0.2,
           {tile:TILE.plain,color:c.hair||'#5d4037',rot:[fallRx,ry,0]});
       }
     });
-    const mouth=local(0,1.66,0.205);
+    const mouth=hlocal(0,1.66,0.205);
     addBox(mouth[0],mouth[1],mouth[2],0.11,0.025,0.025,
       {tile:TILE.plain,color:c.evil?'#7a1010':'#9c4a4a',rot:[fallRx,ry,0]});
   }
@@ -7239,7 +7456,7 @@ function buildCustomer(c,t){
   const scarfTail=local(0.14,1.34,0.17);
   addBox(scarfTail[0],scarfTail[1],scarfTail[2],0.15,0.34,0.05,{tile:TILE.plain,color:c.scarf,rot:[0.12,ry,0]});
   if(c.santa){
-    const beard=local(0,1.56,0.13);
+    const beard=hlocal(0,1.56,0.13);
     addSphere(beard[0],beard[1],beard[2],0.2,TILE.white,{sy:1.25});
     const brim=local(0,1.95,0);
     addCyl(brim[0],brim[1],brim[2],0.23,0.11,12,TILE.white,{});
@@ -7639,6 +7856,10 @@ function buildMachines(shop,key,t){
 
 /* ===== Yksiköt, kaupunki, kissa, Kivi Tappaja ===== */
 function buildUnit(u,shop,t,highlight){
+  /* ANTILAG LOD: kaukainen hylly on kevyempi (vähemmän tuotteita,
+     ei määrämerkkejä eikä pikkuyksityiskohtia) */
+  const uDist=distToView(u.x,u.z);
+  const uLod=uDist>16?2:(uDist>9?1:0);
   const prod=u.pid?prodById[u.pid]:null;
   const dept=prod?DEPTS[prod.dept]:null;
   const f=unitFront(u), ry=Math.atan2(f[0],f[1]);
@@ -7685,7 +7906,7 @@ function buildUnit(u,shop,t,highlight){
     slotList.slice(0,4).forEach((sl,si)=>{
       const pr=prodById[sl.pid];
       const lx=fr?(-0.36+si*0.24):(-0.57+si*0.38);
-      const show=Math.min(sl.qty,levels.length);
+      const show=Math.min(sl.qty,uLod?1:levels.length);
       for(let i=0;i<show;i++){
         const c=L(lx,levels[i]+0.03,0.3);
         buildProductModel(pr,c[0],c[1],c[2],ry,fr?0.72:0.9);
@@ -7715,7 +7936,7 @@ function buildUnit(u,shop,t,highlight){
       const lc=L(lx,fr?2.95:1.55,0.5);
       addQuad(lc[0],lc[1],lc[2],fr?0.23:0.36,0.3,ry,
         sl?prodById[sl.pid].label:TILE.empty,{});
-      if(sl&&GQ.detail>=0.8){
+      if(sl&&GQ.detail>=0.8&&uLod===0){
         const bc=L(lx,(fr?2.95:1.55)-0.24,0.535);
         buildQtyBadge(bc[0],bc[1],bc[2],ry,sl.qty,0.62);
       }
@@ -7803,7 +8024,7 @@ function buildUnit(u,shop,t,highlight){
     [[-0.85,-0.45],[0.85,-0.45],[-0.85,0.45],[0.85,0.45]].forEach(pt=>B(pt[0],0.36,pt[1],0.09,0.72,0.09,{tile:TILE.dark}));
     if(slotList.length){
       const cols=['#c62828','#1e7d46','#5b3a8f','#2456a6','#d96a8a','#e07b39'];
-      const show=Math.min(n,8);
+      const show=Math.min(n,uLod?4:8);
       for(let i=0;i<show;i++){
         const c=L(-0.72+(i%4)*0.48,0.87,-0.28+Math.floor(i/4)*0.55);
         giftBox(c[0],c[1],c[2],0.34,cols[i%6],ry+i*0.5);
@@ -7830,7 +8051,7 @@ function buildUnit(u,shop,t,highlight){
     B(lx,1.12,0.54,0.09,2.24,0.07,{tile:gold?TILE.plain:TILE.metal,color:gold?frame:undefined});
     B(lx,2.3,0,0.16,0.09,1.12,{tile:gold?TILE.plain:TILE.metal,color:gold?frame:undefined});
   });
-  [[-1.14,-0.38],[1.14,-0.38],[-1.14,0.38],[1.14,0.38]].forEach(pt=>{
+  if(uLod<2) [[-1.14,-0.38],[1.14,-0.38],[-1.14,0.38],[1.14,0.38]].forEach(pt=>{
     const c=L(pt[0],0.07,pt[1]);
     addSphere(c[0],c[1],c[2],0.075,TILE.plain,{color:'#22282c'}); });
   const levels=[0.42,0.99,1.56];
@@ -7838,7 +8059,7 @@ function buildUnit(u,shop,t,highlight){
     B(0,y,0.08,2.5,0.07,0.82,{tile:gold?TILE.plain:TILE.metal,color:gold?'#e6c65a':undefined});
     B(0,y+0.055,0.49,2.5,0.045,0.035,{tile:TILE.metal}); /* hyllyn huuli */
     B(0,y+0.02,0.52,2.5,0.11,0.025,{tile:TILE.plain,color:ult?'#b388ff':dept?dept.color:(gold?'#ffd76a':'#9aa4a8'),emissive:ult||!!prod});
-    [-0.82,0,0.82].forEach(lx=>B(lx,y+0.02,0.54,0.42,0.075,0.012,
+    if(uLod<2) [-0.82,0,0.82].forEach(lx=>B(lx,y+0.02,0.54,0.42,0.075,0.012,
       {tile:TILE.white,emissive:!!prod})); /* hintalappurivi */
   });
   if(slotList.some(sl=>prodById[sl.pid].dept==='produce'))
@@ -7847,7 +8068,7 @@ function buildUnit(u,shop,t,highlight){
   slotList.slice(0,4).forEach((sl,si)=>{
     const pr=prodById[sl.pid];
     const lx=-0.93+si*0.62;
-    const show=Math.min(sl.qty,3);
+    const show=Math.min(sl.qty,uLod===2?1:3);
     for(let i=0;i<show;i++){
       const c=L(lx,levels[i]+(pr.dept==='produce'?0.17:0.04),0.12);
       buildProductModel(pr,c[0],c[1],c[2],ry,0.92);
@@ -7866,7 +8087,7 @@ function buildUnit(u,shop,t,highlight){
     const lc=L(-0.93+i*0.62,2.58,0.52);
     addQuad(lc[0],lc[1],lc[2],0.56,0.5,ry,
       sl?prodById[sl.pid].label:TILE.empty,{});
-    if(sl&&GQ.detail>=0.8){
+    if(sl&&GQ.detail>=0.8&&uLod===0){
       const bc=L(-0.93+i*0.62,2.2,0.555);
       buildQtyBadge(bc[0],bc[1],bc[2],ry,sl.qty,0.72);
     }
@@ -7897,6 +8118,8 @@ function buildUnits(shop,t,key){
     const remoteHere=!!(remoteMoves[k]&&remoteMoves[k].kind==='unit'&&remoteMoves[k].id===u.id);
     wu.lift=(u.floor||0)*FLOOR_H+((movingHere||remoteHere)?0.16:((u.newItem&&u.z>7)?0.05+0.045*Math.sin(t*3.4+u.id):0));
     const hl=movingHere?(moveState.valid?'ok':'bad'):(remoteHere?'ok':null);
+    /* ANTILAG: selän takana tai liian kaukana olevaa hyllyä ei rakenneta */
+    if(!hl&&!wu.newItem&&!visibleAt(wu.x,wu.z,2.4)) return;
     buildUnit(wu,shop,t,hl);
   });
 }
@@ -9219,7 +9442,9 @@ function buildCity(t){
   /* Isompi kaupunki: asuintaloja ja puistoja kadun molemmin puolin */
   const cityBuilding=(bx,bz,w,h,color,faceSouth,seed)=>{
     if(!visibleAt(bx,bz,Math.max(w,h))) return;
-    const lod=lodAt(bx,bz);
+    /* ANTILAG: kaupan sisältä kaukaiset talot eivät näy ikkunoista */
+    if(sceneInside&&distToView(bx,bz)>36) return;
+    const lod=sceneInside?2:lodAt(bx,bz);
     addBox(bx,h/2,bz,w,h,6,{tile:TILE.brick,color:color});
     addBox(bx,h+0.22,bz,w+0.7,0.45,6.7,{tile:TILE.snow,color:SEASON_COLORS.roof});
     addBox(bx,h-0.35,bz+(faceSouth?3.15:-3.15),w*0.72,0.55,0.18,{tile:TILE.stripes});
@@ -9243,7 +9468,7 @@ function buildCity(t){
           addBox(wx-0.28,wy+0.18,fz,0.24,0.68,0.025,
             {tile:TILE.plain,color:['#c62828','#2456a6','#1e7d46'][(ix+seed)%3]});
       }
-      if(lit&&lod<2) glowQuad(wx,wy,bz+(faceSouth?3.12:-3.12),1.35,1.6,faceSouth?0:Math.PI,'#ffd98a',0.16);
+      if(lit&&lod<2&&!sceneInside) glowQuad(wx,wy,bz+(faceSouth?3.12:-3.12),1.35,1.6,faceSouth?0:Math.PI,'#ffd98a',0.16);
     }
     /* Sivu- ja takaikkunat: talo ei ole umpinainen laatikko sivulta */
     if(lod<2){
@@ -9290,7 +9515,7 @@ function buildCity(t){
           -0.34-((i+seed)%3)*0.12,6,TILE.glass,{alpha:0.78*seasonBlend});
       }
     }
-    if(lod<2) garland(bx-w/2+0.4,h-0.75,bz+(faceSouth?3.25:-3.25),
+    if(lod<2&&!sceneInside) garland(bx-w/2+0.4,h-0.75,bz+(faceSouth?3.25:-3.25),
       bx+w/2-0.4,h-0.75,bz+(faceSouth?3.25:-3.25),t,seed);
   };
   cityBuilding(-21,2.5,10,7.5,'#b8a894',true,11);
@@ -13208,9 +13433,8 @@ function updateHeadBubbles(now){
     const fadeOut=Math.min(1,(b.until-now)/350);
     const fadeFar=dist>19?Math.max(0,1-(dist-19)/7):1;
     b.el.style.display='block';
-    b.el.style.left=sx.toFixed(1)+'px';
-    b.el.style.top=sy.toFixed(1)+'px';
-    b.el.style.transform='translate(-50%,calc(-100% - 12px)) scale('+
+    b.el.style.transform='translate3d('+sx.toFixed(1)+'px,'+sy.toFixed(1)+
+      'px,0) translate(-50%,calc(-100% - 12px)) scale('+
       clamp(8.5/Math.max(1.2,dist),0.52,1.12).toFixed(3)+')';
     b.el.style.opacity=(fadeIn*fadeOut*fadeFar).toFixed(3);
   }
@@ -15034,8 +15258,9 @@ const ptsData=new Float32Array((SNOW_N+stars.length+400)*7);
 /* Päivitys 21: frustum/etäisyys-culling + LOD. Maailmaa ei muuteta;
    vain näkymättömät tai kaukaiset yksityiskohdat jätetään piirtämättä. */
 let viewEye=[0,1.6,5], viewDir=[0,0,-1];
+let starFade=0; /* Päivitys 29: tähdet syttyvät hämärässä vähitellen */
 function setViewCulling(eye,center){
-  viewEye=eye;
+  viewEye=eye; cullEye=eye;
   const dx=center[0]-eye[0], dz=center[2]-eye[2];
   const len=Math.hypot(dx,dz)||1;
   viewDir=[dx/len,0,dz/len];
@@ -15045,9 +15270,11 @@ function visibleAt(x,z,r){
   const dx=x-viewEye[0], dz=z-viewEye[2];
   const d2=dx*dx+dz*dz, far=(GQ.far||70)+(r||0);
   if(d2>far*far) return false;
-  if(d2<49) return true; /* lähellä aina: ei vilkkumista */
+  if(d2<36) return true; /* lähellä aina: ei vilkkumista */
   const d=Math.sqrt(d2);
-  return (dx*viewDir[0]+dz*viewDir[2])/d > -0.42-(r||0)/Math.max(8,d);
+  /* Päivitys 29 ANTILAG: kartio vastaa näkökenttää (ennen -0.42
+     piirsi myös selän takana olevat talot kaupan sisällä) */
+  return (dx*viewDir[0]+dz*viewDir[2])/d > -0.08-(r||0)/Math.max(8,d);
 }
 function lodAt(x,z){
   const d=distToView(x,z);
@@ -15063,14 +15290,20 @@ function drawPoints(mvp,dt,t){
     if(f.y<0){ f.y=rand(9,11.5); f.x=rand(-22,22); f.z=rand(7.6,32); }
     put(f.x,f.y,f.z,1,1,1,0.92);
   }
-  const starN=(phase==='night'||isDusk())?Math.min(stars.length,GQ.stars):0;
+  const starN=starFade>0.02?Math.min(stars.length,GQ.stars):0;
   for(let i=0;i<starN;i++){ const s=stars[i];
-    const tw=0.55+0.45*Math.sin(t*2.4+i*1.7); put(s.x,s.y,s.z,tw,tw,tw*0.92,1); }
-  burstParts=burstParts.filter(p=>p.life>0);
-  burstParts.forEach(p=>{
-    p.life-=dt; p.x+=p.vx*dt; p.z+=p.vz*dt; p.y+=p.vy*dt; p.vy-=dt*1.5;
+    const tw=(0.55+0.45*Math.sin(t*2.4+i*1.7))*starFade;
+    put(s.x,s.y,s.z,tw,tw,tw*0.92,starFade); }
+  /* ANTILAG: hiukkaset tiivistetään paikallaan, ei filter-allokaatiota */
+  let bw=0;
+  for(let i=0;i<burstParts.length;i++){
+    const p=burstParts[i];
+    p.life-=dt; if(p.life<=0) continue;
+    p.x+=p.vx*dt; p.z+=p.vz*dt; p.y+=p.vy*dt; p.vy-=dt*1.5;
+    burstParts[bw++]=p;
     put(p.x,p.y,p.z,1,0.98,0.9,Math.min(1,p.life));
-  });
+  }
+  burstParts.length=bw;
   gl.useProgram(progPts);
   uploadGeo(vboP,ptsData,n*7);
   gl.enableVertexAttribArray(locP.pos); gl.enableVertexAttribArray(locP.col);
@@ -16287,7 +16520,7 @@ function updateMenu(){
       : seasonOf()==='winter'
       ? '🔄 <b>Vaihteleva vuodenaika: talvi on käynnissä ('+seasonDaysLeft()+' pv jäljellä).</b> Lumi, pakkanen ja jääikkunat — kesä palaa pian.'
       : '🔄 <b>Vaihteleva vuodenaika: kesä on käynnissä ('+seasonDaysLeft()+' pv jäljellä).</b> Vihreä maa, lämmin aurinko ja kirkkaat ikkunat — talvi tulee sen jälkeen.')+
-      ' 🧱 <b>Päivitys 28 — seinät korjattu:</b> seinien läpi ei enää pääse, sisään vain ovesta! '+
+      ' 🚀 <b>Päivitys 29 — ANTILAG + ISO PARANNUS:</b> peli on paljon sulavampi, valaistus aidompi ja iltahämärä pehmeä. Seinät pysyvät korjattuina 🧱 '+
       (xmasOver()
         ? '🎄 Joulutapahtuma on päättynyt ja koristeet ovat poissa. '+
           ((calendarPending(mine)||xmasGiftPending(mine)||wishPending(mine))
@@ -16445,6 +16678,7 @@ function confirmNewGame(){
 let lastMVP=null, lastSceneGeo={opaque:0,transparent:0};
 const tmpCust={};
 let peerTagEls=null, perfLevel=0, dprCap=GQ.dpr;
+const staffTagPool=[]; /* Päivitys 29: kylttien kierrätys */
 function resize(){
   /* Rajattu DPR: Android WebView ei kuumene/kaadu korkean tarkkuuden takia.
      Hitaalla laitteella tarkkuus laskee automaattisesti (perfLevel). */
@@ -16481,10 +16715,17 @@ function render(t,dt){
   }
   const mvp=mul(perspective(fov,asp,0.08,GQ.far), lookAt(eye,center,[0,1,0]));
   lastMVP=mvp; lastEye=eye;
-  /* Valaistus: päivä -> hämärä -> yö (tai kaupan valot) */
-  let dayF=1;
+  /* Valaistus: päivä -> hämärä -> yö (tai kaupan valot).
+     Päivitys 29: hämärä on pehmeä (smoothstep) ja keskellä
+     auringonlaskun oranssi hehku; tähdet syttyvät vähitellen. */
+  let dayF=1, duskP=0;
   if(phase==='night') dayF=0;
-  else if(isDusk()) dayF=1-(phaseT-(DAY_LEN-DUSK_LEN))/DUSK_LEN;
+  else if(isDusk()){
+    duskP=clamp((phaseT-(DAY_LEN-DUSK_LEN))/DUSK_LEN,0,1);
+    dayF=1-duskP*duskP*(3-2*duskP);
+  }
+  const sunset=(phase==='day'&&duskP>0)?Math.sin(duskP*Math.PI):0;
+  starFade=phase==='night'?1:(phase==='day'?clamp((duskP-0.35)/0.65,0,1):0);
   const nightAmb=anyNightMode()?[0.125,0.165,0.305]:[0.185,0.225,0.365];
   const dayAmb=[lerp(1.13,0.97,seasonBlend),lerp(1.06,1.0,seasonBlend),
     lerp(0.88,1.06,seasonBlend)]; /* kesä lämmin, talvi kylmä valo */
@@ -16515,10 +16756,16 @@ function render(t,dt){
   } else if(phase==='night'){
     amb=[0.16,0.2,0.36]; /* kylmä ulkovalo */
   }
+  if(sunset>0.01&&!insideHere){
+    /* Auringonlasku värjää ulkovalon ja sumun oranssiksi */
+    const sf=sunset*0.5;
+    amb=[lerp(amb[0],1.12,sf),lerp(amb[1],0.72,sf),lerp(amb[2],0.52,sf)];
+    fog=[lerp(fog[0],0.85,sf),lerp(fog[1],0.48,sf),lerp(fog[2],0.34,sf)];
+  }
   gl.clearColor(
-    lerp(0.004,lerp(0.36,0.58,seasonBlend),dayF),
-    lerp(0.008,lerp(0.66,0.74,seasonBlend),dayF),
-    lerp(0.025,lerp(0.94,0.90,seasonBlend),dayF),1);
+    lerp(lerp(0.004,lerp(0.36,0.58,seasonBlend),dayF),0.92,sunset*0.45),
+    lerp(lerp(0.008,lerp(0.66,0.74,seasonBlend),dayF),0.5,sunset*0.45),
+    lerp(lerp(0.025,lerp(0.94,0.90,seasonBlend),dayF),0.36,sunset*0.45),1);
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND);
   gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
@@ -16526,6 +16773,10 @@ function render(t,dt){
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,tex);
   gl.uniform1i(loc.tex,0);
   gl.uniform3fv(loc.ambient,amb);
+  /* Maan heijastus: tummempi ja lämpimämpi kuin taivaan valo */
+  gl.uniform3f(loc.ground,amb[0]*0.62,amb[1]*0.55,amb[2]*0.5);
+  gl.uniform2f(loc.res,canvas.width,canvas.height);
+  gl.uniform1f(loc.vig,GQ.detail>=0.65?0.15:0); /* LOW: ei vinjettiä */
   gl.uniform3fv(loc.fog,fog);
   gl.uniform1f(loc.fogNear,GQ.fogNear); gl.uniform1f(loc.fogFar,GQ.fogFar);
   const cp2=Math.cos(player.pitch);
@@ -16545,6 +16796,8 @@ function render(t,dt){
   }
   gl.uniform1f(loc.specOn,GQ.spec); /* LOW: ei kiiltoja, yksinkertaiset materiaalit */
   geoO.reset(); geoT.reset();
+  sceneInside=!!insideHere;
+  faceCull=true;
   setViewCulling(eye,center);
   buildOutside(t);
   buildCity(t);
@@ -16592,9 +16845,12 @@ function render(t,dt){
     const handsAmb=flashOn?[1.06,1.0,0.9]
       :(phase==='night'&&!lightsHere)?[0.5,0.56,0.78]:[1,1,1];
     gl.uniform3fv(loc.ambient,handsAmb);
+    gl.uniform3fv(loc.ground,handsAmb);
+    gl.uniform1f(loc.vig,0);
     gl.uniform1f(loc.flashOn,0);
     gl.uniform1f(loc.specOn,0);
-    if(!car.driving){ buildHands(t); buildCarriedBox(t); }
+    if(!car.driving){ faceCull=false; /* kädet näkymätilassa */
+      buildHands(t); buildCarriedBox(t); faceCull=true; }
     drawGeo(geoO,vbo,perspective(fov,asp,0.05,10));
   }
   /* Kelluvat tekstit */
@@ -16607,8 +16863,8 @@ function render(t,dt){
     const cw=m[3]*f.x+m[7]*f.y+m[11]*f.z+m[15];
     if(cw<=0.1){ f.el.style.display='none'; continue; }
     f.el.style.display='block';
-    f.el.style.left=((cx/cw*0.5+0.5)*stageW)+'px';
-    f.el.style.top=((-cy/cw*0.5+0.5)*stageH)+'px';
+    f.el.style.transform='translate3d('+((cx/cw*0.5+0.5)*stageW).toFixed(1)+'px,'+
+      ((-cy/cw*0.5+0.5)*stageH).toFixed(1)+'px,0) translate(-50%,-50%)';
     f.el.style.opacity=Math.min(1,f.life);
   }
   /* Muiden pelaajien nimikyltit hahmojen yläpuolella */
@@ -16624,8 +16880,8 @@ function render(t,dt){
     const cw=m[3]*px+m[7]*py+m[11]*pz+m[15];
     if(cw>0.1){
       tag.style.display='block';
-      tag.style.left=((cx/cw*0.5+0.5)*stageW)+'px';
-      tag.style.top=((-cy/cw*0.5+0.5)*stageH)+'px';
+      tag.style.transform='translate3d('+((cx/cw*0.5+0.5)*stageW).toFixed(1)+'px,'+
+        ((-cy/cw*0.5+0.5)*stageH).toFixed(1)+'px,0) translate(-50%,-100%)';
       tag.style.borderColor=SHOP_COLORS[pl.key]||'#ffd76a';
       const label=(pl.key==='host'?'👑 ':'👥 ')+(pl.name||'Kaveri');
       if(tag.textContent!==label) tag.textContent=label;
@@ -16635,29 +16891,36 @@ function render(t,dt){
   {
     const wrap=$('staffTags');
     if(wrap){
-      const tags=[];
+      /* ANTILAG: kylttiobjektit kierrätetään ruudusta toiseen */
+      const tags=staffTagPool; let tagN=0;
+      const pushTag=(x,y,z,label,leave)=>{
+        let tg=tags[tagN];
+        if(!tg) tg=tags[tagN]={x:0,y:0,z:0,label:'',leave:false};
+        tg.x=x; tg.y=y; tg.z=z; tg.label=label; tg.leave=leave; tagN++;
+      };
       if(playing){
         empRuntime.forEach(e=>{
           const w=localToWorld(e.shopKey,e.x,e.z);
-          tags.push({x:w[0],y:2.42,z:w[1],
-            label:(e.role==='cashier'?'🧾 ':'📦 ')+e.name+(e.onLeave?' 🌴 Lomalla':''),
-            leave:!!e.onLeave});
+          pushTag(w[0],2.42,w[1],
+            (e.role==='cashier'?'🧾 ':'📦 ')+e.name+(e.onLeave?' 🌴 Lomalla':''),
+            !!e.onLeave);
         });
         SHOP_KEYS.forEach(k=>{
           const sh=shopByKey(k);
           (sh.robots||[]).forEach((r,idx)=>{
             const rp=robotLocalPos(sh,idx,t), w=localToWorld(k,rp.x,rp.z);
-            tags.push({x:w[0],y:2.18,z:w[1],
-              label:'🤖 '+r.name+(r.onLeave?' 🌴 Lomalla':''),leave:!!r.onLeave});
+            pushTag(w[0],2.18,w[1],
+              '🤖 '+r.name+(r.onLeave?' 🌴 Lomalla':''),!!r.onLeave);
           });
           if(sh.cleanerBot){
             const cp=cleanerLocalPos(sh,t), w=localToWorld(k,cp.x,cp.z);
-            tags.push({x:w[0],y:0.78,z:w[1],
-              label:'🧹 '+sh.cleanerBot.name+(sh.cleanerBot.onLeave?' 🌴 Lomalla':''),
-              leave:!!sh.cleanerBot.onLeave});
+            pushTag(w[0],0.78,w[1],
+              '🧹 '+sh.cleanerBot.name+(sh.cleanerBot.onLeave?' 🌴 Lomalla':''),
+              !!sh.cleanerBot.onLeave);
           }
         });
       }
+      tags.length=tagN;
       while(wrap.children.length<tags.length){
         const d=document.createElement('div'); d.className='staffTag'; wrap.appendChild(d);
       }
@@ -16674,8 +16937,8 @@ function render(t,dt){
           el.style.display='none'; continue;
         }
         el.style.display='block';
-        el.style.left=((cx/cw*0.5+0.5)*stageW)+'px';
-        el.style.top=((-cy/cw*0.5+0.5)*stageH)+'px';
+        el.style.transform='translate3d('+((cx/cw*0.5+0.5)*stageW).toFixed(1)+'px,'+
+          ((-cy/cw*0.5+0.5)*stageH).toFixed(1)+'px,0) translate(-50%,-100%)';
         el.classList.toggle('leave',!!tg.leave);
         if(el.textContent!==tg.label) el.textContent=tg.label;
       }
@@ -16709,36 +16972,44 @@ function frame(now){
   frameNo++;
   const rawDt=(now-lastTime)/1000;
   const dt=Math.min(0.1,Math.max(0,rawDt)); lastTime=now;
-  /* Mukautuva laatu: hidas laite pysyy pelattavana, nopea saa täyden laadun */
-  if(rawDt>0&&rawDt<0.5){
-    frameMsEma=frameMsEma*0.92+rawDt*1000*0.08;
+  /* Mukautuva laatu (Päivitys 29 ANTILAG): reagoi 0,5 s välein.
+     Paha pudotus keventää heti paljon, pieni pudotus vähän; laatu
+     nousee varovasti vain kun FPS on selvästi yli tavoitteen.
+     Toimii myös päävalikon kiertokameralla. */
+  if(rawDt>0&&rawDt<0.25){
+    frameMsEma=frameMsEma*0.86+rawDt*1000*0.14;
     perfCheckT+=dt;
-    if(perfCheckT>1){
+    if(perfCheckT>0.5){
       perfCheckT=0;
-      /* BEST PERFORMANCE: tavoite >=50 FPS. Alle tavoitteen kevennetään
-         heti portaattomasti (tarkkuus, hiukkaset, yksityiskohdat,
-         näkyvyys, varjot/heijastukset) ja vasta sitten tasoa.
-         Laatu nousee vain yli 58 FPS:ssä kahdesti peräkkäin. */
-      if(gfxMode==='auto'&&playing){
+      if(gfxMode==='auto'){
         const fps=1000/Math.max(1,frameMsEma);
-        if(fps<50){
+        if(fps<32){
+          /* Paha lagi: taso alas heti, tarkkuus kevyeksi */
           autoGoodChecks=0;
-          if(autoScale>0.66){ autoScale=Math.max(0.62,autoScale-0.12); applyGfx(); }
-          else if(autoTier>0){ autoTier--; autoScale=0.9; applyGfx(); }
-          else if(autoScale>0.62){ autoScale=0.62; applyGfx(); }
-        } else if(fps>58){
+          if(autoTier>0){ autoTier--; autoScale=0.72; }
+          else autoScale=Math.max(0.55,autoScale-0.18);
+          applyGfx();
+        } else if(fps<44){
+          autoGoodChecks=0;
+          if(autoScale>0.62){ autoScale=Math.max(0.58,autoScale-0.14); applyGfx(); }
+          else if(autoTier>0){ autoTier--; autoScale=0.85; applyGfx(); }
+        } else if(fps<50){
+          autoGoodChecks=0;
+          if(autoScale>0.7){ autoScale=Math.max(0.66,autoScale-0.07); applyGfx(); }
+          else if(autoTier>0&&autoScale<=0.62){ autoTier--; autoScale=0.88; applyGfx(); }
+        } else if(fps>57){
           autoGoodChecks++;
-          if(autoGoodChecks>=2){
+          if(autoGoodChecks>=3){
             autoGoodChecks=0;
-            if(autoScale<1.08){ autoScale=Math.min(1.1,autoScale+0.06); applyGfx(); }
-            else if(autoTier<2){ autoTier++; autoScale=0.92; applyGfx(); }
+            if(autoScale<1.06){ autoScale=Math.min(1.1,autoScale+0.05); applyGfx(); }
+            else if(autoTier<2){ autoTier++; autoScale=0.9; applyGfx(); }
           }
         } else autoGoodChecks=0;
       }
       refreshGfxUI();
     }
   }
-  const fpsShow=gfxMode==='auto'&&playing&&!moveState;
+  const fpsShow=playing&&!moveState&&(fpsAlways||gfxMode==='auto');
   if(fpsShow!==fpsTagShown){ fpsTagShown=fpsShow; refreshGfxUI(); }
   const t=now/1000;
   updateSeasonBlend(dt,false);
@@ -16829,9 +17100,15 @@ function frame(now){
       /* Kaukainen asiakas päivittyy joka toisessa ruudussa samalla
          kokonaisajalla; kassajono ja lähellä olevat aina täydellä tahdilla. */
       const cw=localToWorld(c.shop,c.x,c.z);
-      const farCust=Math.hypot(cw[0]-player.x,cw[1]-player.z)>30 &&
-        c.phase!=='queue'&&c.phase!=='checkout'&&c.phase!=='down'&&c.phase!=='attack';
-      if(farCust&&((frameNo+ci)&1)){ c._skipDt=(c._skipDt||0)+dt; return; }
+      const custDist=Math.hypot(cw[0]-player.x,cw[1]-player.z);
+      const busyCust=c.phase==='queue'||c.phase==='checkout'||
+        c.phase==='down'||c.phase==='attack';
+      /* ANTILAG: kaukainen asiakas joka 2. ruutu, hyvin kaukainen
+         joka 4. ruutu — kokonaisaika säilyy _skipDt:n avulla. */
+      if(!busyCust&&((custDist>45&&((frameNo+ci)&3)!==0)||
+          (custDist>30&&custDist<=45&&((frameNo+ci)&1)))){
+        c._skipDt=(c._skipDt||0)+dt; return;
+      }
       const cdt=dt+(c._skipDt||0); c._skipDt=0;
       updateCustomer(c,cdt);
     });
@@ -21546,7 +21823,8 @@ window.__mp={ get state(){return state;}, get player(){return player;},
   get geoCounts(){return lastSceneGeo;},
   get joyVec(){return joyVec;}, get joyTarget(){return joyTarget;},
   get currentAction(){return currentAction;},
-  setGfxMode, setHudSize, get hudSize(){return hudSize;},
+  setGfxMode, toggleFps, antilagInfo, get fpsAlways(){return fpsAlways;},
+  setHudSize, get hudSize(){return hudSize;},
   openDailyRewards, claimDaily, dailyInfo, refreshDailyBadge,
   get gfxMode(){return gfxMode;}, get GQ(){return GQ;},
   get autoTier(){return autoTier;},
@@ -21603,6 +21881,8 @@ window.__mp={ get state(){return state;}, get player(){return player;},
   updateSantaGift, shopFloorYAt, playerFloor, pathViaFloors, customerFloor,
   useLift, FLOOR_H,
   get santaGiftVisits(){return santaGiftVisits;},
+  /* Päivitys 29 ANTILAG */
+  get faceCull(){return faceCull;},
   /* Päivitys 28 */
   shopWallRects, segmentClear, forkCollideCount,
   xmasSeasonYear, xmasOver, calendarPending, calendarVisible,
