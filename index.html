@@ -172,7 +172,7 @@
   .gfxBtn small{display:block;font-weight:650;font-size:12px;line-height:1.35;margin-top:3px}
   .gfxBtn.sel{opacity:1;outline:3px solid #ffd76a;outline-offset:1px}
   .gfxStatus{margin-top:9px;font-size:13px;font-weight:800;color:#ffe9b8;line-height:1.45;min-height:18px}
-  #dailyBtn{position:relative;padding-right:50px}
+  #dailyBtn{position:relative;padding-right:8px}
   .dailyBadge{position:absolute;top:50%;right:12px;transform:translateY(-50%);
     min-width:27px;height:27px;padding:0 6px;
     border-radius:999px;background:#e0342b;color:#fff;font-size:15px;font-weight:1000;
@@ -859,7 +859,7 @@
     padding:10px 12px;margin:8px 0;border-radius:14px;font-weight:850;
     background:rgba(255,255,255,.07);border:2px solid rgba(255,247,230,.2)}
   .codeRow.done{border-color:#57e389;background:rgba(46,125,70,.25)}
-  #codesBtn{font-size:21px;padding:17px}
+  /* Päivitys 30: koodinappi käyttää alkusivun korttityyliä */
   .announceGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:11px 0}
   .announceGrid button{min-height:64px;font-size:16.5px;line-height:1.25;padding:10px 8px}
   .announceGrid button small{display:block;font-size:12px;font-weight:750;opacity:.9}
@@ -1125,6 +1125,359 @@
   .staffRow .sMeta{font-size:13.5px;font-weight:750;color:#cfe6d2;line-height:1.35}
   .staffRow .sBtns{display:flex;flex-direction:column;gap:6px;flex:none}
   .staffRow .sBtns button{min-height:42px;padding:6px 12px;font-size:14px;border-radius:12px}
+
+  /* ================= Päivitys 30: UUSI ALKUSIVU ✨🏪 =================
+     Kevyt CSS-alkusivu: ei kuvia, ei ulkoisia palveluita, vain
+     transform/opacity-animaatioita. 3D-kaupunki näkyy taustalla. */
+  #menu{padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px))
+      max(12px,max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) max(12px,env(safe-area-inset-left,0px));
+    background:linear-gradient(180deg,rgba(7,30,42,.34),rgba(5,24,18,.16) 42%,rgba(4,18,14,.58));
+    overflow:hidden;isolation:isolate}
+  #menu::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(circle at 12% 10%,rgba(255,215,106,.34),transparent 24%),
+      radial-gradient(circle at 88% 16%,rgba(87,227,137,.24),transparent 28%),
+      radial-gradient(circle at 72% 88%,rgba(255,157,92,.20),transparent 30%),
+      linear-gradient(115deg,rgba(18,83,45,.20),transparent 45%,rgba(36,86,166,.18));
+    animation:homeGlow 9s ease-in-out infinite alternate}
+  #menu::after{content:'';position:absolute;inset:-18% 0 0;z-index:0;pointer-events:none;opacity:.62;
+    background-image:
+      radial-gradient(circle,rgba(255,255,255,.95) 0 1.6px,transparent 2.2px),
+      radial-gradient(circle,rgba(255,215,106,.9) 0 1.3px,transparent 2px),
+      radial-gradient(circle,rgba(168,216,255,.85) 0 1.1px,transparent 1.8px);
+    background-size:137px 137px,191px 191px,251px 251px;
+    background-position:12px 20px,74px 96px,151px 38px;
+    animation:homeSparkles 15s linear infinite}
+  #menu.winter::after{opacity:.88;
+    background-image:
+      radial-gradient(circle,rgba(255,255,255,.98) 0 2.4px,transparent 3.2px),
+      radial-gradient(circle,rgba(255,255,255,.82) 0 1.7px,transparent 2.5px),
+      radial-gradient(circle,rgba(190,226,255,.9) 0 1.3px,transparent 2px);
+    background-size:113px 113px,167px 167px,229px 229px;
+    animation-duration:11s}
+  @keyframes homeGlow{from{opacity:.72;transform:scale(1)}to{opacity:1;transform:scale(1.035)}}
+  @keyframes homeSparkles{to{transform:translate3d(-34px,18vh,0)}}
+  .homeDecor{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .homeOrb{position:absolute;top:5%;right:6%;width:92px;height:92px;border-radius:50%;
+    background:radial-gradient(circle at 35% 32%,#fff8cf,#ffd76a 58%,#ff9d5c);
+    box-shadow:0 0 42px rgba(255,215,106,.72),0 0 110px rgba(255,157,92,.38);
+    animation:homeFloat 6s ease-in-out infinite alternate}
+  #menu.winter .homeOrb{background:radial-gradient(circle at 36% 32%,#ffffff,#dcefff 58%,#9fc2ff);
+    box-shadow:0 0 38px rgba(190,226,255,.78),0 0 96px rgba(127,180,255,.36)}
+  .homeCloud{position:absolute;width:190px;height:48px;border-radius:999px;opacity:.34;
+    background:radial-gradient(ellipse at 28% 62%,rgba(255,255,255,.96) 0 34%,transparent 36%),
+      radial-gradient(ellipse at 55% 42%,rgba(255,255,255,.98) 0 42%,transparent 44%),
+      radial-gradient(ellipse at 78% 64%,rgba(255,255,255,.94) 0 32%,transparent 34%);
+    animation:homeCloudMove 26s ease-in-out infinite alternate}
+  .homeCloud.c1{top:7%;left:4%}.homeCloud.c2{top:17%;right:12%;transform:scale(.72);animation-duration:34s}
+  @keyframes homeCloudMove{from{translate:-18px 0}to{translate:34px 8px}}
+  .homeCity{position:absolute;left:-2%;right:-2%;bottom:-4px;height:24%;opacity:.42;
+    background:linear-gradient(180deg,rgba(10,42,34,.20),rgba(4,20,16,.88));
+    clip-path:polygon(0 72%,4% 72%,4% 48%,8% 48%,8% 66%,12% 66%,12% 34%,17% 34%,17% 58%,21% 58%,21% 42%,27% 42%,27% 70%,32% 70%,32% 28%,38% 28%,38% 56%,43% 56%,43% 40%,49% 40%,49% 66%,55% 66%,55% 32%,61% 32%,61% 58%,66% 58%,66% 44%,72% 44%,72% 70%,78% 70%,78% 36%,84% 36%,84% 60%,89% 60%,89% 46%,95% 46%,95% 68%,100% 68%,100% 100%,0 100%)}
+  .menu-card{position:relative;z-index:1;width:min(1180px,100%);height:min(780px,100%);max-height:none;
+    display:grid;grid-template-columns:minmax(310px,420px) minmax(0,1fr);gap:16px;
+    padding:16px;text-align:left;overflow:hidden;border-radius:30px;
+    background:linear-gradient(145deg,rgba(12,48,34,.90),rgba(7,27,22,.86) 58%,rgba(9,34,48,.88));
+    border:2px solid rgba(255,215,106,.58);
+    box-shadow:0 28px 80px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.16)}
+  .homeHero{display:flex;flex-direction:column;gap:11px;min-height:0;min-width:0}
+  .homeLogoWrap{text-align:center;padding:2px 4px 0}
+  .menu-card .logo{font-size:clamp(52px,6.2vw,78px);line-height:.88;letter-spacing:-2.5px;
+    color:#8ff5a2;text-shadow:0 3px 0 #0f4d29,0 7px 0 rgba(7,45,27,.72),0 16px 34px rgba(0,0,0,.58);
+    animation:homeFloat 5.5s ease-in-out infinite alternate}
+  .menu-card .logo .pros{color:#ffd76a;text-shadow:0 3px 0 #a97414,0 7px 0 rgba(92,55,0,.72),0 16px 34px rgba(0,0,0,.58)}
+  @keyframes homeFloat{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+  .menu-card .updateWrap{margin-top:10px}
+  .menu-card .update{position:relative;overflow:hidden;margin:0;padding:7px 16px;font-size:14.5px;letter-spacing:.2px;
+    background:linear-gradient(90deg,#b3261e,#e0342b,#f2b63c);box-shadow:0 4px 0 #6e1712,0 10px 24px rgba(0,0,0,.42)}
+  .menu-card .update::after{content:'';position:absolute;inset:0;transform:translateX(-130%) skewX(-18deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),transparent);animation:homeShine 3.8s ease-in-out infinite}
+  @keyframes homeShine{0%,58%{transform:translateX(-130%) skewX(-18deg)}88%,100%{transform:translateX(130%) skewX(-18deg)}}
+  .homeShowcase{position:relative;flex:1;min-height:196px;overflow:hidden;border-radius:24px;
+    border:2px solid rgba(255,247,230,.34);
+    background:linear-gradient(180deg,#79c7ee 0%,#bdeaff 46%,#dff6d8 72%,#79b96f 72.2%,#3f7d46 100%);
+    box-shadow:inset 0 -28px 46px rgba(20,83,45,.28),0 16px 34px rgba(0,0,0,.34)}
+  #menu.winter .homeShowcase{background:linear-gradient(180deg,#17365e 0%,#5f93c9 48%,#dcefff 72%,#f4faff 72.2%,#cfe6f7 100%)}
+  .homeShowcase .homeSun{position:absolute;top:14px;right:18px;width:48px;height:48px;border-radius:50%;
+    background:radial-gradient(circle at 35% 32%,#fff8cf,#ffd76a 62%,#ff9d5c);box-shadow:0 0 28px rgba(255,215,106,.82)}
+  #menu.winter .homeShowcase .homeSun{background:radial-gradient(circle at 36% 32%,#fff,#dcefff 62%,#9fc2ff);
+    box-shadow:0 0 26px rgba(190,226,255,.9)}
+  .homeShowcase .homeMiniCloud{position:absolute;top:20px;left:18px;font-size:34px;opacity:.88;
+    filter:drop-shadow(0 5px 8px rgba(0,0,0,.18));animation:homeCloudMove 18s ease-in-out infinite alternate}
+  .homeBuilding{position:absolute;left:50%;bottom:12%;width:min(82%,330px);height:72%;transform:translateX(-50%);
+    filter:drop-shadow(0 18px 18px rgba(0,0,0,.34))}
+  .homeRoof{position:absolute;left:-4%;right:-4%;top:0;height:17%;z-index:3;
+    background:linear-gradient(180deg,#8b3a2a,#5d241b);clip-path:polygon(8% 100%,22% 0,78% 0,92% 100%)}
+  #menu.winter .homeRoof{background:linear-gradient(180deg,#ffffff 0 34%,#7a3327 36%,#532118)}
+  .homeSign{position:absolute;left:7%;right:7%;top:13%;z-index:4;min-height:44px;padding:6px 10px;
+    display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;border-radius:13px;
+    background:linear-gradient(180deg,#14532d,#0c3820);border:2px solid #ffd76a;color:#fff7e6;
+    font-size:clamp(17px,2.2vw,24px);font-weight:1000;line-height:1.05;text-shadow:0 2px 4px #000;
+    box-shadow:0 8px 18px rgba(0,0,0,.34)}
+  .homeSign span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .homeAwning{position:absolute;left:4%;right:4%;top:36%;height:12%;z-index:3;border-radius:8px 8px 16px 16px;
+    background:repeating-linear-gradient(90deg,#e0342b 0 28px,#fff7e6 28px 56px);
+    box-shadow:0 8px 14px rgba(0,0,0,.28)}
+  .homeFacade{position:absolute;left:6%;right:6%;top:45%;bottom:0;display:grid;
+    grid-template-columns:1fr .72fr 1fr;gap:8px;padding:12px;border-radius:10px 10px 4px 4px;
+    background:linear-gradient(180deg,#f4d7a1,#d9a866);border:3px solid rgba(92,55,25,.55)}
+  .homeShowcase[data-model="mall"] .homeFacade,.homeShowcase[data-model="three"] .homeFacade,
+  .homeShowcase[data-model="giant"] .homeFacade{background:linear-gradient(180deg,#bfe3f5,#6fa8c9)}
+  .homeShowcase[data-model="one"] .homeFacade{background:repeating-linear-gradient(0deg,#b65c42 0 13px,#9d4a35 13px 15px)}
+  .homeWindow{display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:clamp(24px,3.4vw,38px);
+    background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(168,216,255,.78) 48%,rgba(255,215,106,.72));
+    border:3px solid rgba(20,83,45,.72);box-shadow:inset 0 0 18px rgba(255,255,255,.72)}
+  .homeDoor{display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;border-radius:12px 12px 3px 3px;
+    background:linear-gradient(180deg,#35c26e,#14532d);border:3px solid rgba(255,247,230,.78);
+    color:#fff;font-size:25px;font-weight:1000;text-shadow:0 2px 4px #000}
+  .homeGround{position:absolute;left:0;right:0;bottom:0;height:13%;
+    background:linear-gradient(180deg,rgba(255,255,255,.20),transparent),repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 34px,transparent 34px 68px)}
+  .homeTree,.homeLamp{position:absolute;bottom:8%;z-index:5;font-size:48px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.34))}
+  .homeTree{left:4%}.homeLamp{right:4%;font-size:38px}
+  .homeCoin{position:absolute;z-index:6;font-size:25px;filter:drop-shadow(0 5px 7px rgba(0,0,0,.34));
+    animation:homeCoinFloat 3.6s ease-in-out infinite alternate}
+  .homeCoin.c1{left:10%;top:16%}.homeCoin.c2{right:11%;top:34%;animation-delay:-1.4s}.homeCoin.c3{left:16%;bottom:24%;animation-delay:-2.2s}
+  @keyframes homeCoinFloat{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-10px) rotate(7deg)}}
+  .homeShopMeta{position:absolute;left:10px;right:10px;bottom:9px;z-index:7;display:flex;align-items:center;gap:8px;
+    padding:7px 11px;border-radius:999px;background:rgba(5,28,18,.78);border:1.5px solid rgba(255,215,106,.58);
+    color:#fff7e6;font-weight:900;font-size:13.5px;box-shadow:0 10px 22px rgba(0,0,0,.36)}
+  .homeShopMeta b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .homeShopMeta span{margin-left:auto;color:#ffd76a;white-space:nowrap}
+  .homeStats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .homeStat{position:relative;overflow:hidden;padding:10px 11px;border-radius:18px;text-align:left;
+    background:linear-gradient(145deg,rgba(255,247,230,.15),rgba(255,247,230,.055));
+    border:1.5px solid rgba(255,215,106,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 22px rgba(0,0,0,.26)}
+  .homeStat .statIcon{font-size:23px;line-height:1}
+  .homeStat .statValue{display:block;margin-top:3px;font-size:clamp(18px,2.4vw,24px);font-weight:1000;color:#fff;line-height:1.05;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .homeStat .statLabel{display:block;margin-top:2px;font-size:11.5px;font-weight:900;color:#cfe6d2;letter-spacing:.2px}
+  .homeXpBar{display:block;height:7px;margin-top:6px;border-radius:99px;background:rgba(0,0,0,.38);overflow:hidden}
+  .homeXpBar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffd76a,#ff9d5c);transition:width .45s ease}
+  .menu-card .subtitle{margin:0;padding:10px 13px;border-radius:17px;font-size:13.5px;line-height:1.42;color:#e7f5e8;
+    background:rgba(0,0,0,.28);border:1px solid rgba(255,247,230,.20)}
+  .homePills{display:flex;flex-wrap:wrap;gap:7px}
+  .homePills span{padding:6px 10px;border-radius:999px;background:rgba(255,215,106,.14);
+    border:1px solid rgba(255,215,106,.38);color:#ffe9b8;font-size:12px;font-weight:900}
+  .homeMain{display:flex;flex-direction:column;min-width:0;min-height:0}
+  .homePanels{flex:1;min-height:0;position:relative}
+  .menuPanel{display:none;height:100%;min-height:0;overflow:auto;padding:2px 2px 4px;scrollbar-width:thin}
+  .menuPanel.active{display:block;animation:homePanelIn .24s ease both}
+  @keyframes homePanelIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+  .homePanel.active{display:flex;flex-direction:column;gap:10px;overflow:hidden}
+  .homeTop{display:flex;align-items:center;gap:10px;min-height:34px}
+  .homeTop h2{margin:0;font-size:clamp(21px,3vw,30px);line-height:1.05;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.45)}
+  .homeTop p{margin:2px 0 0;color:#cfe6d2;font-size:13px;font-weight:750}
+  .homeDayChip{margin-left:auto;flex:none;padding:7px 11px;border-radius:999px;background:rgba(0,0,0,.34);
+    border:1.5px solid rgba(126,231,135,.48);color:#d9ffe1;font-size:12.5px;font-weight:950;white-space:nowrap}
+  #continueBtn{position:relative;overflow:hidden;flex:none;min-height:78px;padding:12px 18px;border-radius:23px;
+    display:flex;align-items:center;gap:15px;text-align:left;font-size:25px;
+    background:linear-gradient(135deg,#4ade80,#1e7d46 58%,#14532d);
+    box-shadow:0 6px 0 #0b3d20,0 18px 36px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.42)}
+  #continueBtn::after{content:'';position:absolute;inset:0;transform:translateX(-130%) skewX(-18deg);
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);animation:homeShine 3.2s ease-in-out infinite}
+  #continueBtn .playIcon{flex:none;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:#fff;color:#14532d;font-size:27px;box-shadow:0 8px 18px rgba(0,0,0,.34)}
+  .homeCardText{min-width:0;display:block;width:100%}
+  .homeCardText b{display:block;line-height:1.08;overflow-wrap:break-word}
+  .homeCardText small{display:block;margin-top:3px;font-size:12.5px;line-height:1.25;font-weight:800;opacity:.88}
+  #continueBtn .homeCardText b{font-size:clamp(24px,3.4vw,34px);letter-spacing:.2px}
+  #continueBtn .homeCardText small{font-size:13.5px;color:#dcffe5}
+  .homeEventRow{display:flex;gap:9px;flex:none}
+  .homeEventRow:empty{display:none}
+  .homeEventBtn{flex:1 1 0;min-width:0;min-height:54px;padding:8px 10px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:9px;
+    font-size:15px;line-height:1.12;background:linear-gradient(135deg,#ffd76a,#f2b63c);color:#4a2c00;
+    box-shadow:0 5px 0 #a97414,0 14px 28px rgba(0,0,0,.38)}
+  .homeEventBtn .eventIcon{font-size:27px;flex:none}
+  .homeEventBtn small{display:block;font-size:11.5px;font-weight:850;opacity:.82}
+  .homeActionGrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:9px}
+  .homeAction{position:relative;overflow:hidden;min-height:66px;padding:9px 8px;border-radius:19px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:3px;text-align:center;color:#fff;
+    border:1.5px solid rgba(255,255,255,.34);box-shadow:0 5px 0 rgba(0,0,0,.34),0 14px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.28);
+    transition:transform .14s ease,filter .14s ease}
+  .homeAction:hover{filter:brightness(1.07)}
+  .homeAction:active{transform:translateY(3px) scale(.985)}
+  .homeAction .actionIcon{font-size:30px;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.34))}
+  .homeAction .homeCardText b{font-size:15.5px}
+  .homeAction .homeCardText small{font-size:11.5px;margin-top:2px}
+  .homeAction.toneGold{background:linear-gradient(145deg,#ffd76a,#e99a1f);color:#4a2c00}
+  .homeAction.toneBlue{background:linear-gradient(145deg,#38bdf8,#2563eb)}
+  .homeAction.tonePurple{background:linear-gradient(145deg,#c084fc,#7c3aed)}
+  .homeAction.toneGreen{background:linear-gradient(145deg,#4ade80,#15803d)}
+  .homeAction.toneTeal{background:linear-gradient(145deg,#2dd4bf,#0f766e)}
+  .homeAction.tonePink{background:linear-gradient(145deg,#fb7185,#be185d)}
+  .homeAction.toneOrange{background:linear-gradient(145deg,#fb923c,#c2410c)}
+  .homeAction.toneRed{background:linear-gradient(145deg,#f87171,#b91c1c)}
+  .homeAction.toneDark{background:linear-gradient(145deg,rgba(31,74,52,.96),rgba(13,38,26,.96))}
+  .homeAction .dailyBadge{top:8px;right:8px;transform:none;animation:homeBadgePulse 1s ease-in-out infinite alternate}
+  @keyframes homeBadgePulse{from{transform:scale(1)}to{transform:scale(1.16)}}
+  .homeTabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:11px;
+    padding:7px;border-radius:22px;background:rgba(0,0,0,.34);border:1.5px solid rgba(255,247,230,.22)}
+  .homeTab{min-height:56px;padding:7px 5px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    background:transparent;color:#d8ecd9;box-shadow:none;font-size:13.5px;font-weight:950}
+  .homeTab .tabIcon{font-size:23px;line-height:1}
+  .homeTab.active{background:linear-gradient(145deg,#ffd76a,#f2b63c);color:#4a2c00;
+    box-shadow:0 4px 0 #a97414,0 12px 24px rgba(0,0,0,.34)}
+  .panelHead{margin:2px 2px 12px;text-align:left}
+  .panelHead h2{margin:0;font-size:clamp(25px,3.4vw,36px);line-height:1.05;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.48)}
+  .panelHead p{margin:5px 0 0;color:#cfe6d2;font-size:14px;font-weight:750;line-height:1.42}
+  .settingsQuick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+  .settingsQuick button{min-height:58px;border-radius:17px;font-size:16px}
+  .settingsQuick #stoneBtnMenu{grid-column:1/-1}
+  .menuPanel .seasonBox,.menuPanel .horrorBox,.menuPanel .gfxBox,.menuPanel .hudBox,.menuPanel .mpBox{
+    margin-top:12px;border-radius:20px;padding:15px;background:rgba(0,0,0,.30);
+    border:1.5px solid rgba(255,247,230,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+  .menuPanel .seasonBox{border-color:rgba(255,215,106,.58)}
+  .menuPanel .mpBox{margin-top:0;border-color:rgba(126,231,135,.58)}
+  .menuPanel .mpTitle{font-size:19px}
+  .menuPanel .mpRow button{min-height:60px;border-radius:17px;font-size:17px}
+  .menuPanel .mpBox input{min-height:54px;border-radius:14px}
+  .menuPanel .howto{margin-top:0;border-radius:20px;padding:16px;background:rgba(0,0,0,.32);
+    border:1.5px solid rgba(255,215,106,.36)}
+  @media (max-width:820px){
+    #menu{padding:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px))
+      max(8px,max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) max(8px,env(safe-area-inset-left,0px))}
+    .menu-card{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:12px;border-radius:25px}
+    .homeHero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:8px;
+      grid-template-areas:"logo showcase" "stats stats"}
+    .homeLogoWrap{grid-area:logo;align-self:center;min-width:0}
+    .menu-card .logo{font-size:clamp(32px,10vw,40px);letter-spacing:-1.4px;white-space:nowrap}
+    .menu-card .updateWrap{margin-top:6px}
+    .menu-card .update{display:inline-block;max-width:100%;font-size:10px;line-height:1.15;padding:5px 8px;white-space:normal}
+    .homeShowcase{grid-area:showcase;min-height:102px;height:102px;border-radius:19px}
+    #homeShopIcon{display:none}
+    .homeShowcase .homeSun{width:34px;height:34px;top:9px;right:11px}
+    .homeShowcase .homeMiniCloud{font-size:23px;top:10px;left:10px}
+    .homeBuilding{width:94%;height:76%;bottom:10%}
+    .homeSign{left:3%;right:3%;top:12%;min-height:31px;padding:3px 6px;font-size:14px;border-radius:10px}
+    .homeAwning{left:2%;right:2%}
+    .homeFacade{left:3%;right:3%;gap:5px;padding:7px}
+    .homeWindow{font-size:22px;border-width:2px}.homeDoor{font-size:18px;padding-bottom:4px}
+    .homeTree{font-size:31px;left:1%}.homeLamp{font-size:25px;right:1%}
+    .homeCoin{display:none}
+    .homeShopMeta{left:6px;right:6px;bottom:6px;padding:5px 8px;font-size:11px}
+    .homeShopMeta b{display:none}.homeShopMeta span{margin:0 auto}
+    .homeStats{grid-area:stats;gap:7px}
+    .homeStat{padding:6px 9px;border-radius:15px}
+    .homeStat .statIcon{display:none}.homeStat .statValue{margin:0;font-size:17px}
+    .homeStat .statLabel{font-size:10.5px}.homeXpBar{margin-top:4px}
+    .menu-card .subtitle{display:none}
+    .homePills{display:none}
+    .homeTop{display:none}
+    .homeDayChip{font-size:11px;padding:5px 9px}
+    #continueBtn{min-height:54px;padding:7px 13px;border-radius:19px}
+    #continueBtn .playIcon{width:40px;height:40px;font-size:20px}
+    #continueBtn .homeCardText b{font-size:21px;white-space:nowrap}
+    #continueBtn .homeCardText small{font-size:11.5px}
+    .homeEventBtn{min-height:42px;flex-direction:column;gap:0;font-size:12.5px;padding:4px 6px;border-radius:15px}
+    .homeEventBtn .eventIcon{font-size:19px;line-height:1}
+    .homeEventBtn .homeCardText b{font-size:11.5px;white-space:nowrap}
+    .homeEventBtn small{display:none}
+    .homeActionGrid{gap:7px}
+    .homeAction{min-height:60px;padding:6px 5px;border-radius:16px;gap:2px}
+    .homeAction .actionIcon{font-size:23px}
+    .homeAction .homeCardText b{font-size:12.5px}
+    .homeAction .homeCardText small{font-size:10px;line-height:1.18}
+    .homeTabs{margin-top:8px;padding:5px;gap:5px;border-radius:19px}
+    .homeTab{min-height:44px;font-size:12px;border-radius:14px}
+    .homeTab .tabIcon{font-size:18px}
+    .homeOrb{width:62px;height:62px}.homeCloud{width:130px}
+  }
+  @media (max-width:820px) and (max-height:720px){
+    .homeShowcase{min-height:88px;height:88px}
+    .menu-card .logo{font-size:clamp(29px,9vw,35px)}
+    .homeStat{padding:6px 8px}
+    .homeStat .statValue{font-size:16px}.homeXpBar{margin-top:3px}
+    #continueBtn{min-height:50px}.homeEventBtn{min-height:38px}
+    .homeAction{min-height:50px}.homeAction .actionIcon{font-size:22px}
+    .homeAction .homeCardText small{display:none}
+    .homeTab{min-height:40px}
+  }
+  /* Pystyasento: Daily Rewards -kortti tiiviiksi, jotta koko otsikko ja
+     alaotsikko (lahjakuvakkeineen) mahtuvat yhdelle riville kortin sisään
+     eikä punainen 1-merkki peitä tekstiä. */
+  @media (max-width:820px) and (orientation:portrait){
+    #dailyBtn{padding:4px 3px 3px;gap:1px}
+    #dailyBtn .actionIcon{font-size:min(20px,5vw);line-height:1}
+    #dailyBtn .homeCardText b{font-size:min(12px,3vw);line-height:1.05;white-space:nowrap}
+    #dailyBtn .homeCardText small{display:block;margin-top:1px;
+      font-size:min(9.5px,2.3vw);line-height:1.1;white-space:nowrap}
+    #dailyBtn .dailyBadge{top:3px;right:4px;min-width:20px;height:20px;padding:0 4px;
+      font-size:11.5px;border-width:2px;animation:none}
+  }
+  @media (min-width:640px) and (max-height:580px){
+    #menu{padding:max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px))
+      max(8px,max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) max(8px,env(safe-area-inset-left,0px))}
+    .menu-card{grid-template-columns:minmax(250px,34%) minmax(0,1fr);grid-template-rows:none;gap:11px;padding:11px;border-radius:24px}
+    .homeHero{display:flex;gap:8px}
+    .menu-card .logo{font-size:clamp(40px,7.5vh,56px)}
+    .menu-card .updateWrap{margin-top:7px}.menu-card .update{font-size:11.5px;padding:5px 10px;white-space:nowrap}
+    .homeShowcase{min-height:118px}
+    .homeStats{gap:6px}.homeStat{padding:7px 8px;border-radius:14px}
+    .homeStat .statIcon{font-size:17px}.homeStat .statValue{font-size:16px}.homeStat .statLabel{font-size:10px}
+    .menu-card .subtitle{font-size:11.5px;padding:7px 10px;line-height:1.32}
+    .homePills{display:none}
+    .homePanel.active{gap:7px}
+    .homeTop{display:none}
+    #continueBtn{min-height:56px;padding:7px 13px;border-radius:18px}
+    #continueBtn .playIcon{width:42px;height:42px;font-size:21px}
+    #continueBtn .homeCardText b{font-size:23px}#continueBtn .homeCardText small{font-size:11.5px}
+    .homeEventBtn{min-height:42px;font-size:12.5px;padding:5px 8px}
+    .homeEventBtn .eventIcon{font-size:21px}.homeEventBtn small{display:none}
+    .homeActionGrid{grid-template-columns:repeat(4,1fr);gap:7px}
+    .homeAction{min-height:50px;padding:6px 4px;border-radius:15px}
+    .homeAction .actionIcon{font-size:19px}
+    .homeAction .homeCardText b{font-size:11.5px}
+    .homeAction .homeCardText small{display:none}
+    .homeTabs{margin-top:7px;padding:4px;gap:4px;border-radius:17px}
+    .homeTab{min-height:43px;font-size:11.5px;border-radius:13px}
+    .homeTab .tabIcon{font-size:18px}
+    .panelHead{margin-bottom:8px}.panelHead h2{font-size:24px}.panelHead p{font-size:12.5px}
+  }
+
+  /* Sivuttain-tila: stage on vaaka, vaikka selainikkuna on pysty.
+     Samat tiiviit säännöt kuin oikeassa vaaka-asennossa. */
+  #stage.shortStage #menu{padding:8px}
+  #stage.shortStage .menu-card{grid-template-columns:minmax(250px,34%) minmax(0,1fr);
+    grid-template-rows:none;gap:11px;padding:11px;border-radius:24px}
+  #stage.shortStage .homeHero{display:flex;gap:8px}
+  #stage.shortStage .menu-card .logo{font-size:44px}
+  #stage.shortStage .menu-card .updateWrap{margin-top:7px}
+  #stage.shortStage .menu-card .update{font-size:11.5px;padding:5px 10px;white-space:nowrap}
+  #stage.shortStage .homeShowcase{min-height:112px;height:auto}
+  #stage.shortStage .homeStats{gap:6px}
+  #stage.shortStage .homeStat{padding:7px 8px;border-radius:14px}
+  #stage.shortStage .homeStat .statIcon{display:none}
+  #stage.shortStage .homeStat .statValue{font-size:16px}
+  #stage.shortStage .homeStat .statLabel{font-size:10px}
+  #stage.shortStage .menu-card .subtitle{display:none}
+  #stage.shortStage .homePills{display:none}
+  #stage.shortStage .homePanel.active{gap:7px}
+  #stage.shortStage .homeTop{display:none}
+  #stage.shortStage #continueBtn{min-height:56px;padding:7px 13px;border-radius:18px}
+  #stage.shortStage #continueBtn .playIcon{width:42px;height:42px;font-size:21px}
+  #stage.shortStage #continueBtn .homeCardText b{font-size:23px;white-space:nowrap}
+  #stage.shortStage #continueBtn .homeCardText small{font-size:11.5px}
+  #stage.shortStage .homeEventBtn{min-height:42px;flex-direction:row;gap:9px;font-size:12.5px;padding:5px 8px}
+  #stage.shortStage .homeEventBtn .eventIcon{font-size:21px}
+  #stage.shortStage .homeEventBtn .homeCardText b{font-size:12.5px;white-space:normal}
+  #stage.shortStage .homeEventBtn small{display:none}
+  #stage.shortStage .homeActionGrid{grid-template-columns:repeat(4,1fr);gap:7px}
+  #stage.shortStage .homeAction{min-height:50px;padding:5px 4px;border-radius:15px}
+  #stage.shortStage .homeAction .actionIcon{font-size:18px}
+  #stage.shortStage .homeAction .homeCardText b{font-size:11.5px}
+  #stage.shortStage .homeAction .homeCardText small{display:none}
+  #stage.shortStage .homeTabs{margin-top:7px;padding:4px;gap:4px;border-radius:17px}
+  #stage.shortStage .homeTab{min-height:43px;font-size:11.5px;border-radius:13px}
+  #stage.shortStage .homeTab .tabIcon{font-size:18px}
+  #stage.shortStage .panelHead{margin-bottom:8px}
+  #stage.shortStage .panelHead h2{font-size:24px}
+  #stage.shortStage .panelHead p{font-size:12.5px}
+  @media (prefers-reduced-motion:reduce){
+    #menu::before,#menu::after,.homeOrb,.homeCloud,.menu-card .logo,.menu-card .update::after,
+    #continueBtn::after,.homeCoin,.homeShowcase .homeMiniCloud,.menuPanel.active,
+    .homeAction .dailyBadge{animation:none!important}
+    .homeAction{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -1224,33 +1577,72 @@
   </div>
 </div>
 <section id="menu">
+  <div class="homeDecor" aria-hidden="true">
+    <div class="homeOrb"></div><div class="homeCloud c1"></div><div class="homeCloud c2"></div><div class="homeCity"></div>
+  </div>
   <div class="menu-card">
-    <div class="logo">MARKET<br><span class="pros">PROS</span></div>
-    <div class="updateWrap"><span class="update">🌐 NETTI-VERSIO · 4-NUMEROINEN KOODI · PÄIVITYS 29 🚀✨</span></div>
-    <p class="subtitle" id="seasonSubtitle">🧱 <b>Seinät on korjattu!</b> Kauppojen seinien läpi ei enää pääse — sisään vain ovesta, ulos portista. 🎄 Joulukalenteri ja joulutapahtuma poistuvat <b>26.12. klo 00.00</b>, mutta ottamattomat lahjat, toive ja luukut jäävät odottamaan, kunnes otat ne 🎁 Rahat ja tallennukset säilyvät.</p>
-    <div class="featureGrid" aria-label="Päivityksen 29 tärkeimmät asiat">
-      <div class="featureCard"><div class="fIcon">🚀</div><div><b>ANTILAG — peli on paljon sulavampi</b><span>Näkymättömät seinät ja pinnat jätetään piirtämättä, isot pinnat rakennetaan kevyemmin ja kaupunki kevenee kaupan sisällä. BEST PERFORMANCE säätää laatua nyt nopeammin, ja LOW on oikeasti kevyt vanhallekin puhelimelle. FPS-laskurin saat näkyviin grafiikka-asetuksista 📈</span></div></div>
-      <div class="featureCard"><div class="fIcon">✨</div><div><b>ISO PARANNUS — valo ja tunnelma</b><span>Aidompi valaistus: taivaan ja maan sävyt, pehmeä iltahämärä oranssilla auringonlaskulla, tähdet syttyvät vähitellen ja asiakkaat katselevat ympärilleen hyllyillä ja jonossa. Seinät pysyvät korjattuina 🧱 ja rahat sekä tallennukset säilyvät 💾</span></div></div>
-      <div class="featureCard"><div class="fIcon">🎄</div><div><b>Joulu poistuu 26.12. klo 00.00</b><span>Kalenteri, koristeet, joulumusiikki, tervehdykset ja videokohtaus poistuvat automaattisesti. Jos et ole vielä ottanut luukkuja, joululahjaa tai toivetta, ne jäävät lunastettaviksi — ja poistuvat vasta kun otat ne. Jo otetut eivät tule uudestaan 🎁</span></div></div>
-    </div>
-    <div class="menu-buttons">
-      <button id="continueBtn" class="green">▶ Jatka peliä</button>
-      <button id="newBtn">🆕 Uusi peli (1 hylly) — 🏪 kaupat pysyvät!</button>
-      <button id="codesBtn" class="gold">🎟️ LUNASTA KOODI — superkauppa, Ultimate-hylly, ilmainen crate!</button>
-      <button id="xmasBtn" class="gold" style="font-size:21px;padding:17px" onclick="toggleXmasEvent()">🎄 JOULUTAPAHTUMA — ALOITA</button>
-      <button id="wishBtn" class="gold" style="font-size:21px;padding:17px" onclick="openWish()">🎁 TOIVO JOULUPUKILTA</button>
-      <button id="sandboxBtn" class="gold">🏖️ Sandbox — loputtomasti rahaa ∞ €</button>
-      <div style="display:flex;gap:10px">
-        <button id="calendarBtn" style="flex:1">🎄 Calendar of Shop</button>
-        <button id="shopNameBtn" class="ghost" style="flex:1">🏪 Nimeä kauppa</button>
+    <aside class="homeHero" aria-label="Kauppasi tiedot">
+      <div class="homeLogoWrap">
+        <div class="logo">MARKET<br><span class="pros">PROS</span></div>
+        <div class="updateWrap"><span class="update">🌐 NETTI-VERSIO · 4-NUMEROINEN KOODI · PÄIVITYS 30 ✨🏪</span></div>
       </div>
-      <button id="dailyBtn" class="gold">🎁 Daily Rewards — päivittäiset palkinnot<span id="dailyBadge" class="dailyBadge" hidden>1</span></button>
-      <div style="display:flex;gap:10px">
-        <button id="questsBtn" class="gold" style="flex:1">🎯 Tehtävät &amp; tokenit 🪙 <span id="menuTokens">0</span><span id="questBadge" class="dailyBadge" hidden>1</span></button>
-        <button id="modelsBtn" style="flex:1">🏬 Kauppamallit</button>
+      <div class="homeShowcase" id="homeShowcase" data-model="classic" aria-hidden="true">
+        <div class="homeSun"></div><div class="homeMiniCloud">☁️</div>
+        <span class="homeCoin c1">🪙</span><span class="homeCoin c2">💰</span><span class="homeCoin c3">⭐</span>
+        <div class="homeBuilding">
+          <div class="homeRoof"></div>
+          <div class="homeSign"><span id="homeShopIcon">🏪</span><span id="homeShopSign">Market Pros</span></div>
+          <div class="homeAwning"></div>
+          <div class="homeFacade">
+            <div class="homeWindow">🥐</div><div class="homeDoor">▶</div><div class="homeWindow">🍎</div>
+          </div>
+        </div>
+        <div class="homeGround"></div><div class="homeTree">🌲</div><div class="homeLamp">💡</div>
+        <div class="homeShopMeta"><b id="homeShopName">Market Pros</b><span id="homeShopModel">🏪 Klassinen kauppa</span></div>
       </div>
-      <button id="fsBtnMenu" class="gold" style="font-size:22px;padding:17px">⛶ KOKO NÄYTTÖ</button>
-    </div>
+      <div class="homeStats" aria-label="Rahat, tokenit ja taso">
+        <div class="homeStat"><span class="statIcon">💰</span><span class="statValue" id="homeCash">250 €</span><span class="statLabel">RAHAT</span></div>
+        <div class="homeStat"><span class="statIcon">🪙</span><span class="statValue" id="homeTokens">0</span><span class="statLabel">TOKENIT</span></div>
+        <div class="homeStat"><span class="statIcon">⭐</span><span class="statValue" id="homeLevel">Lv 1</span><span class="statLabel" id="homeLevelSub">TASO · 0/40 XP</span><span class="homeXpBar"><i id="homeXpFill"></i></span></div>
+      </div>
+      <p class="subtitle" id="seasonSubtitle">✨ <b>Uusi alkusivu on täällä!</b> Rahat, tokenit, taso ja kauppa näkyvät heti. Antilag ja korjatut seinät säilyvät.</p>
+      <div class="homePills" aria-hidden="true"><span>✨ Uusi alkusivu</span><span>🚀 Antilag</span><span>🧱 Seinät korjattu</span><span>💾 Tallennukset säilyvät</span></div>
+    </aside>
+    <main class="homeMain">
+      <div class="homePanels">
+        <section class="menuPanel homePanel active" data-menu-panel="home" aria-label="Päävalikko">
+          <div class="homeTop">
+            <div><h2>Tervetuloa kauppaan! 👋</h2><p>Valitse mitä tehdään — iso PELAA vie suoraan peliin.</p></div>
+            <div class="homeDayChip" id="homeDaySeason">📅 Päivä 1</div>
+          </div>
+
+          <button id="continueBtn" class="green"><span class="playIcon">▶</span><span class="homeCardText"><b>PELAA — Jatka peliä</b><small>Kauppasi odottaa sinua</small></span></button>
+          <div class="homeEventRow">
+            <button id="xmasBtn" class="homeEventBtn" onclick="toggleXmasEvent()"><span class="eventIcon">🎄</span><span class="homeCardText"><b>JOULUTAPAHTUMA</b><small>Aloita tai lopeta</small></span></button>
+            <button id="wishBtn" class="homeEventBtn" onclick="openWish()"><span class="eventIcon">🎁</span><span class="homeCardText"><b>TOIVO JOULUPUKILTA</b><small>Yksi toive per joulu</small></span></button>
+          </div>
+          <div class="homeActionGrid">
+            <button id="dailyBtn" class="homeAction toneGold"><span class="actionIcon">🎁</span><span class="homeCardText"><b id="dailyBtnTitle">Daily Rewards</b><small id="dailyBtnSub">Päivittäiset palkinnot</small></span><span id="dailyBadge" class="dailyBadge" hidden>1</span></button>
+            <button id="questsBtn" class="homeAction tonePurple"><span class="actionIcon">🎯</span><span class="homeCardText"><b>Tehtävät</b><small>Tokenit 🪙 <span id="menuTokens">0</span></small></span><span id="questBadge" class="dailyBadge" hidden>1</span></button>
+            <button id="codesBtn" class="homeAction toneOrange"><span class="actionIcon">🎟️</span><span class="homeCardText"><b>Lunasta koodi</b><small>0/3 lunastettu</small></span></button>
+            <button id="modelsBtn" class="homeAction toneBlue"><span class="actionIcon">🏬</span><span class="homeCardText"><b>Kauppamallit</b><small>Crate 400 🪙</small></span></button>
+            <button id="calendarBtn" class="homeAction toneRed"><span class="actionIcon">🎄</span><span class="homeCardText"><b>Joulukalenteri</b><small>Luukut &amp; palkinnot</small></span></button>
+            <button id="shopNameBtn" class="homeAction toneTeal"><span class="actionIcon">🏪</span><span class="homeCardText"><b>Nimeä kauppa</b><small>Oma kyltti</small></span></button>
+            <button id="homeHostBtn" class="homeAction toneGreen"><span class="actionIcon">🏠</span><span class="homeCardText"><b>Luo huone</b><small id="homeHostSub">Kutsu kaverit</small></span></button>
+            <button id="homeJoinBtn" class="homeAction toneBlue"><span class="actionIcon">🚪</span><span class="homeCardText"><b>Liity koodilla</b><small id="homeJoinSub">Kaverin huone</small></span></button>
+            <button id="settingsQuickBtn" class="homeAction toneDark" onclick="initAudio();showMenuPanel('settings')"><span class="actionIcon">⚙️</span><span class="homeCardText"><b>Asetukset</b><small>Grafiikka &amp; äänet</small></span></button>
+            <button id="sandboxBtn" class="homeAction toneGold"><span class="actionIcon">🏖️</span><span class="homeCardText"><b>Sandbox</b><small>∞ € rahaa</small></span></button>
+            <button id="newBtn" class="homeAction toneRed"><span class="actionIcon">🆕</span><span class="homeCardText"><b>Uusi peli</b><small>Kaupat pysyvät 🏪</small></span></button>
+            <button id="fsBtnMenu" class="homeAction toneDark"><span class="actionIcon">⛶</span><span class="homeCardText"><b>Koko näyttö</b><small>Isompi näkymä</small></span></button>
+          </div>
+        </section>
+        <section class="menuPanel" data-menu-panel="settings" aria-label="Asetukset">
+          <div class="panelHead"><h2>⚙️ Asetukset</h2><p>Vuodenaika, yömoodit, grafiikka, HUD-koko, äänet ja näyttö — kaikki vanhat asetukset säilyvät.</p></div>
+          <div class="settingsQuick">
+            <button id="soundBtnMenu" class="ghost" type="button">🔊 Äänet päällä</button>
+            <button id="rotateBtnMenu" class="ghost" type="button">🔄 Sivuttain</button>
+            <button id="stoneBtnMenu" class="ghost" type="button" style="display:none">🪨 Kutsu Kivi Tappaja (sandbox-testi)</button>
+          </div>
     <div class="seasonBox" aria-label="Vuodenaikavalinta">
       <div class="seasonTitle">☀️❄️ Vuodenaika — valitse omasi</div>
       <div class="seasonGrid">
@@ -1277,8 +1669,6 @@
       </div>
       <div class="mpHint" style="text-align:center">Öisin kauppaan tulee outoja asiakkaita: normaalit maksavat yöbonuksella ja <b>kassa on automaattinen kun seisot sen vieressä 👽🧾</b>, <b>punasilmäiset pahat</b> ja <b>alien 👽</b> ammutaan. Ota ase seinältä kassan takaa 🔫 Molemmat moodit pois = rauhallinen yö, voit nukkua 😴</div>
       <div class="mpHint" style="text-align:center">🎅 <b>Hyvä joulupukki huutelee aina</b> ho-ho-ho, lentää reellä yli ja voi tulla asiakkaaksi — erillään pahasta pukista!</div>
-      <button id="rotateBtnMenu" class="ghost" style="width:100%;margin-top:10px">🔄 Sivuttain</button>
-      <button id="stoneBtnMenu" class="ghost" style="width:100%;margin-top:10px;display:none">🪨 Kutsu Kivi Tappaja (sandbox-testi)</button>
     </div>
     <div class="gfxBox">
       <div class="gfxTitle">🎮 Grafiikka — valitse laitteen teho</div>
@@ -1302,6 +1692,9 @@
       <div class="hudStatus hudStatusAll" role="status"></div>
       <div class="mpHint" style="text-align:center">Valinta tallentuu tälle laitteelle ja astuu voimaan heti — kesken pelin voit vaihtaa ☰-valikosta. Ei vaikuta moninpelin muihin pelaajiin.</div>
     </div>
+        </section>
+        <section class="menuPanel" data-menu-panel="mp" aria-label="Moninpeli">
+          <div class="panelHead"><h2>👥 Moninpeli</h2><p>Luo huone tai liity kaverin koodilla. Jopa 4 pelaajaa — jokaisella oma kauppa ja omat rahat.</p></div>
     <div class="mpBox" id="mpBox">
       <div class="mpTitle">👥 Moninpeli — jopa 4 pelaajaa, jokaisella oma kauppa!<br><span style="font-size:12.5px;color:#ffe9b8">🌐 Netti-versio · liittyminen 4-numeroisella koodilla</span></div>
       <label>Nimesi
@@ -1329,8 +1722,12 @@
       <div id="mpStatus" role="status"></div>
       <button id="mpLeaveBtn" hidden>🚪 Poistu huoneesta</button>
     </div>
+        </section>
+        <section class="menuPanel" data-menu-panel="help" aria-label="Ohjeet">
+          <div class="panelHead"><h2>📖 Ohjeet</h2><p>Kaikki pelin ohjeet ja päivitysuutiset yhdessä paikassa.</p></div>
     <details class="howto">
       <summary>📖 Ohjeet — näin pelaat</summary>
+      ✨🏪 <b>Päivitys 30 — UUSI ALKUSIVU:</b> Päävalikko on rakennettu kokonaan uusiksi: iso MARKET PROS -logo, elävä kauppa ja kaupunki taustalla, rahat/tokenit/taso kortteina, iso PELAA-nappi ja selkeät välilehdet Koti / Moninpeli / Asetukset / Ohjeet. Vuodenajan mukaan taustalla kimaltelee tai sataa lunta ❄️ Kaikki vanhat toiminnot säilyvät: uusi peli vahvistuksella, sandbox, koodit, Daily Rewards, kalenteri, moninpeli, grafiikka, HUD-koko, vuodenaika ja äänet. Päivitys 29:n antilag säilyy 🚀 Rahat ja tallennukset säilyvät 💾<br>
       🚀✨ <b>Päivitys 29 — ANTILAG + ISO PARANNUS:</b> Peli piirtää nyt vain näkyvät pinnat, isot seinät ja lattiat rakennetaan kevyemmin, kaukaiset asiakkaat ja kaupunki kevenevät automaattisesti ja BEST PERFORMANCE laskee laatua heti kun FPS putoaa — tavoite vähintään 50 FPS. LOW on oikeasti kevyt. 📈 FPS-laskurin voi laittaa aina näkyviin grafiikka-asetuksista (päävalikko tai ☰-valikko). ✨ Uusi valaistus tekee kaupasta aidomman: iltahämärä on pehmeä ja oranssi, tähdet syttyvät vähitellen ja asiakkaat katselevat ympärilleen. Rahat, kaupat ja tallennukset säilyvät 💾<br>
       🧱🎄 <b>Päivitys 28 — seinät korjattu ja joulu poistuu 26.12.:</b> Kauppojen seinien läpi ei enää pääse mistään: klassinen kauppa, kauppakeskus, crate-kaupat (1-kerroksinen, valmiiksi tehty, 3-kerroksinen, Jättikauppa) ja kaikkien pelaajien kaupat on korjattu, myös yläkerrokset, portaikot, hissi, varasto, lisätila ja etupihan aidat. Sisään pääsee vain oviaukoista ja portista, ja seinää pitkin liukuu siististi jumittumatta. Myös trukilla ei enää ajeta seinän tai aidan läpi. 🎄 <b>Joulukalenteri ja joulutapahtuman jutut</b> (koristeet, joulumusiikki, asiakkaiden tervehdykset ja videokohtaus) <b>poistuvat automaattisesti 26.12. klo 00.00</b>. Jos et ole vielä ottanut kalenteriluukkuja, joululahjaa, toivetta tai joulupukin ruokia, ne <b>jäävät lunastettaviksi 26.12. jälkeenkin</b> kunnes otat ne — ja poistuvat vasta lunastuksen jälkeen. Jo otetut eivät tule uudestaan. Rahat, tokenit, kaupat ja tallennukset säilyvät.<br>
       🎄🎅🎁 <b>Päivitys 27 — JOULUTAPAHTUMA:</b> 🎬 Kun avaat pelin <b>24.12.</b>, näet pienen <b>videokohtauksen</b>: joulupukki ja tonttu kaupan edessä toivottavat <b>“Hyvää joulua! 🎄”</b> lumisateessa ja jouluvaloissa — kohtauksen voi ohittaa <b>⏭️ Ohita</b>-napilla, eikä se jumita peliä. Valikon <b>🎄 JOULUTAPAHTUMA — ALOITA</b> -napista kohtauksen ja tapahtuman voi käynnistää myös testiksi, ja tapahtuman voi <b>lopettaa valikosta</b> (myös ☰-valikosta kesken pelin). 🎅 <b>Joulupukki</b> kävelee 24.12. omaan kauppaasi, huutaa ho-ho-ho ja jättää harvinaisia ruokia ilmaiseksi etupihalle — kerran vuodessa per kauppa. 🎁 Tapahtumassa oman kauppasi <b>etupihalla odottaa iso joululahjapaketti</b>: mene viereen ja avaa se <b>TOIMI</b>-napilla — saat <b>500 € + 50 tokenia 🪙 + harvinaisen ruoan</b> pakettina hyllytettäväksi. Lahja tulee kerran per 24.12. per kauppa eikä tuplaannu uudelleenavauksella. 🎁 <b>Toivo joulupukilta:</b> valikon (ja ☰-valikon) <b>🎁 TOIVO JOULUPUKILTA</b> -napista valitset toiveen listasta (💰 1000 €, 🪙 100 tokenia, 🍖 harvinaisia ruokia, 📦 ilmainen kauppa-crate, 🎄 kultainen joulukuusi, ⭐ +200 XP) tai <b>kirjoitat oman toiveesi</b> — peli tunnistaa sanat kuten raha, token, kinkku, crate, kuusi ja leveli, ja jos toivetta ei tunnisteta, pukki tuo yllätyslahjan. Joulupukki kävelee säkin kanssa etupihaasi, huutaa ”Ho ho ho! Toiveesi on kuultu!” ja jättää <b>toivepaketin etupihan vasemmalle puolelle</b> — avaa se TOIMI-napilla. <b>Yksi toive per 24.12. per kauppa</b>, moninpelissä jokainen toivoo omaan kauppaansa. ✨ Kauppaan ja pihaan syttyvät <b>jouluvalot, kuusi ja lahjat</b>, kaupassa soi <b>joulumusiikki 🎵</b> ja asiakkaat toivottavat puhekuplilla hyvää joulua. 📅 <b>Calendar of Shopin luukku 24</b> aukeaa tänään oikeaan aikaan. Moninpelissä jokainen saa oman lahjansa omaan kauppaansa. Rahat, kaupat, koodit ja tallennukset säilyvät.<br>
@@ -1363,6 +1760,15 @@
       💾 <b>Online-tallennus:</b> jokaisen pelaajan oma kauppa (rahat, hyllyt, tuotteet, hinnat, koristeet, laajennus, työkoneet, nimi) tallentuu automaattisesti omalle laitteelle myös vieraana.<br>
       🪨 <b>Kivi Tappaja:</b> kun maa tärisee, <b>juokse karkuun 🏃</b>, piiloudu toiseen kauppaan, sytytä valot 💡 tai ammu sitä aseella 🔥 — älä anna sen saada sinua kiinni kahdesti!
     </details>
+        </section>
+      </div>
+      <nav class="homeTabs" aria-label="Päävalikon välilehdet">
+        <button type="button" class="homeTab active" data-menu-tab="home" aria-selected="true" onclick="initAudio();showMenuPanel('home')"><span class="tabIcon">🏠</span>Koti</button>
+        <button type="button" class="homeTab" data-menu-tab="mp" aria-selected="false" onclick="initAudio();showMenuPanel('mp')"><span class="tabIcon">👥</span>Moninpeli</button>
+        <button type="button" class="homeTab" data-menu-tab="settings" aria-selected="false" onclick="initAudio();showMenuPanel('settings')"><span class="tabIcon">⚙️</span>Asetukset</button>
+        <button type="button" class="homeTab" data-menu-tab="help" aria-selected="false" onclick="initAudio();showMenuPanel('help')"><span class="tabIcon">📖</span>Ohjeet</button>
+      </nav>
+    </main>
   </div>
 </section>
 
@@ -3345,8 +3751,8 @@ function refreshXmasBtn(){
   const b=$('xmasBtn'); if(!b) return;
   b.style.display=xmasOver()?'none':'';
   const on=xmasEventOn(myShop());
-  b.textContent=on?'🎄 JOULUTAPAHTUMA — LOPETA 🎅'
-    :'🎄 JOULUTAPAHTUMA — ALOITA 🎅🎁';
+  b.innerHTML='<span class="eventIcon">🎄</span><span class="homeCardText"><b>JOULUTAPAHTUMA</b><small>'+
+    (on?'LOPETA · tapahtuma on päällä 🎅':'ALOITA · videokohtaus & lahja 🎁')+'</small></span>';
 }
 function setXmasEventForShop(shop,on){
   if(!shop) return;
@@ -3578,13 +3984,22 @@ function refreshWishBtn(){
   const mine=myShop();
   /* 26.12. jälkeen toivenappi jää vain, jos toive on vielä ottamatta. */
   b.style.display=(xmasOver()&&!wishPending(mine))?'none':'';
-  b.textContent=mine&&mine.xmasWishState==='waiting'
-    ? '🎁 TOIVEPAKETTI ODOTTAA PIHALLA — AVAA TOIMI-NAPILLA!'
+  const wishTitle=mine&&mine.xmasWishState==='waiting'
+    ? 'TOIVEPAKETTI ODOTTAA PIHALLA!'
     : mine&&mine.xmasWishState==='coming'
-    ? '🎅 JOULUPUKKI TUO TOIVETTASI…'
+    ? 'JOULUPUKKI TUO TOIVETTASI…'
     : wishDoneThisYear(mine)
-    ? '🎁 TOIVE TEHTY TÄNÄ JOULUNA 🎅'
-    : '🎁 TOIVO JOULUPUKILTA';
+    ? 'TOIVE TEHTY TÄNÄ JOULUNA'
+    : 'TOIVO JOULUPUKILTA';
+  const wishSub=mine&&mine.xmasWishState==='waiting'
+    ? 'Avaa TOIMI-napilla 🎁'
+    : mine&&mine.xmasWishState==='coming'
+    ? 'Pukki on tulossa 🎅'
+    : wishDoneThisYear(mine)
+    ? 'Kiitos toiveesta 🎅'
+    : 'Yksi toive per joulu 🎁';
+  b.innerHTML='<span class="eventIcon">🎁</span><span class="homeCardText"><b>'+
+    wishTitle+'</b><small>'+wishSub+'</small></span>';
 }
 function openWish(){
   initAudio();
@@ -4238,10 +4653,10 @@ function refreshDailyBadge(){
   if(hb) hb.title=info.claimable
     ? 'Daily Rewards — palkinto odottaa! 🎁'
     : 'Daily Rewards — lunastettu tänään, seuraava huomenna';
-  const btn=$('dailyBtn');
-  if(btn&&btn.firstChild) btn.firstChild.textContent=info.claimable
-    ? '🎁 Daily Rewards — palkinto odottaa! '
-    : '🎁 Daily Rewards — päivittäiset palkinnot ';
+  const dailyTitle=$('dailyBtnTitle'), dailySub=$('dailyBtnSub');
+  if(dailyTitle) dailyTitle.textContent='Daily Rewards';
+  if(dailySub) dailySub.textContent=info.claimable
+    ? 'Palkinto odottaa! 🎁' : 'Päivittäiset palkinnot';
 }
 let sandboxDailyClaimedDate='';
 function openDailyRewards(justClaimed){
@@ -10416,6 +10831,10 @@ function closeModal(){
   }
   if(typeof salesmanModalOpen!=='undefined'&&salesmanModalOpen&&!salesmanResolved)
     declineSalesman(true);
+  /* Päivitys 30: alkusivun rahat/tokenit/taso heti ajan tasalle */
+  const menuEl=$('menu');
+  if(menuEl&&!menuEl.classList.contains('off')&&typeof updateMenu==='function')
+    updateMenu();
 }
 $('modalBack').addEventListener('pointerdown',e=>{
   backdropDownAt=(e.target===$('modalBack'))?performance.now():0;
@@ -15525,6 +15944,7 @@ document.addEventListener('click',e=>{
 $('openBtn').addEventListener('click',toggleStore);
 function toggleSound(){
   initAudio(); state.sound=!state.sound; save(); updateHUD();
+  if(typeof refreshMenuHome==='function') refreshMenuHome();
   toast(state.sound?'🔊 Äänet päällä':'🔇 Äänet pois',true);
   if(state.sound) sfx.open();
 }
@@ -16496,14 +16916,79 @@ function saveAndMenu(){
   $('hud').classList.remove('on'); $('controls').classList.remove('on');
   $('eyeBtn').classList.remove('on');
   $('crosshair').style.display='none'; $('prompt').style.display='none';
+  if(typeof showMenuPanel==='function') showMenuPanel('home');
   updateMenu();
   if(mp.role==='host'&&!mpAnyGuestActive()&&!mp.connecting)
     mpStatus('🏠 Olet isäntä. Kutsu kavereita mukaan (enintään 4 pelaajaa) tai jatka peliä yksin 👥');
 }
+
+/* ================= Päivitys 30: UUSI ALKUSIVU ✨🏪 =================
+   Välilehdet Koti / Moninpeli / Asetukset / Ohjeet. Kaikki vanhat
+   napit ja handlerit säilyvät samoilla id:illä; tämä vain näyttää
+   oikean paneelin ja päivittää rahat/tokenit/tason kortit. */
+function showMenuPanel(name){
+  const valid=['home','mp','settings','help'];
+  if(!valid.includes(name)) name='home';
+  document.querySelectorAll('[data-menu-panel]').forEach(panel=>{
+    panel.classList.toggle('active',panel.dataset.menuPanel===name);
+  });
+  document.querySelectorAll('[data-menu-tab]').forEach(tab=>{
+    const on=tab.dataset.menuTab===name;
+    tab.classList.toggle('active',on);
+    tab.setAttribute('aria-selected',on?'true':'false');
+  });
+  const active=document.querySelector('[data-menu-panel="'+name+'"]');
+  if(active&&name!=='home') active.scrollTop=0;
+  return name;
+}
+function homeNum(n){
+  const v=Math.floor(+n);
+  return (isFinite(v)?v:0).toLocaleString('fi-FI');
+}
+function refreshMenuHome(){
+  const cashEl=$('homeCash');
+  if(!cashEl) return;
+  const mine=myShop();
+  const modelId=currentModel(mine);
+  const model=SHOP_MODELS[modelId]||SHOP_MODELS.classic;
+  const level=shopLevel(mine), xp=shopXp(mine), xpNeed=xpNeededForLevel(level);
+  const menu=$('menu');
+  if(menu){
+    menu.classList.toggle('winter',seasonOf()==='winter');
+    menu.classList.toggle('summer',seasonOf()!=='winter');
+  }
+  cashEl.textContent=mine.sandbox?'∞ €':homeNum(mine.cash)+' €';
+  $('homeTokens').textContent=homeNum(mine.tokens||0);
+  $('homeLevel').textContent='Lv '+level;
+  $('homeLevelSub').textContent='TASO · '+homeNum(xp)+'/'+homeNum(xpNeed)+' XP';
+  $('homeXpFill').style.width=(xpNeed?Math.min(100,Math.round(xp/xpNeed*100)):0)+'%';
+  const shopName=mine.shopName||'Market Pros';
+  $('homeShopSign').textContent=shopName;
+  $('homeShopName').textContent=shopName;
+  $('homeShopIcon').textContent=model.icon;
+  $('homeShopModel').textContent=model.icon+' '+model.name;
+  $('homeShowcase').dataset.model=modelId;
+  $('homeDaySeason').textContent='📅 Päivä '+Math.max(1,Math.floor(+mine.day)||1)+' · '+seasonLabel();
+  const soundBtn=$('soundBtnMenu');
+  if(soundBtn) soundBtn.textContent=state.sound?'🔊 Äänet päällä':'🔇 Äänet pois';
+  const hostSub=$('homeHostSub'), joinSub=$('homeJoinSub');
+  if(hostSub) hostSub.textContent=mp.role==='host'
+    ? 'Huone auki · '+mpPlayerCount()+'/4 pelaajaa'
+    : mp.role==='guest' ? 'Olet kaverin huoneessa 👥'
+    : 'Kutsu kaverit';
+  if(joinSub) joinSub.textContent=mp.role==='guest'
+    ? 'Yhdistetty huoneeseen ✅'
+    : mp.connecting ? 'Yhdistetään… ⏳'
+    : 'Kaverin huone';
+}
 function updateMenu(){
   $('continueBtn').disabled=!load()||mp.connecting;
-  $('continueBtn').textContent=state.sandbox?'▶ Palaa normaaliin peliin':'▶ Jatka peliä';
-  $('sandboxBtn').textContent=loadSandbox()?'🏖️ Jatka sandboxia — ∞ €':'🏖️ Sandbox — loputtomasti rahaa ∞ €';
+  $('continueBtn').innerHTML='<span class="playIcon">▶</span><span class="homeCardText"><b>'+
+    (state.sandbox?'PELAA — Palaa normaaliin peliin':'PELAA — Jatka peliä')+
+    '</b><small>'+(load()?'Kauppasi odottaa sinua 🏪':'Aloita ensin uusi peli 🆕')+'</small></span>';
+  $('sandboxBtn').innerHTML='<span class="actionIcon">🏖️</span><span class="homeCardText"><b>'+
+    (loadSandbox()?'Jatka sandboxia':'Sandbox')+
+    '</b><small>∞ € rahaa</small></span>';
   $('stoneBtnMenu').style.display=state.sandbox?'block':'none';
   const mine=myShop();
   $('evilYes').classList.toggle('sel',!!mine.evilSanta);
@@ -16513,54 +16998,50 @@ function updateMenu(){
   const seasonSub=$('seasonSubtitle');
   if(seasonSub){
     const mode=ownSeasonModeOf();
-    seasonSub.innerHTML=(mode==='summer'
-      ? '☀️ <b>Kesä on valittu koko ajaksi.</b> Vihreä maa, lämmin aurinko ja kirkkaat ikkunat — talveksi ei vaihdu.'
+    const seasonText=mode==='summer'
+      ? '☀️ <b>Kesä on valittu koko ajaksi.</b>'
       : mode==='winter'
-      ? '❄️ <b>Talvi on valittu koko ajaksi.</b> Lumi, pakkanen ja jääikkunat — kesäksi ei vaihdu.'
+      ? '❄️ <b>Talvi on valittu koko ajaksi.</b>'
       : seasonOf()==='winter'
-      ? '🔄 <b>Vaihteleva vuodenaika: talvi on käynnissä ('+seasonDaysLeft()+' pv jäljellä).</b> Lumi, pakkanen ja jääikkunat — kesä palaa pian.'
-      : '🔄 <b>Vaihteleva vuodenaika: kesä on käynnissä ('+seasonDaysLeft()+' pv jäljellä).</b> Vihreä maa, lämmin aurinko ja kirkkaat ikkunat — talvi tulee sen jälkeen.')+
-      ' 🚀 <b>Päivitys 29 — ANTILAG + ISO PARANNUS:</b> peli on paljon sulavampi, valaistus aidompi ja iltahämärä pehmeä. Seinät pysyvät korjattuina 🧱 '+
-      (xmasOver()
-        ? '🎄 Joulutapahtuma on päättynyt ja koristeet ovat poissa. '+
-          ((calendarPending(mine)||xmasGiftPending(mine)||wishPending(mine))
-            ? '🎁 <b>Lunastamatta jäi vielä:</b> '+
-              [calendarPending(mine)?'kalenteriluukkuja':null,
-               xmasGiftPending(mine)?'joululahja etupihalla':null,
-               wishPending(mine)?'toive joulupukilta':null]
-              .filter(Boolean).join(', ')+
-              ' — ne odottavat sinua, kunnes otat ne! '
-            : 'Kaikki joululahjat on otettu 🎁 ')
-        : '🎄 <b>Joulutapahtuma poistuu 26.12. klo 00.00</b> — ottamattomat lahjat ja luukut jäävät vielä lunastettaviksi. '+
-          (xmasEventOn(mine)
-            ? 'Tapahtuma on <b>päällä omassa kaupassasi</b> 🎅 '+
-              (xmasGiftAvailable(mine)
-                ? 'Iso <b>joululahja 🎁 odottaa etupihalla</b> — avaa se TOIMI-napilla! '
-                : 'Joululahja on jo avattu tänä jouluna 🎁 ')+
-              (mine.xmasWishState==='waiting'
-                ? '🎁 <b>Toivepaketti odottaa etupihalla vasemmalla!</b> '
-                : mine.xmasWishState==='coming'
-                ? '🎅 <b>Joulupukki tuo toivettasi!</b> '
-                : wishDoneThisYear(mine)
-                ? '🎁 Toive on jo tehty tänä jouluna 🎅 '
-                : '🎁 <b>Toivo joulupukilta</b> napilla alta! ')
-            : 'Aloita se napilla alta — videokohtaus, koristeet, joulumusiikki ja lahja etupihalle! 🎁 '))+
-      '🚜 Trukki, paletti (8 tavaraa) ja robotti toimivat kuten ennen. '+
-      '⭐ Levelisi '+shopLevel(mine)+' · 🎯 tokenit tehtävistä, kauppakeskus 200 🪙. Rahat ja tallennukset säilyvät.';
+      ? '🔄 <b>Vaihteleva vuodenaika: talvi</b> ('+seasonDaysLeft()+' pv jäljellä).'
+      : '🔄 <b>Vaihteleva vuodenaika: kesä</b> ('+seasonDaysLeft()+' pv jäljellä).';
+    const xmasText=xmasOver()
+      ? ((calendarPending(mine)||xmasGiftPending(mine)||wishPending(mine))
+        ? ' 🎁 <b>Lunastamatta jäi vielä:</b> '+
+          [calendarPending(mine)?'kalenteriluukkuja':null,
+           xmasGiftPending(mine)?'joululahja etupihalla':null,
+           wishPending(mine)?'toive joulupukilta':null]
+          .filter(Boolean).join(', ')+' — ne odottavat sinua!'
+        : ' 🎄 Joulutapahtuma on päättynyt, kaikki lahjat on otettu.')
+      : ' 🎄 Joulutapahtuma poistuu <b>26.12. klo 00.00</b> — ottamattomat lahjat jäävät lunastettaviksi.';
+    seasonSub.innerHTML='✨ <b>Uusi alkusivu!</b> '+seasonText+xmasText+
+      ' 🚀 Antilag ja 🧱 korjatut seinät säilyvät. Rahat ja tallennukset säilyvät 💾';
   }
   refreshSeasonUI();
   $('rotateBtn').textContent='🔄';
   $('rotateBtnMenu').textContent=rotated?'🔄 Pystyyn':'🔄 Sivuttain';
   refreshGfxUI(); refreshHudUI(); refreshDailyBadge(); refreshQuestBadges();
   const modelsBtn=$('modelsBtn');
-  if(modelsBtn) modelsBtn.textContent='🏬 Kauppamallit & 📦 crate '+CRATE_PRICE+' 🪙 — '+
-    SHOP_MODELS[currentModel(mine)].icon+' '+SHOP_MODELS[currentModel(mine)].name;
+  if(modelsBtn) modelsBtn.innerHTML='<span class="actionIcon">🏬</span><span class="homeCardText"><b>Kauppamallit</b><small>'+
+    SHOP_MODELS[currentModel(mine)].icon+' '+SHOP_MODELS[currentModel(mine)].name+'</small></span>';
   refreshXmasBtn(); refreshWishBtn(); refreshCalBadge();
   const codesBtn=$('codesBtn');
-  if(codesBtn) codesBtn.textContent='🎟️ LUNASTA KOODI ('+codeRedeemedCount(mine)+'/3 lunastettu) — '+
-    'superkauppa, Ultimate-hylly, ilmainen crate!';
+  if(codesBtn) codesBtn.innerHTML='<span class="actionIcon">🎟️</span><span class="homeCardText"><b>Lunasta koodi</b><small>'+
+    codeRedeemedCount(mine)+'/3 lunastettu</small></span>';
+  refreshMenuHome();
   mpRefreshUI();
 }
+$('homeHostBtn').addEventListener('click',()=>{
+  initAudio(); showMenuPanel('mp');
+  const b=$('mpHostBtn');
+  if(b&&!b.disabled) b.click();
+});
+$('homeJoinBtn').addEventListener('click',()=>{
+  initAudio(); showMenuPanel('mp');
+  const b=$('mpJoinBtn');
+  if(b&&!b.disabled) b.click();
+});
+$('soundBtnMenu').addEventListener('click',toggleSound);
 $('continueBtn').addEventListener('click',()=>{
   initAudio();
   if(state.sandbox) save();
@@ -21881,6 +22362,8 @@ window.__mp={ get state(){return state;}, get player(){return player;},
   updateSantaGift, shopFloorYAt, playerFloor, pathViaFloors, customerFloor,
   useLift, FLOOR_H,
   get santaGiftVisits(){return santaGiftVisits;},
+  /* Päivitys 30 UUSI ALKUSIVU */
+  showMenuPanel, refreshMenuHome,
   /* Päivitys 29 ANTILAG */
   get faceCull(){return faceCull;},
   /* Päivitys 28 */
