@@ -794,6 +794,61 @@
   .crateWin{font-size:64px;line-height:1.15}
   .giftList{text-align:left;margin:12px auto;max-width:430px;font-weight:850;line-height:1.65}
   @media (prefers-reduced-motion:reduce){.crateIcon.opening,.crateIcon.won{animation:none}}
+  /* Päivitys 27: joulutapahtuman videokohtaus 🎬🎄 */
+  #xmasScene{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;
+    background:linear-gradient(180deg,#0b1e3a 0%,#14365e 45%,#1d4a73 72%,#dfeefc 72.2%,#f4faff 100%);
+    font-family:inherit;text-align:center}
+  #xmasScene.show{display:block}
+  #xmasScene .xsMoon{position:absolute;top:4%;right:7%;font-size:54px;
+    filter:drop-shadow(0 0 18px rgba(255,244,190,.9))}
+  #xmasScene .xsFlake{position:absolute;top:-4%;color:#fff;pointer-events:none;
+    animation:xsFall linear infinite;text-shadow:0 0 6px rgba(255,255,255,.8)}
+  @keyframes xsFall{to{transform:translateY(112vh) translateX(4vw) rotate(300deg)}}
+  #xmasScene .xsLights{position:absolute;top:0;left:0;right:0;display:flex;
+    justify-content:space-around;padding:10px 4px;pointer-events:none}
+  #xmasScene .xsLights i{width:13px;height:13px;border-radius:50%;display:block;
+    animation:xsBlink 1s ease-in-out infinite alternate}
+  @keyframes xsBlink{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.18)}}
+  #xmasScene .xsTitle{position:relative;margin-top:9vh;color:#fff7e6;
+    font-size:clamp(40px,10vw,84px);font-weight:1000;line-height:1.05;
+    text-shadow:0 4px 0 #b3231b,0 10px 28px rgba(0,0,0,.55);padding:0 12px}
+  #xmasScene .xsSub{position:relative;color:#ffe9b8;font-weight:900;
+    font-size:clamp(16px,4.4vw,24px);margin-top:8px;padding:0 16px;
+    text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  #xmasScene .xsShop{position:absolute;left:50%;bottom:15vh;transform:translateX(-50%);
+    width:min(560px,92vw);background:linear-gradient(180deg,#8c2f26,#6e211a);
+    border:5px solid #4c140f;border-bottom:none;border-radius:18px 18px 0 0;
+    padding:34px 14px 0;box-sizing:border-box}
+  #xmasScene .xsRoof{position:absolute;top:-30px;left:-4%;right:-4%;height:38px;
+    background:#f4faff;border-radius:60px 60px 14px 14px;
+    box-shadow:0 6px 0 rgba(0,0,0,.18)}
+  #xmasScene .xsSign{color:#ffd76a;font-weight:1000;letter-spacing:2px;
+    font-size:clamp(20px,5.6vw,32px);text-shadow:0 2px 0 #4c140f}
+  #xmasScene .xsWins{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+  #xmasScene .xsWin{flex:1;height:86px;border-radius:10px;border:4px solid #4c140f;
+    background:linear-gradient(180deg,#ffe9a8,#ffc95e);font-size:40px;line-height:86px}
+  #xmasScene .xsDoor{width:74px;height:104px;margin:14px auto 0;border-radius:12px 12px 0 0;
+    border:4px solid #4c140f;border-bottom:none;background:linear-gradient(180deg,#2e7d46,#1d5c31);
+    font-size:38px;line-height:104px}
+  #xmasScene .xsChars{position:absolute;left:0;right:0;bottom:9vh;display:flex;
+    justify-content:center;align-items:flex-end;gap:min(9vw,90px);pointer-events:none}
+  #xmasScene .xsChar{font-size:clamp(76px,20vw,150px);line-height:1;
+    filter:drop-shadow(0 12px 14px rgba(0,0,0,.4));animation:xsBounce 1.15s ease-in-out infinite}
+  #xmasScene .xsChar.elf{font-size:clamp(58px,15vw,112px);animation-delay:.28s}
+  @keyframes xsBounce{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+  #xmasScene .xsBubble{position:absolute;left:50%;bottom:calc(9vh + clamp(120px,26vw,205px));
+    transform:translateX(-50%);background:#fff;color:#17351f;font-weight:1000;
+    font-size:clamp(19px,5vw,30px);padding:13px 22px;border-radius:22px;white-space:nowrap;
+    box-shadow:0 10px 26px rgba(0,0,0,.4);animation:xsPop .5s cubic-bezier(.2,1.6,.4,1)}
+  #xmasScene .xsBubble::after{content:'';position:absolute;left:50%;bottom:-12px;
+    margin-left:-11px;border:12px solid transparent;border-top-color:#fff;border-bottom:none}
+  @keyframes xsPop{from{transform:translateX(-50%) scale(.4)}to{transform:translateX(-50%) scale(1)}}
+  #xmasScene .xsGifts{position:absolute;left:0;right:0;bottom:2.5vh;font-size:clamp(30px,7vw,46px);
+    letter-spacing:min(4vw,34px);pointer-events:none}
+  #xmasSkip{position:absolute;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));
+    z-index:2;font-size:19px;padding:15px 22px;border-radius:16px}
+  @media (prefers-reduced-motion:reduce){
+    #xmasScene .xsChar,#xmasScene .xsFlake,#xmasScene .xsLights i,#xmasScene .xsBubble{animation:none}}
   /* Päivitys 25: koodien lunastus 🎟️ */
   .codeInput{width:100%;box-sizing:border-box;font-size:24px;font-weight:900;
     text-align:center;padding:16px 12px;border-radius:16px;margin:10px 0;
@@ -1171,17 +1226,19 @@
 <section id="menu">
   <div class="menu-card">
     <div class="logo">MARKET<br><span class="pros">PROS</span></div>
-    <div class="updateWrap"><span class="update">🌐 NETTI-VERSIO · 4-NUMEROINEN KOODI · PÄIVITYS 26 🚜🤖</span></div>
-    <p class="subtitle" id="seasonSubtitle">🚜 <b>Trukki syntyy ulos etupihalle</b> ja siihen pääsee sisään TOIMI-napilla — aja isoilla napeilla! 📦 Liitä <b>paletti</b> ja kanna <b>8 eri tavaraa</b> kerralla. 🤖 <b>Robotti hyllyttää taas</b> paketit ja varaston. 👷 Robotit ja työntekijät voi <b>nimetä, lähettää lomalle 🌴 ja poistaa</b> PC:ltä tai ☰-valikosta. Rahat ja tallennukset säilyvät.</p>
-    <div class="featureGrid" aria-label="Päivityksen 26 tärkeimmät asiat">
-      <div class="featureCard"><div class="fIcon">🚜</div><div><b>Trukkiin pääsee nyt sisään!</b><span>Ostettu trukki odottaa ulkona etupihalla keltaisen merkin alla. Mene viereen, paina TOIMI ja aja napeilla: eteen, taakse, vasen, oikea ja haarukat ylös/alas.</span></div></div>
-      <div class="featureCard"><div class="fIcon">📦</div><div><b>Paletti kantaa 8 eri tavaraa</b><span>Aja paletin luo ja paina Liitä paletti. Lastaan paketit paletille, aja kauppaan ja pura tavarat hyllyille tai varastoon yhdellä napilla.</span></div></div>
-      <div class="featureCard"><div class="fIcon">🤖</div><div><b>Robotti hyllyttää taas + lomat 🌴</b><span>Hyllyttäjä-robotti hakee paketit pihalta ja varastosta hyllyihin. PC:n Työkoneista tai ☰-valikosta nimeät robotit ja työntekijät, lähetät lomalle ja poistat vahvistuksella.</span></div></div>
+    <div class="updateWrap"><span class="update">🌐 NETTI-VERSIO · 4-NUMEROINEN KOODI · PÄIVITYS 28 🧱🎄</span></div>
+    <p class="subtitle" id="seasonSubtitle">🧱 <b>Seinät on korjattu!</b> Kauppojen seinien läpi ei enää pääse — sisään vain ovesta, ulos portista. 🎄 Joulukalenteri ja joulutapahtuma poistuvat <b>26.12. klo 00.00</b>, mutta ottamattomat lahjat, toive ja luukut jäävät odottamaan, kunnes otat ne 🎁 Rahat ja tallennukset säilyvät.</p>
+    <div class="featureGrid" aria-label="Päivityksen 28 tärkeimmät asiat">
+      <div class="featureCard"><div class="fIcon">🧱</div><div><b>Seinien läpi ei enää pääse</b><span>Kaikki kauppamallit korjattu: klassinen, kauppakeskus, crate-kaupat ja kaikkien pelaajien kaupat, myös yläkerrokset, varasto, lisätila ja etupihan aidat. Seinää pitkin liukuu siististi eikä jumitu — sisään vain oviaukoista.</span></div></div>
+      <div class="featureCard"><div class="fIcon">🚜</div><div><b>Trukkikin pysyy seinien sisällä</b><span>Trukilla ei enää ajeta seinän tai aidan läpi, vaikka paletti liitettäisiin seinän viereen. Peruuttamalla pääsee aina irti esteestä.</span></div></div>
+      <div class="featureCard"><div class="fIcon">🎄</div><div><b>Joulu poistuu 26.12. klo 00.00</b><span>Kalenteri, koristeet, joulumusiikki, tervehdykset ja videokohtaus poistuvat automaattisesti. Jos et ole vielä ottanut luukkuja, joululahjaa tai toivetta, ne jäävät lunastettaviksi — ja poistuvat vasta kun otat ne. Jo otetut eivät tule uudestaan 🎁</span></div></div>
     </div>
     <div class="menu-buttons">
       <button id="continueBtn" class="green">▶ Jatka peliä</button>
       <button id="newBtn">🆕 Uusi peli (1 hylly) — 🏪 kaupat pysyvät!</button>
       <button id="codesBtn" class="gold">🎟️ LUNASTA KOODI — superkauppa, Ultimate-hylly, ilmainen crate!</button>
+      <button id="xmasBtn" class="gold" style="font-size:21px;padding:17px" onclick="toggleXmasEvent()">🎄 JOULUTAPAHTUMA — ALOITA</button>
+      <button id="wishBtn" class="gold" style="font-size:21px;padding:17px" onclick="openWish()">🎁 TOIVO JOULUPUKILTA</button>
       <button id="sandboxBtn" class="gold">🏖️ Sandbox — loputtomasti rahaa ∞ €</button>
       <div style="display:flex;gap:10px">
         <button id="calendarBtn" style="flex:1">🎄 Calendar of Shop</button>
@@ -1273,6 +1330,8 @@
     </div>
     <details class="howto">
       <summary>📖 Ohjeet — näin pelaat</summary>
+      🧱🎄 <b>Päivitys 28 — seinät korjattu ja joulu poistuu 26.12.:</b> Kauppojen seinien läpi ei enää pääse mistään: klassinen kauppa, kauppakeskus, crate-kaupat (1-kerroksinen, valmiiksi tehty, 3-kerroksinen, Jättikauppa) ja kaikkien pelaajien kaupat on korjattu, myös yläkerrokset, portaikot, hissi, varasto, lisätila ja etupihan aidat. Sisään pääsee vain oviaukoista ja portista, ja seinää pitkin liukuu siististi jumittumatta. Myös trukilla ei enää ajeta seinän tai aidan läpi. 🎄 <b>Joulukalenteri ja joulutapahtuman jutut</b> (koristeet, joulumusiikki, asiakkaiden tervehdykset ja videokohtaus) <b>poistuvat automaattisesti 26.12. klo 00.00</b>. Jos et ole vielä ottanut kalenteriluukkuja, joululahjaa, toivetta tai joulupukin ruokia, ne <b>jäävät lunastettaviksi 26.12. jälkeenkin</b> kunnes otat ne — ja poistuvat vasta lunastuksen jälkeen. Jo otetut eivät tule uudestaan. Rahat, tokenit, kaupat ja tallennukset säilyvät.<br>
+      🎄🎅🎁 <b>Päivitys 27 — JOULUTAPAHTUMA:</b> 🎬 Kun avaat pelin <b>24.12.</b>, näet pienen <b>videokohtauksen</b>: joulupukki ja tonttu kaupan edessä toivottavat <b>“Hyvää joulua! 🎄”</b> lumisateessa ja jouluvaloissa — kohtauksen voi ohittaa <b>⏭️ Ohita</b>-napilla, eikä se jumita peliä. Valikon <b>🎄 JOULUTAPAHTUMA — ALOITA</b> -napista kohtauksen ja tapahtuman voi käynnistää myös testiksi, ja tapahtuman voi <b>lopettaa valikosta</b> (myös ☰-valikosta kesken pelin). 🎅 <b>Joulupukki</b> kävelee 24.12. omaan kauppaasi, huutaa ho-ho-ho ja jättää harvinaisia ruokia ilmaiseksi etupihalle — kerran vuodessa per kauppa. 🎁 Tapahtumassa oman kauppasi <b>etupihalla odottaa iso joululahjapaketti</b>: mene viereen ja avaa se <b>TOIMI</b>-napilla — saat <b>500 € + 50 tokenia 🪙 + harvinaisen ruoan</b> pakettina hyllytettäväksi. Lahja tulee kerran per 24.12. per kauppa eikä tuplaannu uudelleenavauksella. 🎁 <b>Toivo joulupukilta:</b> valikon (ja ☰-valikon) <b>🎁 TOIVO JOULUPUKILTA</b> -napista valitset toiveen listasta (💰 1000 €, 🪙 100 tokenia, 🍖 harvinaisia ruokia, 📦 ilmainen kauppa-crate, 🎄 kultainen joulukuusi, ⭐ +200 XP) tai <b>kirjoitat oman toiveesi</b> — peli tunnistaa sanat kuten raha, token, kinkku, crate, kuusi ja leveli, ja jos toivetta ei tunnisteta, pukki tuo yllätyslahjan. Joulupukki kävelee säkin kanssa etupihaasi, huutaa ”Ho ho ho! Toiveesi on kuultu!” ja jättää <b>toivepaketin etupihan vasemmalle puolelle</b> — avaa se TOIMI-napilla. <b>Yksi toive per 24.12. per kauppa</b>, moninpelissä jokainen toivoo omaan kauppaansa. ✨ Kauppaan ja pihaan syttyvät <b>jouluvalot, kuusi ja lahjat</b>, kaupassa soi <b>joulumusiikki 🎵</b> ja asiakkaat toivottavat puhekuplilla hyvää joulua. 📅 <b>Calendar of Shopin luukku 24</b> aukeaa tänään oikeaan aikaan. Moninpelissä jokainen saa oman lahjansa omaan kauppaansa. Rahat, kaupat, koodit ja tallennukset säilyvät.<br>
       🚜📦🤖 <b>Päivitys 26 — trukki, paletti, robotti ja lomat:</b> 🚜 <b>Trukki</b> ostetaan PC:n 🚜 Työkoneista ja se <b>syntyy ulos etupihalle</b> keltaisen merkin alle (myös jo omistettu trukki löytyy nyt ulkoa). Mene viereen ja paina <b>TOIMI</b>, niin pääset sisään. Aja isoilla napeilla <b>⬆️ ETEEN, ⬇️ TAAKSE, ◀️ VASEN, ▶️ OIKEA</b> ja nosta/laske <b>haarukoita</b> — nappeja pidetään pohjassa. <b>🚪 ULOS</b> nousee pois, ja trukki jää siihen mihin jätit sen (tallentuu). 📦 <b>Paletti</b> odottaa trukin edessä: aja paletin luo haarukat alhaalla ja paina <b>📦 Liitä paletti</b> (irrotus samasta napista). Paletilla kulkee <b>8 eri tavaraa kerralla</b> — lastaan paketteja ajamalla niiden viereen ja painamalla <b>📦 Lastaan paketti</b>, tai kanna paketti paletin luo ja paina TOIMI. Yhdeksäs eri tavara ei mahdu, mutta samaa tavaraa saa lisää. Aja kauppaan ja paina <b>🗄️ Pura hyllyille</b> tai varaston oven luona <b>📦 Pura varastoon</b>. 🤖 <b>Hyllyttäjä-robotti on korjattu:</b> se hakee paketit etupihalta <b>ja varastosta</b> ja täyttää hyllyt taas (myös 🌟 Ultimate-hyllyn ja yläkerrokset, enintään 4 tuotetyyppiä per hylly). Voit ostaa jopa 3 robottia. 👷 <b>Robotit ja työntekijät</b> hallitaan PC:n 🚜 Työkoneista tai ☰-valikon <b>👷 Robotit &amp; työntekijät</b> -napista: jokaiselle voi antaa <b>✏️ nimen</b> (näkyy pään päällä), lähettää <b>🌴 lomalle</b> (ei työskentele, kutsu takaisin ▶️ Töihin) ja <b>🗑️ poistaa</b> vahvistuksen jälkeen. Nimet ja lomat tallentuvat. Moninpelissä kaikki koskee vain omaa kauppaasi. Rahat, kaupat, koodit, Ultimate-hylly ja tallennukset säilyvät.<br>
       🎟️📦🏪 <b>Päivitys 25 — koodit, crate tokeneilla ja kaupat pysyvät:</b> Päävalikon isosta <b>🎟️ LUNASTA KOODI</b> -napista (ja ☰-valikosta) voit lunastaa koodeja omaan kauppaasi. Kirjainkoolla ja ylimääräisillä väleillä ei ole väliä, ja jokainen koodi toimii <b>kerran per pelaaja</b>: yksi antaa <b>🏬 3-kerroksisen superkaupan</b> heti käyttöön, yksi <b>🌟 Ultimate-hyllyn</b> (kultainen erikoishylly syntyy etupihalle — vie se sisään keskipisteellä; kun asiakas ostaa siltä hyllyltä, saat <b>4× normaalin hinnan</b>, muut hyllyt normaalisti; enintään 4 tuotetyyppiä kuten muissakin, eikä Ultimate-hyllyä voi myydä pois) ja yksi <b>📦 ilmaisen kauppa-craten</b>, joka aukeaa heti ilman tokeniveloitusta. Uudelleenlunastus kertoo koodin jo käytetyksi eikä anna tuplaa. 📦 <b>Kauppa-crate maksaa nyt tasan 400 tokenia 🪙</b> (ei enää 1000 €): vahvistus näyttää hinnan ja todennäköisyydet 55/25/15/5 %, alle 400 tokenilla ei veloiteta mitään, ja jos crate antaa jo omistamasi kaupan, saat korvauksena 500 € + 25 🪙 kuten ennen. 🏪 <b>Uusi peli ei poista kauppoja:</b> omistetut kauppamallit (crate-kaupat, kauppakeskus ja koodilla saadut), lunastetut koodit ja Ultimate-hylly pysyvät omistettuina myös uuden pelin aloituksessa — rahat ja tuotteet alkavat alusta kuten ennenkin. Moninpelissä koodit, crate ja Ultimate-hylly koskevat vain omaa kauppaasi ja isäntä vahvistaa vieraan lunastukset. Rahat, tuotteet, hyllyt, työntekijät, tokenit, leveli ja tallennukset säilyvät päivityksessä.<br>
       🏪🎅📦 <b>Päivitys 24 KORJAUS — ehjät kaupat, joulupukki ja kauppa-crate:</b> Kaikki kauppamallit (klassinen, kauppakeskus, 1-kerroksinen, valmiiksi tehty, 3-kerroksinen ja Jättikauppa) sekä naapuritalot on korjattu: oikeat katot, ehjät julkisivut, ikkunat kehyksineen sivu- ja takaseinissäkin, kyltit kokonaan näkyvissä, kauppakeskuksen lasikatto ja pilarit kattoon asti, 3-kerroksisen kerrosnauhat ja lattiat kuntoon. Kädet ovat pienemmät eivätkä peitä näkymää. 🎅 <b>24.12.</b> (oikeana päivänä) hyvä joulupukki kävelee kauppaasi, huutaa ho-ho-ho ja antaa lahjapaketit etupihalle: kinkkua, kaviaaria, lohta, tryffeliä ja muita harvinaisia ruokia <b>ilmaiseksi</b> — nosta paketit ja hyllytä myyntiin. Lahja tulee kerran vuodessa per kauppa, myös jos avaat pelin myöhemmin samana päivänä. 📦 <b>Kauppa-crate</b> Kauppamallit-valikossa (Päivityksestä 25 alkaen hinta on 400 tokenia 🪙): 🏪 1-kerroksinen kauppa 55 %, 🎁 Valmiiksi tehty kauppa 25 % (hyllyt täynnä + koristeet), 🏬 3-kerroksinen kauppa 15 % (portaat, liukuportaat, lasihissi, hyllyt yläkerroksissa, asiakkaat kulkevat kerroksiin), 🌆 Jättikauppa 5 % (selvästi isoin pohja). Voitettu kauppa tallentuu omaksi malliksi; jos saat jo omistetun, saat korvauksena 500 € + 25 🪙. 🏪 Kaupat ja naapuritalot ovat ehjiä ja aidompia: julkisivut, ikkunakehykset, katot lumella, kyltit ja valot. Rahat, tuotteet, hyllyt, työntekijät, tokenit ja tallennukset säilyvät.<br>
@@ -1320,6 +1379,20 @@
   <div id="coBody"></div>
   <div id="coMsg" role="status"></div>
   <div id="coPatienceWrap"><div id="coPatience"></div></div>
+</div>
+<div id="xmasScene" role="dialog" aria-label="Hyvää joulua -videokohtaus">
+  <div class="xsLights" id="xsLights" aria-hidden="true"></div>
+  <div class="xsMoon" aria-hidden="true">🌙</div>
+  <div class="xsTitle">Hyvää joulua! 🎄</div>
+  <div class="xsSub">🎅 Joulupukki ja tonttu tulivat kaupallesi — joulutapahtuma on alkanut! 🎁</div>
+  <div class="xsShop" aria-hidden="true"><div class="xsRoof"></div>
+    <div class="xsSign">🎄 MARKET PROS 🎄</div>
+    <div class="xsWins"><div class="xsWin">🎁</div><div class="xsWin">⭐</div><div class="xsWin">🍬</div></div>
+    <div class="xsDoor">🎄</div></div>
+  <div class="xsBubble">Hyvää joulua! 🎄🎅</div>
+  <div class="xsChars" aria-hidden="true"><div class="xsChar">🎅</div><div class="xsChar elf">🧑‍🎄</div></div>
+  <div class="xsGifts" aria-hidden="true">🎁🎄🎁🎄🎁</div>
+  <button id="xmasSkip" class="gold" onclick="hideXmasScene()">⏭️ Ohita kohtaus</button>
 </div>
 <div id="modalBack"><div id="modal"></div></div>
 <div class="toast" id="toast"></div>
@@ -1946,6 +2019,8 @@ function fresh(){ return {cash:250, day:1, served:0, opened:false, stock:{}, she
   season:'summer', seasonDay:1, seasonMode:'changing',
   tokens:0, shopModel:'classic', mallOwned:false, ownedModels:{}, santaGiftYear:0, lastRentDay:0, level:1, xp:0,
   redeemedCodes:{}, ultimateOwned:false,
+  xmasEvent:null, xmasEventYear:0, xmasGiftYear:0,
+  xmasWishYear:0, xmasWishId:'', xmasWishText:'', xmasWishState:'',
   quests:{day:0,week:0,daily:{},dailyClaimed:{},weekly:{},weeklyClaimed:{}},
   /* Päivitys 21: oletus 🔄 Vaihteleva (kesä ensin, 3 pv + talvi 3 pv);
      ☀️ Kesä / ❄️ Talvi pitävät vuodenajan paikallaan. */
@@ -3077,9 +3152,48 @@ function isSantaGiftDay(date){
   const d=date||new Date();
   return d.getMonth()===11&&d.getDate()===24;
 }
+/* ===== Päivitys 28: joulu poistuu 26.12. klo 00.00 =====
+   Joulukalenteri ja joulutapahtuman jutut (koristeet, joulumusiikki,
+   tervehdykset, videokohtaus) poistuvat automaattisesti 26.12.
+   klo 00.00 paikallista aikaa. Poikkeus: jos pelaaja ei ole vielä
+   ottanut kalenteriluukkuja, joululahjaa, toivetta tai joulupukin
+   ruokia, ne jäävät lunastettaviksi 26.12. jälkeenkin kunnes hän
+   ottaa ne — ja poistuvat vasta lunastuksen jälkeen. Jo otetut
+   eivät tule uudestaan. Kausi nimetään joulukuun vuoden mukaan,
+   joten tammikuun lunastus kuuluu edelliseen jouluun. */
+function xmasSeasonYear(date){
+  const d=date||new Date();
+  return d.getMonth()===11?d.getFullYear():d.getFullYear()-1;
+}
+function xmasOver(date){
+  const d=date||new Date();
+  return d>=new Date(xmasSeasonYear(d),11,26); /* 26.12. klo 00.00 */
+}
+function calendarOpenedCount(shop){
+  if(!shop) return 24;
+  if(isFinite(shop.calendarOpened)) return clamp(Math.floor(shop.calendarOpened),0,24);
+  return Array.isArray(shop.calendar)?shop.calendar.length:0;
+}
+function calendarPending(shop){
+  return !!shop&&(shop.sandbox||calendarOpenedCount(shop)<24);
+}
+function calendarVisible(shop,date){
+  return !!shop&&(shop.sandbox||!xmasOver(date)||calendarPending(shop));
+}
+function xmasGiftPending(shop,date){
+  return !!shop&&(shop.xmasGiftYear||0)!==xmasSeasonYear(date);
+}
+function wishPending(shop,date){
+  return !!shop&&(shop.xmasWishState==='coming'||
+    shop.xmasWishState==='waiting'||
+    (shop.xmasWishYear||0)!==xmasSeasonYear(date));
+}
 function santaGiftDue(shop,date){
   const d=date||new Date();
-  return !!shop&&isSantaGiftDay(d)&&(shop.santaGiftYear||0)!==d.getFullYear();
+  /* Pukki tulee 24.12. — ja jos lahja jäi ottamatta, hän tulee
+     vielä sen jälkeenkin kunnes ruoat on otettu. */
+  return !!shop&&(shop.santaGiftYear||0)!==xmasSeasonYear(d)&&
+    d>=new Date(xmasSeasonYear(d),11,24);
 }
 let santaGiftVisits=[], santaGiftCheckT=0, pendingSantaGift=null;
 function santaGiftListHtml(gifts){
@@ -3103,12 +3217,11 @@ function queueSantaGiftModal(gifts){
 function checkSantaGift(nowDate){
   if(!playing||mp.role==='guest') return;
   const d=nowDate||new Date();
-  if(!isSantaGiftDay(d)) return;
   activeShopKeys().forEach(key=>{
     const shop=shopByKey(key);
     if(!santaGiftDue(shop,d)) return;
     if(santaGiftVisits.some(v=>v.shop===key)) return;
-    santaGiftVisits.push({shop:key,x:0,z:12.8,yaw:Math.PI,walkPhase:0,
+    santaGiftVisits.push({shop:key,kind:'gift',x:0,z:12.8,yaw:Math.PI,walkPhase:0,
       phase:'enter',t:0,seed:rand(0,10)});
     toastForShopKey(key,'🎅 Ho ho ho! Joulupukki on tulossa kauppaasi lahjojen kanssa! 🎁');
     if(key===myShopKey()){ try{sfx.hoho();}catch(e){} }
@@ -3118,7 +3231,7 @@ function checkSantaGift(nowDate){
 function giveSantaGift(key){
   const shop=shopByKey(key), d=new Date();
   if(!santaGiftDue(shop,d)) return false;
-  shop.santaGiftYear=d.getFullYear();
+  shop.santaGiftYear=xmasSeasonYear(d);
   SANTA_GIFTS.forEach(g=>{
     const sp=freeDropSpot(key);
     state.packages.push({id:state.nextPkg++,pid:g.pid,qty:g.qty,
@@ -3149,6 +3262,7 @@ function updateSantaGift(dt){
   }
   santaGiftCheckT-=dt;
   if(santaGiftCheckT<=0){ santaGiftCheckT=4; checkSantaGift(); }
+  checkWishVisits(); /* toivepaketin tuonti (myös valikosta toivottu) */
   for(let i=santaGiftVisits.length-1;i>=0;i--){
     const v=santaGiftVisits[i];
     if(v.phase==='enter'){
@@ -3157,10 +3271,17 @@ function updateSantaGift(dt){
       if(Math.abs(dz)<0.12){
         v.phase='give'; v.t=2.6; v.yaw=Math.PI;
         const w=localToWorld(v.shop,v.x,v.z);
-        showSpeechBubble('🎅 Hyvää joulua! Tässä lahja sinulle! 🎁',
-          '🎅 Joulupukki',v.shop,
-          {kind:'world',x:w[0],y:2.65,z:w[1],shop:v.shop});
-        giveSantaGift(v.shop);
+        if(v.kind==='wish'){
+          showSpeechBubble('🎅 Ho ho ho! Toiveesi on kuultu! 🎁',
+            '🎅 Joulupukki',v.shop,
+            {kind:'world',x:w[0],y:2.65,z:w[1],shop:v.shop});
+          deliverWishPackage(v.shop);
+        } else {
+          showSpeechBubble('🎅 Hyvää joulua! Tässä lahja sinulle! 🎁',
+            '🎅 Joulupukki',v.shop,
+            {kind:'world',x:w[0],y:2.65,z:w[1],shop:v.shop});
+          giveSantaGift(v.shop);
+        }
       }
     } else if(v.phase==='give'){
       v.t-=dt; v.walkPhase+=dt*2;
@@ -3189,6 +3310,513 @@ function buildSantaGiftVisits(t){
     const q2=rotPt(0.38,0,0.34,0,ry,0);
     giftBox(w[0]+q2[0],0.82,w[1]+q2[2],0.42,'#c62828',ry);
   });
+}
+
+/* ===== Päivitys 27: JOULUTAPAHTUMA 🎄🎅🎁 =====
+   24.12. (oikea päivämäärä) tapahtuma käynnistyy itsestään omaan
+   kauppaan: videokohtaus peliä avattaessa, joulupukin harvinaiset
+   ruoat (Päivitys 24 yllä), iso joululahjapaketti etupihalla,
+   koristeet, joulumusiikki ja asiakkaiden tervehdykset. Valikon
+   napista tapahtuman voi aloittaa myös testiksi ja lopettaa.
+   Kaikki on kauppakohtaista: moninpelissä jokainen saa oman
+   lahjansa omaan kauppaansa eikä tapahtuma vuoda toisiin.
+   Lahja kerran per 24.12. per kauppa: xmasGiftYear tallennetaan
+   avaushetkellä, joten uudelleenavaus ei tuplaa sitä. */
+const XMAS_GIFT={cash:500,tokens:50,pid:'goldchoc',qty:2};
+const XMAS_GIFT_POS=[3.6,10.8]; /* oman kaupan etupiha, oikea puoli */
+function xmasEventOn(shop,date){
+  if(!shop) return false;
+  const d=date||new Date();
+  if(xmasOver(d)) return false; /* 26.12. alkaen tapahtuma on ohi */
+  if(shop.xmasEventYear===d.getFullYear()&&
+     (shop.xmasEvent===true||shop.xmasEvent===false))
+    return shop.xmasEvent;
+  return isSantaGiftDay(d); /* 24.12. itsestään päällä */
+}
+function xmasGiftAvailable(shop,date){
+  const d=date||new Date();
+  /* Lahja odottaa tapahtumassa — ja 26.12. jälkeenkin, jos sitä
+     ei ole vielä otettu. Otettu lahja ei tule uudestaan. */
+  return xmasGiftPending(shop,d)&&(xmasEventOn(shop,d)||xmasOver(d));
+}
+function refreshXmasBtn(){
+  const b=$('xmasBtn'); if(!b) return;
+  b.style.display=xmasOver()?'none':'';
+  const on=xmasEventOn(myShop());
+  b.textContent=on?'🎄 JOULUTAPAHTUMA — LOPETA 🎅'
+    :'🎄 JOULUTAPAHTUMA — ALOITA 🎅🎁';
+}
+function setXmasEventForShop(shop,on){
+  if(!shop) return;
+  shop.xmasEvent=!!on;
+  shop.xmasEventYear=new Date().getFullYear();
+}
+function toggleXmasEvent(fromPause){
+  initAudio();
+  if(xmasOver()){
+    refreshXmasBtn(); refreshWishBtn(); refreshCalBadge();
+    toast('🎄 Joulutapahtuma päättyi 26.12. — koristeet ja joulumusiikki ovat poissa. '+
+      'Lunastamattomat lahjat ja kalenteriluukut odottavat vielä ottajaansa 🎁',true);
+    if(fromPause) openPauseMenu(); else updateMenu();
+    return;
+  }
+  const on=!xmasEventOn(myShop());
+  setXmasEventForShop(myShop(),on);
+  if(mp.role==='guest'){
+    mpSend({t:'act',act:'xmasEvent',on:on});
+    saveGuestOwnShop(true,true);
+  } else {
+    save();
+    if(mp.role==='host') mpSendSnap();
+  }
+  refreshXmasBtn(); refreshWishBtn(); updateHUD(); updateMusic();
+  if(on){
+    closeModal();
+    showXmasScene();
+    toast(xmasGiftAvailable(myShop())
+      ? '🎄 Joulutapahtuma alkoi omassa kaupassasi! Iso joululahja 🎁 odottaa etupihalla — avaa se TOIMI-napilla!'
+      : '🎄 Joulutapahtuma alkoi omassa kaupassasi! Koristeet ja joulumusiikki ovat päällä 🎅',true);
+  } else {
+    toast('🎄 Joulutapahtuma loppui omassa kaupassasi. Hyvää joulua silti! 🎅',true);
+    if(fromPause) openPauseMenu(); else updateMenu();
+  }
+}
+let xmasSceneTimer=null;
+function showXmasScene(){
+  const el=$('xmasScene'); if(!el) return;
+  /* Lumisade + jouluvalot rakennetaan kerran */
+  if(!el.dataset.built){
+    el.dataset.built='1';
+    const cols=['#ff5252','#ffd76a','#57e389','#4db2ff','#ff8ad8'];
+    const lights=$('xsLights');
+    for(let i=0;i<18;i++){
+      const dot=document.createElement('i');
+      dot.style.background=cols[i%cols.length];
+      dot.style.boxShadow='0 0 14px 4px '+cols[i%cols.length];
+      dot.style.animationDelay=(i*0.11)+'s';
+      lights.appendChild(dot);
+    }
+    for(let i=0;i<42;i++){
+      const f=document.createElement('span');
+      f.className='xsFlake'; f.textContent='❄';
+      f.style.left=(Math.random()*100)+'%';
+      f.style.fontSize=(11+Math.random()*17)+'px';
+      f.style.opacity=(0.55+Math.random()*0.45).toFixed(2);
+      f.style.animationDuration=(3.6+Math.random()*4.2)+'s';
+      f.style.animationDelay=(-Math.random()*6)+'s';
+      el.appendChild(f);
+    }
+  }
+  el.classList.add('show');
+  try{ initAudio(); sfx.hoho(); }catch(e){}
+  if(xmasSceneTimer) clearTimeout(xmasSceneTimer);
+  xmasSceneTimer=setTimeout(hideXmasScene,6500); /* ei jumita peliä */
+}
+function hideXmasScene(){
+  const el=$('xmasScene'); if(el) el.classList.remove('show');
+  if(xmasSceneTimer){ clearTimeout(xmasSceneTimer); xmasSceneTimer=null; }
+}
+function xmasGiftModalHtml(){
+  const pr=prodById[XMAS_GIFT.pid];
+  return '<div class="crateBox"><h2>🎁 Joululahja avattu!</h2>'+
+    '<span class="crateIcon won">🎁</span>'+
+    '<p class="hint"><b>Hyvää joulua! 🎄</b> Joululahjasta löytyi:</p>'+
+    '<div class="giftList">'+
+    '<div>💶 Rahaa +'+XMAS_GIFT.cash+' €</div>'+
+    '<div>🪙 Tokeneita +'+XMAS_GIFT.tokens+'</div>'+
+    (pr?'<div>'+pr.icon+' '+pr.name+' × '+XMAS_GIFT.qty+
+      ' <span style="color:#7ee787">(paketti etupihalla — hyllytä myyntiin!)</span></div>':'')+
+    '</div>'+
+    '<button class="gold" style="width:100%;min-height:56px" onclick="closeModal()">🎄 Kiitos! Hyvää joulua!</button></div>';
+}
+/* Isäntä/yksinpeli: lahja omaan kauppaan, kerran vuodessa. */
+function claimXmasGiftForShop(key){
+  const shop=shopByKey(key), d=new Date();
+  if(!shop) return {ok:false,msg:'🎁 Kauppaa ei löytynyt.'};
+  if(!xmasGiftPending(shop,d))
+    return {ok:false,msg:'🎁 Joululahja on jo avattu tänä jouluna — seuraava tulee ensi 24.12. 🎄'};
+  if(!xmasGiftAvailable(shop,d))
+    return {ok:false,msg:'🎄 Aloita ensin JOULUTAPAHTUMA valikosta, niin lahja tulee etupihalle! 🎁'};
+  shop.xmasGiftYear=xmasSeasonYear(d); /* tallennetaan heti: ei tuplaa */
+  earnShop(shop,XMAS_GIFT.cash);
+  shop.tokens=clamp((Math.floor(+shop.tokens)||0)+XMAS_GIFT.tokens,0,999999);
+  const sp=freeDropSpot(key);
+  state.packages.push({id:state.nextPkg++,pid:XMAS_GIFT.pid,qty:XMAS_GIFT.qty,
+    x:sp[0],z:sp[1],y:6.8,vy:0,rot:rand(-0.25,0.25),squash:0,
+    state:'falling',shop:key});
+  const w=localToWorld(key,XMAS_GIFT_POS[0],XMAS_GIFT_POS[1]);
+  burst(w[0],1.6,w[1],80);
+  floaty(w[0],2.2,w[1],'🎁 +'+XMAS_GIFT.cash+' € +'+XMAS_GIFT.tokens+' 🪙','#ffd76a',key);
+  save(); updateHUD(); refreshXmasBtn(); refreshWishBtn(); refreshCalBadge();
+  if(mp.role==='host') mpSendSnap();
+  return {ok:true};
+}
+function claimXmasGift(){
+  initAudio();
+  if(mp.role==='guest'){
+    /* Isäntä vahvistaa vieraan lahjan hänen omaan kauppaansa */
+    mpSend({t:'act',act:'xmasGift'});
+    toast('🎁 Avataan joululahjaa…',true);
+    return;
+  }
+  const res=claimXmasGiftForShop(myShopKey());
+  if(res.ok){ try{sfx.hoho(); sfx.open(); sfx.coin();}catch(e){}
+    openModal(xmasGiftModalHtml()); }
+  else toast(res.msg,true);
+}
+/* Koristeet + lahjapaketti maailmaan (vain tapahtumakauppoihin) */
+function buildXmasEvent(t){
+  const keys=activeShopKeys();
+  if(!keys.includes(myShopKey())) keys.push(myShopKey());
+  const cols=['#ff5252','#ffd76a','#57e389','#4db2ff','#ff8ad8'];
+  keys.forEach(key=>{
+    const shop=shopByKey(key);
+    if(!shop) return;
+    if(shop.xmasWishState==='waiting') drawWishPackage(key,t,cols);
+    /* Päivitys 28: ottamaton joululahja jää pihaan 26.12. jälkeenkin,
+       vaikka koristeet poistuvat. */
+    if(xmasGiftAvailable(shop)){
+      const gw=localToWorld(key,XMAS_GIFT_POS[0],XMAS_GIFT_POS[1]);
+      if(visibleAt(gw[0],gw[1],2.2)){
+        const bob=Math.abs(Math.sin(t*2.2))*0.14;
+        addBox(gw[0],0.06,gw[1],2.0,0.12,2.0,
+          {tile:TILE.plain,color:'#ffd76a',alpha:0.35+0.15*Math.sin(t*4),emissive:true});
+        giftBox(gw[0],bob,gw[1],1.15,'#c62828',Math.sin(t*1.4)*0.08);
+        for(let i=0;i<5;i++){
+          const a=t*1.8+i/5*Math.PI*2;
+          addSphere(gw[0]+Math.cos(a)*0.95,1.25+Math.sin(t*3+i)*0.18,
+            gw[1]+Math.sin(a)*0.95,0.07,TILE.plain,
+            {color:cols[i%cols.length],emissive:true});
+        }
+      }
+    }
+    if(!xmasEventOn(shop)) return;
+    const c=localToWorld(key,0,10);
+    if(!visibleAt(c[0],c[1],11)) return;
+    const L=(lx,lz)=>localToWorld(key,lx,lz);
+    /* Jouluvalot julkisivussa (roikkuva nauha) */
+    for(let i=0;i<=12;i++){
+      const lx=-6+i, sag=Math.sin(i/12*Math.PI*3)*0.16;
+      const w=L(lx,7.22), tw=0.5+0.5*Math.sin(t*3.2+i*1.7);
+      addSphere(w[0],3.55-sag,w[1],0.085+tw*0.03,TILE.plain,
+        {color:cols[i%cols.length],emissive:true});
+    }
+    /* Köynnösvalot sisällä etuseinällä */
+    for(let i=0;i<=8;i++){
+      const lx=-5+i*1.25, w=L(lx,6.72);
+      addSphere(w[0],2.95-Math.abs(Math.sin(i*1.1))*0.14,w[1],0.07,TILE.plain,
+        {color:cols[(i+2)%cols.length],emissive:true});
+    }
+    /* Kuusi etupihalla vasemmalla + tähti + koristeet */
+    const tw2=L(-6.3,8.7);
+    addBox(tw2[0],0.28,tw2[1],0.34,0.56,0.34,{tile:TILE.plain,color:'#6b4423'});
+    addCone(tw2[0],0.45,tw2[1],1.15,1.5,9,TILE.plain,{color:'#1d6b38'});
+    addCone(tw2[0],1.25,tw2[1],0.88,1.35,9,TILE.plain,{color:'#248545'});
+    addCone(tw2[0],2.0,tw2[1],0.58,1.2,9,TILE.plain,{color:'#2da35a'});
+    addSphere(tw2[0],3.32,tw2[1],0.17,TILE.plain,{color:'#ffd76a',emissive:true});
+    for(let i=0;i<8;i++){
+      const a=i/8*Math.PI*2+t*0.15, r=0.95-(i%3)*0.22, y=0.95+(i%3)*0.62;
+      addSphere(tw2[0]+Math.cos(a)*r,y,tw2[1]+Math.sin(a)*r,0.075,TILE.plain,
+        {color:cols[i%cols.length],emissive:true});
+    }
+    /* Pienet lahjat oven ja kuusen luona */
+    const g1=L(1.9,7.85), g2=L(-1.9,7.85), g3=L(-5.2,9.5);
+    giftBox(g1[0],0,g1[1],0.52,'#2e7d46',0.4);
+    giftBox(g2[0],0,g2[1],0.46,'#2456a6',-0.3);
+    giftBox(g3[0],0,g3[1],0.5,'#8c2f9e',0.2);
+  });
+}
+
+/* ===== Päivitys 27: TOIVO JOULUPUKILTA 🎁🎅 =====
+   Joulutapahtumassa pelaaja valitsee toiveen listasta tai kirjoittaa
+   oman toiveensa. Kirjoitettu toive tunnistetaan avainsanoista;
+   tunnistamaton toive tuo yllätyslahjan. Joulupukki kävelee säkin
+   kanssa etupihaan (sama kävely kuin 24.12. lahjassa), huutaa
+   "Ho ho ho! Toiveesi on kuultu!" ja jättää toivepaketin etupihan
+   vasemmalle puolelle avattavaksi TOIMI-napilla.
+   Yksi toive per 24.12. per kauppa: xmasWishYear tallennetaan heti
+   toivomishetkellä, joten uudelleenavaus ei tuplaa sitä. Tila
+   coming -> waiting -> done tallentuu, joten valikosta toivottu
+   lahja tuodaan pelin alkaessa eikä paketti katoa sulkemisessa.
+   Moninpelissä isäntä vahvistaa vieraan toiveen hänen omaan
+   kauppaansa — jokainen toivoo oman toiveensa. */
+const WISH_POS=[-3.6,10.8]; /* oman kaupan etupiha, vasen puoli */
+const WISH_DEFS={
+  cash:  {icon:'💰',label:'1000 € rahaa'},
+  tokens:{icon:'🪙',label:'100 tokenia'},
+  food:  {icon:'🍖',label:'Harvinaisia ruokia'},
+  crate: {icon:'📦',label:'Ilmainen kauppa-crate'},
+  tree:  {icon:'🎄',label:'Kultainen joulukuusi'},
+  xp:    {icon:'⭐',label:'Leveli / +200 XP'},
+};
+let wishSpawnAt={}; /* pukki odottaa hetken, että ehdit sulkea ikkunan */
+const WISH_FOODS=[{pid:'kinkku',qty:3},{pid:'caviar',qty:2},
+  {pid:'goldchoc',qty:3}];
+function cleanWishText(raw){
+  return String(raw||'').replace(/[<>&"']/g,'').trim().slice(0,60);
+}
+/* Kirjoitettu toive -> lähin lahja avainsanoilla, muuten yllätys. */
+function wishFromText(raw){
+  const t=String(raw||'').toLowerCase();
+  if(/token|kolikko/.test(t)) return 'tokens';
+  if(/crate|kauppa|laatikko/.test(t)) return 'crate';
+  if(/kuusi|joulupuu/.test(t)) return 'tree';
+  if(/ruoka|kinkku|kaviaari|lohi|tryffeli|herkku|syötäv|suklaa|juusto|hummeri/.test(t))
+    return 'food';
+  if(/level|taso|xp|kokemus/.test(t)) return 'xp';
+  if(/raha|euro|€|käteis|seteli|rikas/.test(t)) return 'cash';
+  return 'surprise';
+}
+function wishDoneThisYear(shop,date){
+  const d=date||new Date();
+  return !!shop&&(shop.xmasWishYear||0)===xmasSeasonYear(d);
+}
+function refreshWishBtn(){
+  const b=$('wishBtn'); if(!b) return;
+  const mine=myShop();
+  /* 26.12. jälkeen toivenappi jää vain, jos toive on vielä ottamatta. */
+  b.style.display=(xmasOver()&&!wishPending(mine))?'none':'';
+  b.textContent=mine&&mine.xmasWishState==='waiting'
+    ? '🎁 TOIVEPAKETTI ODOTTAA PIHALLA — AVAA TOIMI-NAPILLA!'
+    : mine&&mine.xmasWishState==='coming'
+    ? '🎅 JOULUPUKKI TUO TOIVETTASI…'
+    : wishDoneThisYear(mine)
+    ? '🎁 TOIVE TEHTY TÄNÄ JOULUNA 🎅'
+    : '🎁 TOIVO JOULUPUKILTA';
+}
+function openWish(){
+  initAudio();
+  const shop=myShop();
+  const wishEcho=shop.xmasWishText
+    ? '<p class="hint">✍️ Toiveesi: <b>”'+escHtml(shop.xmasWishText)+'”</b></p>' : '';
+  if(shop.xmasWishState==='coming'||shop.xmasWishState==='waiting'||
+     wishDoneThisYear(shop)){
+    const msg=shop.xmasWishState==='coming'
+      ? '🎅 <b>Joulupukki on jo matkalla toiveesi kanssa!</b> Hän kävelee säkin kanssa etupihaasi ja jättää toivepaketin vasemmalle puolelle 🎁'
+      : shop.xmasWishState==='waiting'
+      ? '🎁 <b>Toivepakettisi odottaa jo etupihalla vasemmalla!</b> Mene paketin viereen ja avaa se <b>TOIMI</b>-napilla 🎅'
+      : '🎅 <b>Olet jo toivonut tänä jouluna</b> — seuraava toive tulee ensi 24.12. 🎄 Hyvää joulua!';
+    openModal('<button class="close ghost" onclick="closeModal()">Sulje ✕</button>'+
+      '<div class="crateBox"><h2>🎁 Toivo joulupukilta</h2>'+
+      '<span class="crateIcon won">🎅</span>'+
+      '<p class="hint">'+msg+'</p>'+wishEcho+
+      '<button class="gold" style="width:100%;min-height:56px" onclick="closeModal()">🎄 Selvä, kiitos pukki!</button></div>');
+    return;
+  }
+  if(!xmasEventOn(shop)&&!xmasOver()){
+    openModal('<button class="close ghost" onclick="closeModal()">Sulje ✕</button>'+
+      '<div class="crateBox"><h2>🎁 Toivo joulupukilta</h2>'+
+      '<span class="crateIcon won">🎅</span>'+
+      '<p class="hint">🎄 Toivominen kuuluu <b>joulutapahtumaan</b>! Aloita tapahtuma ensin — '+
+      '24.12. se käynnistyy itsestään. Sitten voit toivoa joulupukilta yhden toiveen 🎁</p>'+
+      '<button class="gold" style="width:100%;min-height:56px" onclick="toggleXmasEvent()">🎄 JOULUTAPAHTUMA — ALOITA</button></div>');
+    return;
+  }
+  const btns=Object.keys(WISH_DEFS).map(id=>{
+    const d=WISH_DEFS[id];
+    return '<button class="gold" style="min-height:64px;font-size:18px" '+
+      'onclick="makeWish(\''+id+'\')">'+d.icon+' '+d.label+'</button>';
+  }).join('');
+  openModal('<button class="close ghost" onclick="closeModal()">Sulje ✕</button>'+
+    '<h2>🎁 Toivo joulupukilta 🎅</h2>'+
+    '<p class="hint">Valitse toive listasta <b>tai kirjoita oma toiveesi</b> alle. '+
+    'Joulupukki kävelee säkin kanssa etupihaasi ja tuo toivepaketin avattavaksi TOIMI-napilla! '+
+    '<b>Yksi toive per 24.12.</b> omaan kauppaasi 🎄</p>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+btns+'</div>'+
+    '<input class="codeInput" id="wishInput" maxlength="60" autocomplete="off" '+
+    'placeholder="✍️ Kirjoita oma toiveesi… esim. haluan kinkkua!" aria-label="Oma toive joulupukille" '+
+    'onkeydown="if(event.key===\'Enter\')makeWishText()">'+
+    '<button class="gold" style="width:100%;min-height:64px;font-size:21px" onclick="makeWishText()">'+
+    '🎅 LÄHETÄ TOIVE JOULUPUKILLE</button>'+
+    (shop.sandbox?'<p class="hint">🏖️ Olet Sandboxissa: toive koskee vain Sandbox-kauppaa, normaali peli ei muutu.</p>':''));
+}
+function makeWish(id){
+  initAudio();
+  if(!WISH_DEFS[id]) return;
+  if(mp.role==='guest'){
+    mpSend({t:'act',act:'xmasWish',wish:id});
+    openModal('<div class="crateBox"><h2>🎅 Toive lähetetty…</h2>'+
+      '<span class="crateIcon opening">🎁</span>'+
+      '<p class="hint">Toiveesi matkaa joulupukille — hän tuo paketin omaan kauppaasi ✨</p></div>');
+    return;
+  }
+  const res=makeWishForShop(myShopKey(),id,'');
+  showWishMade(res);
+}
+function makeWishText(){
+  initAudio();
+  const inp=$('wishInput');
+  const text=cleanWishText(inp?inp.value:'');
+  if(!text){ toast('🎁 Kirjoita ensin toiveesi kenttään — tai valitse listasta!',true); return; }
+  if(mp.role==='guest'){
+    mpSend({t:'act',act:'xmasWish',text:text});
+    openModal('<div class="crateBox"><h2>🎅 Toive lähetetty…</h2>'+
+      '<span class="crateIcon opening">🎁</span>'+
+      '<p class="hint">Toiveesi matkaa joulupukille — hän tuo paketin omaan kauppaasi ✨</p></div>');
+    return;
+  }
+  const res=makeWishForShop(myShopKey(),wishFromText(text),text);
+  showWishMade(res);
+}
+function showWishMade(res){
+  if(res&&res.ok){
+    try{ sfx.hoho(); }catch(e){}
+    openModal('<div class="crateBox"><h2>🎅 Ho ho ho!</h2>'+
+      '<span class="crateIcon won">🎅</span>'+
+      '<p class="hint"><b>Toiveesi on kuultu!</b> '+(playing
+        ? 'Joulupukki kävelee säkin kanssa etupihaasi — toivepaketti tulee vasemmalle puolelle, avaa se TOIMI-napilla 🎁'
+        : 'Kun aloitat pelin, joulupukki kävelee säkin kanssa etupihaasi ja jättää toivepaketin vasemmalle puolelle avattavaksi TOIMI-napilla 🎁')+'</p>'+
+      '<button class="gold" style="width:100%;min-height:56px" onclick="closeModal()">🎄 Jippii, kiitos pukki!</button></div>');
+  } else {
+    openModal('<div class="crateBox"><h2>🎁 Toivo joulupukilta</h2>'+
+      '<span class="crateIcon won">🎅</span>'+
+      '<p class="hint">'+escHtml(res&&res.msg?res.msg:'🎅 Toivetta ei voitu tehdä juuri nyt.')+'</p>'+
+      '<button class="gold" style="width:100%;min-height:56px" onclick="closeModal()">🎄 Selvä!</button></div>');
+  }
+  refreshWishBtn();
+}
+/* Isäntä/yksinpeli: toive omaan kauppaan, kerran per 24.12. */
+function makeWishForShop(key,id,text){
+  const shop=shopByKey(key), d=new Date();
+  if(!shop) return {ok:false,msg:'🎅 Kauppaa ei löytynyt.'};
+  if(shop.xmasWishState==='coming')
+    return {ok:false,msg:'🎅 Joulupukki on jo tulossa toiveesi kanssa — odota hetki! 🎁'};
+  if(shop.xmasWishState==='waiting')
+    return {ok:false,msg:'🎁 Toivepakettisi odottaa jo etupihalla vasemmalla — avaa se TOIMI-napilla!'};
+  if(wishDoneThisYear(shop,d))
+    return {ok:false,msg:'🎅 Olet jo toivonut tänä jouluna — seuraava toive ensi 24.12. 🎄 Hyvää joulua!'};
+  if(!xmasEventOn(shop,d)&&!xmasOver(d))
+    return {ok:false,msg:'🎄 Aloita ensin JOULUTAPAHTUMA valikosta, niin voit toivoa joulupukilta! 🎅'};
+  shop.xmasWishYear=xmasSeasonYear(d); /* tallennetaan heti: ei tuplaa */
+  shop.xmasWishId=(WISH_DEFS[id]||id==='surprise')?id:'surprise';
+  shop.xmasWishText=cleanWishText(text);
+  shop.xmasWishState='coming';
+  save(); refreshWishBtn();
+  if(mp.role==='host') mpSendSnap();
+  if(playing){ wishSpawnAt[key]=Date.now()+2200; checkWishVisits(); }
+  return {ok:true,msg:'🎅 Ho ho ho! Toiveesi on kuultu!'};
+}
+/* Pukki kävelee toivepaketin kanssa (yksi pukki kerrallaan per kauppa) */
+function checkWishVisits(){
+  if(mp.role==='guest'||!playing) return;
+  activeShopKeys().forEach(key=>{
+    const shop=shopByKey(key);
+    if(!shop||shop.xmasWishState!=='coming') return;
+    if(wishSpawnAt[key]&&Date.now()<wishSpawnAt[key]) return;
+    if(santaGiftVisits.some(v=>v.shop===key)) return;
+    santaGiftVisits.push({shop:key,kind:'wish',x:0,z:12.8,yaw:Math.PI,
+      walkPhase:0,phase:'enter',t:0,seed:rand(0,10)});
+    toastForShopKey(key,'🎅 Ho ho ho! Joulupukki on tulossa kauppaasi toiveesi kanssa! 🎁');
+    if(key===myShopKey()){ try{sfx.hoho();}catch(e){} }
+    else mpSendTo(key,{t:'sfx',name:'hoho',shop:key,force:true});
+  });
+}
+function deliverWishPackage(key){
+  const shop=shopByKey(key);
+  if(!shop||shop.xmasWishState!=='coming') return false;
+  shop.xmasWishState='waiting';
+  const w=localToWorld(key,WISH_POS[0],WISH_POS[1]);
+  burst(w[0],1.8,w[1],80);
+  floaty(w[0],2.4,w[1],'🎁 Toivepaketti sinulle!','#ffd76a',key);
+  save(); refreshWishBtn();
+  toastForShopKey(key,'🎁 Joulupukki toi toivepaketin etupihallesi vasemmalle — avaa se TOIMI-napilla! 🎅');
+  if(key===myShopKey()){ try{sfx.hoho(); sfx.open();}catch(e){} }
+  else mpSendTo(key,{t:'sfx',name:'open',shop:key,force:true});
+  if(mp.role==='host') mpSendSnap();
+  return true;
+}
+function drawWishPackage(key,t,cols){
+  const w=localToWorld(key,WISH_POS[0],WISH_POS[1]);
+  if(!visibleAt(w[0],w[1],2.2)) return;
+  const bob=Math.abs(Math.sin(t*2.4))*0.14;
+  addBox(w[0],0.06,w[1],2.1,0.12,2.1,
+    {tile:TILE.plain,color:'#ffd76a',alpha:0.35+0.15*Math.sin(t*4),emissive:true});
+  giftBox(w[0],bob,w[1],1.25,'#7b2d8b',Math.sin(t*1.4)*0.08);
+  for(let i=0;i<6;i++){
+    const a=t*1.9+i/6*Math.PI*2;
+    addSphere(w[0]+Math.cos(a)*1.0,1.4+Math.sin(t*3.2+i)*0.18,
+      w[1]+Math.sin(a)*1.0,0.075,TILE.plain,
+      {color:cols[i%cols.length],emissive:true});
+  }
+}
+function wishResultModalHtml(res){
+  const lines=(res.lines||[]).map(l=>'<div>'+escHtml(l)+'</div>').join('');
+  return '<div class="crateBox"><h2>🎁 Toivepaketti avattu!</h2>'+
+    '<span class="crateIcon won">🎅</span>'+
+    '<p class="hint"><b>Ho ho ho! Hyvää joulua! 🎄</b> '+
+    (res.surprise?'Joulupukki toi sinulle <b>yllätyslahjan</b> 🎁'
+      :'Joulupukki toi toiveesi 🎁')+
+    (res.wishText?'<br>✍️ Toiveesi: <b>”'+escHtml(res.wishText)+'”</b>':'')+'</p>'+
+    '<div class="giftList">'+lines+'</div>'+
+    '<button class="gold" style="width:100%;min-height:56px" onclick="closeModal()">🎄 Kiitos, joulupukki!</button></div>';
+}
+/* Isäntä/yksinpeli: paketin avaus ja lahja omaan kauppaan, kerran. */
+function openWishGiftForShop(key){
+  const shop=shopByKey(key);
+  if(!shop||shop.xmasWishState!=='waiting')
+    return {ok:false,msg:shop&&shop.xmasWishState==='coming'
+      ? '🎅 Joulupukki on vielä matkalla toivepaketin kanssa — odota hetki! 🎁'
+      : '🎁 Toivepaketti on jo avattu tänä jouluna — seuraava toive ensi 24.12. 🎄'};
+  let id=shop.xmasWishId||'surprise';
+  const wishText=shop.xmasWishText||'';
+  shop.xmasWishState='done'; /* tallennetaan heti: ei tuplaa */
+  let surprise=false, crate=null;
+  const lines=[];
+  if(id==='surprise'){ surprise=true; id=pick(['cash','tokens','food','xp']); }
+  if(id==='cash'){
+    earnShop(shop,1000);
+    lines.push('💰 Rahaa +1000 €');
+  } else if(id==='tokens'){
+    shop.tokens=clamp((Math.floor(+shop.tokens)||0)+100,0,999999);
+    lines.push('🪙 Tokeneita +100');
+  } else if(id==='food'){
+    WISH_FOODS.forEach(g=>{
+      const sp=freeDropSpot(key);
+      state.packages.push({id:state.nextPkg++,pid:g.pid,qty:g.qty,
+        x:sp[0],z:sp[1],y:6.8,vy:0,rot:rand(-0.25,0.25),squash:0,
+        state:'falling',shop:key});
+      const pr=prodById[g.pid];
+      if(pr) lines.push(pr.icon+' '+pr.name+' × '+g.qty+
+        ' (paketti etupihalla — hyllytä myyntiin!)');
+    });
+  } else if(id==='crate'){
+    lines.push('📦 Ilmainen kauppa-crate aukeaa!');
+    crate=buyCrateForShop(shop,key===myShopKey(),null,{free:true});
+  } else if(id==='tree'){
+    shop.treeMax=true;
+    shop.decor=Math.max(shop.decor||0,2);
+    shop.decorInv=shop.decorInv||{};
+    shop.decorInv.tree=(Math.floor(+shop.decorInv.tree)||0)+1;
+    lines.push('🎄 Kultainen joulukuusi — koristeet MAX ja kuusi varastoon!');
+    lines.push('✨ Laita kuusi kauppaan PC:n sisustuksesta, se loistaa kultaisena!');
+  } else if(id==='xp'){
+    const ups=grantXp(key,200);
+    lines.push(shop.sandbox
+      ? '⭐ +200 XP (Sandboxissa leveli ei muutu)'
+      : '⭐ +200 XP — levelisi on nyt '+shopLevel(shop)+
+        (ups>0?' 🎉 LEVELI NOUSI!':''));
+  }
+  const w=localToWorld(key,WISH_POS[0],WISH_POS[1]);
+  burst(w[0],1.8,w[1],90);
+  floaty(w[0],2.4,w[1],'🎁 Toive toteutui!','#ffd76a',key);
+  save(); updateHUD(); refreshWishBtn(); refreshXmasBtn(); refreshCalBadge();
+  if(mp.role==='host') mpSendSnap();
+  return {ok:true,id:id,surprise:surprise,wishText:wishText,
+    lines:lines,crate:crate};
+}
+function openWishGift(){
+  initAudio();
+  if(mp.role==='guest'){
+    mpSend({t:'act',act:'xmasWishOpen'});
+    toast('🎁 Avataan toivepakettia…',true);
+    return;
+  }
+  const res=openWishGiftForShop(myShopKey());
+  if(res.ok&&res.crate) showCrateResult(res.crate);
+  else if(res.ok){
+    try{sfx.hoho(); sfx.open(); sfx.coin();}catch(e){}
+    openModal(wishResultModalHtml(res));
+  } else toast(res.msg,true);
 }
 
 function clockHoursFloat(){
@@ -3226,7 +3854,8 @@ const OWN_SHOP_FIELDS=['cash','day','served','opened','stock','shelves','fridges
   'nextDecorId','wallColor','floorColor','santaMode','evilSanta','alienNight','heldWeapon',
   'weapon','ammoPistol','ammoShotgun','music','tech','feedback','nextFeedbackId','windows',
   'cameraRefundDone','tokens','shopModel','mallOwned','ownedModels','santaGiftYear','lastRentDay','quests','level','xp',
-  'redeemedCodes','ultimateOwned'];
+  'redeemedCodes','ultimateOwned','xmasEvent','xmasEventYear','xmasGiftYear',
+  'xmasWishYear','xmasWishId','xmasWishText','xmasWishState'];
 function saveGuestOwnShop(showToast,force){
   const now=Date.now();
   if(!showToast&&!force&&now-lastGuestSave<2500) return;
@@ -3988,6 +4617,24 @@ function sanitizeShop(shop,isMain){
     (shop.units||[]).some(u=>u.type==='ultimate');
   shop.santaGiftYear=isFinite(+shop.santaGiftYear)
     ?clamp(Math.floor(+shop.santaGiftYear),0,9999):0;
+  /* Päivitys 27: joulutapahtuma. Vanha tallennus saa tyhjät —
+     tapahtuma käynnistyy itsestään 24.12., rahat eivät muutu. */
+  shop.xmasEvent=(shop.xmasEvent===true||shop.xmasEvent===false)
+    ?shop.xmasEvent:null;
+  shop.xmasEventYear=isFinite(+shop.xmasEventYear)
+    ?clamp(Math.floor(+shop.xmasEventYear),0,9999):0;
+  shop.xmasGiftYear=isFinite(+shop.xmasGiftYear)
+    ?clamp(Math.floor(+shop.xmasGiftYear),0,9999):0;
+  /* Päivitys 27: toivomus joulupukilta. Vanha tallennus saa tyhjät —
+     yksi toive per 24.12. per kauppa, rahat eivät muutu. */
+  shop.xmasWishYear=isFinite(+shop.xmasWishYear)
+    ?clamp(Math.floor(+shop.xmasWishYear),0,9999):0;
+  shop.xmasWishId=['cash','tokens','food','crate','tree','xp','surprise']
+    .includes(shop.xmasWishId)?shop.xmasWishId:'';
+  shop.xmasWishText=String(shop.xmasWishText||'')
+    .replace(/[<>&"']/g,'').slice(0,60);
+  shop.xmasWishState=['coming','waiting','done'].includes(shop.xmasWishState)
+    ?shop.xmasWishState:'';
   shop.shopModel=modelOwned(shop,shop.shopModel)?shop.shopModel:'classic';
   shop.lastRentDay=isFinite(+shop.lastRentDay)?clamp(Math.floor(+shop.lastRentDay),0,100000):0;
   shop.quests=sanitizeQuests(shop.quests,shop.day);
@@ -5632,9 +6279,20 @@ function buildThreeFloors(shop,key,t,detail){
     for(let i=0;i<=n;i++)
       X.cyl(x,y+0.6,lerp(z1,z2,i/n),0.035,1.05,6,TILE.metal,{});
   };
-  railRun(-5.92,-3.8,5.4,FLOOR_H);
+  railRun(-5.92,-3.8,6.85,FLOOR_H);
   railRun(5.92,-3.8,4.6,FLOOR_H);
   railRun(5.92,-5.2,4.6,FLOOR_H*2);
+  /* Päivitys 28: portit portaikon ja hissitasanteen päihin, ettei
+     portaiden alle tai tasanteelta pudota aukkoon. */
+  const railAcross=(x1,x2,z,y)=>{
+    X.box((x1+x2)/2,y+1.12,z,x2-x1,0.09,0.08,{tile:TILE.metal});
+    X.box((x1+x2)/2,y+0.65,z,x2-x1,0.05,0.05,{tile:TILE.metal});
+    const n=Math.max(2,Math.round((x2-x1)/1.4));
+    for(let i=0;i<=n;i++)
+      X.cyl(lerp(x1,x2,i/n),y+0.6,z,0.035,1.05,6,TILE.metal,{});
+  };
+  railAcross(6.05,8.9,4.6,FLOOR_H);
+  railAcross(6.05,8.9,-5.2,FLOOR_H*2);
   /* Lasihissi takanurkassa kehyksineen */
   const liftX=8.05,liftZ=-5.95;
   [[-0.62,-0.62],[0.62,-0.62],[-0.62,0.62],[0.62,0.62]].forEach(pt=>{
@@ -6157,7 +6815,8 @@ function buildShop(t){
   addQuad(-8.94,2.6,-3.6,1.05,1.05,Math.PI/2,TILE.wreath,{});
   addQuad(8.94,2.6,-3.6,1.05,1.05,-Math.PI/2,TILE.wreath,{});
   if(expansionLevel(state)===0) addQuad(0,3.88,-6.96,2.6,0.6,0,TILE.sign,{});
-  addQuad(8.94,2.35,1.45,1.15,1.15,-Math.PI/2,TILE.calendar,{});
+  if(calendarVisible(state))
+    addQuad(8.94,2.35,1.45,1.15,1.15,-Math.PI/2,TILE.calendar,{});
   addQuad(8.94,2.4,4.4,1.3,1.3,-Math.PI/2,TILE.poster,{});
   addQuad(-8.94,2.45,-2.6,1.3,1.3,Math.PI/2,TILE.poster,{});
   if(state.decor>=2){
@@ -6192,11 +6851,13 @@ function buildShop(t){
   (state.catDecor||[]).slice(0,4).forEach((id,i)=>{
     if(prodById[id]) buildProductModel(prodById[id],3.55+i*0.42,1.05,4.62,Math.PI,0.66);
   });
-  /* Joulukalenteri seinällä oven vieressä */
-  addBox(-2.35,2.15,6.94,1.25,1.55,0.07,{tile:TILE.wood});
-  addQuad(-2.35,2.15,6.89,1.12,1.42,Math.PI,TILE.calendar,
-    {emissive:[...Array(24)].some((_,i)=>calendarClaimable(state,i+1))});
-  garland(-3.0,3.02,6.9,-1.7,3.02,6.9,t,101);
+  /* Joulukalenteri seinällä oven vieressä (poistuu 26.12., jos otettu) */
+  if(calendarVisible(state)){
+    addBox(-2.35,2.15,6.94,1.25,1.55,0.07,{tile:TILE.wood});
+    addQuad(-2.35,2.15,6.89,1.12,1.42,Math.PI,TILE.calendar,
+      {emissive:[...Array(24)].some((_,i)=>calendarClaimable(state,i+1))});
+    garland(-3.0,3.02,6.9,-1.7,3.02,6.9,t,101);
+  }
 }
 function pine(x,z,s,t,seed){
   if(!visibleAt(x,z,3*s)) return;
@@ -7370,7 +8031,7 @@ function buildNeighborShop(key,t,detail){
     const mx=(a[0]+b[0])/2, mz=(a[1]+b[1])/2, ry=Math.atan2(b[0]-a[0],b[1]-a[1]);
     [0.38,0.72].forEach(y=> addBox(mx,y,mz,0.07,0.09,len,{tile:TILE.wood,rot:[0,ry,0]}));
   };
-  fenceRun(-7.9,7.5,-7.9,9.0); fenceRun(-7.9,11.0,-7.9,13.9); fenceRun(7.9,7.5,7.9,13.9);
+  fenceRun(-7.9,7.5,-7.9,13.9); fenceRun(7.9,7.5,7.9,13.9);
   fenceRun(-7.9,13.9,-1.3,13.9); fenceRun(1.3,13.9,7.9,13.9);
   /* TOIMITUS-kyltti pihan reunassa */
   X.box(-6.7,0.75,8.35,0.1,1.5,0.1,{tile:TILE.wood});
@@ -7500,7 +8161,8 @@ function buildNeighborShop(key,t,detail){
   X.quad(-8.94,2.6,-3.6,1.05,1.05,Math.PI/2,TILE.wreath,{});
   X.quad(8.94,2.6,-3.6,1.05,1.05,-Math.PI/2,TILE.wreath,{});
   if(expansionLevel(shop)===0) X.quad(0,3.88,-6.96,2.6,0.6,0,sign,{});
-  X.quad(8.94,2.35,1.45,1.15,1.15,-Math.PI/2,TILE.calendar,{});
+  if(calendarVisible(shop))
+    X.quad(8.94,2.35,1.45,1.15,1.15,-Math.PI/2,TILE.calendar,{});
   X.quad(8.94,2.4,4.4,1.3,1.3,-Math.PI/2,TILE.poster,{});
   X.quad(-8.94,2.45,-2.6,1.3,1.3,Math.PI/2,TILE.poster,{});
   if(shop.decor>=2){
@@ -7540,11 +8202,13 @@ function buildNeighborShop(key,t,detail){
       buildProductModel(prodById[id],w[0],1.05,w[1],X.ry(Math.PI),0.66);
     }
   });
-  /* Joulukalenteri seinällä oven vieressä */
-  X.box(-2.35,2.15,6.94,1.25,1.55,0.07,{tile:TILE.wood});
-  X.quad(-2.35,2.15,6.89,1.12,1.42,Math.PI,TILE.calendar,
-    {emissive:[...Array(24)].some((_,i)=>calendarClaimable(shop,i+1))});
-  X.garland(-3.0,3.02,6.9,-1.7,3.02,6.9,t,101);
+  /* Joulukalenteri seinällä oven vieressä (poistuu 26.12., jos otettu) */
+  if(calendarVisible(shop)){
+    X.box(-2.35,2.15,6.94,1.25,1.55,0.07,{tile:TILE.wood});
+    X.quad(-2.35,2.15,6.89,1.12,1.42,Math.PI,TILE.calendar,
+      {emissive:[...Array(24)].some((_,i)=>calendarClaimable(shop,i+1))});
+    X.garland(-3.0,3.02,6.9,-1.7,3.02,6.9,t,101);
+  }
 }
 const CAT_STALL={x:0,z:17.8};
 const STAGE={x:12.5,z:19.7}; /* 🎭 Tonttulava torin laidalla, yleisö pohjoispuolella */
@@ -9377,7 +10041,8 @@ function objectiveText(){
     : '🔒 Kauppa on kiinni ja hyllyt tyhjät — tilaa ensin ruokia Tilaus-PC:ltä 💻, hyllytä paketti ja avaa kauppa.';
   if(total===0) return '🎯 Tilaa ruokia Tilaus-PC:ltä kassan vierestä 💻 — paketti tippuu etupihalle ja sen voi hyllyttää mihin tahansa hyllyyn!';
   if(total<5) return '🎯 Hyllyt hupenevat ('+total+' jäljellä) — tilaa lisää Tilaus-PC:ltä! 💻📦';
-  return '🎯 Kauppa auki! Kassa 🧾 ja PC 💻 vierekkäin, aseseinä 🔫 kassan takana, kissan koju 🐱 torilla, musiikkikone 🎵, kalenteri 🎄 seinällä';
+  return '🎯 Kauppa auki! Kassa 🧾 ja PC 💻 vierekkäin, aseseinä 🔫 kassan takana, kissan koju 🐱 torilla, musiikkikone 🎵'+
+    (calendarVisible(myShop())?', kalenteri 🎄 seinällä':'');
 }
 function clockInfo(){
   let mins, icon, frac;
@@ -10080,11 +10745,13 @@ function openComputer(tab){
         ' onclick="buyPaint(\''+paint.id+'\')">'+(active?'✅ Käytössä':(payer.sandbox?'∞ €':paint.price+' €'))+
         '</button></div></div>';
     });
-    html+='<div class="card"><div class="icon">🎄</div><div class="name">Joulukalenteri</div>'+
-      '<div class="meta">Avattu '+target.calendar.length+'/24 luukkua<br>'+
-      (target.sandbox?'🏖️ Sandbox: kaikki auki'
-        :calendarNextInfo()?'⏰ '+calendarNextInfo().text:'🎄 Kaikki luukut auenneet')+'</div>'+
-      '<div class="btns"><button class="gold" onclick="openCalendar()">🎄 Calendar of Shop</button></div></div>';
+    if(calendarVisible(myShop()))
+      html+='<div class="card"><div class="icon">🎄</div><div class="name">Joulukalenteri</div>'+
+        '<div class="meta">Avattu '+target.calendar.length+'/24 luukkua<br>'+
+        (target.sandbox?'🏖️ Sandbox: kaikki auki'
+          :xmasOver()?'🎄 Poistuu, kun kaikki luukut on avattu'
+          :calendarNextInfo()?'⏰ '+calendarNextInfo().text:'🎄 Kaikki luukut auenneet')+'</div>'+
+        '<div class="btns"><button class="gold" onclick="openCalendar()">🎄 Calendar of Shop</button></div></div>';
     html+='<div class="card"><div class="icon">🏪</div><div class="name">Kaupan nimi &amp; skini</div>'+
       '<div class="meta">Nimi: <b>'+escHtml(target.shopName)+'</b><br>Skini: '+SHOP_SKINS[target.skin].name+'</div>'+
       '<div class="btns"><button class="ghost" onclick="openShopName()">✏️ Nimeä</button></div>'+
@@ -11492,15 +12159,18 @@ function shopFloorYAt(key,lx,lz,currentY){
   const shop=shopByKey(key);
   if(currentModel(shop)!=='three') return 0;
   const cy=isFinite(currentY)?currentY:0;
-  if(lx>=-8.9&&lx<=-5.8&&lz>=-6.9&&lz<=5.4){
+  /* Päivitys 28: länsipuolen porrasalue koskee vain 1.–2. kerrosta.
+     3. kerroksen lattia on ummessa myös länsipuolella, eikä sieltä
+     pudota portaikkoon. Itäpään eteläosa on 2. kerroksessa tavallinen
+     lattia (ylätasanne on sen yläpuolella) — sinne ei leijuta ylös. */
+  if(cy<=6.45&&lx>=-8.9&&lx<=-5.8&&lz>=-6.9&&lz<=5.4){
     if(lz>=4.6) return 0;
     if(lz<=-3.8) return FLOOR_H;
     return (4.6-lz)/8.4*FLOOR_H;
   }
   if(lx>=5.8&&lx<=8.9&&lz>=-6.9&&lz<=6.9&&cy>2.15){
-    if(cy>6.45&&lz<-5.2) return FLOOR_H*2;
-    if(lz<=-3.8) return FLOOR_H;
-    if(lz>=4.6) return FLOOR_H*2;
+    if(lz>=4.6) return cy>6.45?FLOOR_H*2:FLOOR_H;
+    if(lz<=-3.8) return (cy>6.45&&lz<-5.2)?FLOOR_H*2:FLOOR_H;
     return FLOOR_H+(lz+3.8)/8.4*FLOOR_H;
   }
   if(Math.abs(lx)<=9.2&&lz<=7.2&&lz>=-7.2-3*expansionLevel(shop)){
@@ -11510,12 +12180,45 @@ function shopFloorYAt(key,lx,lz,currentY){
   return 0;
 }
 function playerFloor(){ return clamp(Math.round((player.y||0)/FLOOR_H),0,2); }
+/* Päivitys 28: kaupan seinät paikallisina suorakulmioina [x1,x2,z1,z2].
+   Sama pohja kaikilla malleilla (klassinen, kauppakeskus, 1-kerroksinen,
+   valmiiksi tehty, 3-kerroksinen, Jättikauppa) ja kaikilla pelaajilla:
+   etuseinä oviaukolla, sivu- ja takaseinä lisätiloineen, varaston
+   ulkoseinät ja etupihan aidat. Yläkerroksessa (fy>2,15) oviaukot
+   ovat ummessa ja 3-kerroksisen takaseinä sulkee lisätilan katon. */
+function shopWallRects(key,shop,fy){
+  const L=expansionLevel(shop), upper=(isFinite(fy)?fy:0)>2.15, rects=[];
+  const add=(x1,x2,z1,z2)=>rects.push([x1,x2,z1,z2]);
+  if(upper) add(-9.4,9.4,6.92,7.42); /* etuseinä ummessa yläkerroksissa */
+  else { add(-9.4,-1.3,6.92,7.42); add(1.3,9.4,6.92,7.42); } /* oviaukko */
+  add(-9.4,-8.92,-7-3*L,7.42); /* länsiseinä + lisätila */
+  if(upper) add(8.92,9.4,-7-3*L,7.42); /* itäseinä ummessa yläkerroksissa */
+  else { add(8.92,9.4,-7-3*L,2.45); add(8.92,9.4,3.55,7.42); } /* varaston ovi */
+  add(-9.4,9.4,-7.42-3*L,-6.92-3*L); /* takaseinä / lisätilan pääty */
+  if(upper&&currentModel(shop)==='three')
+    add(-9.4,9.4,-7.42,-6.92); /* lisätilan katolle ei kävellä */
+  if(!upper){
+    add(15.2,15.62,0.16,6.84); /* varaston itäseinä */
+    add(8.92,15.62,0.16,0.52); /* varaston pohjoisseinä */
+    add(8.92,15.62,6.48,6.84); /* varaston eteläseinä */
+  }
+  if((isFinite(fy)?fy:0)<1.2){ /* etupihan aidat (korkeus alle metrin) */
+    if(key==='host'){ /* länsiaidassa aukko vain kujan kohdalla */
+      add(-8.06,-7.74,7.42,9.0); add(-8.06,-7.74,11.0,13.9);
+      add(-13.78,-13.42,5.5,14.5); /* kujan tiiliseinä */
+      add(-13.7,-8.3,5.02,5.38); /* kujan pohjoistalo */
+    } else add(-8.06,-7.74,7.42,13.9);
+    add(7.74,8.06,7.42,13.9); /* itäaita */
+    add(-8.06,-1.3,13.74,14.06); add(1.3,8.06,13.74,14.06); /* etuaita + portti */
+  }
+  return rects;
+}
 function collides(x,z,forY){
   const r=0.32;
   const rects=[
     [-8.58,8.58,-6.58-3*expansionLevel(state),6.9],[-1.05,1.05,6.9,7.7],
     [-7.55,7.55,7.0,13.45],[-1.25,1.25,13.45,15.8],
-    [-13.25,-7.3,5.6,13.45],[-52,52,13.9,21.7],
+    [-13.25,-7.3,5.6,13.45],[-13.25,-7.3,13.45,13.95],[-52,52,13.9,21.7],
     [8.5,15.2,0.55,6.45], /* iso varasto/huone 2 */
   ];
   GUEST_KEYS.forEach(k=>{
@@ -11529,40 +12232,39 @@ function collides(x,z,forY){
   let inside=false;
   for(const rc of rects) if(x>=rc[0]&&x<=rc[1]&&z>=rc[2]&&z<=rc[3]){ inside=true; break; }
   if(!inside) return true;
-  const walls=[
-    [-9.4,-8.92,-7-3*expansionLevel(state),7],
-    [8.92,9.4,-7-3*expansionLevel(state),2.45],[8.92,9.4,3.55,7],
-    [-9,-1.05,6.92,7.42],[1.05,9,6.92,7.42],
-    [-9,9,-7.4-3*expansionLevel(state),-6.92-3*expansionLevel(state)],
-    /* varaston ulkoseinät */
-    [15.2,15.6,0.2,6.8],[9.0,15.6,0.2,0.55],[9.0,15.6,6.45,6.8],
-  ];
-  GUEST_KEYS.forEach(k=>{
-    const cx=SHOP_POS[k].cx, shop=shopByKey(k), L=expansionLevel(shop);
-    walls.push([cx-9,cx-1.05,28.58,29.08],[cx+1.05,cx+9,28.58,29.08],
-      [cx-9.4,cx-8.92,29,43+3*L],
-      [cx+8.92,cx+9.4,29,32.45],[cx+8.92,cx+9.4,33.55,43+3*L],
-      [cx-9,cx+9,42.85+3*L,43.4+3*L],
-      [cx+15.2,cx+15.6,29.2,35.8],[cx+9.0,cx+15.6,35.45,35.8],
-      [cx+9.0,cx+15.6,29.2,29.55]);
-  });
-  for(const w of walls)
-    if(x>w[0]-r&&x<w[1]+r&&z>w[2]-r&&z<w[3]+r) return true;
+  /* Päivitys 28: seinät lasketaan jokaisen kaupan omissa paikallisissa
+     koordinaateissa (shopWallRects), joten klassinen, kauppakeskus,
+     crate-kaupat ja kaikkien pelaajien kaupat törmäävät samalla
+     tavalla. Seinän läpi ei pääse mistään — vain oviaukoista ja
+     portista. Yläkerroksissa etuseinä ja varaston seinä ovat ummessa,
+     lisätilan katto ei ole kävelytie ja etupihan aidassa on aukko
+     vain länsikujalle (isäntäkauppa) ja portille. */
+  const fy=isFinite(forY)?forY:0;
+  for(const key of SHOP_KEYS){
+    const shop=shopByKey(key), local=worldToLocal(key,x,z);
+    const lx=local[0], lz=local[1], L=expansionLevel(shop);
+    if(lx<-14.2||lx>16.4||lz<-8.2-3*L||lz>15.2) continue;
+    for(const w of shopWallRects(key,shop,fy))
+      if(lx>w[0]-r&&lx<w[1]+r&&lz>w[2]-r&&lz<w[3]+r) return true;
+  }
   /* Kaupan omat esineet: sisällä, lisätilassa ja etupihalla.
      Siirrettävä esine ei törmää kantajaansa. */
   const key=shopKeyAtPoint(x,z);
   if(key){
     const shop=shopByKey(key), local=worldToLocal(key,x,z);
     const lx=local[0], lz=local[1];
-    const fy=isFinite(forY)?forY:0;
     if(currentModel(shop)==='three'){
       const rail=(x1,x2,z1,z2)=>lx>x1-r&&lx<x2+r&&lz>z1-r&&lz<z2+r;
+      /* Portaiden alla ei kävellä, portaikon reunalta ei pudota eikä
+         hissin lasiseinien läpi mennä. Kaiteet jatkuvat seinään asti. */
       if(fy<0.4&&rail(-8.9,-5.8,-6.9,3.4)) return true;
-      if(fy>2.15&&fy<=6.45){
-        if(rail(-6.05,-5.8,-3.8,5.4)) return true;
-        if(rail(5.8,6.05,-3.8,4.6)) return true;
-      }
-      if(fy>6.45&&rail(5.8,6.05,-5.2,4.6)) return true;
+      if(fy>0.4&&fy<=6.45&&rail(-6.05,-5.8,-3.8,6.9)) return true;
+      if(fy>2.15&&rail(5.8,6.05,-3.8,4.6)) return true;
+      if(fy>2.15&&fy<=6.45&&rail(6.05,8.9,4.45,4.6)) return true;
+      if(fy>6.45&&rail(5.8,6.05,-5.2,-3.8)) return true;
+      if(fy>6.45&&rail(6.05,8.9,-5.35,-5.2)) return true;
+      if(rail(8.62,8.76,-6.67,-5.23)) return true; /* hissin lasi itä */
+      if(rail(7.33,8.76,-6.66,-6.52)) return true; /* hissin lasi taka */
     }
     for(const u of (shop.units||[])){
       if(isMovingItem(key,'unit',u.id)) continue;
@@ -12549,6 +13251,11 @@ function commentCandidates(c,moment,sit){
   if(heatPlusActive(shop)&&sit.out<12&&sit.indoor>=19&&sit.indoor<=24)
     add('temp','Lämmitys Plus pitää kaupan mukavan lämpimänä 🔥😊',2.4);
   if(c.santa) add('general','Ho ho ho! Hieno joulukauppa! 🎅🎄',4);
+  if(xmasEventOn(shop)){
+    add('xmas','Hyvää joulua! 🎄🎅',5.5);
+    add('xmas','Hyvää joulua kaikille! 🎁✨',3.5);
+    add('xmas','Ihana joulutunnelma täällä! 🎄',3);
+  }
   if(phase==='night') add('general','Yöllä kaupassa on jännittävä tunnelma 🌙',1.4);
   if(moment==='enter') add('general','Päivää! Katsotaan mitä löytyy 🛒',1.1);
   if(moment==='exit'&&c.items&&c.items.length) add('general','Kiitos, hyvää joulua! 🎄',1.6);
@@ -12590,6 +13297,7 @@ function employeeComment(e){
   if(heatPlusActive(shop)&&sit.out<12) cands.push('Lämmitys Plus lämmittää nopeasti 🔥');
   if(doorHeaterActive(shop)&&sit.out<10) cands.push('Oven lämmitin estää vedon 🌬️');
   if(sit.indoor>26) cands.push('Onpa kuuma täällä! 🥵 Jäähdytystä lisää?');
+  if(xmasEventOn(shop)) cands.push('Hyvää joulua! 🎄🎅','Joulutapahtuma on ihana! 🎁');
   if(!cands.length) return false;
   e.commentCd=now+rand(35000,70000);
   showSpeechBubble(pick(cands),'👷 '+e.name,e.shopKey,{kind:'employee',id:e.id,shop:e.shopKey});
@@ -12880,6 +13588,7 @@ function updateMusic(){
   const mk=musicShopKey();
   const want=(state.sound&&!document.hidden&&AC.state==='running'&&playing&&mk)
     ? ((phase==='night'&&anyNightMode(shopByKey(mk)))?'night'
+      :xmasEventOn(shopByKey(mk))?'jingle' /* Päivitys 27: joulumusiikki */
       :songById(shopByKey(mk).music).id) : null;
   if(want===musicKind){ applyMusicGain(); return; }
   stopMusicSource(true);
@@ -12914,7 +13623,7 @@ function musicTick(){
   if(!mk) return; /* kaupan musiikki soi vain kaupan sisällä */
   const mShop=shopByKey(mk);
   /* Sekoitus vain omassa kaupassa — vierailu ei muuta kenenkään valintaa */
-  if(mk===myShopKey()&&!(phase==='night'&&anyNightMode(mShop))&&
+  if(mk===myShopKey()&&!xmasEventOn(mShop)&&!(phase==='night'&&anyNightMode(mShop))&&
      techOf(mShop).musicMode==='shuffle'&&musicKind&&musicKind!=='night'){
     const song=songById(musicKind);
     if(Date.now()-trackStartedAt>songDuration(song)*1000){
@@ -12935,7 +13644,7 @@ function musicTick(){
     owlTimer--;
     if(owlTimer<=0){ owlTimer=rand(45,90); sfx.owl(); }
   }
-  const song=songById(mShop.music);
+  const song=songById(xmasEventOn(mShop)?'jingle':mShop.music);
   if(song.kind==='sample'){
     if(sampleBuffers[song.sample]) return;
     /* Varalla syntetisoitu Jingle Bells, kunnes näyte latautuu */
@@ -13812,6 +14521,32 @@ function findAction(){
       fn:()=>moveDone()};
   }
   const carried=carriedPkg();
+  /* Päivitys 27: toivepaketti oman kaupan etupihalla vasemmalla 🎁 */
+  if(!carried&&myShop()&&myShop().xmasWishState==='waiting'){
+    const ww=localToWorld(myShopKey(),WISH_POS[0],WISH_POS[1]);
+    const wd=Math.hypot(player.x-ww[0],player.z-ww[1]);
+    const wfacing=wd<0.05?1:((ww[0]-player.x)*Math.sin(player.yaw)+
+      (ww[1]-player.z)*(-Math.cos(player.yaw)))/wd;
+    if(wd<3.1&&(wfacing>-0.1||wd<1.6)){
+      return {d:wd,hl:{x:ww[0],z:ww[1],w:1.8,d:1.8,h:1.8},
+        short:'🎁<br>AVAA TOIVE',
+        label:'🎁 Avaa toivepaketti! Joulupukki toi toiveesi 🎅',
+        fn:()=>openWishGift()};
+    }
+  }
+  /* Päivitys 27: joululahjapaketti oman kaupan etupihalla 🎁 */
+  if(!carried&&xmasGiftAvailable(myShop())){
+    const gw=localToWorld(myShopKey(),XMAS_GIFT_POS[0],XMAS_GIFT_POS[1]);
+    const gd=Math.hypot(player.x-gw[0],player.z-gw[1]);
+    const gfacing=gd<0.05?1:((gw[0]-player.x)*Math.sin(player.yaw)+
+      (gw[1]-player.z)*(-Math.cos(player.yaw)))/gd;
+    if(gd<3.1&&(gfacing>-0.1||gd<1.6)){
+      return {d:gd,hl:{x:gw[0],z:gw[1],w:1.7,d:1.7,h:1.7},
+        short:'🎁<br>AVAA LAHJA',
+        label:'🎁 Avaa joululahja! Sisällä rahaa, tokeneita ja harvinainen ruoka — hyvää joulua! 🎄',
+        fn:()=>claimXmasGift()};
+    }
+  }
   const inStaffKey=staffRoomKeyAt(player.x,player.z);
   /* Päivitys 26: trukkiin sisään / paketti paletille TOIMI-napilla */
   if(!car.driving&&!inStaffKey){
@@ -14134,14 +14869,16 @@ function findAction(){
        TOIMI avaa vain OMAN kaupan kalenterin. Pieni osuma-alue,
        suuntavaatimus ja matala prioriteetti: kalenteri aukeaa vain
        sitä tarkoituksella katsoessa — ei PC:n tai varaston oven edessä. */
-    let calLeft=0;
-    for(let d=1;d<=24;d++) if(calendarClaimable(shop,d)) calLeft++;
-    const calLabel=mine
-      ? '🎄 Avaa Calendar of Shop'+(calLeft?' — '+calLeft+' luukkua lunastamatta!':'')
-      : '🎄 Calendar of Shop — vain omistaja avaa omansa';
-    const calFn=mine?openCalendar:()=>toast(ownerMsg(key),true);
-    addLocal(key,-2.35,6.55,1.85,calLabel,calFn,'🎄<br>LUUKKU',1.5,0.25,0.15);
-    addLocal(key,8.55,1.9,1.85,calLabel,calFn,'🎄<br>LUUKKU',1.5,0.25,0.15);
+    if(calendarVisible(shop)){
+      let calLeft=0;
+      for(let d=1;d<=24;d++) if(calendarClaimable(shop,d)) calLeft++;
+      const calLabel=mine
+        ? '🎄 Avaa Calendar of Shop'+(calLeft?' — '+calLeft+' luukkua lunastamatta!':'')
+        : '🎄 Calendar of Shop — vain omistaja avaa omansa';
+      const calFn=mine?openCalendar:()=>toast(ownerMsg(key),true);
+      addLocal(key,-2.35,6.55,1.85,calLabel,calFn,'🎄<br>LUUKKU',1.5,0.25,0.15);
+      addLocal(key,8.55,1.9,1.85,calLabel,calFn,'🎄<br>LUUKKU',1.5,0.25,0.15);
+    }
     if(mine){
       windowDefs(shop).forEach(wd=>{
         if(wd.id==='staff') return;
@@ -14637,7 +15374,8 @@ function startMorning(reason){
   const seasonChanged=advanceSeasonMorning();
   catStallData(); /* 🐱 kissan koju uusiutuu yön jälkeen: uudet tavarat! */
   setTimeout(()=>toastAll('🐱 Kissan kojulla on uudet tavarat! Uudet tavarat joka aamu — käy torilla!'),3000);
-  const calClaimable=[...Array(24)].some((_,i)=>calendarClaimable(state,i+1));
+  const calClaimable=calendarVisible(myShop())&&
+    [...Array(24)].some((_,i)=>calendarClaimable(myShop(),i+1));
   /* Kulut, palkat, selviytymispalkkio, ammukset ja pukin lahja
      jokaiselle kaupalle erikseen — omistajan omilla luvuilla. */
   activeShopKeys().forEach(k=>{
@@ -15447,6 +16185,15 @@ function startGame(){
       save();
     } }
   santaGiftCheckT=1.2; /* 24.12. pukki tulee myös myöhemmin samana päivänä avattaessa */
+  if(xmasGiftAvailable(myShop()))
+    setTimeout(()=>{ if(playing) toast('🎁 Joululahja odottaa oman kauppasi etupihalla oikealla — mene viereen ja paina TOIMI! 🎄',true); },2200);
+  if(myShop()&&myShop().xmasWishState==='waiting')
+    setTimeout(()=>{ if(playing) toast('🎁 Toivepaketti odottaa oman kauppasi etupihalla vasemmalla — mene viereen ja paina TOIMI! 🎅',true); },3800);
+  else if(myShop()&&myShop().xmasWishState==='coming')
+    setTimeout(()=>{ if(playing) toast('🎅 Joulupukki on tulossa toiveesi kanssa — katso etupihalle! 🎁',true); },1600);
+  else if(xmasOver()&&wishPending(myShop()))
+    setTimeout(()=>{ if(playing) toast('🎁 Et ole vielä toivonut joulupukilta — toive odottaa sinua ☰-valikossa, kunnes otat sen! 🎅',true); },3800);
+  refreshXmasBtn(); refreshWishBtn(); refreshCalBadge();
 }
 function openPauseMenu(){
   initAudio();
@@ -15470,7 +16217,18 @@ function openPauseMenu(){
     '<div style="display:grid;gap:8px;margin-top:14px">'+
     '<button class="green" onclick="closeModal()">▶ Jatka peliä</button>'+
     '<button class="ghost" onclick="mpOpenPlayers()">👥 Pelaajat ja kutsuminen</button>'+
-    '<button class="ghost" onclick="openCalendar()">🎄 Calendar of Shop</button>'+
+    (calendarVisible(mine)
+      ? '<button class="ghost" onclick="openCalendar()">🎄 Calendar of Shop</button>' : '')+
+    (xmasOver() ? ''
+      : '<button class="gold" onclick="toggleXmasEvent(true)">'+
+        (xmasEventOn(mine)?'🎄 Joulutapahtuma — LOPETA 🎅'
+          :'🎄 JOULUTAPAHTUMA — ALOITA 🎅🎁')+'</button>')+
+    ((xmasOver()&&!wishPending(mine)) ? ''
+      : '<button class="gold" onclick="openWish()">'+
+        (mine.xmasWishState==='waiting'?'🎁 Toivepaketti odottaa pihalla — avaa TOIMI-napilla!'
+          :mine.xmasWishState==='coming'?'🎅 Joulupukki tuo toivettasi…'
+          :wishDoneThisYear(mine)?'🎁 Toive tehty tänä jouluna 🎅'
+          :'🎁 TOIVO JOULUPUKILTA')+'</button>')+
     '<button class="gold" onclick="openDailyRewards(false)">🎁 Daily Rewards'+(dailyInfo().claimable?' — palkinto odottaa! 🔴':'')+'</button>'+
     '<button class="gold" onclick="openQuests()">🎯 Tehtävät &amp; tokenit 🪙 '+(mine.tokens||0)+
       (questClaimableCount(mine)?' — '+questClaimableCount(mine)+' palkintoa odottaa! 🔴':'')+'</button>'+
@@ -15529,8 +16287,32 @@ function updateMenu(){
       : seasonOf()==='winter'
       ? '🔄 <b>Vaihteleva vuodenaika: talvi on käynnissä ('+seasonDaysLeft()+' pv jäljellä).</b> Lumi, pakkanen ja jääikkunat — kesä palaa pian.'
       : '🔄 <b>Vaihteleva vuodenaika: kesä on käynnissä ('+seasonDaysLeft()+' pv jäljellä).</b> Vihreä maa, lämmin aurinko ja kirkkaat ikkunat — talvi tulee sen jälkeen.')+
-      ' 🚜 <b>Päivitys 26:</b> trukki odottaa ulkona etupihalla — TOIMI vie sisään, aja napeilla ja liitä paletti (8 eri tavaraa 📦). '+
-      '🤖 Robotti hyllyttää taas pihalta ja varastosta. 👷 Nimeä robotit ja työntekijät, lähetä lomalle 🌴 tai poista PC:ltä / ☰-valikosta. '+
+      ' 🧱 <b>Päivitys 28 — seinät korjattu:</b> seinien läpi ei enää pääse, sisään vain ovesta! '+
+      (xmasOver()
+        ? '🎄 Joulutapahtuma on päättynyt ja koristeet ovat poissa. '+
+          ((calendarPending(mine)||xmasGiftPending(mine)||wishPending(mine))
+            ? '🎁 <b>Lunastamatta jäi vielä:</b> '+
+              [calendarPending(mine)?'kalenteriluukkuja':null,
+               xmasGiftPending(mine)?'joululahja etupihalla':null,
+               wishPending(mine)?'toive joulupukilta':null]
+              .filter(Boolean).join(', ')+
+              ' — ne odottavat sinua, kunnes otat ne! '
+            : 'Kaikki joululahjat on otettu 🎁 ')
+        : '🎄 <b>Joulutapahtuma poistuu 26.12. klo 00.00</b> — ottamattomat lahjat ja luukut jäävät vielä lunastettaviksi. '+
+          (xmasEventOn(mine)
+            ? 'Tapahtuma on <b>päällä omassa kaupassasi</b> 🎅 '+
+              (xmasGiftAvailable(mine)
+                ? 'Iso <b>joululahja 🎁 odottaa etupihalla</b> — avaa se TOIMI-napilla! '
+                : 'Joululahja on jo avattu tänä jouluna 🎁 ')+
+              (mine.xmasWishState==='waiting'
+                ? '🎁 <b>Toivepaketti odottaa etupihalla vasemmalla!</b> '
+                : mine.xmasWishState==='coming'
+                ? '🎅 <b>Joulupukki tuo toivettasi!</b> '
+                : wishDoneThisYear(mine)
+                ? '🎁 Toive on jo tehty tänä jouluna 🎅 '
+                : '🎁 <b>Toivo joulupukilta</b> napilla alta! ')
+            : 'Aloita se napilla alta — videokohtaus, koristeet, joulumusiikki ja lahja etupihalle! 🎁 '))+
+      '🚜 Trukki, paletti (8 tavaraa) ja robotti toimivat kuten ennen. '+
       '⭐ Levelisi '+shopLevel(mine)+' · 🎯 tokenit tehtävistä, kauppakeskus 200 🪙. Rahat ja tallennukset säilyvät.';
   }
   refreshSeasonUI();
@@ -15540,6 +16322,7 @@ function updateMenu(){
   const modelsBtn=$('modelsBtn');
   if(modelsBtn) modelsBtn.textContent='🏬 Kauppamallit & 📦 crate '+CRATE_PRICE+' 🪙 — '+
     SHOP_MODELS[currentModel(mine)].icon+' '+SHOP_MODELS[currentModel(mine)].name;
+  refreshXmasBtn(); refreshWishBtn(); refreshCalBadge();
   const codesBtn=$('codesBtn');
   if(codesBtn) codesBtn.textContent='🎟️ LUNASTA KOODI ('+codeRedeemedCount(mine)+'/3 lunastettu) — '+
     'superkauppa, Ultimate-hylly, ilmainen crate!';
@@ -15612,6 +16395,9 @@ function confirmNewGame(){
   const keepCodes=cleanRedeemedCodes(src.redeemedCodes);
   const keepUltimate=!!src.ultimateOwned||
     (src.units||[]).some(u=>u.type==='ultimate');
+  /* Päivitys 27: vuoden toive säilyy uudessa pelissä — ei tuplaa */
+  const keepWish={year:src.xmasWishYear||0,id:src.xmasWishId||'',
+    text:src.xmasWishText||'',state:src.xmasWishState||''};
   const oldUlt=(src.units||[]).find(u=>u.type==='ultimate');
   const keepModel=(src.shopModel==='mall'&&keepMall)||
     (CRATE_MODELS.includes(src.shopModel)&&keepOwned[src.shopModel])
@@ -15620,6 +16406,8 @@ function confirmNewGame(){
   state.ownedModels=keepOwned; state.mallOwned=keepMall;
   state.redeemedCodes=keepCodes; state.ultimateOwned=keepUltimate;
   state.shopModel=keepModel;
+  state.xmasWishYear=keepWish.year; state.xmasWishId=keepWish.id;
+  state.xmasWishText=keepWish.text; state.xmasWishState=keepWish.state;
   if(keepModel==='giant'){ state.expansionLevel=3; state.expansion=true; }
   state.seasonMode=keepSeasonMode;
   state.season=(keepSeasonMode==='summer'||keepSeasonMode==='winter')?keepSeasonMode:keepSeason;
@@ -15786,6 +16574,7 @@ function render(t,dt){
   });
   buildEmployees(t);
   buildSantaGiftVisits(t);
+  buildXmasEvent(t); /* Päivitys 27: koristeet + lahjapaketti */
   if(playing) buildPeerAvatar(t);
   buildStoneMonster(t);
   if(phase==='night'&&evil.mode!=='idle') buildEvil(evil,t);
@@ -17527,21 +18316,49 @@ function calendarNextInfo(now){
 }
 function calendarClaimable(shop,n){
   if(!shop||!Array.isArray(shop.calendar)) return false;
-  return !shop.calendar.includes(n)&&(shop.sandbox||n<=calendarTodayDoor());
+  /* Päivitys 28: 26.12. jälkeenkin ottamattomat luukut saa lunastaa,
+     kunnes kaikki on otettu — sitten kalenteri poistuu. */
+  return !shop.calendar.includes(n)&&
+    (shop.sandbox||n<=calendarTodayDoor()||xmasOver());
 }
 function refreshCalBadge(){
-  const dot=$('calHudDot'); if(!dot) return;
   const shop=myShop();
+  const hb=$('calHudBtn');
+  if(hb) hb.style.display=calendarVisible(shop)?'':'none';
+  const cb=$('calendarBtn');
+  if(cb) cb.style.display=calendarVisible(shop)?'':'none';
+  const dot=$('calHudDot'); if(!dot) return;
   let n=0;
   for(let d=1;d<=24;d++) if(calendarClaimable(shop,d)) n++;
   dot.hidden=n===0;
   dot.textContent=n>9?'9+':String(n);
-  const hb=$('calHudBtn');
   if(hb) hb.title=n?('Calendar of Shop — '+n+' luukkua lunastamatta! 🎄')
     :'Calendar of Shop — joulukalenteri';
 }
 let calLastDoor=calendarTodayDoor();
+let xmasWasOver=xmasOver();
 function calendarTick(){
+  /* Päivitys 28: keskiyöllä 26.12. joulu poistuu heti, myös kesken pelin.
+     Lunastamattomat lahjat, toive ja luukut jäävät ottajaa odottamaan. */
+  const overNow=xmasOver();
+  if(overNow!==xmasWasOver){
+    xmasWasOver=overNow;
+    hideXmasScene();
+    refreshXmasBtn(); refreshWishBtn(); refreshCalBadge();
+    try{ updateMusic(); }catch(e){}
+    if(overNow){
+      const mine=myShop();
+      const left=[];
+      if(calendarPending(mine)) left.push('🎄 kalenteriluukkuja');
+      if(xmasGiftPending(mine)) left.push('🎁 joululahja etupihalla');
+      if(wishPending(mine)) left.push('🎅 toive joulupukilta');
+      toast('🎄 Joulutapahtuma päättyi: koristeet, joulumusiikki ja tervehdykset poistuivat.'+
+        (left.length?' Lunastamatta jäi vielä: '+left.join(', ')+
+          ' — ne odottavat sinua, kunnes otat ne! 🎁'
+          :' Kaikki joululahjat on otettu — hyvää uutta vuotta! 🎆'),true);
+    }
+    if($('menu')&&!$('menu').classList.contains('off')) updateMenu();
+  }
   const nowDoor=calendarTodayDoor();
   if(nowDoor!==calLastDoor){
     calLastDoor=nowDoor;
@@ -17557,7 +18374,9 @@ function calendarTick(){
   const el=$('calNext');
   if(el){
     const info=calendarNextInfo();
-    const txt=info?('⏰ '+info.text):'🎄 Kaikki luukut ovat auenneet!';
+    const txt=xmasOver()
+      ? '🎄 Kalenteri poistuu, kun kaikki luukut on avattu.'
+      : info?('⏰ '+info.text):'🎄 Kaikki luukut ovat auenneet!';
     if(el.textContent!==txt) el.textContent=txt;
   }
 }
@@ -17586,14 +18405,18 @@ function openCalendar(){
     ' · Avattu '+shop.calendar.length+'/24 luukkua<br>'+
     (shop.sandbox
       ? '🏖️ Sandbox: revi luukkuja vapaasti testiksi! 👆'
-      : claimable.length
+      : claimable.length&&xmasOver()
+        ? '🎄 Joulukalenteri jäi sinulle, koska luukkuja oli lunastamatta ('+
+          claimable.length+' jäljellä) — avaa loputkin! Kalenteri poistuu, kun kaikki on otettu 🎁'
+        : claimable.length
         ? '🎁 Tänään avattavissa luukut 1–'+calendarTodayDoor()+
           ' ('+claimable.length+' lunastamatta — myös unohtuneet!) Napauta luukkua tai revi se auki raahaamalla 👆'
         : calendarTodayDoor()>=24
           ? '🎄 Kaikki luukut ovat auenneet — lunasta unohtuneet jälkikäteen!'
           : '🔒 Tämän päivän luukku on jo lunastettu. Tulevien päivien luukkuja ei voi avata etukäteen!')+
     (shop.sandbox?'':'<br><span id="calNext">⏰ '+
-      (calendarNextInfo()?calendarNextInfo().text:'Kaikki luukut ovat auenneet!')+'</span>')+
+      (xmasOver()?'🎄 Kalenteri poistuu, kun kaikki luukut on avattu.'
+        :calendarNextInfo()?calendarNextInfo().text:'Kaikki luukut ovat auenneet!')+'</span>')+
     '</div><div class="calGrid">';
   for(let n=1;n<=24;n++){
     const opened=shop.calendar.includes(n);
@@ -17714,7 +18537,7 @@ function openCalendarDoor(n){
 }
 function openCalendarDoorForShop(shop,n,shopKey,local){
   if(n<1||n>24||shop.calendar.includes(n)) return false;
-  if(!shop.sandbox&&n>calendarTodayDoor()){
+  if(!shop.sandbox&&n>calendarTodayDoor()&&!xmasOver()){
     toast('🔒 Luukku '+n+' aukeaa vasta '+calendarFmtDate(calendarDoorDate(n))+
       ' klo 00.00 — ei etukäteen!');
     return false;
@@ -17729,8 +18552,9 @@ function openCalendarDoorForShop(shop,n,shopKey,local){
   const msg='Luukku '+n+': '+CALENDAR[n-1].label;
   if(local||shopKey===myShopKey()) showReward(CALENDAR[n-1].icon,msg);
   toast('🎄 '+msg);
-  if(local) openCalendar();
-  refreshCalBadge();
+  if(local&&calendarVisible(shop)) openCalendar();
+  else if(local) closeModal();
+  refreshCalBadge(); refreshXmasBtn(); refreshWishBtn();
   if(mp.role==='host') mpSendSnap();
   return true;
 }
@@ -18041,6 +18865,17 @@ function refreshForkHud(){
     unBtn.disabled=!items.length;
   }
 }
+/* Päivitys 28: suora reitti ei saa kulkea seinän läpi (trukkiin nousu
+   ja siitä poistuminen eivät teleporttaa aidan/seinän toiselle puolelle). */
+function segmentClear(x1,z1,x2,z2,fy){
+  const d=Math.hypot(x2-x1,z2-z1), n=Math.max(1,Math.ceil(d/0.12));
+  skipForkCollide=true;
+  try{
+    for(let i=0;i<=n;i++)
+      if(collides(lerp(x1,x2,i/n),lerp(z1,z2,i/n),fy||0)) return false;
+    return true;
+  } finally { skipForkCollide=false; }
+}
 function enterForklift(){
   initAudio();
   const shop=myShop(), f=forkOf(shop);
@@ -18053,7 +18888,8 @@ function enterForklift(){
   }
   if(moveState){ sfx.error(); toast('🎯 Aseta siirrettävä esine ensin paikalleen (✅ VALMIS).',true); return false; }
   const w=forkWorldPos(myShopKey(),shop);
-  if(Math.hypot(player.x-w[0],player.z-w[1])>3.4){
+  if(Math.hypot(player.x-w[0],player.z-w[1])>3.4||
+     !segmentClear(player.x,player.z,w[0],w[1],0)){
     sfx.error(); toast('🚜 Mene trukin viereen etupihalle '+dirArrow(w[0],w[1])+' ja paina sitten TOIMI.',true);
     return false;
   }
@@ -18090,16 +18926,19 @@ function exitForklift(){
   refreshForkHud();
   if(f){
     const fw=forkForwardLocal(f), side=[-fw[1],fw[0]];
+    const fwPos=forkWorldPos(myShopKey(),shop);
     let placed=null;
     for(const sgn of [1,-1]) for(const d of [1.25,1.6,2.0]){
       const lx=f.x+side[0]*d*sgn, lz=f.z+side[1]*d*sgn;
       const w=localToWorld(myShopKey(),lx,lz);
-      if(!collides(w[0],w[1],0)){ placed=w; break; }
+      if(!collides(w[0],w[1],0)&&segmentClear(fwPos[0],fwPos[1],w[0],w[1],0)){
+        placed=w; break; }
       if(placed) break;
     }
     if(!placed){
       const w=localToWorld(myShopKey(),f.x-fw[0]*1.8,f.z-fw[1]*1.8);
-      placed=collides(w[0],w[1],0)?localToWorld(myShopKey(),0,8.6):w;
+      placed=(collides(w[0],w[1],0)||!segmentClear(fwPos[0],fwPos[1],w[0],w[1],0))
+        ?localToWorld(myShopKey(),0,8.6):w;
     }
     player.x=placed[0]; player.z=placed[1]; player.y=0;
     const fw2=forkWorldPos(myShopKey(),shop);
@@ -18111,23 +18950,67 @@ function exitForklift(){
   save(); updateHUD();
   if(mp.role==='host') mpSendSnap();
 }
-function forkCollidesAt(shop,key,nx,nz,heading){
+function forkPointHit(shop,key,lx,lz){
+  if(lx>8.55&&lz>0.2&&lz<6.8) return true; /* varastoon ei ajeta */
+  const w=localToWorld(key,lx,lz);
+  const atKey=shopKeyAtPoint(w[0],w[1]);
+  if(atKey&&atKey!==key) return true; /* toisen kauppaan ei ajeta */
+  return collides(w[0],w[1],0);
+}
+function forkHitPoints(shop,key,nx,nz,heading){
   const fw=[Math.sin(heading),-Math.cos(heading)], side=[-fw[1],fw[0]];
   const front=forkOf(shop).pallet.attached?2.05:1.15;
-  const pts=[[0,0],[0.55,front],[-0.55,front],[0.55,-0.95],[-0.55,-0.95],[0,front]];
+  const pts=[[0,0],[0.55,front],[-0.55,front],[0,front],
+    [0.55,front*0.45],[-0.55,front*0.45],
+    [0.55,-0.35],[-0.55,-0.35],[0.55,-0.95],[-0.55,-0.95],[0,-0.95]];
+  const hits=[];
   skipForkCollide=true;
   try{
     for(const pt of pts){
       const lx=nx+side[0]*pt[0]+fw[0]*pt[1];
       const lz=nz+side[1]*pt[0]+fw[1]*pt[1];
-      if(lx>8.55&&lz>0.2&&lz<6.8) return true; /* varastoon ei ajeta */
-      const w=localToWorld(key,lx,lz);
-      const atKey=shopKeyAtPoint(w[0],w[1]);
-      if(atKey&&atKey!==key) return true; /* toisen kauppaan ei ajeta */
-      if(collides(w[0],w[1],0)) return true;
+      if(forkPointHit(shop,key,lx,lz)) hits.push([lx,lz]);
     }
-    return false;
   } finally { skipForkCollide=false; }
+  return hits;
+}
+function forkCollideCount(shop,key,nx,nz,heading){
+  return forkHitPoints(shop,key,nx,nz,heading).length;
+}
+function forkCollidesAt(shop,key,nx,nz,heading){
+  return forkCollideCount(shop,key,nx,nz,heading)>0;
+}
+/* Jumissa olevan trukin syvyys: kuinka kaukana törmäävät pisteet ovat
+   vapaasta tilasta trukin keskustan puolella. Peruutus irti seinästä
+   pienentää lukua, seinän läpi ajaminen kasvattaa sitä. */
+function forkStuckScore(shop,key,nx,nz,heading){
+  const hits=forkHitPoints(shop,key,nx,nz,heading);
+  if(!hits.length) return 0;
+  let score=0;
+  skipForkCollide=true;
+  try{
+    for(const pt of hits){
+      let dx=nx-pt[0], dz=nz-pt[1];
+      const len=Math.hypot(dx,dz);
+      if(len<0.01){ score+=2; continue; }
+      dx/=len; dz/=len;
+      let d=2;
+      for(let t=0.05;t<=2;t+=0.05){
+        if(!forkPointHit(shop,key,pt[0]+dx*t,pt[1]+dz*t)){
+          /* Tarkennetaan raja, jotta pienikin peruutus näkyy lukemassa */
+          let lo=t-0.05, hi=t;
+          for(let i=0;i<9;i++){
+            const mid=(lo+hi)/2;
+            if(forkPointHit(shop,key,pt[0]+dx*mid,pt[1]+dz*mid)) lo=mid;
+            else hi=mid;
+          }
+          d=hi; break;
+        }
+      }
+      score+=d;
+    }
+  } finally { skipForkCollide=false; }
+  return score;
 }
 function updateForklift(dt){
   const shop=myShop(), f=forkOf(shop);
@@ -18152,28 +19035,45 @@ function updateForklift(dt){
   if(steer){
     const rate=1.05+Math.min(0.75,Math.abs(forkDrive.speed)*0.28);
     const dh=steer*rate*dt; /* ◀️ kääntää aina vasemmalle, ▶️ oikealle — myös peruuttaessa */
-    /* Pienemmät askeleet esteen lähellä; jos trukki on jo kiinni
-       esteessä, kääntyminen sallitaan aina ettei se lukkiudu. */
-    const stuckNow=forkCollidesAt(shop,key,f.x,f.z,f.heading);
+    /* Pienemmät askeleet esteen lähellä. Päivitys 28: jos trukki on
+       kiinni esteessä (esim. paletti liitettiin seinän viereen),
+       kääntyminen sallitaan vain kun se ei pahenna törmäystä —
+       seinän läpi ei enää pääse ajamalla. */
+    const hitsNow=forkCollideCount(shop,key,f.x,f.z,f.heading);
     for(const sc of [1,0.5,0.25]){
       const nh=f.heading+dh*sc;
-      if(stuckNow||!forkCollidesAt(shop,key,f.x,f.z,nh)){ f.heading=nh; break; }
+      if(forkCollideCount(shop,key,f.x,f.z,nh)<=hitsNow){ f.heading=nh; break; }
     }
   }
   if(forkInput.forkUp) f.fork=clamp(f.fork+dt*0.85,0,1);
   if(forkInput.forkDown) f.fork=clamp(f.fork-dt*0.85,0,1);
   if(forkDrive.speed!==0){
     const fw=forkForwardLocal(f);
-    const step=forkDrive.speed*dt;
-    const nx=f.x+fw[0]*step, nz=f.z+fw[1]*step;
-    const stuckNow=forkCollidesAt(shop,key,f.x,f.z,f.heading);
-    if(stuckNow||!forkCollidesAt(shop,key,nx,nz,f.heading)){
-      f.x=+nx.toFixed(3); f.z=+nz.toFixed(3);
-    } else if(Math.abs(nx-f.x)>0.001&&!forkCollidesAt(shop,key,nx,f.z,f.heading)){
-      f.x=+nx.toFixed(3);
-    } else if(Math.abs(nz-f.z)>0.001&&!forkCollidesAt(shop,key,f.x,nz,f.heading)){
-      f.z=+nz.toFixed(3);
-    } else {
+    /* Alivaiheet: hidas ruudunpäivitys ei työnnä trukkia seinän läpi.
+       Kiinni ollessa vain törmäystä vähentävä liike sallitaan, joten
+       peruuttamalla pääsee irti mutta seinän läpi ei ajeta. */
+    const total=forkDrive.speed*dt;
+    const steps=Math.max(1,Math.min(6,Math.ceil(Math.abs(total)/0.11)));
+    let blocked=false;
+    for(let i=0;i<steps;i++){
+      const step=total/steps;
+      const nx=f.x+fw[0]*step, nz=f.z+fw[1]*step;
+      const hitsNow=forkCollideCount(shop,key,f.x,f.z,f.heading);
+      const scoreNow=hitsNow?forkStuckScore(shop,key,f.x,f.z,f.heading):0;
+      const tryMove=(tx,tz)=>{
+        const h=forkCollideCount(shop,key,tx,tz,f.heading);
+        if(h===0||h<hitsNow) return true;
+        /* Sama törmäysmäärä: sallitaan vain liike, joka tuo trukin
+           lähemmäs vapaata tilaa (peruutus irti seinästä). */
+        return h===hitsNow&&hitsNow>0&&
+          forkStuckScore(shop,key,tx,tz,f.heading)<scoreNow-0.001;
+      };
+      if(tryMove(nx,nz)){ f.x=+nx.toFixed(3); f.z=+nz.toFixed(3); }
+      else if(Math.abs(nx-f.x)>0.001&&tryMove(nx,f.z)){ f.x=+nx.toFixed(3); }
+      else if(Math.abs(nz-f.z)>0.001&&tryMove(f.x,nz)){ f.z=+nz.toFixed(3); }
+      else { blocked=true; break; }
+    }
+    if(blocked){
       if(Math.abs(forkDrive.speed)>0.7&&performance.now()>forkDrive.thudT){
         forkDrive.thudT=performance.now()+700;
         sfx.thud(); toast('🧱 Trukki osui esteeseen — peruuta ⬇️ TAAKSE ja käännä ◀️▶️',true);
@@ -19329,6 +20229,27 @@ function mpGuestMessage(m){
   }
   else if(m.t==='crateResult'){ showCrateResult(m.result); }
   else if(m.t==='codeResult'){ openCodes(m.msg); toast(m.msg,true); }
+  else if(m.t==='xmasGiftResult'){
+    if(m.ok){ try{sfx.hoho(); sfx.open(); sfx.coin();}catch(e){}
+      openModal(xmasGiftModalHtml()); }
+    else toast(String(m.msg||'🎁 Lahjaa ei voitu avata.'),true);
+  }
+  else if(m.t==='xmasWishResult'){
+    if(m.ok){ try{sfx.hoho();}catch(e){}
+      openModal('<div class="crateBox"><h2>🎅 Ho ho ho!</h2>'+
+        '<span class="crateIcon won">🎅</span>'+
+        '<p class="hint"><b>Toiveesi on kuultu!</b> Joulupukki kävelee säkin kanssa '+
+        'etupihaasi — toivepaketti tulee vasemmalle puolelle, avaa se TOIMI-napilla 🎁</p>'+
+        '<button class="gold" style="width:100%;min-height:56px" onclick="closeModal()">🎄 Jippii, kiitos pukki!</button></div>');
+    } else toast(String(m.msg||'🎅 Toivetta ei voitu tehdä juuri nyt.'),true);
+  }
+  else if(m.t==='xmasWishOpenResult'){
+    if(m.ok&&m.crate) showCrateResult(m.crate);
+    else if(m.ok){ try{sfx.hoho(); sfx.open(); sfx.coin();}catch(e){}
+      openModal(wishResultModalHtml({lines:Array.isArray(m.lines)?m.lines:[],
+        wishText:String(m.wishText||''),surprise:!!m.surprise})); }
+    else toast(String(m.msg||'🎁 Toivepakettia ei voitu avata.'),true);
+  }
   else if(m.t==='santaGift'){
     try{sfx.hoho(); sfx.open();}catch(e){}
     queueSantaGiftModal(Array.isArray(m.gifts)?m.gifts:SANTA_GIFTS);
@@ -19401,6 +20322,10 @@ function shopSnapshotData(shop,forSave){
     mallOwned:!!shop.mallOwned,ownedModels:shop.ownedModels||{},
     santaGiftYear:shop.santaGiftYear||0,lastRentDay:shop.lastRentDay||0,
     redeemedCodes:shop.redeemedCodes||{},ultimateOwned:!!shop.ultimateOwned,
+    xmasEvent:(shop.xmasEvent===true||shop.xmasEvent===false)?shop.xmasEvent:null,
+    xmasEventYear:shop.xmasEventYear||0,xmasGiftYear:shop.xmasGiftYear||0,
+    xmasWishYear:shop.xmasWishYear||0,xmasWishId:shop.xmasWishId||'',
+    xmasWishText:shop.xmasWishText||'',xmasWishState:shop.xmasWishState||'',
     quests:shop.quests||null,
     season:seasonOf(),seasonDay:seasonDayOf(),
     seasonMode:seasonModeOf()};
@@ -19425,7 +20350,8 @@ function publicShopData(data){
      varastopaketit ja yksityiset asetukset eivät vuoda. */
   const tech=data.tech||{};
   return Object.assign({},data,{
-    cash:0,served:0,calendar:[],lastCalDay:0,dailyDate:'',stageDate:'',
+    cash:0,served:0,calendar:[],calendarOpened:(data.calendar||[]).length,
+    lastCalDay:0,dailyDate:'',stageDate:'',
     tokens:0,quests:null,lastRentDay:0,level:1,xp:0,santaGiftYear:0,redeemedCodes:{},
     feedback:[],nextFeedbackId:1,ownPackages:[],ownPending:[],
     ammoPistol:0,ammoShotgun:0,catDay:'',catStock:{},empDiscount:false,
@@ -19506,8 +20432,8 @@ function mpSnapshotFor(conn,forceFull,cache){
       coat:c.coat,pants:c.pants,skin:c.skin,scarf:c.scarf,
       hat:c.hat,seed:c.seed,items:c.items,sum:c.sum,payMethod:c.payMethod,
       tender:c.tender,patience:Math.round(c.patience||0),queueSeq:c.queueSeq||0})),
-    santaGiftVisits:santaGiftVisits.map(v=>({shop:v.shop,x:+v.x.toFixed(2),
-      z:+v.z.toFixed(2),yaw:+v.yaw.toFixed(2),phase:v.phase,seed:v.seed||3})),
+    santaGiftVisits:santaGiftVisits.map(v=>({shop:v.shop,kind:v.kind==='wish'?'wish':'gift',
+      x:+v.x.toFixed(2),z:+v.z.toFixed(2),yaw:+v.yaw.toFixed(2),phase:v.phase,seed:v.seed||3})),
     tenantVisitors:tenantVisitors.map(v=>({shop:v.shop,x:+v.x.toFixed(2),
       z:+v.z.toFixed(2),yaw:+v.yaw.toFixed(2),phase:v.phase,seed:v.seed,
       coat:v.coat,pants:v.pants,skin:v.skin,scarf:v.scarf,tenant:v.tenant})),
@@ -19704,7 +20630,7 @@ function mpApplySnapshot(s){
     return c;
   });
   santaGiftVisits=(Array.isArray(s.santaGiftVisits)?s.santaGiftVisits:[]).slice(0,4).map(v=>({
-    shop:isShopKey(v.shop)?v.shop:'host',
+    shop:isShopKey(v.shop)?v.shop:'host',kind:v.kind==='wish'?'wish':'gift',
     x:num(v.x,0,-2,2),z:num(v.z,12,-2,14),tx:num(v.x,0,-2,2),tz:num(v.z,12,-2,14),
     yaw:num(v.yaw,Math.PI,-7,7),tyaw:num(v.yaw,Math.PI,-7,7),
     phase:['enter','give','leave'].includes(v.phase)?v.phase:'enter',
@@ -20005,6 +20931,30 @@ function mpHostActionInner(m,slot){
     const res=redeemCodeForShop(guestShop,String(m.code||'').slice(0,40),false);
     mpSendTo(slot,{t:'codeResult',ok:res.ok,already:!!res.already,msg:res.msg});
     if(res.crate) mpSendTo(slot,{t:'crateResult',result:res.crate});
+  }
+  else if(m.act==='xmasEvent'){
+    /* Vieraan oma joulutapahtuma hänen omaan kauppaansa */
+    setXmasEventForShop(guestShop,!!m.on);
+    save(); mpSendSnap();
+    reply(m.on?'🎄 Joulutapahtuma alkoi omassa kaupassasi! Lahja 🎁 odottaa etupihalla.'
+      :'🎄 Joulutapahtuma loppui omassa kaupassasi.');
+  }
+  else if(m.act==='xmasGift'){
+    const res=claimXmasGiftForShop(slot);
+    mpSendTo(slot,{t:'xmasGiftResult',ok:res.ok,msg:res.msg||''});
+  }
+  else if(m.act==='xmasWish'){
+    /* Isäntä vahvistaa vieraan toiveen hänen omaan kauppaansa */
+    const text=cleanWishText(m.text||'');
+    const id=WISH_DEFS[m.wish]?m.wish:wishFromText(text);
+    const res=makeWishForShop(slot,id,text);
+    mpSendTo(slot,{t:'xmasWishResult',ok:res.ok,msg:res.msg||''});
+  }
+  else if(m.act==='xmasWishOpen'){
+    const res=openWishGiftForShop(slot);
+    mpSendTo(slot,{t:'xmasWishOpenResult',ok:res.ok,msg:res.msg||'',
+      lines:res.lines||[],wishText:res.wishText||'',
+      surprise:!!res.surprise,crate:res.crate||null});
   }
   else if(m.act==='stageShow'){
     if(phase!=='night'&&stageShow.mode!=='show') startStageShow();
@@ -20531,6 +21481,8 @@ document.addEventListener('visibilitychange',()=>{
   updateMenu(); updateHUD(); refreshAtlas();
   applyGfx();
   requestAnimationFrame(loop);
+  /* Päivitys 27: 24.12. peli avautuu Hyvää joulua -videokohtauksella */
+  if(isSantaGiftDay()) setTimeout(showXmasScene,450);
 })();
 window.__mp={ get state(){return state;}, get player(){return player;},
   get customers(){return customers;},
@@ -20651,6 +21603,17 @@ window.__mp={ get state(){return state;}, get player(){return player;},
   updateSantaGift, shopFloorYAt, playerFloor, pathViaFloors, customerFloor,
   useLift, FLOOR_H,
   get santaGiftVisits(){return santaGiftVisits;},
+  /* Päivitys 28 */
+  shopWallRects, segmentClear, forkCollideCount,
+  xmasSeasonYear, xmasOver, calendarPending, calendarVisible,
+  calendarOpenedCount, xmasGiftPending, wishPending, refreshCalBadge,
+  openCalendarDoorForShop, refreshXmasBtn, updateMenu,
+  /* Päivitys 27 */
+  xmasEventOn, xmasGiftAvailable, toggleXmasEvent, claimXmasGift,
+  claimXmasGiftForShop, showXmasScene, hideXmasScene, XMAS_GIFT,
+  WISH_DEFS, WISH_POS, wishFromText, wishDoneThisYear, openWish, makeWish,
+  makeWishText, makeWishForShop, checkWishVisits, deliverWishPackage,
+  openWishGift, openWishGiftForShop, refreshWishBtn,
   get tenantVisitors(){return tenantVisitors;},
   /* Päivitys 26 */
   updateRobot, staffEntries, staffListHtml, openStaffManager,
