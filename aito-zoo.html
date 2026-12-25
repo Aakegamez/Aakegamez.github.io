@@ -1,0 +1,1667 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Aito Zoo</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#7ec850;color:#17301c}
+button{font-family:inherit;cursor:pointer}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+/* ---------- HUD ---------- */
+#hud{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:6px;padding:6px 8px;pointer-events:none;z-index:20;flex-wrap:wrap}
+.chip{pointer-events:auto;background:rgba(255,255,255,.92);border:2px solid rgba(23,48,28,.15);border-radius:999px;padding:4px 10px;font-weight:800;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.18);display:flex;align-items:center;gap:4px;min-height:32px}
+.chip small{font-weight:600;color:#5a7263;font-size:11px}
+.hudbtn{pointer-events:auto;border:2px solid rgba(23,48,28,.15);background:rgba(255,255,255,.92);border-radius:999px;min-width:38px;height:38px;font-size:16px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.18);padding:0 8px}
+.hudbtn.on{background:#2e9e4f;color:#fff}
+#fpsChip{font-size:11px;color:#5a7263}
+/* ---------- tool banner / toast / hint ---------- */
+#toolBanner{position:fixed;top:52px;left:50%;transform:translateX(-50%);z-index:21;background:#17301c;color:#fff;border-radius:999px;padding:7px 8px 7px 14px;font-size:13px;font-weight:700;display:none;align-items:center;gap:10px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:94vw}
+#toolBanner button{background:#e5484d;color:#fff;border:0;border-radius:999px;min-height:32px;padding:0 14px;font-weight:800}
+#toast{position:fixed;top:100px;left:50%;transform:translateX(-50%) translateY(-8px);z-index:30;background:rgba(23,48,28,.94);color:#fff;border-radius:14px;padding:10px 16px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#hint{position:fixed;left:8px;top:152px;z-index:19;background:rgba(255,251,230,.96);border:2px solid #f2c94c;border-radius:14px;padding:8px 10px;max-width:230px;font-size:13px;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.2);display:none}
+#hint b{display:block;margin-bottom:2px}
+#hint button{margin-top:6px;border:0;background:#f2c94c;border-radius:999px;padding:5px 12px;font-weight:800;min-height:32px}
+/* ---------- bottom toolbar + panel ---------- */
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:22;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));pointer-events:none}
+#panel{pointer-events:auto;margin:0 8px;background:rgba(255,255,255,.97);border-radius:18px 18px 0 0;box-shadow:0 -4px 24px rgba(0,0,0,.25);max-height:52vh;overflow-y:auto;display:none;padding:10px 10px 14px}
+#panel.open{display:block}
+#panel h3{margin:2px 2px 8px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+#panel h3 button{border:0;background:#eef3ee;border-radius:999px;min-width:36px;height:36px;font-size:15px;font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.card{border:2px solid #dce8dc;background:#f7fbf7;border-radius:14px;padding:8px 6px;text-align:center;font-size:12px;font-weight:700;min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#17301c}
+.card .em{font-size:24px;line-height:1.1}
+.card .price{color:#2e7d32;font-weight:800}
+.card .sub{color:#5a7263;font-weight:600;font-size:11px;line-height:1.25}
+.card.sel{border-color:#2e9e4f;background:#e2f5e6;box-shadow:0 0 0 2px #2e9e4f inset}
+.card:disabled{opacity:.45}
+.card.wide{grid-column:span 2}
+.rowline{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid #e6efe6;font-size:14px;font-weight:600}
+.rowline .grow{flex:1}
+.bigbtn{border:0;background:#2e9e4f;color:#fff;border-radius:999px;padding:9px 18px;font-weight:800;font-size:14px;min-height:42px}
+.bigbtn:disabled{background:#b9c9b9}
+.ghostbtn{border:2px solid #cfe0cf;background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;min-height:42px;color:#17301c}
+input[type=range]{width:150px;height:36px}
+.meter{height:9px;background:#e3ece3;border-radius:99px;overflow:hidden;margin:2px 0 7px}
+.meter i{display:block;height:100%;border-radius:99px;background:#2e9e4f}
+#toolbar{pointer-events:auto;display:flex;background:rgba(23,48,28,.96);padding:6px 4px calc(6px);gap:2px}
+.tbtn{flex:1;border:0;background:transparent;color:#d8ecd8;border-radius:12px;padding:5px 0 4px;font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:52px}
+.tbtn .em{font-size:21px;line-height:1}
+.tbtn.on{background:#2e9e4f;color:#fff}
+/* zoom buttons */
+#zoomBox{position:fixed;right:8px;bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:18;display:flex;flex-direction:column;gap:6px}
+#zoomBox button{width:44px;height:44px;border-radius:50%;border:2px solid rgba(23,48,28,.15);background:rgba(255,255,255,.93);font-size:20px;font-weight:900;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+/* ---------- start overlay ---------- */
+#start{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(180deg,#8fd8f2 0%,#bdeecb 46%,#6fbf4a 47%,#4e9c33 100%);overflow:hidden}
+#start .sun{position:absolute;top:34px;right:38px;width:74px;height:74px;border-radius:50%;background:#ffd93b;box-shadow:0 0 50px 18px rgba(255,217,59,.55)}
+#start .hill{position:absolute;bottom:-70px;border-radius:50%;background:rgba(255,255,255,.14)}
+#start h1{font-size:clamp(44px,11vw,76px);margin:0;color:#17301c;text-shadow:0 3px 0 rgba(255,255,255,.65);letter-spacing:.5px;z-index:2}
+#start .sub{font-size:clamp(15px,4vw,20px);font-weight:700;color:#24502e;margin:6px 0 4px;z-index:2}
+#start .ver{background:#17301c;color:#fff;border-radius:999px;padding:4px 14px;font-size:12px;font-weight:800;z-index:2}
+#playBtn{z-index:2;margin-top:26px;border:0;background:linear-gradient(180deg,#ffb020,#f28c13);color:#fff;font-size:34px;font-weight:900;letter-spacing:1px;border-radius:999px;padding:18px 74px;box-shadow:0 8px 0 #b25f00,0 16px 30px rgba(0,0,0,.3);min-height:76px}
+#playBtn:active{transform:translateY(5px);box-shadow:0 3px 0 #b25f00}
+#start .how{z-index:2;margin-top:22px;background:rgba(255,255,255,.88);border-radius:16px;padding:10px 16px;font-size:14px;font-weight:600;max-width:430px;line-height:1.5}
+#newGameBtn{z-index:2;margin-top:14px;border:2px solid rgba(23,48,28,.4);background:rgba(255,255,255,.75);border-radius:999px;padding:9px 20px;font-weight:800;min-height:44px}
+#start .animals{z-index:2;font-size:34px;margin-top:14px;letter-spacing:6px}
+/* modal */
+#modal{position:fixed;inset:0;z-index:60;background:rgba(10,25,14,.55);display:none;align-items:center;justify-content:center;padding:18px}
+#modal.open{display:flex}
+#modal .box{background:#fff;border-radius:20px;padding:20px;max-width:400px;width:100%;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#modal h3{margin:0 0 8px;font-size:19px}
+#modal p{margin:0 0 16px;font-size:14px;line-height:1.5;color:#3c5543}
+#modal .btns{display:flex;gap:10px;justify-content:center}
+.danger{background:#e5484d!important}
+@media (max-width:560px){.chip{font-size:12.5px;padding:3px 8px}.tbtn{font-size:9px}.tbtn .em{font-size:19px}#hint{max-width:180px}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud" style="display:none">
+  <span class="chip">💰 <span id="hMoney">0</span> €</span>
+  <span class="chip"><span id="hStars">⭐</span><small id="hRep"></small></span>
+  <span class="chip">👥 <span id="hVisitors">0</span></span>
+  <span class="chip">📅 <span id="hDate"></span> <small id="hWeather"></small></span>
+  <button class="hudbtn" id="btnPause" title="Tauko">⏸</button>
+  <button class="hudbtn on" id="btnPlay" title="Pelaa">▶</button>
+  <button class="hudbtn" id="btnFast" title="Nopea">⏩</button>
+  <button class="hudbtn" id="btnSound" title="Testaa ääni">🔊</button>
+  <button class="hudbtn" id="btnFull" title="Koko näyttö">⛶</button>
+  <span class="chip" id="fpsChip">FPS <span id="hFps">–</span></span>
+</div>
+
+<div id="toolBanner"><span id="toolText"></span><button id="toolCancel">✕ Peruuta</button></div>
+<div id="toast"></div>
+<div id="hint"><b id="hintTitle"></b><span id="hintText"></span><br><button id="hintBtn">Ohita opastus</button></div>
+
+<div id="zoomBox" style="display:none">
+  <button id="zoomIn">+</button><button id="zoomOut">−</button>
+</div>
+
+<div id="dock" style="display:none">
+  <div id="panel"></div>
+  <div id="toolbar"></div>
+</div>
+
+<div id="start">
+  <div class="sun"></div>
+  <div class="hill" style="left:-90px;width:340px;height:340px"></div>
+  <div class="hill" style="right:-70px;width:300px;height:300px"></div>
+  <h1>🦁 Aito Zoo</h1>
+  <div class="sub">Rakenna oma eläintarhasi kuin Zoo Tycoonissa!</div>
+  <div class="ver">Aito Zoo · Versio 1</div>
+  <button id="playBtn">▶ PELAA</button>
+  <div class="how">1️⃣ Valitse kohde alavalikosta<br>2️⃣ Napauta maata <b>kerran</b> — rakennettu!<br>3️⃣ Adopto eläimiä, hoida niitä ja ilahduta vierailijoita 🎟️</div>
+  <div class="animals">🦒🦓🐘🦁🐼</div>
+  <button id="newGameBtn">🔄 Uusi peli</button>
+</div>
+
+<div id="modal"><div class="box"><h3 id="mTitle"></h3><p id="mText"></p>
+<div class="btns"><button class="ghostbtn" id="mCancel">Peruuta</button><button class="bigbtn danger" id="mOk">Kyllä</button></div></div></div>
+
+<script>
+"use strict";
+/* ================= Aito Zoo · Versio 1 ================= */
+var SAVE_KEY="aitoZooSave_v1";
+var W=44,H=34;                 /* kartta ruutuina */
+var GATE={x:22,y:H-1};         /* sisäänkäynti etelässä */
+
+/* ---------- lajit ---------- */
+/* biome: sopiva maasto · space: tila/eläin · pop: suosio · plan: piirtotapa */
+var SPECIES=[
+ {id:"leijona", name:"Leijona", em:"🦁", price:2500, biome:"savanni", space:12, pop:10, plan:"cat", col:"#d9a441", col2:"#8a5a1e", mane:1},
+ {id:"tiikeri", name:"Tiikeri", em:"🐯", price:2200, biome:"ruoho", space:12, pop:9, plan:"cat", col:"#e8862a", col2:"#26221e", stripes:1},
+ {id:"gepardi", name:"Gepardi", em:"🐆", price:2000, biome:"savanni", space:12, pop:8, plan:"cat", col:"#e8c15a", col2:"#6b5320", spots:1, slim:1},
+ {id:"norsu", name:"Norsu", em:"🐘", price:4000, biome:"savanni", space:20, pop:10, plan:"elephant", col:"#9aa3ad", col2:"#6e7780"},
+ {id:"kirahvi", name:"Kirahvi", em:"🦒", price:3000, biome:"savanni", space:16, pop:10, plan:"giraffe", col:"#eec25e", col2:"#a06a28", spots:1},
+ {id:"seepra", name:"Seepra", em:"🦓", price:1200, biome:"savanni", space:10, pop:7, plan:"horse", col:"#f2f2ee", col2:"#2b2b2b", stripes:1},
+ {id:"sarvikuono", name:"Sarvikuono", em:"🦏", price:3800, biome:"savanni", space:18, pop:9, plan:"rhino", col:"#8d939b", col2:"#5d646c", lock:"isot"},
+ {id:"virtahepo", name:"Virtahepo", em:"🦛", price:2800, biome:"vesi", space:16, pop:8, plan:"hippo", col:"#9a8ba0", col2:"#6f6079", swim:1},
+ {id:"krokotiili", name:"Krokotiili", em:"🐊", price:1800, biome:"vesi", space:12, pop:8, plan:"croc", col:"#5d8a4a", col2:"#3c5c2e", swim:1},
+ {id:"flamingo", name:"Flamingo", em:"🦩", price:700, biome:"vesi", space:6, pop:6, plan:"flamingo", col:"#f58bb1", col2:"#d14f7e", swim:1},
+ {id:"pingviini", name:"Pingviini", em:"🐧", price:800, biome:"lumi", space:6, pop:8, plan:"penguin", col:"#2e3440", col2:"#ffffff", swim:1},
+ {id:"jaakarhu", name:"Jääkarhu", em:"🐻‍❄️", price:3000, biome:"lumi", space:16, pop:10, plan:"bear", col:"#f4f6f2", col2:"#cfd6cc", lock:"jaa"},
+ {id:"poro", name:"Poro", em:"🦌", price:900, biome:"lumi", space:10, pop:6, plan:"deer", col:"#a97c50", col2:"#6e4f2e", antlers:1},
+ {id:"panda", name:"Panda", em:"🐼", price:3500, biome:"ruoho", space:12, pop:10, plan:"bear", col:"#f5f5f2", col2:"#26262a", lock:"sademetsa"},
+ {id:"gorilla", name:"Gorilla", em:"🦍", price:3200, biome:"ruoho", space:14, pop:9, plan:"ape", col:"#3d3a38", col2:"#6b625a", lock:"sademetsa"},
+ {id:"apina", name:"Apina", em:"🐒", price:900, biome:"ruoho", space:8, pop:7, plan:"ape", col:"#9a6a42", col2:"#d9b48c"},
+ {id:"kenguru", name:"Kenguru", em:"🦘", price:1500, biome:"ruoho", space:10, pop:7, plan:"kangaroo", col:"#c08a54", col2:"#8a5f36"},
+ {id:"susi", name:"Susi", em:"🐺", price:1400, biome:"kallio", space:12, pop:8, plan:"wolf", col:"#8a8f96", col2:"#565b61"},
+ {id:"hirvi", name:"Hirvi", em:"🫎", price:1600, biome:"ruoho", space:14, pop:7, plan:"deer", col:"#7d5a3a", col2:"#54391f", antlers:1, big:1},
+ {id:"kameli", name:"Kameli", em:"🐫", price:1700, biome:"hiekka", space:14, pop:7, plan:"camel", col:"#d9ad6b", col2:"#a87e42"},
+ {id:"laama", name:"Laama", em:"🦙", price:800, biome:"ruoho", space:8, pop:6, plan:"llama", col:"#efe6da", col2:"#b8a58c"},
+ {id:"pollo", name:"Pöllö", em:"🦉", price:500, biome:"ruoho", space:6, pop:6, plan:"owl", col:"#8a6a48", col2:"#5d452a"},
+ {id:"kettu", name:"Kettu", em:"🦊", price:1000, biome:"ruoho", space:8, pop:7, plan:"wolf", col:"#e07b2a", col2:"#ffffff"}
+];
+var SP={}; SPECIES.forEach(function(s){SP[s.id]=s;});
+var BIOME_NAME={ruoho:"Ruoho 🌿",savanni:"Savanni 🌾",lumi:"Lumi ❄️",hiekka:"Hiekka 🏜️",vesi:"Vesi 💧",kallio:"Kallio 🪨"};
+
+/* ---------- rakennettavat kohteet ---------- */
+var OBJECTS=[
+ {id:"puu", name:"Puu", em:"🌳", price:80, cat:"koriste", where:"any"},
+ {id:"manty", name:"Mänty", em:"🌲", price:90, cat:"koriste", where:"any"},
+ {id:"palmu", name:"Palmu", em:"🌴", price:120, cat:"koriste", where:"any"},
+ {id:"pensas", name:"Pensas", em:"🌿", price:40, cat:"koriste", where:"any"},
+ {id:"kukat", name:"Kukkapenkki", em:"🌸", price:30, cat:"koriste", where:"any"},
+ {id:"kivi", name:"Kivi", em:"🪨", price:50, cat:"koriste", where:"any"},
+ {id:"suoja", name:"Eläinsuoja", em:"🏠", price:300, cat:"koriste", where:"in", enrich:14},
+ {id:"ruokakaukalo", name:"Ruokakaukalo", em:"🍖", price:60, cat:"koriste", where:"in", enrich:8},
+ {id:"vesikaukalo", name:"Vesikaukalo", em:"💧", price:60, cat:"koriste", where:"in", enrich:8},
+ {id:"lelu", name:"Eläinlelu", em:"⚽", price:100, cat:"koriste", where:"in", enrich:12},
+ {id:"kiipeily", name:"Kiipeilyteline", em:"🪵", price:200, cat:"koriste", where:"in", enrich:16},
+ {id:"ruokakioski", name:"Ruokakioski", em:"🍔", price:800, cat:"rakennus", where:"out", serve:"ruoka"},
+ {id:"juomakioski", name:"Juomakioski", em:"🥤", price:600, cat:"rakennus", where:"out", serve:"juoma"},
+ {id:"lahjakauppa", name:"Lahjakauppa", em:"🎁", price:1200, cat:"rakennus", where:"out", serve:"lahja", lock:"kauppa"},
+ {id:"vessa", name:"Vessat", em:"🚻", price:500, cat:"rakennus", where:"out", serve:"vessa"},
+ {id:"penkki", name:"Penkki", em:"🪑", price:80, cat:"rakennus", where:"out", serve:"lepo"},
+ {id:"roskis", name:"Roskis", em:"🗑️", price:50, cat:"rakennus", where:"out"},
+ {id:"opaste", name:"Opaste", em:"🪧", price:60, cat:"rakennus", where:"out"},
+ {id:"nakopaikka", name:"Näköalapaikka", em:"🔭", price:700, cat:"rakennus", where:"out", lock:"huvit"},
+ {id:"karuselli", name:"Karuselli", em:"🎠", price:2500, cat:"rakennus", where:"out", serve:"hupi", lock:"huvit", size:3}
+];
+var OB={}; OBJECTS.forEach(function(o){OB[o.id]=o;});
+
+var TERRAINS=[
+ {id:"ruoho", name:"Ruoho", em:"🌿", price:5},
+ {id:"savanni", name:"Savanni", em:"🌾", price:8},
+ {id:"lumi", name:"Lumi", em:"❄️", price:10},
+ {id:"hiekka", name:"Hiekka", em:"🏜️", price:8},
+ {id:"vesi", name:"Vesi / lampi", em:"💧", price:15},
+ {id:"kallio", name:"Kallio", em:"🪨", price:10}
+];
+var TEMPLATES=[
+ {id:"pieni", name:"Pieni aitaus", em:"🟩", w:6, h:5},
+ {id:"keskikokoinen", name:"Keskikokoinen aitaus", em:"🟩", w:8, h:6},
+ {id:"iso", name:"Iso aitaus", em:"🟩", w:11, h:8},
+ {id:"jatti", name:"Jättiaitaus", em:"🟩", w:14, h:10}
+];
+var STAFF=[
+ {id:"keeper", name:"Eläintenhoitaja", em:"🧑‍🌾", hire:300, salary:600, desc:"Ruokkii nälkäiset eläimet automaattisesti."},
+ {id:"cleaner", name:"Siivooja", em:"🧹", hire:200, salary:450, desc:"Siivoaa roskat ja pitää vierailijat tyytyväisinä."},
+ {id:"mechanic", name:"Korjaaja", em:"🔧", hire:250, salary:550, desc:"Pitää aidat ja rakennukset kunnossa (+maine)."},
+ {id:"vet", name:"Eläinlääkäri", em:"🩺", hire:500, salary:900, desc:"Parantaa eläinten terveyttä automaattisesti."}
+];
+var RESEARCH=[
+ {id:"jaa", name:"Jääeläimet", em:"❄️", price:1500, desc:"Avaa jääkarhun adoptoitavaksi."},
+ {id:"sademetsa", name:"Sademetsä", em:"🌴", price:2000, desc:"Avaa pandan ja gorillan."},
+ {id:"isot", name:"Isot eläimet", em:"🦏", price:2500, desc:"Avaa sarvikuonon."},
+ {id:"kauppa", name:"Lahjakauppa", em:"🎁", price:1200, desc:"Avaa lahjakaupan rakennettavaksi."},
+ {id:"huvit", name:"Huvit", em:"🎠", price:1800, desc:"Avaa karusellin ja näköalapaikan."},
+ {id:"hoito", name:"Parempi eläinhoito", em:"💚", price:1500, desc:"Kaikki eläimet +15 onnellisuutta."}
+];
+var GOALS=[
+ {id:"g1", text:"Rakenna ensimmäinen aitaus", reward:300, test:function(s){return s.enclosures.length>=1;}},
+ {id:"g2", text:"Adopto 3 eläintä", reward:500, test:function(s){return s.animals.length>=3;}},
+ {id:"g3", text:"Adopto 8 eläintä", reward:1200, test:function(s){return s.animals.length>=8;}},
+ {id:"g4", text:"Saa 50 vierailijaa yhteensä", reward:800, test:function(s){return s.stats.visitors>=50;}},
+ {id:"g5", text:"Saa 200 vierailijaa yhteensä", reward:2000, test:function(s){return s.stats.visitors>=200;}},
+ {id:"g6", text:"Nosta maine 3 tähteen ⭐⭐⭐", reward:1500, test:function(s){return reputation().stars>=3;}},
+ {id:"g7", text:"Nosta maine 5 tähteen ⭐⭐⭐⭐⭐", reward:5000, test:function(s){return reputation().stars>=5;}},
+ {id:"g8", text:"Palkkaa ensimmäinen työntekijä", reward:400, test:function(s){return staffTotal()>=1;}},
+ {id:"g9", text:"Tee ensimmäinen tutkimus", reward:600, test:function(s){return s.research.length>=1;}},
+ {id:"g10", text:"Omista 15 eläintä", reward:3000, test:function(s){return s.animals.length>=15;}}
+];
+var NAMES=["Milo","Luna","Simba","Nala","Otto","Ella","Leo","Aino","Eetu","Sofia","Onni","Venla","Roope","Iida","Eino","Alma","Väinö","Lempi","Toivo","Sylvi","Armas","Kielo","Urho","Aili"];
+
+/* ---------- tila ---------- */
+var uid=1;
+function idx(x,y){return y*W+x;}
+function inBounds(x,y){return x>=0&&y>=0&&x<W&&y<H;}
+function freshState(){
+  var terrain=[]; for(var i=0;i<W*H;i++) terrain.push("ruoho");
+  /* pääpolku portilta + poikkipolku */
+  for(var y=8;y<H;y++) terrain[idx(22,y)]="polku";
+  for(var x=4;x<W-4;x++) terrain[idx(x,20)]="polku";
+  for(var y2=8;y2<20;y2++) terrain[idx(10,y2)]="polku";
+  for(var y3=8;y3<20;y3++) terrain[idx(34,y3)]="polku";
+  for(var x2=10;x2<=34;x2++) terrain[idx(x2,8)]="polku";
+  var s={
+    money:20000, ticket:12, day:1, month:3, year:1, dayT:0,
+    terrain:terrain, enclosures:[], animals:[], objects:[],
+    staff:{keeper:0,cleaner:0,mechanic:0,vet:0}, research:[],
+    stats:{visitors:0,earned:0,adopted:0}, goalsDone:[],
+    settings:{gfx:"kevyt",sound:true}, tutorialSeen:false, litter:0
+  };
+  /* aloitusaitaus: seepra + kirahvi savannilla, jotta eläintarha elää heti */
+  var enc={id:uid++,x:12,y:10,w:9,h:7,name:"Savanni"};
+  s.enclosures.push(enc);
+  for(var ey=enc.y;ey<enc.y+enc.h;ey++)for(var ex=enc.x;ex<enc.x+enc.w;ex++) s.terrain[idx(ex,ey)]="savanni";
+  s.terrain[idx(18,15)]="vesi"; s.terrain[idx(19,15)]="vesi"; s.terrain[idx(18,14)]="vesi";
+  s.objects.push({id:uid++,type:"puu",x:13,y:11});
+  s.objects.push({id:uid++,type:"ruokakaukalo",x:14,y:15});
+  s.objects.push({id:uid++,type:"vesikaukalo",x:17,y:11});
+  s.objects.push({id:uid++,type:"suoja",x:20,y:10});
+  s.objects.push({id:uid++,type:"penkki",x:21,y:18});
+  s.objects.push({id:uid++,type:"roskis",x:23,y:18});
+  s.objects.push({id:uid++,type:"opaste",x:23,y:24});
+  s.objects.push({id:uid++,type:"puu",x:6,y:14});
+  s.objects.push({id:uid++,type:"puu",x:38,y:12});
+  s.objects.push({id:uid++,type:"manty",x:5,y:26});
+  s.objects.push({id:uid++,type:"manty",x:39,y:27});
+  s.objects.push({id:uid++,type:"kukat",x:20,y:27});
+  s.objects.push({id:uid++,type:"kukat",x:24,y:27});
+  function starterAnimal(sp,x,y){s.animals.push({id:uid++,sp:sp,enc:enc.id,x:x,y:y,tx:x,ty:y,hunger:85,health:100,name:NAMES[(uid*7)%NAMES.length],dir:1,phase:Math.random()*6,wait:Math.random()*3});}
+  starterAnimal("seepra",15,13); starterAnimal("seepra",17,12); starterAnimal("kirahvi",19,13);
+  return s;
+}
+var S=freshState();
+var visitors=[], staffWalkers=[], floats=[], litterSpots=[];
+var weather="☀️ Aurinkoista", weatherKind="sun";
+var speed=1, started=false, tool=null, panelCat=null, selected=null;
+var cam={x:0,y:0,zoom:1}, hoverTile=null, dragRect=null;
+
+function save(){
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify({S:S,uid:uid})); }catch(e){}
+}
+function load(){
+  try{
+    var raw=localStorage.getItem(SAVE_KEY); if(!raw) return false;
+    var data=JSON.parse(raw); if(!data||!data.S||!data.S.terrain||data.S.terrain.length!==W*H) return false;
+    var base=freshState(), s=data.S;
+    for(var k in base) if(s[k]===undefined) s[k]=base[k];
+    if(!s.settings) s.settings=base.settings;
+    if(!s.staff) s.staff=base.staff;
+    if(!s.stats) s.stats=base.stats;
+    S=s; uid=data.uid||1000;
+    return true;
+  }catch(e){ return false; }
+}
+function staffTotal(){var n=0;for(var k in S.staff)n+=S.staff[k];return n;}
+function encById(id){for(var i=0;i<S.enclosures.length;i++)if(S.enclosures[i].id===id)return S.enclosures[i];return null;}
+function enclosureAt(x,y){for(var i=0;i<S.enclosures.length;i++){var e=S.enclosures[i];if(x>=e.x&&x<e.x+e.w&&y>=e.y&&y<e.y+e.h)return e;}return null;}
+function objectAt(x,y){for(var i=0;i<S.objects.length;i++){var o=S.objects[i],sz=(OB[o.type]&&OB[o.type].size)||1;if(x>=o.x&&x<o.x+sz&&y>=o.y&&y<o.y+sz)return o;}return null;}
+function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");}
+
+/* ---------- äänet (generoidut) ---------- */
+var AC=null;
+function audio(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} } if(AC&&AC.state==="suspended")AC.resume(); return AC; }
+function tone(f,d,type,vol,slide){
+  if(!S.settings.sound) return; var ac=audio(); if(!ac) return;
+  var o=ac.createOscillator(),g=ac.createGain(); o.type=type||"sine"; o.frequency.value=f;
+  if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(40,f+slide),ac.currentTime+d);
+  g.gain.setValueAtTime(vol||0.12,ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+d);
+  o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+d);
+}
+function sfx(name){
+  if(name==="build"){tone(320,.12,"triangle",.14,240);setTimeout(function(){tone(560,.14,"triangle",.12,200);},70);}
+  else if(name==="coin"){tone(980,.09,"square",.05);setTimeout(function(){tone(1320,.14,"square",.05);},70);}
+  else if(name==="error"){tone(170,.22,"sawtooth",.07,-60);}
+  else if(name==="animal"){tone(520,.18,"sine",.12,320);setTimeout(function(){tone(760,.2,"sine",.1,-200);},130);}
+  else if(name==="goal"){ [523,659,784,1046].forEach(function(f,i){setTimeout(function(){tone(f,.22,"triangle",.13);},i*110);}); }
+  else if(name==="click"){tone(700,.05,"triangle",.06);}
+  else if(name==="test"){ [440,554,659,880].forEach(function(f,i){setTimeout(function(){tone(f,.25,"sine",.14);},i*140);}); }
+}
+
+/* ---------- eläinten hyvinvointi ---------- */
+function encAnimals(encId){return S.animals.filter(function(a){return a.enc===encId;});}
+function encObjects(enc){return S.objects.filter(function(o){return o.x>=enc.x&&o.x<enc.x+enc.w&&o.y>=enc.y&&o.y<enc.y+enc.h;});}
+function suitability(a){
+  var sp=SP[a.sp], enc=encById(a.enc); if(!enc) return 0;
+  var area=enc.w*enc.h, match=0;
+  for(var y=enc.y;y<enc.y+enc.h;y++)for(var x=enc.x;x<enc.x+enc.w;x++){
+    var t=S.terrain[idx(x,y)];
+    if(t===sp.biome) match++;
+    else if(sp.biome==="vesi"&&(t==="ruoho"||t==="savanni")) match+=0.45;
+    else if(sp.swim&&t==="vesi") match+=0.8;
+  }
+  var terrainScore=match/area;                       /* 0..1 */
+  var mates=encAnimals(enc.id).filter(function(o){return o.sp===a.sp;}).length;
+  var crowd=area/Math.max(1,encAnimals(enc.id).length);
+  var spaceScore=Math.min(1,crowd/(sp.space*1.4));
+  var enrich=0; encObjects(enc).forEach(function(o){var d=OB[o.type]; if(d&&d.enrich)enrich+=d.enrich;});
+  var enrichScore=Math.min(1,enrich/36);
+  var social=mates>=2?1:0.55;
+  var score=terrainScore*45+spaceScore*25+enrichScore*20+social*10;
+  if(S.research.indexOf("hoito")>=0) score+=8;
+  return Math.max(0,Math.min(100,Math.round(score)));
+}
+function happiness(a){
+  return Math.max(0,Math.min(100,Math.round(suitability(a)*0.62+a.hunger*0.23+a.health*0.15)));
+}
+function reputation(){
+  if(!S.animals.length) return {score:20,stars:1};
+  var hap=0; S.animals.forEach(function(a){hap+=happiness(a);}); hap/=S.animals.length;
+  var variety=Math.min(20,new Set(S.animals.map(function(a){return a.sp;})).size*2.2);
+  var services=0; ["ruokakioski","juomakioski","vessa","penkki","roskis","lahjakauppa"].forEach(function(t){
+    if(S.objects.some(function(o){return o.type===t;})) services+=3;
+  });
+  var litterPenalty=Math.min(18,S.litter*0.7);
+  var mech=Math.min(6,S.staff.mechanic*3);
+  var score=Math.max(0,Math.min(100,Math.round(hap*0.62+variety+services+mech-litterPenalty)));
+  var stars=score>=85?5:score>=68?4:score>=50?3:score>=32?2:1;
+  return {score:score,stars:stars};
+}
+
+/* ---------- rakentaminen: validointi ---------- */
+function rectFree(x,y,w,h){
+  if(x<1||y<1||x+w>W-1||y+h>H-1) return "Liian lähellä kartan reunaa!";
+  for(var j=y;j<y+h;j++)for(var i=x;i<x+w;i++){
+    if(S.terrain[idx(i,j)]==="polku") return "Paikalla on polku — valitse vapaa nurmikko!";
+    if(enclosureAt(i,j)) return "Paikalla on jo toinen aitaus!";
+    if(objectAt(i,j)) return "Paikalla on jo jotain rakennettua!";
+  }
+  return null;
+}
+function enclosureCost(w,h){return (w*2+h*2)*18;}
+function buildEnclosure(x,y,w,h){
+  var err=rectFree(x,y,w,h); if(err) return err;
+  var cost=enclosureCost(w,h);
+  if(S.money<cost) return "Rahat eivät riitä! Aitaus maksaa "+fmt(cost)+" €.";
+  S.money-=cost;
+  var enc={id:uid++,x:x,y:y,w:w,h:h,name:"Aitaus "+(S.enclosures.length+1)};
+  S.enclosures.push(enc);
+  floats.push({x:x+w/2,y:y+h/2,text:"🚧 Aitaus rakennettu! −"+fmt(cost)+" €",t:0,col:"#17301c"});
+  return null;
+}
+function placeObject(type,x,y){
+  var def=OB[type]; if(!def) return "Tuntematon kohde.";
+  var sz=def.size||1;
+  if(x<0||y<0||x+sz>W||y+sz>H) return "Liian lähellä kartan reunaa!";
+  if(def.lock&&S.research.indexOf(def.lock)<0) return "Tutki ensin tämä 🔬 Tutkimus-valikosta!";
+  for(var j=y;j<y+sz;j++)for(var i=x;i<x+sz;i++){
+    if(objectAt(i,j)) return "Paikalla on jo jotain!";
+    if(S.terrain[idx(i,j)]==="polku") return "Et voi rakentaa polulle!";
+    if(S.terrain[idx(i,j)]==="vesi"&&def.where!=="in") return "Et voi rakentaa veteen!";
+  }
+  var enc=enclosureAt(x,y);
+  if(def.where==="in"&&!enc) return def.name+" kuuluu aitauksen sisälle — napauta aitauksen sisään!";
+  if(def.where==="out"&&enc) return def.name+" rakennetaan aitauksen ulkopuolelle!";
+  if(S.money<def.price) return "Rahat eivät riitä! "+def.name+" maksaa "+fmt(def.price)+" €.";
+  S.money-=def.price;
+  S.objects.push({id:uid++,type:type,x:x,y:y});
+  floats.push({x:x+sz/2,y:y,text:def.em+" −"+fmt(def.price)+" €",t:0,col:"#17301c"});
+  return null;
+}
+function paintTerrain(type,x,y){
+  var def=null; TERRAINS.forEach(function(t){if(t.id===type)def=t;});
+  if(!inBounds(x,y)) return "Kartalla ei ole tuollaista paikkaa.";
+  if(S.terrain[idx(x,y)]==="polku") return "Polkua ei voi maalata — poista polku ensin ⛏️-työkalulla.";
+  if(objectAt(x,y)) return "Paikalla on rakennettu kohde.";
+  if(S.terrain[idx(x,y)]===type) return null;
+  if(S.money<def.price) return "Rahat eivät riitä maalaukseen.";
+  S.money-=def.price; S.terrain[idx(x,y)]=type;
+  return null;
+}
+function buildPath(x,y){
+  if(!inBounds(x,y)) return "Kartalla ei ole tuollaista paikkaa.";
+  if(enclosureAt(x,y)) return "Polkua ei voi tehdä aitauksen sisään!";
+  if(objectAt(x,y)) return "Paikalla on jo jotain.";
+  if(S.terrain[idx(x,y)]==="polku") return null;
+  if(S.money<12) return "Rahat eivät riitä polkuun (12 €).";
+  S.money-=12; S.terrain[idx(x,y)]="polku";
+  return null;
+}
+function adoptAnimal(spId,x,y){
+  var sp=SP[spId];
+  if(sp.lock&&S.research.indexOf(sp.lock)<0) return sp.name+" on lukittu — tutki se ensin 🔬 Tutkimus-valikosta!";
+  var enc=enclosureAt(x,y);
+  if(!enc) return "Napauta aitauksen sisään — "+sp.name+" tarvitsee aitauksen!";
+  var area=enc.w*enc.h, count=encAnimals(enc.id).length;
+  if(area/(count+1)<sp.space*0.55) return "Aitaus on liian pieni! "+sp.name+" tarvitsee n. "+sp.space+" ruutua tilaa.";
+  if(S.money<sp.price) return "Rahat eivät riitä! "+sp.name+" maksaa "+fmt(sp.price)+" €.";
+  S.money-=sp.price; S.stats.adopted++;
+  var a={id:uid++,sp:spId,enc:enc.id,x:x+0.5,y:y+0.5,tx:x+0.5,ty:y+0.5,hunger:90,health:100,
+         name:NAMES[Math.floor(Math.random()*NAMES.length)],dir:1,phase:Math.random()*6,wait:1};
+  S.animals.push(a);
+  floats.push({x:a.x,y:a.y-0.5,text:sp.em+" "+a.name+" saapui!",t:0,col:"#17301c"});
+  return null;
+}
+function bulldoze(x,y){
+  var o=objectAt(x,y);
+  if(o){ S.objects=S.objects.filter(function(q){return q.id!==o.id;});
+    var refund=Math.round((OB[o.type]?OB[o.type].price:0)*0.3); S.money+=refund;
+    return {msg:"⛏️ Poistettu! Sait takaisin "+fmt(refund)+" €."}; }
+  var enc=enclosureAt(x,y);
+  if(enc){
+    if(encAnimals(enc.id).length) return {err:"Aitauksessa on eläimiä! Siirrä ne ensin pois (poista eläin sen tiedoista)."};
+    S.enclosures=S.enclosures.filter(function(e){return e.id!==enc.id;});
+    encObjects(enc).forEach(function(q){S.objects=S.objects.filter(function(z){return z.id!==q.id;});});
+    return {msg:"⛏️ Aitaus purettu."};
+  }
+  if(S.terrain[idx(x,y)]==="polku"){ S.terrain[idx(x,y)]="ruoho"; return {msg:"⛏️ Polku poistettu."}; }
+  return {err:"Tuossa ei ole mitään poistettavaa."};
+}
+
+/* ---------- käyttöliittymä ---------- */
+var $=function(id){return document.getElementById(id);};
+var toastTimer=null;
+function toast(msg,ms){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show");},ms||2600);
+}
+var CATS=[
+ {id:"elaimet",em:"🦁",label:"Eläimet"},
+ {id:"aitaus",em:"🚧",label:"Aitaus"},
+ {id:"maasto",em:"🌿",label:"Maasto"},
+ {id:"koriste",em:"🌳",label:"Sisustus"},
+ {id:"rakennus",em:"🏪",label:"Palvelut"},
+ {id:"henkilo",em:"👷",label:"Työntekijät"},
+ {id:"tutkimus",em:"🔬",label:"Tutkimus"},
+ {id:"tavoitteet",em:"🎯",label:"Tavoitteet"},
+ {id:"valikko",em:"⚙️",label:"Valikko"}
+];
+function buildToolbar(){
+  var tb=$("toolbar"); tb.innerHTML="";
+  CATS.forEach(function(c){
+    var b=document.createElement("button"); b.className="tbtn"+(panelCat===c.id?" on":"");
+    b.innerHTML='<span class="em">'+c.em+'</span>'+c.label;
+    b.onclick=function(){ sfx("click"); panelCat=(panelCat===c.id?null:c.id); selected=null; renderPanel(); buildToolbar(); };
+    tb.appendChild(b);
+  });
+}
+function setTool(t,label){
+  tool=t;
+  var banner=$("toolBanner");
+  if(t){ $("toolText").textContent=label; banner.style.display="flex"; }
+  else banner.style.display="none";
+  renderPanel();
+}
+$("toolCancel").onclick=function(){ setTool(null); };
+function cardBtn(em,title,sub,price,sel,disabled,onclick){
+  var b=document.createElement("button"); b.className="card"+(sel?" sel":""); b.disabled=!!disabled;
+  b.innerHTML='<span class="em">'+em+'</span><span>'+title+'</span>'+(sub?'<span class="sub">'+sub+'</span>':"")+(price!==null&&price!==undefined?'<span class="price">'+price+'</span>':"");
+  b.onclick=onclick; return b;
+}
+function panelHead(title){
+  var h=document.createElement("h3"); h.innerHTML="<span>"+title+"</span>";
+  var x=document.createElement("button"); x.textContent="✕";
+  x.onclick=function(){panelCat=null;selected=null;renderPanel();buildToolbar();};
+  h.appendChild(x); return h;
+}
+function isTool(kind,id){return tool&&tool.kind===kind&&tool.id===id;}
+
+function renderPanel(){
+  var p=$("panel"); p.innerHTML="";
+  if(selected){ renderInfo(p); p.classList.add("open"); return; }
+  if(!panelCat){ p.classList.remove("open"); return; }
+  p.classList.add("open");
+  var grid=document.createElement("div"); grid.className="cards";
+  if(panelCat==="elaimet"){
+    p.appendChild(panelHead("🦁 Adopto eläin — valitse ja napauta aitausta kerran"));
+    SPECIES.forEach(function(sp){
+      var locked=sp.lock&&S.research.indexOf(sp.lock)<0;
+      grid.appendChild(cardBtn(sp.em,sp.name,(locked?"🔒 Tutki ensin · ":"")+BIOME_NAME[sp.biome]+" · tila "+sp.space+" · suosio "+"★".repeat(Math.round(sp.pop/2)),
+        fmt(sp.price)+" €",isTool("animal",sp.id),locked||S.money<sp.price,function(){
+          setTool({kind:"animal",id:sp.id},"🦁 "+sp.name+": napauta aitauksen sisään kerran");
+          panelCat=null; buildToolbar(); toast(sp.em+" "+sp.name+" valittu — napauta aitausta!");
+        }));
+    });
+    p.appendChild(grid);
+  }
+  else if(panelCat==="aitaus"){
+    p.appendChild(panelHead("🚧 Aitaukset ja polut — valitse ja napauta maata kerran"));
+    TEMPLATES.forEach(function(t){
+      grid.appendChild(cardBtn(t.em,t.name,t.w+"×"+t.h+" ruutua · valmis pohja",fmt(enclosureCost(t.w,t.h))+" €",
+        isTool("template",t.id),S.money<enclosureCost(t.w,t.h),function(){
+          setTool({kind:"template",id:t.id,w:t.w,h:t.h},"🚧 "+t.name+": napauta maata kerran — aitaus syntyy siihen");
+          panelCat=null; buildToolbar();
+        }));
+    });
+    grid.appendChild(cardBtn("✏️","Piirrä aita itse","Vedä sormella suorakulmio","18 €/aita",isTool("fence","fence"),false,function(){
+      setTool({kind:"fence",id:"fence"},"✏️ Vedä sormella aitauksen koko maahan"); panelCat=null; buildToolbar();
+    }));
+    grid.appendChild(cardBtn("🛤️","Polku","Vierailijat kävelevät polkuja","12 €/ruutu",isTool("path","path"),false,function(){
+      setTool({kind:"path",id:"path"},"🛤️ Napauta tai vedä polku maahan"); panelCat=null; buildToolbar();
+    }));
+    grid.appendChild(cardBtn("⛏️","Poista","Pura aitaus, kohde tai polku","saa 30 % takaisin",isTool("bulldoze","bulldoze"),false,function(){
+      setTool({kind:"bulldoze",id:"bulldoze"},"⛏️ Napauta poistettavaa kohdetta"); panelCat=null; buildToolbar();
+    }));
+    p.appendChild(grid);
+  }
+  else if(panelCat==="maasto"){
+    p.appendChild(panelHead("🌿 Maalaa maasto — eläimet viihtyvät omassa maastossaan"));
+    TERRAINS.forEach(function(t){
+      grid.appendChild(cardBtn(t.em,t.name,"Napauta tai vedä maahan",t.price+" €/ruutu",isTool("terrain",t.id),false,function(){
+        setTool({kind:"terrain",id:t.id},t.em+" "+t.name+": napauta tai vedä maahan"); panelCat=null; buildToolbar();
+      }));
+    });
+    p.appendChild(grid);
+  }
+  else if(panelCat==="koriste"||panelCat==="rakennus"){
+    p.appendChild(panelHead(panelCat==="koriste"?"🌳 Sisustus ja virikkeet":"🏪 Vierailijapalvelut"));
+    OBJECTS.filter(function(o){return o.cat===panelCat;}).forEach(function(o){
+      var locked=o.lock&&S.research.indexOf(o.lock)<0;
+      var hint=o.where==="in"?"Aitauksen sisään":o.where==="out"?"Aitauksen ulkopuolelle":"Minne vain";
+      if(o.enrich)hint+=" · virike +"+o.enrich;
+      grid.appendChild(cardBtn(o.em,o.name,(locked?"🔒 Tutki ensin · ":"")+hint,fmt(o.price)+" €",
+        isTool("object",o.id),locked||S.money<o.price,function(){
+          setTool({kind:"object",id:o.id},o.em+" "+o.name+": napauta paikkaa kerran"); panelCat=null; buildToolbar();
+        }));
+    });
+    p.appendChild(grid);
+  }
+  else if(panelCat==="henkilo"){
+    p.appendChild(panelHead("👷 Työntekijät — palkat maksetaan kuukausittain"));
+    STAFF.forEach(function(st){
+      var row=document.createElement("div"); row.className="rowline";
+      row.innerHTML='<span style="font-size:26px">'+st.em+'</span><span class="grow"><b>'+st.name+'</b> × '+S.staff[st.id]+
+        '<br><small>'+st.desc+' Palkka '+fmt(st.salary)+' €/kk</small></span>';
+      var hire=document.createElement("button"); hire.className="bigbtn"; hire.textContent="Palkkaa "+fmt(st.hire)+" €";
+      hire.disabled=S.money<st.hire;
+      hire.onclick=function(){ if(S.money<st.hire)return; S.money-=st.hire; S.staff[st.id]++; syncStaffWalkers(); sfx("build");
+        toast(st.em+" "+st.name+" palkattu!"); save(); renderPanel(); updateHud(); };
+      var fire=document.createElement("button"); fire.className="ghostbtn"; fire.textContent="−";
+      fire.disabled=S.staff[st.id]<=0;
+      fire.onclick=function(){ if(S.staff[st.id]>0){S.staff[st.id]--; syncStaffWalkers(); save(); renderPanel();} };
+      row.appendChild(fire); row.appendChild(hire); p.appendChild(row);
+    });
+    var econ=document.createElement("div"); econ.className="rowline";
+    econ.innerHTML='<span style="font-size:26px">🎟️</span><span class="grow"><b>Lipun hinta: <span id="ticketVal">'+S.ticket+'</span> €</b><br><small>Kalliimpi lippu = enemmän rahaa, vähemmän vierailijoita</small></span>';
+    var range=document.createElement("input"); range.type="range"; range.min=0; range.max=40; range.value=S.ticket;
+    range.oninput=function(){ S.ticket=+range.value; var v=$("ticketVal"); if(v)v.textContent=S.ticket; save(); };
+    econ.appendChild(range); p.appendChild(econ);
+  }
+  else if(panelCat==="tutkimus"){
+    p.appendChild(panelHead("🔬 Tutkimus — avaa uusia eläimiä ja rakennuksia"));
+    RESEARCH.forEach(function(r){
+      var done=S.research.indexOf(r.id)>=0;
+      grid.appendChild(cardBtn(r.em,r.name,r.desc,done?"✅ Tutkittu":fmt(r.price)+" €",done,done||S.money<r.price,function(){
+        if(S.money<r.price)return; S.money-=r.price; S.research.push(r.id); sfx("goal");
+        toast("🔬 "+r.name+" tutkittu! Uutta avattu valikoihin."); save(); renderPanel(); updateHud();
+      }));
+    });
+    p.appendChild(grid);
+  }
+  else if(panelCat==="tavoitteet"){
+    p.appendChild(panelHead("🎯 Tavoitteet ja palkinnot"));
+    GOALS.forEach(function(g){
+      var done=S.goalsDone.indexOf(g.id)>=0;
+      var row=document.createElement("div"); row.className="rowline";
+      row.innerHTML='<span style="font-size:22px">'+(done?"✅":"🎯")+'</span><span class="grow">'+g.text+'</span><b style="color:#2e7d32">+'+fmt(g.reward)+' €</b>';
+      p.appendChild(row);
+    });
+    var rep=reputation();
+    var info=document.createElement("div"); info.className="rowline";
+    info.innerHTML='<span class="grow">⭐ Maine: <b>'+rep.score+'/100</b> ('+rep.stars+' tähteä) · 🦁 Eläimiä: '+S.animals.length+
+      ' · 👥 Vierailijoita yhteensä: '+fmt(S.stats.visitors)+' · 💰 Ansaittu: '+fmt(S.stats.earned)+' €</span>';
+    p.appendChild(info);
+  }
+  else if(panelCat==="valikko"){
+    p.appendChild(panelHead("⚙️ Valikko"));
+    var rows=[
+      {em:"⚡",title:"Grafiikka: "+(S.settings.gfx==="kevyt"?"Kevyt (paras suorituskyky)":"Normaali"),btn:S.settings.gfx==="kevyt"?"Vaihda Normaaliin":"Vaihda Kevyeen",fn:function(){
+        S.settings.gfx=S.settings.gfx==="kevyt"?"normaali":"kevyt"; resize(); save(); renderPanel(); }},
+      {em:"🔊",title:"Äänet: "+(S.settings.sound?"Päällä":"Pois"),btn:"Testaa ääni",fn:function(){ audio(); sfx("test"); toast("🔊 Kuuletko äänen?"); }},
+      {em:"🔇",title:"Äänet päälle/pois",btn:S.settings.sound?"Mykistä":"Äänet päälle",fn:function(){ S.settings.sound=!S.settings.sound; save(); renderPanel(); }},
+      {em:"⛶",title:"Koko näyttö",btn:"Vaihda",fn:function(){ toggleFullscreen(); }},
+      {em:"💾",title:"Peli tallentuu automaattisesti",btn:"Tallenna nyt",fn:function(){ save(); toast("💾 Tallennettu! Rahat ja eläintarha säilyvät."); }},
+      {em:"🔄",title:"Uusi peli (poistaa nykyisen eläintarhan)",btn:"Uusi peli",fn:function(){ confirmNewGame(); }}
+    ];
+    rows.forEach(function(r){
+      var row=document.createElement("div"); row.className="rowline";
+      row.innerHTML='<span style="font-size:24px">'+r.em+'</span><span class="grow"><b>'+r.title+'</b></span>';
+      var b=document.createElement("button"); b.className="ghostbtn"; b.textContent=r.btn; b.onclick=r.fn;
+      row.appendChild(b); p.appendChild(row);
+    });
+    var ver=document.createElement("div"); ver.className="rowline";
+    ver.innerHTML='<span class="grow" style="text-align:center;color:#5a7263">🦁 Aito Zoo · Versio 1</span>';
+    p.appendChild(ver);
+  }
+}
+function meter(label,val,col){
+  return '<div style="font-size:12px;font-weight:700">'+label+' '+Math.round(val)+'%</div><div class="meter"><i style="width:'+Math.max(0,Math.min(100,val))+'%;background:'+col+'"></i></div>';
+}
+function renderInfo(p){
+  if(selected.kind==="animal"){
+    var a=S.animals.filter(function(q){return q.id===selected.id;})[0];
+    if(!a){selected=null;renderPanel();return;}
+    var sp=SP[a.sp];
+    p.appendChild(panelHead(sp.em+" "+a.name+" · "+sp.name));
+    var d=document.createElement("div");
+    d.innerHTML=meter("😊 Onnellisuus",happiness(a),"#2e9e4f")+meter("🍖 Kylläisyys",a.hunger,"#f28c13")+
+      meter("❤️ Terveys",a.health,"#e5484d")+meter("🏡 Aitauksen sopivuus ("+BIOME_NAME[sp.biome]+")",suitability(a),"#3a86c8")+
+      '<div style="font-size:13px;margin:4px 0 10px">'+(a.hunger<35?"⚠️ "+a.name+" on nälkäinen — ruoki se!":
+        suitability(a)<45?"💡 Vinkki: maalaa aitaukseen "+BIOME_NAME[sp.biome].toLowerCase()+"a ja lisää virikkeitä 🌳-valikosta.":
+        "✅ "+a.name+" viihtyy hyvin!")+'</div>';
+    p.appendChild(d);
+    var row=document.createElement("div"); row.style.display="flex"; row.style.gap="8px"; row.style.flexWrap="wrap";
+    var feed=document.createElement("button"); feed.className="bigbtn"; feed.textContent="🍖 Ruoki (15 €)";
+    feed.onclick=function(){ feedAnimal(a,true); renderPanel(); };
+    var heal=document.createElement("button"); heal.className="ghostbtn"; heal.textContent="🩺 Hoida (60 €)";
+    heal.onclick=function(){ if(S.money<60){toast("Rahat eivät riitä hoitoon.");return;} S.money-=60; a.health=100; sfx("animal");
+      floats.push({x:a.x,y:a.y-0.6,text:"❤️",t:0,col:"#e5484d"}); save(); renderPanel(); updateHud(); };
+    var sell=document.createElement("button"); sell.className="ghostbtn"; sell.textContent="↩️ Palauta luontoon";
+    sell.onclick=function(){ S.animals=S.animals.filter(function(q){return q.id!==a.id;}); selected=null;
+      toast(sp.em+" "+a.name+" palautettiin luontoon. 👋"); save(); renderPanel(); };
+    row.appendChild(feed); row.appendChild(heal); row.appendChild(sell); p.appendChild(row);
+  } else if(selected.kind==="enclosure"){
+    var enc=encById(selected.id); if(!enc){selected=null;renderPanel();return;}
+    var list=encAnimals(enc.id);
+    p.appendChild(panelHead("🚧 "+enc.name+" ("+enc.w+"×"+enc.h+")"));
+    var d2=document.createElement("div"); d2.style.fontSize="14px"; d2.style.lineHeight="1.6";
+    d2.innerHTML=list.length?list.map(function(a){return SP[a.sp].em+" <b>"+a.name+"</b> ("+SP[a.sp].name+") 😊 "+happiness(a)+"% 🍖 "+Math.round(a.hunger)+"%";}).join("<br>")
+      :"Aitaus on tyhjä. Adopto eläin 🦁-valikosta ja napauta aitausta!";
+    p.appendChild(d2);
+    var row2=document.createElement("div"); row2.style.display="flex"; row2.style.gap="8px"; row2.style.marginTop="10px"; row2.style.flexWrap="wrap";
+    var feedAll=document.createElement("button"); feedAll.className="bigbtn"; feedAll.textContent="🍖 Ruoki kaikki";
+    feedAll.onclick=function(){ var n=0; list.forEach(function(a){if(feedAnimal(a,false))n++;});
+      toast(n?"🍖 Ruokittu "+n+" eläintä!":"Kaikki ovat kylläisiä tai rahat loppuivat."); save(); renderPanel(); updateHud(); };
+    row2.appendChild(feedAll); p.appendChild(row2);
+  }
+}
+function feedAnimal(a,announce){
+  if(a.hunger>92){ if(announce)toast("😋 "+a.name+" on jo kylläinen!"); return false; }
+  if(S.money<15){ if(announce)toast("Rahat eivät riitä ruokaan (15 €)."); return false; }
+  S.money-=15; a.hunger=100; sfx("animal");
+  floats.push({x:a.x,y:a.y-0.6,text:"🍖 Nam!",t:0,col:"#17301c"});
+  if(announce){toast("🍖 "+a.name+" söi vatsansa täyteen!"); save(); updateHud();}
+  return true;
+}
+
+/* ---------- vierailijat ---------- */
+var SKIN=["#f2c79b","#e0a878","#c68642","#8d5524","#ffdbac"];
+var SHIRT=["#e5484d","#3a86c8","#f2c94c","#7b5ea7","#2e9e4f","#f28c13","#e563a5","#35b5ac"];
+function walkable(x,y){
+  if(!inBounds(x,y))return false;
+  if(enclosureAt(x,y))return false;
+  if(S.terrain[idx(x,y)]==="vesi")return false;
+  var o=objectAt(x,y); if(o&&OB[o.type]&&OB[o.type].cat==="rakennus"&&o.type!=="penkki"&&o.type!=="roskis"&&o.type!=="opaste")return false;
+  return true;
+}
+function findPath(sx,sy,tx,ty){
+  sx=Math.floor(sx);sy=Math.floor(sy);tx=Math.floor(tx);ty=Math.floor(ty);
+  if(!walkable(tx,ty)){
+    var found=null;
+    for(var r=1;r<5&&!found;r++)for(var dy=-r;dy<=r&&!found;dy++)for(var dx=-r;dx<=r;dx++)
+      if(walkable(tx+dx,ty+dy)){found={x:tx+dx,y:ty+dy};break;}
+    if(!found)return null; tx=found.x;ty=found.y;
+  }
+  var prev={},seen={},queue=[{x:sx,y:sy}]; seen[sx+","+sy]=1;
+  var dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+  while(queue.length){
+    var cur=queue.shift();
+    if(cur.x===tx&&cur.y===ty){
+      var path=[],c=cur;
+      while(c){path.unshift({x:c.x+0.5,y:c.y+0.5});c=prev[c.x+","+c.y];}
+      return path;
+    }
+    for(var i=0;i<4;i++){
+      var nx=cur.x+dirs[i][0],ny=cur.y+dirs[i][1],key=nx+","+ny;
+      if(seen[key]||!walkable(nx,ny))continue;
+      seen[key]=1; prev[key]=cur;
+      if(S.terrain[idx(nx,ny)]==="polku")queue.unshift({x:nx,y:ny}); else queue.push({x:nx,y:ny});
+    }
+    if(Object.keys(seen).length>1600)break;
+  }
+  return null;
+}
+function viewingSpot(enc){
+  var spots=[];
+  for(var x=enc.x;x<enc.x+enc.w;x++){spots.push({x:x,y:enc.y-1});spots.push({x:x,y:enc.y+enc.h});}
+  for(var y=enc.y;y<enc.y+enc.h;y++){spots.push({x:enc.x-1,y:y});spots.push({x:enc.x+enc.w,y:y});}
+  spots=spots.filter(function(s){return walkable(s.x,s.y);});
+  if(!spots.length)return null;
+  spots.sort(function(a,b){
+    var pa=S.terrain[idx(a.x,a.y)]==="polku"?0:1,pb=S.terrain[idx(b.x,b.y)]==="polku"?0:1;
+    return pa-pb;
+  });
+  var top=spots.slice(0,Math.min(6,spots.length));
+  return top[Math.floor(Math.random()*top.length)];
+}
+var THOUGHTS_GOOD=["Vau! 😍","Kuinka söpö!","Paras eläintarha!","Katso tuota! 📸","Mahtavaa!"];
+function spawnVisitor(){
+  var cap=S.settings.gfx==="kevyt"?26:42;
+  if(visitors.length>=cap)return;
+  if(S.money<0&&Math.random()<0.5)return;
+  var v={x:GATE.x+0.5+(Math.random()-0.5),y:H-0.4,path:null,pi:0,state:"enter",wait:0,
+    skin:SKIN[Math.floor(Math.random()*SKIN.length)],shirt:SHIRT[Math.floor(Math.random()*SHIRT.length)],
+    phase:Math.random()*6,dir:1,needs:{ruoka:60+Math.random()*40,juoma:60+Math.random()*40,vessa:70+Math.random()*30,lepo:70+Math.random()*30},
+    bubble:"",bubbleT:0,happy:70,visits:0,kid:Math.random()<0.3};
+  /* lippu maksetaan portilla */
+  S.money+=S.ticket; S.stats.earned+=S.ticket; S.stats.visitors++;
+  if(S.ticket>0)floats.push({x:v.x,y:v.y-0.8,text:"🎟️ +"+S.ticket+" €",t:0,col:"#2e7d32"});
+  sfx("coin");
+  visitors.push(v);
+  visitorNext(v);
+}
+function visitorNext(v){
+  /* tarpeet ensin */
+  var needKey=null,needVal=38;
+  for(var k in v.needs) if(v.needs[k]<needVal){needVal=v.needs[k];needKey=k;}
+  if(needKey){
+    var target=S.objects.filter(function(o){return OB[o.type]&&OB[o.type].serve===needKey;})[0];
+    if(target){
+      v.state="service"; v.serveKey=needKey; v.serveObj=target;
+      v.path=findPath(v.x,v.y,target.x,target.y+((OB[target.type].size||1)));
+      v.pi=0; v.bubble={ruoka:"🍔 Nälkä!",juoma:"🥤 Jano!",vessa:"🚻 Vessa!",lepo:"🪑 Väsyttää"}[needKey]; v.bubbleT=2.5;
+      if(v.path)return;
+    } else {
+      v.happy-=14; v.needs[needKey]=55;
+      v.bubble={ruoka:"😖 Ei ruokakioskia!",juoma:"😖 Ei juomaa!",vessa:"😖 Ei vessaa!",lepo:"😖 Ei penkkiä!"}[needKey]; v.bubbleT=2.5;
+    }
+  }
+  if(v.visits>=3+Math.floor(Math.random()*3)||!S.enclosures.length||v.happy<25){
+    v.state="leave"; v.path=findPath(v.x,v.y,GATE.x,GATE.y); v.pi=0;
+    if(v.happy>=70&&Math.random()<0.5){v.bubble="😍 Ihana paikka!";v.bubbleT=2.5;}
+    return;
+  }
+  var withAnimals=S.enclosures.filter(function(e){return encAnimals(e.id).length;});
+  var enc=withAnimals.length?withAnimals[Math.floor(Math.random()*withAnimals.length)]:S.enclosures[0];
+  if(!enc){v.state="leave";v.path=findPath(v.x,v.y,GATE.x,GATE.y);v.pi=0;return;}
+  var spot=viewingSpot(enc);
+  if(!spot){v.state="leave";v.path=findPath(v.x,v.y,GATE.x,GATE.y);v.pi=0;return;}
+  v.state="watch"; v.watchEnc=enc.id;
+  v.path=findPath(v.x,v.y,spot.x,spot.y); v.pi=0;
+  if(!v.path){v.state="leave";v.path=findPath(v.x,v.y,GATE.x,GATE.y);v.pi=0;}
+}
+function updateVisitor(v,dt){
+  for(var k in v.needs)v.needs[k]=Math.max(0,v.needs[k]-dt*1.15);
+  if(v.bubbleT>0)v.bubbleT-=dt;
+  if(v.wait>0){v.wait-=dt;return;}
+  if(!v.path||v.pi>=v.path.length){
+    if(v.state==="watch"){
+      v.visits++; v.wait=2.5+Math.random()*3;
+      var list=encAnimals(v.watchEnc);
+      if(list.length){
+        var a=list[Math.floor(Math.random()*list.length)],hap=happiness(a);
+        v.happy=Math.max(0,Math.min(100,v.happy+(hap>65?9:hap>40?2:-8)));
+        v.bubble=hap>65?THOUGHTS_GOOD[Math.floor(Math.random()*THOUGHTS_GOOD.length)]:
+          hap>40?"😐 Ihan ok":"😢 Eläin näyttää surulliselta";
+        v.bubbleT=2.6;
+        if(Math.random()<0.16){ /* roskaa jos ei roskista lähellä */
+          var binNear=S.objects.some(function(o){return o.type==="roskis"&&Math.abs(o.x-v.x)+Math.abs(o.y-v.y)<7;});
+          if(!binNear){S.litter=Math.min(40,S.litter+1);litterSpots.push({x:v.x+(Math.random()-0.5),y:v.y+(Math.random()-0.5)});if(litterSpots.length>40)litterSpots.shift();}
+        }
+      } else {v.bubble="🤔 Tyhjä aitaus";v.bubbleT=2;}
+      v.state="decide";
+    } else if(v.state==="service"){
+      var prices={ruoka:9,juoma:5,vessa:0,lepo:0,hupi:6,lahja:14};
+      var pay=prices[v.serveKey]||0;
+      if(pay){S.money+=pay;S.stats.earned+=pay;floats.push({x:v.x,y:v.y-0.8,text:"+"+pay+" €",t:0,col:"#2e7d32"});sfx("coin");}
+      v.needs[v.serveKey]=100; v.happy=Math.min(100,v.happy+8); v.wait=1.2;
+      v.bubble={ruoka:"🍔 Nam!",juoma:"🥤 Ahh!",vessa:"😌 Helpottui",lepo:"😌 Lepo"}[v.serveKey]||"😊"; v.bubbleT=2;
+      v.state="decide";
+    } else if(v.state==="decide"){
+      visitorNext(v);
+    } else if(v.state==="leave"||v.state==="enter"){
+      v.gone=true;
+    }
+    return;
+  }
+  var t=v.path[v.pi],dx=t.x-v.x,dy=t.y-v.y,d=Math.hypot(dx,dy);
+  var sp=v.kid?2.3:1.9;
+  if(d<0.08){v.pi++;}
+  else{v.x+=dx/d*sp*dt;v.y+=dy/d*sp*dt;v.dir=dx-dy>=0?1:-1;v.phase+=dt*9;}
+}
+
+/* ---------- työntekijät maailmassa ---------- */
+function syncStaffWalkers(){
+  staffWalkers=[];
+  STAFF.forEach(function(st){
+    for(var i=0;i<S.staff[st.id];i++)
+      staffWalkers.push({role:st.id,x:20+Math.random()*4,y:24+Math.random()*4,tx:22,ty:24,wait:Math.random()*2,phase:Math.random()*6,dir:1});
+  });
+}
+function updateStaff(dt){
+  staffWalkers.forEach(function(w){
+    w.phase+=dt*8;
+    if(w.wait>0){w.wait-=dt;return;}
+    var dx=w.tx-w.x,dy=w.ty-w.y,d=Math.hypot(dx,dy);
+    if(d<0.15){
+      w.wait=1+Math.random()*2;
+      if(w.role==="keeper"){
+        var hungry=S.animals.filter(function(a){return a.hunger<55;})[0];
+        if(hungry&&S.money>=8){S.money-=8;hungry.hunger=100;
+          floats.push({x:hungry.x,y:hungry.y-0.6,text:"🧑‍🌾🍖",t:0,col:"#17301c"});}
+        var enc=S.enclosures[Math.floor(Math.random()*Math.max(1,S.enclosures.length))];
+        if(enc){var s=viewingSpot(enc);if(s){w.tx=s.x+0.5;w.ty=s.y+0.5;}}
+      } else if(w.role==="cleaner"){
+        if(S.litter>0){S.litter=Math.max(0,S.litter-2);litterSpots.splice(0,2);}
+        w.tx=6+Math.random()*(W-12); w.ty=10+Math.random()*(H-14);
+        if(enclosureAt(Math.floor(w.tx),Math.floor(w.ty))){w.tx=22;w.ty=24;}
+      } else if(w.role==="vet"){
+        var sick=S.animals.filter(function(a){return a.health<80;})[0];
+        if(sick)sick.health=Math.min(100,sick.health+35);
+        w.tx=8+Math.random()*(W-16); w.ty=12+Math.random()*(H-18);
+        if(enclosureAt(Math.floor(w.tx),Math.floor(w.ty))){w.tx=22;w.ty=26;}
+      } else { w.tx=8+Math.random()*(W-16); w.ty=12+Math.random()*(H-18);
+        if(enclosureAt(Math.floor(w.tx),Math.floor(w.ty))){w.tx=24;w.ty=24;} }
+      return;
+    }
+    w.x+=dx/d*1.7*dt; w.y+=dy/d*1.7*dt; w.dir=dx-dy>=0?1:-1;
+  });
+}
+
+/* ---------- simulaatio ---------- */
+var spawnT=2, saveT=0, goalT=0, keeperT=0;
+var SEASONS=["❄️ Talvi","❄️ Talvi","🌱 Kevät","🌱 Kevät","🌱 Kevät","☀️ Kesä","☀️ Kesä","☀️ Kesä","🍂 Syksy","🍂 Syksy","🍂 Syksy","❄️ Talvi"];
+function season(){return SEASONS[(S.month-1)%12];}
+function rollWeather(){
+  var r=Math.random(),winter=(S.month===12||S.month<=2);
+  if(r<0.55){weatherKind="sun";weather="☀️ Aurinkoista";}
+  else if(r<0.75){weatherKind="cloud";weather="⛅ Pilvistä";}
+  else if(winter){weatherKind="snow";weather="🌨️ Lumisade";}
+  else{weatherKind="rain";weather="🌧️ Sadetta";}
+}
+function endOfDay(){
+  S.day++; S.dayT=0; rollWeather();
+  var foodCost=S.animals.length*6;
+  var salaryDay=0; STAFF.forEach(function(st){salaryDay+=S.staff[st.id]*st.salary/10;});
+  var costs=Math.round(foodCost+salaryDay);
+  S.money-=costs;
+  if(S.day>10){
+    S.day=1; S.month++;
+    if(S.month>12){S.month=1;S.year++;}
+    toast("📅 Uusi kuukausi! "+season()+" · Päivän kulut −"+fmt(costs)+" € (ruoka+palkat)",4200);
+  } else if(costs>0){
+    toast("🌙 Päivä "+S.day+" · "+weather+" · Kulut −"+fmt(costs)+" €",3000);
+  }
+  if(S.money<0)toast("⚠️ Rahat loppuivat! Nosta lipun hintaa tai rakenna kioskeja.",4500);
+  save();
+}
+function checkGoals(){
+  GOALS.forEach(function(g){
+    if(S.goalsDone.indexOf(g.id)>=0)return;
+    try{ if(g.test(S)){ S.goalsDone.push(g.id); S.money+=g.reward; sfx("goal");
+      toast("🎯 Tavoite saavutettu: "+g.text+" · +"+fmt(g.reward)+" €",4500); save(); updateHud(); } }catch(e){}
+  });
+}
+function simulate(dt){
+  if(speed===0)return;
+  var gdt=dt*speed;
+  S.dayT+=gdt/26;                       /* päivä ≈ 26 s */
+  if(S.dayT>=1)endOfDay();
+  /* eläimet */
+  S.animals.forEach(function(a){
+    var sp=SP[a.sp],enc=encById(a.enc);
+    a.hunger=Math.max(0,a.hunger-gdt*0.55);
+    if(a.hunger<18)a.health=Math.max(10,a.health-gdt*0.8);
+    else a.health=Math.min(100,a.health+gdt*0.25);
+    if(!enc)return;
+    if(a.wait>0){a.wait-=gdt;return;}
+    var dx=a.tx-a.x,dy=a.ty-a.y,d=Math.hypot(dx,dy);
+    if(d<0.12){
+      a.wait=1+Math.random()*4;
+      for(var tries=0;tries<8;tries++){
+        var nx=enc.x+0.6+Math.random()*(enc.w-1.2),ny=enc.y+0.6+Math.random()*(enc.h-1.2);
+        var t=S.terrain[idx(Math.floor(nx),Math.floor(ny))];
+        if(t==="vesi"&&!sp.swim)continue;
+        if(objectAt(Math.floor(nx),Math.floor(ny)))continue;
+        a.tx=nx;a.ty=ny;break;
+      }
+    } else {
+      var sp2=sp.plan==="penguin"||sp.plan==="owl"?0.55:sp.slim?1.15:0.8;
+      a.x+=dx/d*sp2*gdt;a.y+=dy/d*sp2*gdt;a.dir=dx-dy>=0?1:-1;a.phase+=gdt*7;
+    }
+  });
+  /* vierailijat */
+  spawnT-=gdt;
+  if(spawnT<=0){
+    var rep=reputation().score;
+    var appeal=(S.animals.length?0.35:0.05)+rep/130;
+    var priceFactor=Math.max(0.08,1.25-S.ticket/26);
+    var weatherFactor=weatherKind==="sun"?1.15:weatherKind==="cloud"?0.9:0.5;
+    spawnT=Math.max(0.7,4.2/(appeal*priceFactor*weatherFactor))*(0.6+Math.random()*0.8);
+    if(Math.random()<0.92)spawnVisitor();
+  }
+  visitors.forEach(function(v){updateVisitor(v,gdt);});
+  visitors=visitors.filter(function(v){return !v.gone;});
+  updateStaff(gdt);
+  /* hoitaja varmuus: ruoki myös ilman kävelyä jos paljon eläimiä */
+  keeperT-=gdt;
+  if(keeperT<=0){keeperT=6;
+    if(S.staff.keeper>0){var h=S.animals.filter(function(a){return a.hunger<30;});
+      h.slice(0,S.staff.keeper*2).forEach(function(a){if(S.money>=8){S.money-=8;a.hunger=100;}});}
+    if(S.staff.cleaner>0)S.litter=Math.max(0,S.litter-S.staff.cleaner);
+  }
+  goalT-=gdt; if(goalT<=0){goalT=2;checkGoals();}
+  saveT-=dt; if(saveT<=0){saveT=5;save();updateHud();}
+  floats.forEach(function(f){f.t+=gdt;});
+  floats=floats.filter(function(f){return f.t<2.2;});
+}
+function updateHud(){
+  $("hMoney").textContent=fmt(S.money);
+  $("hMoney").parentElement.style.color=S.money<0?"#c62828":"";
+  var rep=reputation();
+  $("hStars").textContent="⭐".repeat(rep.stars);
+  $("hRep").textContent=rep.score+"/100";
+  $("hVisitors").textContent=visitors.length;
+  $("hDate").textContent="Päivä "+S.day+" · kk "+S.month+" · "+season().split(" ")[0];
+  $("hWeather").textContent=weather;
+}
+
+/* ---------- piirtäminen (isometrinen) ---------- */
+var canvas=$("game"),ctx=canvas.getContext("2d");
+var VW=0,VH=0,DPR=1;
+function resize(){
+  DPR=Math.min(window.devicePixelRatio||1,S.settings.gfx==="kevyt"?1.5:2);
+  VW=window.innerWidth;VH=window.innerHeight;
+  canvas.width=VW*DPR;canvas.height=VH*DPR;
+}
+window.addEventListener("resize",resize);
+function tileW(){return 64*cam.zoom;}
+function w2s(x,y){return {x:(x-y)*32*cam.zoom+cam.x,y:(x+y)*16*cam.zoom+cam.y};}
+function s2w(sx,sy){
+  var a=(sx-cam.x)/(32*cam.zoom),b=(sy-cam.y)/(16*cam.zoom);
+  return {x:(a+b)/2,y:(b-a)/2};
+}
+function centerCamera(){
+  cam.zoom=Math.max(0.55,Math.min(1.15,VW/900));
+  var c=w2s(21.5,19); cam.x+=VW/2-c.x; cam.y+=VH/2-c.y-10;
+}
+var TERRAIN_COL={
+  ruoho:["#79c24e","#6fb545"],savanni:["#e3c878","#dabb63"],lumi:["#f4f8fb","#e6eef5"],
+  hiekka:["#eed9a3","#e6cd8d"],vesi:["#4aa3df","#3d94d4"],kallio:["#9a958c","#8b867d"],polku:["#d9c39a","#cdb488"]
+};
+function drawTile(x,y,t){
+  var p=w2s(x,y),tw=tileW(),th=tw/2;
+  var winter=(S.month===12||S.month<=2);
+  var cols=TERRAIN_COL[t]||TERRAIN_COL.ruoho;
+  var c=cols[(x+y)%2];
+  if(winter&&t==="ruoho")c=(x+y)%2?"#dcebd8":"#d2e4cf";
+  if(S.month>=9&&S.month<=11&&t==="ruoho")c=(x+y)%2?"#a8b84e":"#9dad45";
+  ctx.fillStyle=c;
+  ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+tw/2,p.y+th/2);ctx.lineTo(p.x,p.y+th);ctx.lineTo(p.x-tw/2,p.y+th/2);ctx.closePath();ctx.fill();
+  if(t==="vesi"){
+    ctx.fillStyle="rgba(255,255,255,.35)";
+    var wob=Math.sin(performance.now()/700+x*1.7+y)*tw*0.08;
+    ctx.beginPath();ctx.ellipse(p.x+wob,p.y+th/2,tw*0.16,th*0.1,0,0,7);ctx.fill();
+  } else if(t==="savanni"&&S.settings.gfx!=="kevyt"&&(x*7+y*13)%5===0){
+    ctx.strokeStyle="rgba(160,130,50,.7)";ctx.lineWidth=1.4;
+    for(var i=-1;i<=1;i++){ctx.beginPath();ctx.moveTo(p.x+i*4,p.y+th/2+3);ctx.lineTo(p.x+i*6,p.y+th/2-5);ctx.stroke();}
+  } else if(t==="ruoho"&&S.settings.gfx!=="kevyt"&&(x*11+y*5)%7===0){
+    ctx.fillStyle="rgba(255,255,255,.8)";ctx.beginPath();ctx.arc(p.x,p.y+th/2,2,0,7);ctx.fill();
+    ctx.fillStyle="#f6c945";ctx.beginPath();ctx.arc(p.x,p.y+th/2,1.1,0,7);ctx.fill();
+  }
+}
+function drawFence(enc){
+  var z=cam.zoom;
+  ctx.strokeStyle="#8a5a33";ctx.lineWidth=Math.max(2,3.4*z);ctx.lineCap="round";
+  function edge(x1,y1,x2,y2){
+    var a=w2s(x1,y1),b=w2s(x2,y2);
+    ctx.beginPath();ctx.moveTo(a.x,a.y-13*z);ctx.lineTo(b.x,b.y-13*z);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(a.x,a.y-6*z);ctx.lineTo(b.x,b.y-6*z);ctx.stroke();
+    var steps=Math.max(1,Math.round(Math.hypot(x2-x1,y2-y1)));
+    ctx.fillStyle="#6e4525";
+    for(var i=0;i<=steps;i++){
+      var px=a.x+(b.x-a.x)*i/steps,py=a.y+(b.y-a.y)*i/steps;
+      ctx.fillRect(px-2*z,py-16*z,4*z,16*z);
+    }
+  }
+  /* takareunat ensin, etureunat piirretään eläinten jälkeen erikseen */
+  edge(enc.x,enc.y,enc.x+enc.w,enc.y);
+  edge(enc.x,enc.y,enc.x,enc.y+enc.h);
+}
+function drawFenceFront(enc){
+  var z=cam.zoom;
+  ctx.strokeStyle="rgba(138,90,51,.92)";ctx.lineWidth=Math.max(2,3.4*z);ctx.lineCap="round";
+  function edge(x1,y1,x2,y2){
+    var a=w2s(x1,y1),b=w2s(x2,y2);
+    ctx.beginPath();ctx.moveTo(a.x,a.y-13*z);ctx.lineTo(b.x,b.y-13*z);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(a.x,a.y-6*z);ctx.lineTo(b.x,b.y-6*z);ctx.stroke();
+    var steps=Math.max(1,Math.round(Math.hypot(x2-x1,y2-y1)));
+    ctx.fillStyle="#6e4525";
+    for(var i=0;i<=steps;i++){
+      var px=a.x+(b.x-a.x)*i/steps,py=a.y+(b.y-a.y)*i/steps;
+      ctx.fillRect(px-2*z,py-16*z,4*z,16*z);
+    }
+  }
+  edge(enc.x,enc.y+enc.h,enc.x+enc.w,enc.y+enc.h);
+  edge(enc.x+enc.w,enc.y,enc.x+enc.w,enc.y+enc.h);
+  /* kyltti */
+  var p=w2s(enc.x+enc.w/2,enc.y+enc.h);
+  ctx.fillStyle="#fff8e6";ctx.strokeStyle="#8a5a33";ctx.lineWidth=1.5;
+  var label=enc.name,tw2=ctx.measureText(label).width;
+  ctx.font="700 "+Math.max(9,11*z)+"px system-ui";
+  tw2=ctx.measureText(label).width+12;
+  ctx.beginPath();ctx.roundRect(p.x-tw2/2,p.y-4*z,tw2,16*z,4);ctx.fill();ctx.stroke();
+  ctx.fillStyle="#4a3319";ctx.textAlign="center";ctx.fillText(label,p.x,p.y+8*z);
+}
+function shadow(x,y,rx){
+  var p=w2s(x,y);ctx.fillStyle="rgba(0,0,0,.18)";
+  ctx.beginPath();ctx.ellipse(p.x,p.y,rx*cam.zoom,rx*0.42*cam.zoom,0,0,7);ctx.fill();
+}
+function drawObject(o){
+  var p=w2s(o.x+0.5,o.y+0.5),z=cam.zoom,t=performance.now()/1000;
+  ctx.save();ctx.translate(p.x,p.y);
+  function ell(x,y,rx,ry,col){ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(x*z,y*z,rx*z,ry*z,0,0,7);ctx.fill();}
+  function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x*z,y*z,w*z,h*z);}
+  function tri(x1,y1,x2,y2,x3,y3,col){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x1*z,y1*z);ctx.lineTo(x2*z,y2*z);ctx.lineTo(x3*z,y3*z);ctx.closePath();ctx.fill();}
+  switch(o.type){
+    case "puu":
+      rect(-3,-26,6,26,"#7a4a26");
+      ell(0,-40,22,19,"#2e7d32");ell(-14,-30,15,13,"#388e3c");ell(14,-31,15,13,"#43a047");ell(0,-52,15,13,"#4caf50");
+      ell(-8,-44,3,3,"#e5484d");ell(9,-36,3,3,"#e5484d");break;
+    case "manty":
+      rect(-3,-18,6,18,"#6e4525");
+      tri(-18,-14,18,-14,0,-40,"#1b5e20");tri(-14,-30,14,-30,0,-54,"#2e7d32");tri(-10,-44,10,-44,0,-66,"#388e3c");break;
+    case "palmu":
+      ctx.strokeStyle="#8a6a42";ctx.lineWidth=5*z;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(6*z,-30*z,14*z,-46*z);ctx.stroke();
+      ctx.strokeStyle="#2e9e4f";ctx.lineWidth=4*z;
+      for(var i=0;i<6;i++){var a=i/6*Math.PI*2+0.4;ctx.beginPath();ctx.moveTo(14*z,-46*z);
+        ctx.quadraticCurveTo((14+Math.cos(a)*22)*z,(-52+Math.sin(a)*8)*z,(14+Math.cos(a)*34)*z,(-40+Math.sin(a)*14)*z);ctx.stroke();}
+      ell(11,-43,4,4,"#8a5a33");ell(18,-42,4,4,"#8a5a33");break;
+    case "pensas": ell(0,-9,16,11,"#388e3c");ell(-10,-6,11,8,"#43a047");ell(11,-6,11,8,"#2e7d32");
+      ell(-6,-13,2.4,2.4,"#f28bb4");ell(7,-11,2.4,2.4,"#ffd93b");break;
+    case "kukat":
+      ell(0,-4,20,8,"#5d8a4a");
+      ["#e563a5","#ffd93b","#e5484d","#fff","#b388ff"].forEach(function(c,i){ell(-14+i*7,-9-(i%2)*4,3.4,3.4,c);});break;
+    case "kivi":
+      ctx.fillStyle="#8b9299";ctx.beginPath();ctx.moveTo(-17*z,0);ctx.lineTo(-10*z,-16*z);ctx.lineTo(4*z,-21*z);ctx.lineTo(17*z,-8*z);ctx.lineTo(15*z,0);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#a7aeb5";ctx.beginPath();ctx.moveTo(-10*z,-16*z);ctx.lineTo(4*z,-21*z);ctx.lineTo(8*z,-10*z);ctx.lineTo(-4*z,-7*z);ctx.closePath();ctx.fill();break;
+    case "suoja":
+      rect(-20,-24,40,24,"#b07a45");tri(-24,-24,24,-24,0,-42,"#8a4b2a");rect(-8,-17,16,17,"#4a3319");
+      ctx.strokeStyle="rgba(0,0,0,.2)";ctx.lineWidth=1.5*z;
+      [-14,-4,6,16].forEach(function(x){ctx.beginPath();ctx.moveTo(x*z,-24*z);ctx.lineTo(x*z,0);ctx.stroke();});break;
+    case "ruokakaukalo": case "vesikaukalo":
+      ell(0,-3,17,7,"#7a4a26");ell(0,-6,15,6,o.type==="ruokakaukalo"?"#c98f3d":"#4aa3df");
+      if(o.type==="ruokakaukalo"){ell(-6,-8,4,3,"#a8702c");ell(5,-8,4,3,"#e0aa4e");}break;
+    case "lelu":
+      ell(0,-11,12,12,"#e5484d");ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(-4*z,-15*z,5*z,5*z,0,0,7);ctx.fill();
+      ctx.fillStyle="#3a86c8";ctx.beginPath();ctx.ellipse(5*z,-7*z,4.5*z,4.5*z,0,0,7);ctx.fill();break;
+    case "kiipeily":
+      rect(-18,-6,36,5,"#8a5a33");rect(-16,-24,5,20,"#7a4a26");rect(12,-24,5,20,"#7a4a26");rect(-18,-27,36,5,"#a06a3a");
+      ctx.strokeStyle="#c9a86a";ctx.lineWidth=3*z;ctx.beginPath();ctx.moveTo(-13*z,-22*z);ctx.lineTo(0,-10*z);ctx.lineTo(14*z,-22*z);ctx.stroke();break;
+    case "penkki":
+      rect(-16,-11,32,5,"#a06a3a");rect(-16,-20,32,4,"#b07a45");rect(-14,-7,4,7,"#5d5d5d");rect(10,-7,4,7,"#5d5d5d");break;
+    case "roskis":
+      rect(-8,-20,16,20,"#2e7d32");rect(-9,-23,18,4,"#1b5e20");rect(-3,-16,6,9,"#fff");break;
+    case "opaste":
+      rect(-2,-30,4,30,"#7a4a26");rect(-16,-42,32,15,"#fff8e6");
+      ctx.fillStyle="#17301c";ctx.font="900 "+11*z+"px system-ui";ctx.textAlign="center";ctx.fillText("ZOO →",0,-30*z);break;
+    case "ruokakioski": case "juomakioski": case "lahjakauppa": case "vessa": case "nakopaikka":
+      var cols={ruokakioski:["#fff3e0","#e5484d","🍔"],juomakioski:["#e3f2fd","#3a86c8","🥤"],
+                lahjakauppa:["#f3e5f5","#8e44ad","🎁"],vessa:["#e8f5e9","#2e7d32","🚻"],nakopaikka:["#fff8e1","#f28c13","🔭"]}[o.type];
+      rect(-24,-34,48,34,cols[0]);
+      for(var s2=0;s2<6;s2++)rect(-27+s2*9,-44,9,11,s2%2?cols[1]:"#ffffff");
+      rect(-24,-34,48,4,"rgba(0,0,0,.15)");
+      rect(-9,-20,18,20,"#5d452a");rect(-20,-28,9,9,"#bfe3f5");rect(11,-28,9,9,"#bfe3f5");
+      ctx.font=(17*z)+"px system-ui";ctx.textAlign="center";ctx.fillText(cols[2],0,-48*z);
+      break;
+    case "karuselli":
+      var cp=w2s(o.x+1.5,o.y+1.5);ctx.restore();ctx.save();ctx.translate(cp.x,cp.y);
+      ell(0,0,58,24,"#e8dcc8");ell(0,-4,52,20,"#f5eedd");
+      rect(-4,-64,8,62,"#8e44ad");
+      tri(-56,-58,56,-58,0,-92,"#e5484d");
+      ctx.fillStyle="#fff";for(var s3=0;s3<5;s3++){ctx.beginPath();
+        ctx.moveTo((-56+s3*22.4)*z,-58*z);ctx.lineTo((-45+s3*22.4)*z,-58*z);ctx.lineTo((s3*11-22)*z,-92*z);ctx.closePath();
+        if(s3%2===0)ctx.fill();}
+      for(var h2=0;h2<6;h2++){
+        var ang=t*0.9+h2*Math.PI/3,hx=Math.cos(ang)*42,hy=Math.sin(ang)*17-14+Math.sin(t*3+h2)*3;
+        ctx.strokeStyle="#c9a86a";ctx.lineWidth=2*z;ctx.beginPath();ctx.moveTo(hx*z,-58*z);ctx.lineTo(hx*z,(hy-8)*z);ctx.stroke();
+        ell(hx,hy,9,6,["#fff","#f2c94c","#e563a5","#3a86c8","#c08a54","#7b5ea7"][h2]);
+        ell(hx+8,hy-5,4.5,4,["#fff","#f2c94c","#e563a5","#3a86c8","#c08a54","#7b5ea7"][h2]);
+      }
+      ell(0,-94,5,5,"#ffd93b");
+      break;
+  }
+  ctx.restore();
+}
+function drawGate(){
+  var p=w2s(GATE.x+0.5,H-0.2),z=cam.zoom;
+  ctx.save();ctx.translate(p.x,p.y);
+  ctx.fillStyle="#8a5a33";ctx.fillRect(-52*z,-58*z,9*z,58*z);ctx.fillRect(43*z,-58*z,9*z,58*z);
+  ctx.fillStyle="#2e7d32";ctx.beginPath();ctx.roundRect(-62*z,-84*z,124*z,32*z,10*z);ctx.fill();
+  ctx.strokeStyle="#ffd93b";ctx.lineWidth=3*z;ctx.stroke();
+  ctx.fillStyle="#fff";ctx.font="900 "+19*z+"px system-ui";ctx.textAlign="center";
+  ctx.fillText("🦁 AITO ZOO",0,-61*z);
+  ctx.restore();
+}
+function drawPerson(x,y,skin,shirt,phase,dir,kid,bubble){
+  shadow(x,y,kid?9:11);
+  var p=w2s(x,y),z=cam.zoom*(kid?0.72:1);
+  var bob=Math.abs(Math.sin(phase))*2.2;
+  ctx.save();ctx.translate(p.x,p.y);ctx.scale(dir,1);
+  ctx.strokeStyle="#3c4a5a";ctx.lineWidth=4.4*z;ctx.lineCap="round";
+  var swing=Math.sin(phase)*6;
+  ctx.beginPath();ctx.moveTo(0,-14*z);ctx.lineTo(swing*z,0);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,-14*z);ctx.lineTo(-swing*z,0);ctx.stroke();
+  ctx.fillStyle=shirt;ctx.beginPath();ctx.roundRect(-7*z,(-32-bob)*z,14*z,20*z,6*z);ctx.fill();
+  ctx.strokeStyle=skin;ctx.lineWidth=3.6*z;
+  ctx.beginPath();ctx.moveTo(6*z,(-28-bob)*z);ctx.lineTo((10+swing*0.5)*z,(-16-bob)*z);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-6*z,(-28-bob)*z);ctx.lineTo((-10-swing*0.5)*z,(-16-bob)*z);ctx.stroke();
+  ctx.fillStyle=skin;ctx.beginPath();ctx.arc(0,(-40-bob)*z,7.5*z,0,7);ctx.fill();
+  ctx.fillStyle="#4a3319";ctx.beginPath();ctx.arc(0,(-43-bob)*z,7.5*z,Math.PI,0);ctx.fill();
+  ctx.restore();
+  if(bubble){
+    ctx.font="700 "+Math.max(10,12*cam.zoom)+"px system-ui";
+    var w=ctx.measureText(bubble).width+16;
+    ctx.fillStyle="rgba(255,255,255,.95)";ctx.strokeStyle="rgba(23,48,28,.25)";ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.roundRect(p.x-w/2,p.y-78*cam.zoom,w,22*cam.zoom,9);ctx.fill();ctx.stroke();
+    ctx.fillStyle="#17301c";ctx.textAlign="center";ctx.fillText(bubble,p.x,p.y-63*cam.zoom);
+  }
+}
+
+function drawAnimal(a){
+  var sp=SP[a.sp],z=cam.zoom;
+  var scale={elephant:1.55,giraffe:1.25,rhino:1.3,hippo:1.25,bear:1.15,deer:1.05,camel:1.15,croc:1.1,ape:0.95,penguin:0.62,owl:0.55,flamingo:0.8}[sp.plan]||1;
+  if(sp.big)scale*=1.12; if(sp.slim)scale*=0.92;
+  shadow(a.x,a.y,20*scale);
+  var p=w2s(a.x,a.y);
+  var moving=a.wait<=0, bob=moving?Math.abs(Math.sin(a.phase))*2:Math.sin(performance.now()/600+a.phase)*0.7;
+  ctx.save();ctx.translate(p.x,p.y);ctx.scale(a.dir*z*scale,z*scale);
+  var C=sp.col,C2=sp.col2;
+  function ell(x,y,rx,ry,col){ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,7);ctx.fill();}
+  function circ(x,y,r,col){ell(x,y,r,r,col);}
+  function leg(x,len,col,w){ctx.strokeStyle=col||C;ctx.lineWidth=w||5;ctx.lineCap="round";
+    var sw=moving?Math.sin(a.phase+(x>0?0:Math.PI))*5:0;
+    ctx.beginPath();ctx.moveTo(x,-len);ctx.lineTo(x+sw,0);ctx.stroke();}
+  function tail(x,y,len,col,w,up){ctx.strokeStyle=col||C;ctx.lineWidth=w||3.4;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x-len*0.7,y+(up?-8:4),x-len,y+(up?-14:12));ctx.stroke();}
+  function eye(x,y){circ(x,y,1.7,"#1c1c1c");circ(x+0.6,y-0.6,0.6,"#fff");}
+  function pattern(){
+    ctx.save();ctx.beginPath();ctx.ellipse(0,-20,21,12.5,0,0,7);ctx.clip();
+    if(sp.stripes){ctx.fillStyle=C2;for(var i=-3;i<=3;i++){ctx.save();ctx.translate(i*6,-20);ctx.rotate(0.35);ctx.fillRect(-1.6,-15,3.2,30);ctx.restore();}}
+    if(sp.spots){ctx.fillStyle=C2;[[-13,-25],[-5,-16],[3,-27],[11,-18],[-9,-14],[7,-13],[15,-25]].forEach(function(s){ell(s[0],s[1],3.6,2.8,C2);});}
+    ctx.restore();
+  }
+  if(sp.plan==="penguin"){
+    ell(0,-17,11,17,C);ell(1.5,-15,7.5,13,"#fff");
+    ell(-10,-18,4,10,C);ell(11,-18,4,10,C);
+    circ(1,-36,8,C);ell(3,-34,5.5,6,"#fff");eye(4,-37);
+    ctx.fillStyle="#f28c13";ctx.beginPath();ctx.moveTo(7,-35);ctx.lineTo(14,-33);ctx.lineTo(7,-31);ctx.closePath();ctx.fill();
+    ell(-5,-1.5,5,2.4,"#f28c13");ell(6,-1.5,5,2.4,"#f28c13");
+  } else if(sp.plan==="owl"){
+    ell(0,-16,12,16,C);ell(0,-13,8,11,"#e8dcc8");
+    ell(-11,-17,4.5,10,C2);ell(11,-17,4.5,10,C2);
+    circ(-4.5,-29,4.6,"#fff");circ(4.5,-29,4.6,"#fff");eye(-4.5,-29);eye(4.5,-29);
+    ctx.fillStyle="#f2a413";ctx.beginPath();ctx.moveTo(-2.5,-24);ctx.lineTo(2.5,-24);ctx.lineTo(0,-20);ctx.closePath();ctx.fill();
+    ctx.strokeStyle=C2;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(-8,-38);ctx.lineTo(-5,-33);ctx.moveTo(8,-38);ctx.lineTo(5,-33);ctx.stroke();
+    ell(-5,-1,4,2,"#f2a413");ell(5,-1,4,2,"#f2a413");
+  } else if(sp.plan==="flamingo"){
+    leg(-3,26,"#d14f7e",2.6);leg(4,26,"#d14f7e",2.6);
+    ell(0,-30-bob,15,9.5,C);ell(-4,-32-bob,10,7,C2);
+    ctx.strokeStyle=C;ctx.lineWidth=5;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(11,-34-bob);ctx.quadraticCurveTo(20,-44-bob,17,-54-bob);ctx.stroke();
+    circ(17,-55-bob,5.5,C);eye(18.5,-56-bob);
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.moveTo(21,-56-bob);ctx.lineTo(29,-51-bob);ctx.lineTo(21,-50-bob);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#26262a";ctx.beginPath();ctx.moveTo(26,-52.5-bob);ctx.lineTo(29,-51-bob);ctx.lineTo(25,-50-bob);ctx.closePath();ctx.fill();
+    tail(-13,-32-bob,9,C2,4,1);
+  } else if(sp.plan==="croc"){
+    tail(-18,-9,22,C2,7);
+    ell(0,-9,24,8.5,C);
+    for(var i2=0;i2<6;i2++)tri2(-16+i2*6,-16,-12+i2*6,-16,-14+i2*6,-21,C2);
+    function tri2(x1,y1,x2,y2,x3,y3,col){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineTo(x3,y3);ctx.closePath();ctx.fill();}
+    ell(24,-8,13,5.5,C);ell(30,-6,8,3.6,C2);
+    ctx.fillStyle="#fff";for(var t2=0;t2<4;t2++)tri2(24+t2*4,-4,26+t2*4,-4,25+t2*4,-1,"#fff");
+    circ(17,-15,3.6,C);eye(17.5,-15.5);
+    leg(-13,7,C2,5);leg(13,7,C2,5);
+  } else if(sp.plan==="ape"){
+    leg(-7,15,C,7);leg(7,15,C,7);
+    ell(0,-24-bob,15,15,C);ell(1,-22-bob,10,11,sp.id==="gorilla"?"#55504b":C2);
+    ctx.strokeStyle=C;ctx.lineWidth=6.5;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(11,-32-bob);ctx.quadraticCurveTo(19,-20-bob,16,-6);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-11,-32-bob);ctx.quadraticCurveTo(-19,-20-bob,-16,-6);ctx.stroke();
+    circ(-10,-42-bob,4.6,C);circ(11,-42-bob,4.6,C);
+    circ(0,-42-bob,10.5,C);ell(1,-40-bob,7.5,7,C2);eye(3.5,-43-bob);
+    ell(4,-36-bob,4,2.6,sp.id==="gorilla"?"#3a3633":"#c99b72");
+    if(sp.id==="apina")tail(-13,-18,20,C,3.4,1);
+  } else if(sp.plan==="kangaroo"){
+    ctx.strokeStyle=C2;ctx.lineWidth=6;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-10,-14);ctx.quadraticCurveTo(-26,-6,-34,-1);ctx.stroke();
+    ell(-13,-3,11,4,C);ell(7,-3,11,4,C);
+    ell(0,-26-bob,13,17,C);ell(3,-23-bob,8.5,12,"#ecd9bd");
+    ell(6,-27-bob,5.5,6,"#d9b48c");circ(7,-29-bob,3.4,C2); /* pussi + poikanen */
+    ctx.strokeStyle=C;ctx.lineWidth=4.6;
+    ctx.beginPath();ctx.moveTo(9,-36-bob);ctx.lineTo(15,-27-bob);ctx.stroke();
+    ell(-3,-52-bob,3.4,9,C);ell(5,-53-bob,3.4,9,C);ell(-3,-52-bob,1.7,6,"#e8b4b8");ell(5,-53-bob,1.7,6,"#e8b4b8");
+    ell(2,-45-bob,8.5,7.5,C);ell(9,-43-bob,5,4,"#ecd9bd");eye(5,-47-bob);circ(13,-44-bob,1.8,"#26262a");
+  } else if(sp.plan==="elephant"){
+    leg(-14,20,C2,9);leg(13,20,C2,9);leg(-6,20,C,9);leg(19,20,C,9);
+    ell(0,-30-bob,25,17,C);
+    ell(20,-38-bob,13,13,C);
+    ell(13,-37-bob,10,13,C2);ell(14,-37-bob,7,10,"#c4b8bc");
+    ctx.strokeStyle=C;ctx.lineWidth=7;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(30,-34-bob);ctx.quadraticCurveTo(38,-20-bob,33,-6-bob*0.4);ctx.stroke();
+    ctx.strokeStyle="#fff8e6";ctx.lineWidth=3.4;
+    ctx.beginPath();ctx.moveTo(29,-28-bob);ctx.quadraticCurveTo(37,-24-bob,39,-18-bob);ctx.stroke();
+    eye(23,-41-bob);tail(-24,-36-bob,9,C2,3);
+  } else if(sp.plan==="giraffe"){
+    leg(-13,34,C,5.5);leg(13,34,C,5.5);leg(-7,34,C2,5);leg(18,34,C2,5);
+    ell(0,-40-bob,21,12.5,C);patternG();
+    function patternG(){[[-13,-45],[-4,-36],[5,-46],[13,-37],[0,-42]].forEach(function(s){ell(s[0],s[1]-bob,4,3,C2);});}
+    ctx.strokeStyle=C;ctx.lineWidth=10;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(15,-46-bob);ctx.lineTo(30,-78-bob);ctx.stroke();
+    ctx.strokeStyle=C2;ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(12,-50-bob);ctx.lineTo(27,-80-bob);ctx.stroke();
+    ell(35,-80-bob,9,6.5,C);ell(42,-77-bob,5,4,"#f7e3b0");eye(36,-82-bob);
+    ctx.strokeStyle=C2;ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(29,-85-bob);ctx.lineTo(27,-93-bob);ctx.moveTo(35,-86-bob);ctx.lineTo(35,-94-bob);ctx.stroke();
+    circ(27,-94-bob,2.6,C2);circ(35,-95-bob,2.6,C2);
+    ell(25,-82-bob,4.6,3,C);
+    tail(-20,-44-bob,11,C,3);circ(-30,-31-bob,3,C2);
+  } else {
+    /* nelijalkaiset: kissa, hevonen/seepra, karhu, susi/kettu, hirvi/poro, kameli, laama, sarvikuono, virtahepo */
+    var legLen=sp.plan==="bear"||sp.plan==="hippo"?15:sp.plan==="llama"||sp.plan==="camel"?24:19;
+    var bodyY=-(legLen+9);
+    leg(-14,legLen,C2,sp.plan==="rhino"||sp.plan==="hippo"?8:5.4);
+    leg(14,legLen,C2,sp.plan==="rhino"||sp.plan==="hippo"?8:5.4);
+    leg(-8,legLen,C,sp.plan==="rhino"||sp.plan==="hippo"?8:5.4);
+    leg(19,legLen,C,sp.plan==="rhino"||sp.plan==="hippo"?8:5.4);
+    var bodyRx=sp.plan==="hippo"?24:sp.plan==="bear"?22:20, bodyRy=sp.plan==="hippo"?15:12.5;
+    ell(0,bodyY-bob,bodyRx,bodyRy,C);
+    if(sp.id==="panda"){ell(-15,bodyY-bob,9,11,C2);ell(13,bodyY-bob,8,11,C2);}
+    if(sp.plan==="camel"){ell(-8,bodyY-11-bob,9,9,C);ell(7,bodyY-11-bob,9,9,C);}
+    if(sp.stripes||sp.spots){ctx.save();ctx.translate(0,-bob);pattern();ctx.restore();}
+    if(sp.plan==="llama"||sp.plan==="camel"){
+      ctx.strokeStyle=C;ctx.lineWidth=9;ctx.lineCap="round";
+      var topY=sp.plan==="llama"?bodyY-30:bodyY-26;
+      ctx.beginPath();ctx.moveTo(14,bodyY-4-bob);ctx.lineTo(22,topY-bob);ctx.stroke();
+      ell(27,topY-3-bob,8,5.5,C);ell(33,topY-1-bob,4.5,3.6,C2);eye(28,topY-5-bob);
+      ell(19,topY-10-bob,3,6,C);ell(25,topY-11-bob,3,6,C);
+      tail(-19,bodyY-bob,8,C,4,1);
+    } else if(sp.plan==="deer"||sp.plan==="horse"){
+      ctx.strokeStyle=C;ctx.lineWidth=10;ctx.lineCap="round";
+      ctx.beginPath();ctx.moveTo(14,bodyY-4-bob);ctx.lineTo(24,bodyY-20-bob);ctx.stroke();
+      if(sp.plan==="horse"){ctx.strokeStyle=C2;ctx.lineWidth=5;
+        ctx.beginPath();ctx.moveTo(11,bodyY-8-bob);ctx.lineTo(21,bodyY-26-bob);ctx.stroke();}
+      ell(29,bodyY-22-bob,9.5,6,C);ell(37,bodyY-19-bob,5,4,C2);eye(30,bodyY-24-bob);
+      ell(22,bodyY-31-bob,3,6,C);ell(28,bodyY-32-bob,3,6,C);
+      if(sp.antlers){
+        ctx.strokeStyle="#8a6a42";ctx.lineWidth=2.8;ctx.lineCap="round";
+        [[24,-1],[30,1]].forEach(function(an){
+          var bx=an[0],by=bodyY-30-bob;
+          ctx.beginPath();ctx.moveTo(bx,by);ctx.quadraticCurveTo(bx-2,by-12,bx-6,by-19);ctx.stroke();
+          ctx.beginPath();ctx.moveTo(bx-2,by-8);ctx.lineTo(bx-9,by-12);ctx.stroke();
+          ctx.beginPath();ctx.moveTo(bx-4,by-14);ctx.lineTo(bx-11,by-17);ctx.stroke();
+          if(sp.id==="hirvi")ell(bx-7,by-19,6,3.6,"#a97c50");
+        });
+      }
+      tail(-19,bodyY-2-bob,12,sp.plan==="horse"?C2:C,4.6);
+    } else if(sp.plan==="rhino"||sp.plan==="hippo"){
+      ell(23,bodyY-2-bob,13,10,C);
+      ell(32,bodyY+2-bob,8,6.5,C2);
+      if(sp.plan==="rhino"){
+        ctx.fillStyle="#e8e2d4";ctx.beginPath();
+        ctx.moveTo(30,bodyY-8-bob);ctx.lineTo(38,bodyY-24-bob);ctx.lineTo(36,bodyY-6-bob);ctx.closePath();ctx.fill();
+        ctx.beginPath();ctx.moveTo(23,bodyY-10-bob);ctx.lineTo(28,bodyY-19-bob);ctx.lineTo(28,bodyY-9-bob);ctx.closePath();ctx.fill();
+        ell(15,bodyY-12-bob,4,6,C2);
+      } else {
+        circ(17,bodyY-11-bob,3.6,C2);circ(27,bodyY-12-bob,3.6,C2);
+        circ(29,bodyY-bob,1.8,"#4a3f52");circ(36,bodyY+1-bob,1.8,"#4a3f52");
+        ctx.fillStyle="#fff";ctx.fillRect(30,bodyY+6-bob,3.4,5);ctx.fillRect(36,bodyY+6-bob,3.4,5);
+      }
+      eye(24,bodyY-6-bob);tail(-22,bodyY-2-bob,9,C2,3.4);
+    } else if(sp.plan==="bear"){
+      circ(24,bodyY-14-bob,4.8,sp.id==="panda"?C2:C);circ(33,bodyY-13-bob,4.8,sp.id==="panda"?C2:C);
+      circ(27,bodyY-6-bob,11.5,C);
+      if(sp.id==="panda"){ell(31,bodyY-8-bob,3.6,4.6,C2);}
+      ell(35,bodyY-3-bob,6,4.6,sp.id==="panda"?"#fff":"#d9c4a8");circ(40,bodyY-4-bob,2.2,"#26262a");
+      eye(31,bodyY-8-bob);
+      circ(-21,bodyY-2-bob,4.6,C);
+    } else { /* cat / wolf */
+      if(sp.mane)circ(24,bodyY-8-bob,15,C2);
+      circ(25,bodyY-8-bob,10,C);
+      if(sp.id==="tiikeri"){ctx.strokeStyle=C2;ctx.lineWidth=2;
+        ctx.beginPath();ctx.moveTo(20,bodyY-16-bob);ctx.lineTo(21,bodyY-10-bob);ctx.moveTo(27,bodyY-17-bob);ctx.lineTo(27,bodyY-11-bob);ctx.stroke();}
+      ell(33,bodyY-5-bob,5.5,4.2,sp.plan==="wolf"?"#e8e8e8":"#f7e3b0");
+      circ(38,bodyY-6-bob,2,"#26262a");eye(28,bodyY-10-bob);
+      if(sp.plan==="wolf"){triEar(19,bodyY-15-bob);triEar(27,bodyY-16-bob);}
+      else{circ(18,bodyY-15-bob,4,C);circ(29,bodyY-16-bob,4,C);}
+      function triEar(x,y){ctx.fillStyle=C;ctx.beginPath();ctx.moveTo(x-3.6,y+3);ctx.lineTo(x,y-7);ctx.lineTo(x+3.6,y+3);ctx.closePath();ctx.fill();
+        ctx.fillStyle="#e8b4b8";ctx.beginPath();ctx.moveTo(x-1.8,y+2);ctx.lineTo(x,y-4);ctx.lineTo(x+1.8,y+2);ctx.closePath();ctx.fill();}
+      tail(-19,bodyY-4-bob,sp.plan==="wolf"?15:17,sp.id==="kettu"?C:C,sp.plan==="wolf"?6:3.6,sp.plan==="cat");
+      if(sp.mane)circ(-36,bodyY-20-bob,4,C2);
+      if(sp.id==="kettu")circ(-33,bodyY+4-bob,4.4,"#fff");
+    }
+  }
+  ctx.restore();
+  /* tilakuvakkeet */
+  if(a.hunger<30||happiness(a)<35){
+    ctx.font=(15*cam.zoom)+"px system-ui";ctx.textAlign="center";
+    ctx.fillText(a.hunger<30?"🍖":"😢",p.x,p.y-58*scale*cam.zoom);
+  }
+  if(selected&&selected.kind==="animal"&&selected.id===a.id){
+    ctx.strokeStyle="#ffd93b";ctx.lineWidth=3;
+    ctx.beginPath();ctx.ellipse(p.x,p.y,30*scale*cam.zoom,13*scale*cam.zoom,0,0,7);ctx.stroke();
+  }
+}
+
+function toolFootprint(tx,ty){
+  if(!tool)return null;
+  if(tool.kind==="template"){
+    var x=Math.round(tx-tool.w/2),y=Math.round(ty-tool.h/2);
+    return {x:x,y:y,w:tool.w,h:tool.h,ok:!rectFree(x,y,tool.w,tool.h)&&S.money>=enclosureCost(tool.w,tool.h)};
+  }
+  if(tool.kind==="object"){
+    var sz=(OB[tool.id]&&OB[tool.id].size)||1;
+    var enc=enclosureAt(tx,ty),def=OB[tool.id];
+    var ok=inBounds(tx,ty)&&!objectAt(tx,ty)&&S.terrain[idx(tx,ty)]!=="polku"&&
+      (def.where!=="in"||enc)&&(def.where!=="out"||!enc)&&S.money>=def.price;
+    return {x:tx,y:ty,w:sz,h:sz,ok:!!ok};
+  }
+  if(tool.kind==="animal"){
+    var e=enclosureAt(tx,ty);
+    return {x:tx,y:ty,w:1,h:1,ok:!!e&&S.money>=SP[tool.id].price};
+  }
+  if(tool.kind==="terrain")return{x:tx,y:ty,w:1,h:1,ok:inBounds(tx,ty)&&S.terrain[idx(tx,ty)]!=="polku"};
+  if(tool.kind==="path")return{x:tx,y:ty,w:1,h:1,ok:inBounds(tx,ty)&&!enclosureAt(tx,ty)&&!objectAt(tx,ty)};
+  if(tool.kind==="bulldoze")return{x:tx,y:ty,w:1,h:1,ok:true};
+  return null;
+}
+function drawGhost(){
+  var fp=null;
+  if(dragRect)fp=dragRect;
+  else if(hoverTile)fp=toolFootprint(hoverTile.x,hoverTile.y);
+  if(!fp)return;
+  var a=w2s(fp.x,fp.y),b=w2s(fp.x+fp.w,fp.y),c=w2s(fp.x+fp.w,fp.y+fp.h),d=w2s(fp.x,fp.y+fp.h);
+  ctx.fillStyle=fp.ok?"rgba(46,204,90,.4)":"rgba(229,72,77,.45)";
+  ctx.strokeStyle=fp.ok?"#1e9e4a":"#c62828";ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.lineTo(d.x,d.y);ctx.closePath();
+  ctx.fill();ctx.stroke();
+}
+var rainDrops=[];
+function drawWeather(){
+  if(weatherKind!=="rain"&&weatherKind!=="snow")return;
+  var n=S.settings.gfx==="kevyt"?40:110;
+  while(rainDrops.length<n)rainDrops.push({x:Math.random()*VW,y:Math.random()*VH,s:0.6+Math.random()});
+  ctx.save();
+  if(weatherKind==="rain"){
+    ctx.strokeStyle="rgba(120,170,230,.55)";ctx.lineWidth=1.6;
+    rainDrops.forEach(function(r){ctx.beginPath();ctx.moveTo(r.x,r.y);ctx.lineTo(r.x-4,r.y+13*r.s);ctx.stroke();
+      r.y+=15*r.s;r.x-=3;if(r.y>VH){r.y=-10;r.x=Math.random()*(VW+60);}});
+  } else {
+    ctx.fillStyle="rgba(255,255,255,.9)";
+    rainDrops.forEach(function(r){ctx.beginPath();ctx.arc(r.x,r.y,2.2*r.s,0,7);ctx.fill();
+      r.y+=2.2*r.s;r.x+=Math.sin(r.y/40)*0.7;if(r.y>VH){r.y=-6;r.x=Math.random()*VW;}});
+  }
+  ctx.restore();
+}
+function render(){
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  var winter=(S.month===12||S.month<=2);
+  var grad=ctx.createLinearGradient(0,0,0,VH);
+  if(weatherKind==="rain"||weatherKind==="cloud"){grad.addColorStop(0,"#9fb4c4");grad.addColorStop(1,"#7d9b7a");}
+  else{grad.addColorStop(0,"#8fd8f2");grad.addColorStop(0.55,"#cdeecb");grad.addColorStop(1,"#7fbf5a");}
+  ctx.fillStyle=grad;ctx.fillRect(0,0,VW,VH);
+  /* ruudut */
+  for(var s=0;s<W+H;s++)for(var x=0;x<W;x++){
+    var y=s-x; if(y<0||y>=H)continue;
+    var p=w2s(x,y);
+    if(p.x<-80||p.x>VW+80||p.y<-60||p.y>VH+60)continue;
+    drawTile(x,y,S.terrain[idx(x,y)]);
+  }
+  /* aitausten takaaidat */
+  S.enclosures.forEach(drawFence);
+  /* roskat */
+  litterSpots.forEach(function(l){var p=w2s(l.x,l.y);ctx.fillStyle="rgba(90,80,60,.8)";
+    ctx.beginPath();ctx.ellipse(p.x,p.y,4*cam.zoom,2*cam.zoom,0,0,7);ctx.fill();});
+  /* hahmot ja kohteet syvyysjärjestyksessä */
+  var drawables=[];
+  S.objects.forEach(function(o){var sz=(OB[o.type]&&OB[o.type].size)||1;
+    drawables.push({d:o.x+o.y+sz,fn:function(){shadow(o.x+sz/2,o.y+sz/2,20*sz);drawObject(o);}});});
+  S.animals.forEach(function(a){drawables.push({d:a.x+a.y,fn:function(){drawAnimal(a);}});});
+  visitors.forEach(function(v){drawables.push({d:v.x+v.y,fn:function(){
+    drawPerson(v.x,v.y,v.skin,v.shirt,v.wait>0?0:v.phase,v.dir,v.kid,v.bubbleT>0?v.bubble:"");}});});
+  staffWalkers.forEach(function(w){
+    var uni={keeper:"#2e7d32",cleaner:"#3a86c8",mechanic:"#f28c13",vet:"#ffffff"}[w.role];
+    var em={keeper:"🧑‍🌾",cleaner:"🧹",mechanic:"🔧",vet:"🩺"}[w.role];
+    drawables.push({d:w.x+w.y,fn:function(){drawPerson(w.x,w.y,"#f2c79b",uni,w.wait>0?0:w.phase,w.dir,false,em);}});
+  });
+  drawables.sort(function(a,b){return a.d-b.d;});
+  drawables.forEach(function(d){d.fn();});
+  /* etuaidat eläinten eteen */
+  S.enclosures.forEach(drawFenceFront);
+  drawGate();
+  drawGhost();
+  /* kelluvat tekstit */
+  floats.forEach(function(f){
+    var p=w2s(f.x,f.y),rise=f.t*34;
+    ctx.globalAlpha=Math.max(0,1-f.t/2.2);
+    ctx.font="800 "+Math.max(12,15*cam.zoom)+"px system-ui";ctx.textAlign="center";
+    ctx.lineWidth=3.5;ctx.strokeStyle="rgba(255,255,255,.9)";
+    ctx.strokeText(f.text,p.x,p.y-rise);ctx.fillStyle=f.col;ctx.fillText(f.text,p.x,p.y-rise);
+    ctx.globalAlpha=1;
+  });
+  drawWeather();
+  if(winter){ctx.fillStyle="rgba(220,238,255,.10)";ctx.fillRect(0,0,VW,VH);}
+}
+
+/* ---------- syötteet: yksi napautus rakentaa ---------- */
+var pointers={},panStart=null,tapStart=null,pinchDist=0,painting=false;
+function tileFromEvent(e){
+  var w=s2w(e.clientX,e.clientY);
+  return {x:Math.floor(w.x),y:Math.floor(w.y),wx:w.x,wy:w.y};
+}
+function applyTool(tx,ty,quiet){
+  var err=null;
+  if(!tool)return false;
+  if(tool.kind==="template"){
+    var x=Math.round(tx-tool.w/2),y=Math.round(ty-tool.h/2);
+    err=buildEnclosure(x,y,tool.w,tool.h);
+    if(!err){sfx("build");toast("🚧 Aitaus rakennettu! Adopto nyt eläin 🦁-valikosta.");save();updateHud();}
+  } else if(tool.kind==="object"){
+    err=placeObject(tool.id,tx,ty);
+    if(!err){sfx("build");save();updateHud();}
+  } else if(tool.kind==="animal"){
+    err=adoptAnimal(tool.id,tx,ty);
+    if(!err){sfx("animal");toast(SP[tool.id].em+" "+SP[tool.id].name+" adoptoitu! Voit adoptoida lisää tai painaa ✕ Peruuta.");save();updateHud();checkGoals();}
+  } else if(tool.kind==="terrain"){
+    err=paintTerrain(tool.id,tx,ty);
+    if(!err)save();
+  } else if(tool.kind==="path"){
+    err=buildPath(tx,ty);
+    if(!err)save();
+  } else if(tool.kind==="bulldoze"){
+    var r=bulldoze(tx,ty);
+    if(r.err)err=r.err; else{sfx("build");toast(r.msg);save();updateHud();}
+  }
+  if(err&&!quiet){sfx("error");toast("❌ "+err,3400);}
+  return !err;
+}
+function tapSelect(tx,ty,wx,wy){
+  /* eläin läheltä? */
+  var best=null,bd=1.1;
+  S.animals.forEach(function(a){var d=Math.hypot(a.x-wx,a.y-wy);if(d<bd){bd=d;best=a;}});
+  if(best){selected={kind:"animal",id:best.id};panelCat=null;sfx("animal");renderPanel();buildToolbar();return;}
+  var enc=enclosureAt(tx,ty);
+  if(enc){selected={kind:"enclosure",id:enc.id};panelCat=null;sfx("click");renderPanel();buildToolbar();return;}
+  selected=null;renderPanel();
+}
+canvas.addEventListener("pointerdown",function(e){
+  if(!started)return;
+  canvas.setPointerCapture(e.pointerId);
+  pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  var t=tileFromEvent(e);hoverTile=t;
+  if(Object.keys(pointers).length===2){
+    var ps=Object.values(pointers);
+    pinchDist=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);
+    panStart=null;tapStart=null;return;
+  }
+  tapStart={x:e.clientX,y:e.clientY,t:performance.now(),tile:t};
+  panStart={x:e.clientX,y:e.clientY,camX:cam.x,camY:cam.y,moved:false};
+  if(tool&&tool.kind==="fence"){
+    dragRect={x:t.x,y:t.y,w:1,h:1,ok:true,ax:t.x,ay:t.y};
+  }
+  if(tool&&(tool.kind==="terrain"||tool.kind==="path"))painting=true;
+});
+canvas.addEventListener("pointermove",function(e){
+  if(!started)return;
+  var t=tileFromEvent(e);hoverTile=t;
+  if(pointers[e.pointerId])pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  if(Object.keys(pointers).length===2){
+    var ps=Object.values(pointers);
+    var d=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);
+    if(pinchDist>0){
+      var mid={x:(ps[0].x+ps[1].x)/2,y:(ps[0].y+ps[1].y)/2};
+      zoomAt(mid.x,mid.y,d/pinchDist);
+    }
+    pinchDist=d;return;
+  }
+  if(dragRect&&tool&&tool.kind==="fence"){
+    var x=Math.min(dragRect.ax,t.x),y=Math.min(dragRect.ay,t.y);
+    var w=Math.abs(t.x-dragRect.ax)+1,h=Math.abs(t.y-dragRect.ay)+1;
+    dragRect.x=x;dragRect.y=y;dragRect.w=w;dragRect.h=h;
+    dragRect.ok=w>=4&&h>=4&&!rectFree(x,y,w,h)&&S.money>=enclosureCost(w,h);
+    return;
+  }
+  if(painting&&tool&&(tool.kind==="terrain"||tool.kind==="path")){
+    if(!hoverTile._painted||hoverTile._painted!==t.x+","+t.y){
+      applyTool(t.x,t.y,true);updateHud();
+    }
+    return;
+  }
+  if(panStart){
+    var dx=e.clientX-panStart.x,dy=e.clientY-panStart.y;
+    if(Math.hypot(dx,dy)>9)panStart.moved=true;
+    if(panStart.moved){cam.x=panStart.camX+dx;cam.y=panStart.camY+dy;}
+  }
+});
+canvas.addEventListener("pointerup",function(e){
+  delete pointers[e.pointerId];
+  if(!started)return;
+  var t=tileFromEvent(e);
+  if(dragRect&&tool&&tool.kind==="fence"){
+    var r=dragRect;dragRect=null;
+    if(r.w<4||r.h<4){sfx("error");toast("❌ Aitauksen pitää olla vähintään 4×4 ruutua — vedä isompi alue!");}
+    else{
+      var err=buildEnclosure(r.x,r.y,r.w,r.h);
+      if(err){sfx("error");toast("❌ "+err,3400);}
+      else{sfx("build");toast("🚧 Aitaus rakennettu! Adopto nyt eläin 🦁-valikosta.");save();updateHud();}
+    }
+    panStart=null;tapStart=null;painting=false;return;
+  }
+  painting=false;
+  var wasTap=tapStart&&panStart&&!panStart.moved&&performance.now()-tapStart.t<600;
+  panStart=null;tapStart=null;
+  if(!wasTap)return;
+  if(tool)applyTool(t.x,t.y,false);
+  else tapSelect(t.x,t.y,t.wx,t.wy);
+});
+canvas.addEventListener("pointercancel",function(e){
+  delete pointers[e.pointerId];panStart=null;tapStart=null;dragRect=null;painting=false;
+});
+function zoomAt(sx,sy,factor){
+  var before=s2w(sx,sy);
+  cam.zoom=Math.max(0.4,Math.min(2.2,cam.zoom*factor));
+  var after=w2s(before.x,before.y);
+  cam.x+=sx-after.x;cam.y+=sy-after.y;
+}
+canvas.addEventListener("wheel",function(e){
+  e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.12:0.89);
+},{passive:false});
+$("zoomIn").onclick=function(){zoomAt(VW/2,VH/2,1.25);sfx("click");};
+$("zoomOut").onclick=function(){zoomAt(VW/2,VH/2,0.8);sfx("click");};
+
+/* ---------- HUD-napit, koko näyttö ---------- */
+function setSpeed(s){
+  speed=s;
+  $("btnPause").classList.toggle("on",s===0);
+  $("btnPlay").classList.toggle("on",s===1);
+  $("btnFast").classList.toggle("on",s===3);
+}
+$("btnPause").onclick=function(){setSpeed(0);toast("⏸ Tauko");};
+$("btnPlay").onclick=function(){setSpeed(1);};
+$("btnFast").onclick=function(){setSpeed(3);toast("⏩ Nopea peli");};
+$("btnSound").onclick=function(){audio();sfx("test");toast("🔊 Kuuletko äänen?");};
+function toggleFullscreen(){
+  try{
+    if(document.fullscreenElement){
+      var p=document.exitFullscreen&&document.exitFullscreen();
+      if(p&&p.catch)p.catch(function(){});
+    } else {
+      var el=document.documentElement;
+      var req=el.requestFullscreen||el.webkitRequestFullscreen;
+      if(req){var p2=req.call(el);if(p2&&p2.catch)p2.catch(function(){toast("Koko näyttö ei ole sallittu tässä näkymässä.");});}
+      else toast("Koko näyttö ei ole tuettu tällä laitteella.");
+    }
+  }catch(err){toast("Koko näyttö ei onnistunut juuri nyt.");}
+  setTimeout(resize,350);
+}
+$("btnFull").onclick=toggleFullscreen;
+document.addEventListener("fullscreenchange",function(){setTimeout(resize,120);});
+
+/* ---------- opastus ---------- */
+var HINTS=[
+ {t:"👋 Tervetuloa Aito Zooon!",x:"Vierailijat tulevat portista ja maksavat lipun. Rakenna lisää aitauksia 🚧-valikosta — yksi napautus riittää!"},
+ {t:"🦁 Adopto eläimiä",x:"Valitse eläin 🦁-valikosta ja napauta aitauksen sisään. Maalaa aitaukseen eläimen oma maasto 🌿-valikosta."},
+ {t:"🏪 Palvele vierailijoita",x:"Rakenna ruoka- ja juomakioski, vessat, penkit ja roskikset 🏪-valikosta — vierailijat kertovat kuplissa mitä tarvitsevat."},
+ {t:"🎯 Tavoitteet",x:"Katso tavoitteet 🎯-valikosta. Palkkaa työntekijöitä 👷 ja tutki uusia lajeja 🔬. Onnea, eläintarhan johtaja!"}
+];
+var hintStep=0;
+function showHint(){
+  if(S.tutorialSeen||hintStep>=HINTS.length){$("hint").style.display="none";return;}
+  $("hintTitle").textContent=HINTS[hintStep].t;
+  $("hintText").textContent=HINTS[hintStep].x;
+  $("hintBtn").textContent=hintStep>=HINTS.length-1?"Valmis ✔":"Seuraava →";
+  $("hint").style.display="block";
+}
+$("hintBtn").onclick=function(){
+  hintStep++;sfx("click");
+  if(hintStep>=HINTS.length){S.tutorialSeen=true;save();}
+  showHint();
+};
+
+/* ---------- uusi peli / aloitus ---------- */
+var modalCb=null;
+function showModal(title,text,cb){
+  $("mTitle").textContent=title;$("mText").textContent=text;modalCb=cb;
+  $("modal").classList.add("open");
+}
+$("mCancel").onclick=function(){$("modal").classList.remove("open");modalCb=null;};
+$("mOk").onclick=function(){$("modal").classList.remove("open");if(modalCb)modalCb();modalCb=null;};
+function confirmNewGame(){
+  showModal("🔄 Aloitetaanko uusi peli?",
+    "Nykyinen eläintarhasi, rahasi ja tutkimuksesi poistuvat. Tätä ei voi perua!",
+    function(){
+      uid=1;S=freshState();visitors=[];floats=[];litterSpots=[];tool=null;selected=null;panelCat=null;
+      syncStaffWalkers();setTool(null);renderPanel();buildToolbar();updateHud();save();
+      toast("🦁 Uusi eläintarha aloitettu! Onnea!");
+      if(started)showHint();
+    });
+}
+$("newGameBtn").onclick=function(){confirmNewGame();};
+function startGame(){
+  if(started)return;
+  started=true;
+  $("start").style.display="none";
+  $("hud").style.display="flex";
+  $("dock").style.display="block";
+  $("zoomBox").style.display="flex";
+  resize();centerCamera();buildToolbar();renderPanel();updateHud();syncStaffWalkers();
+  audio();sfx("goal");
+  showHint();
+  toast("🦁 Tervetuloa! Vierailijat saapuvat portista 🎟️",3200);
+  save();
+}
+$("playBtn").onclick=startGame;
+
+/* ---------- pääsilmukka ---------- */
+var lastT=performance.now(),fpsCount=0,fpsT=0;
+function loop(now){
+  requestAnimationFrame(loop);
+  var dt=Math.min(0.05,(now-lastT)/1000);lastT=now;
+  fpsCount++;fpsT+=dt;
+  if(fpsT>=0.5){$("hFps").textContent=Math.round(fpsCount/fpsT);fpsCount=0;fpsT=0;
+    if(started)$("hVisitors").textContent=visitors.length;}
+  if(started)simulate(dt);
+  render();
+}
+/* käynnistys: lataa tallennus, piirrä tausta aloitusruudun taakse */
+var hadSave=load();
+resize();centerCamera();rollWeather();syncStaffWalkers();updateHud();
+if(hadSave)$("playBtn").textContent="▶ PELAA";
+requestAnimationFrame(loop);
+window.addEventListener("beforeunload",save);
+document.addEventListener("visibilitychange",function(){if(document.hidden)save();});
+/* testikoukku (ei näy pelaajalle) */
+window.__aitoZoo={get S(){return S;},get visitors(){return visitors;},
+  buildEnclosure:buildEnclosure,adoptAnimal:adoptAnimal,spawnVisitor:spawnVisitor,
+  start:startGame,save:save,reputation:reputation};
+</script>
+</body>
+</html>
