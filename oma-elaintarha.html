@@ -1176,6 +1176,41 @@ function fmtShort(n){
 }
 function encOf(type){ var it=ITEMS[type]; return it.enc||(it.deco?3:ENC); }
 function scaleOf(type){ return ITEMS[type].scale||1; }
+/* Aitauksen OMA koko: kun pieneen aitaukseen laitetaan isompi eläin,
+   aitaus isonee automaattisesti eläimen vaatimaan kokoon. Koko tallentuu
+   eläimen mukana (encSize), joten aita, portti, kuppi, lappu ja koristeet
+   pysyvät oikeassa paikassa myös tallennuksen ja moninpelin jälkeen.
+   Samaan aitaukseen kuuluvilla eläimillä on sama encGroup; vain yksi
+   (encHost, isoin eläin) piirtää aidan ja koristeet. */
+function placedEnc(p){
+  if(!p||!ITEMS[p.type]) return ENC;
+  var own=(typeof p.encSize==="number"&&isFinite(p.encSize))?p.encSize:0;
+  return Math.max(encOf(p.type),own);
+}
+function encGroupOf(p){
+  if(!p) return [];
+  if(p.encGroup==null||!state||!state.placed) return [p];
+  var g=state.placed.filter(function(q){return q.encGroup===p.encGroup;});
+  return g.length?g:[p];
+}
+function isEncHost(p){
+  if(!p||!ITEMS[p.type]||ITEMS[p.type].deco) return false;
+  var g=encGroupOf(p);
+  if(g.length<=1) return true;
+  for(var i=0;i<g.length;i++) if(g[i].encHost) return g[i]===p;
+  return g[0]===p;
+}
+function ghostSize(){
+  if(!selected) return ENC;
+  if(movePicked) return placedEnc(movePicked);
+  if(ghost&&ghost.target) return Math.max(encOf(selected),placedEnc(ghost.target));
+  return encOf(selected);
+}
+function ghostIgnore(){
+  if(movePicked) return encGroupOf(movePicked);
+  if(ghost&&ghost.target) return encGroupOf(ghost.target);
+  return null;
+}
 var FOOD_MAX=3;
 function isRestaurantType(type){ return !!(ITEMS[type]&&ITEMS[type].restaurant); }
 function restaurants(){ return state.placed.filter(function(p){return isRestaurantType(p.type);}); }
@@ -1186,11 +1221,11 @@ function waterLevelFor(type){
 function gateWidthFor(enc){ return Math.min(2.4,Math.max(1.4,enc*0.26)); }
 /* Ruokakuppi kiinni aitaan sisäpuolelle portin vasemmalle puolelle,
    juomakuppi oikealle puolelle, lappu aidan ulkopuolelle. */
-function bowlPos(p){ var enc=encOf(p.type);
+function bowlPos(p){ var enc=placedEnc(p);
   return {x:p.wx-gateWidthFor(enc)/2-1.15, z:p.wz+enc/2-0.62}; }
-function waterBowlPos(p){ var enc=encOf(p.type);
+function waterBowlPos(p){ var enc=placedEnc(p);
   return {x:p.wx+gateWidthFor(enc)/2+1.15, z:p.wz+enc/2-0.62}; }
-function signPos(p){ var enc=encOf(p.type);
+function signPos(p){ var enc=placedEnc(p);
   return {x:p.wx+gateWidthFor(enc)/2+1.15, z:p.wz+enc/2+0.55}; }
 function restaurantTables(type){
   if(type==="kahvila") return [{x:-1.7,z:-1.0},{x:1.7,z:-1.0},{x:-1.7,z:1.5},{x:1.7,z:1.5}];
@@ -1207,7 +1242,7 @@ function restaurantSeats(p){
 var SAVE_KEY="omaElaintarhaSave_v1";
 var state=null;
 function half(){ return LAND[Math.min(state.landLevel||0, LAND.length-1)].half; }
-function footprint(p){ return encOf(p.type); }
+function footprint(p){ return placedEnc(p); }
 function rectsOverlap(ax,az,ah,bx,bz,bh){
   return Math.abs(ax-bx) < ah+bh && Math.abs(az-bz) < ah+bh;
 }
@@ -1223,7 +1258,8 @@ function spotFree(x,z,size,ignore,landHalf){
   if(Math.abs(x)<5 && z>lh-9) return false; /* portin edusta vapaana */
   for(var i=0;i<state.placed.length;i++){
     var p=state.placed[i];
-    if(p===ignore || p.wx==null) continue;
+    var ignored=ignore&&ignore.indexOf?ignore.indexOf(p)>=0:p===ignore;
+    if(ignored || p.wx==null) continue;
     if(rectsOverlap(x,z,h,p.wx,p.wz,footprint(p)/2+0.4)) return false;
   }
   return true;
@@ -1306,7 +1342,7 @@ var player={x:0,z:27,yaw:0,pitch:0,bob:0,moving:0,vx:0,vz:0,run:false,heading:Ma
     /* Vanha 2D-ruudukko -> iso 3D-tarha. Kaikki eläimet, koristeet ja rahat säilyvät. */
     var animalsOld=state.placed.filter(function(p){return !ITEMS[p.type].deco;});
     var decosOld=state.placed.filter(function(p){return ITEMS[p.type].deco;});
-    var areaOld=animalsOld.reduce(function(a2,p2){var e=encOf(p2.type);return a2+e*e;},0);
+    var areaOld=animalsOld.reduce(function(a2,p2){var e=placedEnc(p2);return a2+e*e;},0);
     while(state.landLevel<LAND.length-1 && areaOld > Math.pow(half()*2,2)*0.5) state.landLevel++;
     state.box={x:3.2,z:half()-11};
     var centers=[];
@@ -1317,9 +1353,10 @@ var player={x:0,z:27,yaw:0,pitch:0,bob:0,moving:0,vx:0,vz:0,run:false,heading:Ma
     centers.sort(function(a,b){var hz=half()-5;return (a[0]*a[0]+Math.pow(a[1]-hz,2))-(b[0]*b[0]+Math.pow(b[1]-hz,2));});
     state.placed=[];
     var ci=0;
-    animalsOld.sort(function(a2,b2){return encOf(b2.type)-encOf(a2.type);});
+    animalsOld.sort(function(a2,b2){return placedEnc(b2)-placedEnc(a2);});
     animalsOld.forEach(function(p){
-      var spot=null, esz=encOf(p.type);
+      p.encGroup=null; p.encHost=false;
+      var spot=null, esz=placedEnc(p);
       while(ci<centers.length){
         var c=centers[ci++];
         if(spotFree(c[0],c[1],esz,null)){ spot=c; break; }
@@ -1358,19 +1395,21 @@ var player={x:0,z:27,yaw:0,pitch:0,bob:0,moving:0,vx:0,vz:0,run:false,heading:Ma
       if(Math.abs(a.wx)+ah>half()-0.5||Math.abs(a.wz)+ah>half()-0.5) bad=true;
       for(var j=i+1;j<state.placed.length;j++){
         var b=state.placed[j];
+        if(a.encGroup!=null&&a.encGroup===b.encGroup) continue; /* sama aitaus */
         if(rectsOverlap(a.wx,a.wz,ah,b.wx,b.wz,footprint(b)/2+0.2)){ bad=true; break; }
       }
     }
     if(!bad) return;
     var anims=state.placed.filter(function(p){return !ITEMS[p.type].deco;});
     var decs=state.placed.filter(function(p){return ITEMS[p.type].deco;});
-    var area=anims.reduce(function(s2,p){var e=encOf(p.type);return s2+e*e;},0);
+    var area=anims.reduce(function(s2,p){var e=placedEnc(p);return s2+e*e;},0);
     while(state.landLevel<LAND.length-1 && area>Math.pow(half()*2,2)*0.5) state.landLevel++;
     state.box={x:3.2,z:half()-11};
     state.placed=[];
-    anims.sort(function(a,b){return encOf(b.type)-encOf(a.type);});
+    anims.sort(function(a,b){return placedEnc(b)-placedEnc(a);});
     anims.forEach(function(p){
-      var esz=encOf(p.type), cands=[];
+      p.encGroup=null; p.encHost=false; /* uudelleensijoitus erottaa aitaukset */
+      var esz=placedEnc(p), cands=[];
       if(esz<=15){
         for(var cx=-half()+9;cx<=half()-4;cx+=STREET)
           for(var cz=-half()+9;cz<=half()-4;cz+=STREET) cands.push([cx,cz]);
@@ -1402,6 +1441,11 @@ var player={x:0,z:27,yaw:0,pitch:0,bob:0,moving:0,vx:0,vz:0,run:false,heading:Ma
     state.player={x:0,z:half()-5,yaw:0};
   })();
   state.placed.forEach(function(p){
+    if(typeof p.encSize==="number"&&isFinite(p.encSize))
+      p.encSize=Math.max(0,Math.min(60,p.encSize));
+    else delete p.encSize;
+    if(typeof p.encGroup!=="string"&&typeof p.encGroup!=="number") p.encGroup=null;
+    p.encHost=!!p.encHost;
     if(typeof p.happy!=="number") p.happy=90;
     if(typeof p.food!=="number") p.food=0;
     p.food=Math.max(0,Math.min(FOOD_MAX,Math.round(p.food)));
@@ -6597,7 +6641,7 @@ function kaijuAccent(type){
     babyGodzilla:"#bfe8ff"}[type]||"#ffd93b";
 }
 function ghidorahRock(p){
-  var enc=encOf(p.type);
+  var enc=placedEnc(p);
   return {x:p.wx, z:p.wz-enc*0.16, topY:3.6};
 }
 /* Aita: tolpat, poikkipalkit ja eläimen mukaan puusäle / verkko / lasi /
@@ -7337,17 +7381,19 @@ function buildWorldModels(){
       curModel=matTRS(p.wx,0,p.wz,0,faceYaw,0,1,1,1);
       buildDeco(p);
     }else{
-      var enc=encOf(p.type);
+      var enc=placedEnc(p);
       var fenceH=it.cat==="godzilla"?4.3:it.cat==="fnaf"?2.3:it.cat==="poppy"?2.7:
         it.cat==="dino"?2.3:it.cat==="pedot"?1.7:
         it.cat==="vesi"?waterLevelFor(p.type)+0.95:1.1;
-      fenceModel(p.wx,p.wz,enc,fenceH,
-        it.cat==="godzilla"?kaijuAccent(p.type):"#7a542a",fenceStyleFor(p.type));
-      buildEnclosureProps(p,enc,it,d);
-      buildWaterVolume(p,enc,it);
-      buildBowlWater(p,enc,it);
-      buildEnclosureSign(p,enc);
-      if(it.cat==="godzilla"||it.cat==="fnaf"||it.cat==="poppy"){
+      if(isEncHost(p)){
+        fenceModel(p.wx,p.wz,enc,fenceH,
+          it.cat==="godzilla"?kaijuAccent(p.type):"#7a542a",fenceStyleFor(p.type));
+        buildEnclosureProps(p,enc,it,d);
+        buildWaterVolume(p,enc,it);
+        buildBowlWater(p,enc,it);
+        buildEnclosureSign(p,enc);
+      }
+      if(isEncHost(p)&&(it.cat==="godzilla"||it.cat==="fnaf"||it.cat==="poppy")){
         var cornerC=it.cat==="godzilla"?kaijuAccent(p.type):
           it.cat==="fnaf"?"#ffd93b":"#e64980";
         [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(c){
@@ -7518,8 +7564,8 @@ function buildWorldModels(){
   fenceModel(0,0,lh*2,1.5,"#6e4a22","wood");
   /* rakentamisen esikatselu: aita + läpikuultava malli */
   if(ghost&&selected&&!ITEMS[selected].tool){
-    var git=ITEMS[selected], gsize=encOf(selected);
-    var ok=spotFree(ghost.x,ghost.z,gsize,movePicked)&&state.coins>=(movePicked?0:git.cost);
+    var git=ITEMS[selected], gsize=ghostSize();
+    var ok=spotFree(ghost.x,ghost.z,gsize,ghostIgnore())&&state.coins>=(movePicked?0:git.cost);
     curAlpha=0.9;
     fenceModel(ghost.x,ghost.z,gsize,1.15,ok?"#1ea03c":"#dc281e",
       git.deco?"wood":fenceStyleFor(selected));
@@ -7668,8 +7714,8 @@ function draw(){
   }
   state.placed.forEach(function(p){
     var it=ITEMS[p.type];
-    if(!it.deco){
-      var enc=encOf(p.type), hab=habitatFor(p.type);
+    if(!it.deco&&isEncHost(p)){
+      var enc=placedEnc(p), hab=habitatFor(p.type);
       groundQuad(p.wx,p.wz,enc,hab[0]);
       groundQuad(p.wx,p.wz,enc-1.1,hab[1]);
       if(it.cat==="fnaf"&&gfxMode!=="paras"){
@@ -7718,8 +7764,8 @@ function draw(){
   });
   drawGroundShadows();
   if(ghost&&selected&&!ITEMS[selected].tool){
-    var gsize=encOf(selected);
-    var ok=spotFree(ghost.x,ghost.z,gsize,movePicked)&&state.coins>=(movePicked?0:ITEMS[selected].cost);
+    var gsize=ghostSize();
+    var ok=spotFree(ghost.x,ghost.z,gsize,ghostIgnore())&&state.coins>=(movePicked?0:ITEMS[selected].cost);
     groundQuad(ghost.x,ghost.z,gsize,ok?"rgba(80,255,120,.5)":"rgba(255,70,60,.5)");
   }
   ctx.restore();
@@ -7798,7 +7844,7 @@ function drawMinimap(){
   });
   if(ghost&&selected){
     mctx.strokeStyle="#f28c13"; mctx.lineWidth=3;
-    var gs=encOf(selected)*scale;
+    var gs=ghostSize()*scale;
     mctx.strokeRect(mx(ghost.x)-gs/2,mz(ghost.z)-gs/2,gs,gs);
   }
   mctx.save(); mctx.translate(mx(player.x),mz(player.z)); mctx.rotate(player.yaw);
@@ -8043,10 +8089,14 @@ function groundPoint(sx,sy){
   return {x:camX+f.x*depth+rx*side, z:camZ+f.z*depth+rz*side};
 }
 function nearestItem(maxDist){
-  var best=null,bd=maxDist;
+  var best=null,bd=maxDist,bestAnimalD=1e18;
   state.placed.forEach(function(p){
     var edge=Math.max(Math.abs(player.x-p.wx),Math.abs(player.z-p.wz))-footprint(p)/2;
-    if(edge<bd){ bd=edge; best=p; }
+    var animalD=ITEMS[p.type].deco?1e17:
+      Math.hypot(player.x-(p.ax!=null?p.ax:p.wx),player.z-(p.az!=null?p.az:p.wz));
+    if(edge<bd-0.001||(Math.abs(edge-bd)<=0.001&&animalD<bestAnimalD)){
+      bd=edge; best=p; bestAnimalD=animalD;
+    }
   });
   return best?{p:best,edge:bd}:null;
 }
@@ -8081,6 +8131,7 @@ function handleTap(sx,sy){
   /* 1) lappu aidan ulkopuolella -> tietokortti */
   var signBest=null, signBd=72;
   animals().forEach(function(p){
+    if(!isEncHost(p)) return;
     var sp=signPos(p), pr=project(sp.x,1.72,sp.z);
     if(!pr||pr.d>52) return;
     var d=Math.hypot(pr.x-px,pr.y-py);
@@ -8092,6 +8143,7 @@ function handleTap(sx,sy){
   /* 2) ruokakuppi aidassa -> vie ruoka kupille */
   var bowlBest=null, bowlBd=66;
   animals().forEach(function(p){
+    if(!isEncHost(p)) return;
     var bp=bowlPos(p), pr=project(bp.x,0.95,bp.z);
     if(!pr||pr.d>40) return;
     var d=Math.hypot(pr.x-px,pr.y-py);
@@ -8102,7 +8154,11 @@ function handleTap(sx,sy){
     if(bedge<4.2){
       if(typeof mpVisiting==="function"&&mpVisiting())
         toast("👀 Olet vierailulla — et voi ruokkia tai muuttaa isännän tarhaa.");
-      else if(state.meat>0) feedAnimal(bowlBest);
+      else if(state.meat>0){
+        var hungry=encGroupOf(bowlBest).slice().sort(function(a,b){
+          return (a.food||0)-(b.food||0); })[0];
+        feedAnimal(hungry||bowlBest);
+      }
       else toast("🍖 "+ITEMS[bowlBest.type].name+"n ruokakuppi: "+(bowlBest.food||0)+"/"+FOOD_MAX+
         " — hae ruokaa 📦 LIHABOXISTA ja vie se kupille!");
       return;
@@ -8112,7 +8168,8 @@ function handleTap(sx,sy){
   var best=null,bd=76;
   state.placed.forEach(function(p){
     var it=ITEMS[p.type];
-    var pr=project(p.wx,it.deco?1.6:2.2,p.wz);
+    var pr=project(it.deco?p.wx:(p.ax!=null?p.ax:p.wx),it.deco?1.6:2.2,
+      it.deco?p.wz:(p.az!=null?p.az:p.wz));
     if(!pr||pr.d>60) return;
     var d=Math.hypot(pr.x-px,pr.y-py);
     if(d<bd){ bd=d; best=p; }
@@ -8177,7 +8234,7 @@ function consumeFood(p){
   updateHUD(); save(); updateAction();
 }
 function bowlApproach(p){
-  var bp=bowlPos(p), enc=encOf(p.type);
+  var bp=bowlPos(p), enc=placedEnc(p);
   var range=Math.max(0.8,enc/2-Math.max(0.7,scaleOf(p.type)*1.5));
   return {x:Math.max(p.wx-range,Math.min(p.wx+range,bp.x)),
           z:Math.max(p.wz-range,Math.min(p.wz+range,bp.z-1.35))};
@@ -8236,13 +8293,13 @@ function updateAnimals(dt){
       else if(canRest&&roll<0.46){ p.behavior="eat"; p.pause=2.2+Math.random()*2; }
       else if(canRest&&roll<0.64){ p.behavior="drink"; p.pause=1.8+Math.random()*1.6; }
       else{ p.behavior="idle"; p.pause=0.9+Math.random()*2.6; }
-      var range=Math.max(0.8,encOf(p.type)/2-Math.max(0.7,scaleOf(p.type)*1.5));
+      var range=Math.max(0.8,placedEnc(p)/2-Math.max(0.7,scaleOf(p.type)*1.5));
       if((p.food||0)>0&&p.happy<85&&Math.random()<0.75){
         var ap=bowlApproach(p); p.tx=ap.x; p.tz=ap.z; p.toBowl=true;
       }else if(p.type==="pingviini"){
         /* pingviini kävelee jäällä etupuolella, allas on takana */
         p.tx=p.wx+(Math.random()*2-1)*range;
-        p.tz=p.wz+encOf(p.type)*0.16+Math.random()*range*0.75;
+        p.tz=p.wz+placedEnc(p)*0.16+Math.random()*range*0.75;
       }else{
         p.tx=p.wx+(Math.random()*2-1)*range;
         p.tz=p.wz+(Math.random()*2-1)*range;
@@ -8258,7 +8315,7 @@ function updateAnimals(dt){
     if(p.happy<25) speed*=0.55;
     p.ax+=dx/d*speed*dt; p.az+=dz/d*speed*dt;
     /* eläin pysyy aina oman aitauksensa sisällä */
-    var lim=Math.max(0.8,encOf(p.type)/2-Math.max(0.55,scaleOf(p.type)*1.25));
+    var lim=Math.max(0.8,placedEnc(p)/2-Math.max(0.55,scaleOf(p.type)*1.25));
     p.ax=Math.max(p.wx-lim,Math.min(p.wx+lim,p.ax));
     p.az=Math.max(p.wz-lim,Math.min(p.wz+lim,p.az));
     p.moving=true; p.walkPh+=dt*speed*3.4/Math.max(0.55,scaleOf(p.type));
@@ -8396,7 +8453,7 @@ function routeTo(from,dest,allowP,lane){
 }
 function viewPointFor(target){
   /* katselupaikka aitauksen ympäriltä: vapaa paikka, mieluiten kadun puolella */
-  var enc=encOf(target.type), best=null, bestScore=1e18;
+  var enc=placedEnc(target), best=null, bestScore=1e18;
   for(var ai=0;ai<16;ai++){
     var a=ai/16*Math.PI*2;
     var vx=target.wx+Math.cos(a)*(enc/2+2.3);
@@ -8719,7 +8776,7 @@ function workerGoBox(w){
   w.dest=got.dest; w.route=got.route; w.unreachable=false; w.repaths=0;
 }
 function workerGoBowl(w){
-  var p=w.target, bp=bowlPos(p), enc=encOf(p.type), h=enc/2;
+  var p=w.target, bp=bowlPos(p), enc=placedEnc(p), h=enc/2;
   var got=workerRouteTo(w,[
     {x:bp.x,z:p.wz+h+1.25},                    /* kupin kohdalla aidan ulkopuolella */
     {x:p.wx-h-1.25,z:p.wz+h+1.25},             /* kulmat */
@@ -8854,7 +8911,7 @@ function updateWorkers(dt){
         if(arrivedBowl){
           if(w.unreachable&&(w.retries=(w.retries||0)+1)<=2){
             workerGoBowl(w); /* uusi yritys toisesta kohdasta aitauksen ympäriltä */
-          }else if(Math.hypot(w.x-bp2.x,w.z-bp2.z)<encOf(w.target.type)/2+4.2){
+          }else if(Math.hypot(w.x-bp2.x,w.z-bp2.z)<placedEnc(w.target)/2+4.2){
             /* perillä aitauksen vieressä: ruoka laitetaan kuppiin */
             w.phase="fill"; w.timer=1.15; w.moving=false;
             w.unreachable=false; w.retries=0;
@@ -9021,7 +9078,7 @@ function updateGhidorahShow(dt){
   }else{
     /* laskeutuu alas ja jatkaa elämäänsä */
     ghidorahShow.phase="descend";
-    var homeX=p.wx+encOf(p.type)*0.22, homeZ=p.wz+encOf(p.type)*0.24;
+    var homeX=p.wx+placedEnc(p)*0.22, homeZ=p.wz+placedEnc(p)*0.24;
     moveToward(homeX,homeZ,0,3.2);
     p.wingFlap=Math.max(0,(p.wingFlap||0)-dt*0.55);
     p.lookAround=Math.max(0,(p.lookAround||0)-dt*0.8);
@@ -9291,9 +9348,10 @@ function spotReason(x,z,size,ignore){
     return "Portin edusta pitää jättää vapaaksi vierailijoille.";
   for(var i=0;i<state.placed.length;i++){
     var p=state.placed[i];
-    if(p===ignore||p.wx==null) continue;
+    var ignored=ignore&&ignore.indexOf?ignore.indexOf(p)>=0:p===ignore;
+    if(ignored||p.wx==null) continue;
     if(rectsOverlap(x,z,h,p.wx,p.wz,footprint(p)/2+0.4))
-      return "Paikka on varattu ("+ITEMS[p.type].name+") — valitse tyhjä nurmikkoalue.";
+      return "Paikka on varattu ("+ITEMS[p.type].name+") — valitse tyhjä nurmikkoalue tai napauta pientä aitausta, niin se isonee.";
   }
   return null;
 }
@@ -9323,12 +9381,101 @@ function findValidSpot(size,ignore){
   }
   return best;
 }
+/* Napautettu aitaus: palauttaa aitauksen isäntäeläimen, jos piste on
+   jonkin eläinaitauksen sisällä. Pienin osuva aitaus voittaa. */
+function enclosureAt(x,z){
+  var best=null,bestSize=1e18;
+  animals().forEach(function(p){
+    var sz=placedEnc(p);
+    if(Math.abs(x-p.wx)<=sz/2&&Math.abs(z-p.wz)<=sz/2&&sz<bestSize){
+      best=p; bestSize=sz;
+    }
+  });
+  if(!best) return null;
+  var g=encGroupOf(best);
+  for(var i=0;i<g.length;i++) if(isEncHost(g[i])) return g[i];
+  return best;
+}
+/* Lähin keskipiste, johon annetun kokoinen aitaus oikeasti mahtuu ilman
+   päällekkäisyyksiä. Näin pieni alue "kasvaa" automaattisesti: aitaus
+   laajenee ja keskipiste siirtyy tarvittaessa lähimpään mahtuvaan kohtaan. */
+function findSpotNear(x,z,size,ignore,maxR){
+  if(spotFree(x,z,size,ignore)) return {x:x,z:z};
+  var best=null,bestD=1e18;
+  for(var dx=-maxR;dx<=maxR;dx+=1){
+    for(var dz=-maxR;dz<=maxR;dz+=1){
+      var d=Math.hypot(dx,dz);
+      if(d>maxR||d>=bestD) continue;
+      var cx=Math.round((x+dx)*2)/2, cz=Math.round((z+dz)*2)/2;
+      if(spotFree(cx,cz,size,ignore)){ best={x:cx,z:cz}; bestD=d; }
+    }
+  }
+  return best;
+}
 function setGhostFromTap(x,z){
-  ghost={x:x,z:z,manual:true};
-  var size=encOf(selected);
-  var reason=spotReason(x,z,size,movePicked);
-  if(reason) toast("🚧 "+reason);
-  else toast("✅ Paikka käy! Paina vihreää ✅ Rakenna tähän -nappia.");
+  var it=ITEMS[selected];
+  if(movePicked){
+    var msize=placedEnc(movePicked);
+    var mspot=findSpotNear(x,z,msize,encGroupOf(movePicked),18);
+    if(mspot){
+      ghost={x:mspot.x,z:mspot.z,manual:true};
+      toast(mspot.x===x&&mspot.z===z?
+        "✅ Paikka käy! Paina vihreää ✅ Siirrä tähän -nappia.":
+        "🏟️ Aitaus ("+msize+" m) siirtyi lähimpään mahtuvaan kohtaan — paina ✅ Siirrä tähän.");
+    }else{
+      ghost={x:x,z:z,manual:true};
+      toast("🚧 "+(spotReason(x,z,msize,encGroupOf(movePicked))||
+        "Aitaus ei mahdu tähän — napauta toista paikkaa."));
+    }
+    updateAction(); return;
+  }
+  if(it&&!it.deco&&!it.tool){
+    var target=enclosureAt(x,z);
+    if(target){
+      var oldSize=placedEnc(target);
+      var size=Math.max(oldSize,encOf(selected));
+      /* keskipiste saa siirtyä vain sen verran, että isontunut aitaus
+         pysyy alkuperäisen alueen päällä eikä teleporttaa kauas */
+      var spot=findSpotNear(target.wx,target.wz,size,encGroupOf(target),
+        Math.max(6,(size-oldSize)/2+6));
+      if(spot){
+        ghost={x:spot.x,z:spot.z,manual:true,target:target};
+        if(size>oldSize){
+          hint("🏟️ Aitaus isonee "+oldSize+" m → "+size+" m, kun laitat "+it.emo+" "+it.name+
+            "n tähän! Vanha eläin jää sisään. Paina ✅ Rakenna + isonna aitaus.");
+          toast("🏟️ Pieni aitaus isonee "+oldSize+" m → "+size+" m "+it.name+"lle!");
+        }else{
+          hint("✅ "+it.emo+" "+it.name+" mahtuu tähän aitaukseen ("+size+" m). Paina ✅ Rakenna tähän.");
+          toast("✅ "+it.name+" mahtuu tähän aitaukseen!");
+        }
+        updateAction(); return;
+      }
+      var free=findValidSpot(encOf(selected),null);
+      if(free){
+        ghost={x:free.x,z:free.z,manual:true};
+        hint("🚧 Tuota aitausta ei voi isontaa "+size+" metriin — naapurit tai ulkoaita ovat tiellä. Löysin vapaan paikan uudelle aitaukselle, paina ✅ Rakenna tähän tai napauta muuta pientä aitausta.");
+        toast("🚧 Aitaus ei mahdu isontumaan tuossa — vapaa paikka löytyi muualta!");
+        updateAction(); return;
+      }
+      ghost={x:target.wx,z:target.wz,manual:true,target:target};
+      toast("🚧 "+it.name+" tarvitsee "+size+" m aitauksen, mutta ympärillä ei ole tilaa. Osta 🗺️ lisäaluetta tai siirrä/poista naapuri.");
+      updateAction(); return;
+    }
+  }
+  var size2=encOf(selected);
+  if(spotFree(x,z,size2,null)){
+    ghost={x:x,z:z,manual:true};
+    toast("✅ Paikka käy! Paina vihreää ✅ Rakenna tähän -nappia.");
+  }else{
+    var near=findSpotNear(x,z,size2,null,it&&!it.deco?18:6);
+    if(near){
+      ghost={x:near.x,z:near.z,manual:true};
+      toast("🏟️ Alue kasvoi niin että "+it.name+" mahtuu ("+size2+" m aitaus) — vihreä paikka on lähin mahtuva. Paina ✅ Rakenna tähän!");
+    }else{
+      ghost={x:x,z:z,manual:true};
+      toast("🚧 "+(spotReason(x,z,size2,null)||"Tähän ei mahdu — napauta toista paikkaa."));
+    }
+  }
   updateAction();
 }
 
@@ -9356,12 +9503,15 @@ function updateAction(){
       return;
     }
     if(ghost){
-      var it=ITEMS[selected], size=encOf(selected);
-      var ok=spotFree(ghost.x,ghost.z,size,movePicked);
+      var it=ITEMS[selected], size=ghostSize();
+      var ok=spotFree(ghost.x,ghost.z,size,ghostIgnore());
       var afford=movePicked||state.coins>=it.cost;
       btn.textContent=!ok?"🚧 Ei mahdu tähän — napauta toista paikkaa":
         !afford?("🪙 Ei tarpeeksi rahaa ("+fmt(it.cost)+" 🪙)"):
         movePicked?("✅ Siirrä tähän "+it.emo):
+        (ghost.target&&size>placedEnc(ghost.target))?
+          ("✅ Rakenna + isonna aitaus "+size+" m "+it.emo+" "+fmt(it.cost)+" 🪙"):
+        ghost.target?("✅ Rakenna tähän aitaukseen "+it.emo+" "+fmt(it.cost)+" 🪙"):
         ("✅ Rakenna tähän "+it.emo+" "+fmt(it.cost)+" 🪙");
       btn.className="show"+(ok&&afford?" green":"");
       actionCtx={kind:"place",ok:ok,afford:afford};
@@ -9471,9 +9621,15 @@ function eraseItem(p){
     toast("👀 Olet vierailulla — et voi poistaa isännän tarhasta mitään."); return;
   }
   var refund=Math.floor(ITEMS[p.type].cost/2);
+  var group=encGroupOf(p).filter(function(q){return q!==p;});
   state.placed=state.placed.filter(function(q){return q!==p;});
+  if(group.length){
+    group.sort(function(a,b){return encOf(b.type)-encOf(a.type);});
+    group.forEach(function(q,i){ q.encHost=(i===0); });
+  }
   state.coins+=refund;
-  toast("🗑️ "+ITEMS[p.type].name+" poistettu. +"+fmt(refund)+" 🪙");
+  toast("🗑️ "+ITEMS[p.type].name+" poistettu. +"+fmt(refund)+" 🪙"+
+    (group.length?" Aitaus jää muille eläimille.":""));
   beep(300,0.15,"triangle",0.12);
   updateHUD(); save(); updateAction();
 }
@@ -9484,7 +9640,8 @@ function pickMove(p){
   movePicked=p; selected=p.type;
   var f=fwd();
   ghost={x:p.wx,z:p.wz,manual:true};
-  hint("✋ "+ITEMS[p.type].name+" — napauta maata uudessa paikassa (vihreä = käy), sitten ✅ Siirrä tähän");
+  hint("✋ "+ITEMS[p.type].name+" — napauta maata uudessa paikassa (vihreä = käy), sitten ✅ Siirrä tähän"+
+    (encGroupOf(p).length>1?" Koko aitaus eläimineen siirtyy mukana.":""));
   renderCards(); updateAction(); beep(760,0.07,"sine",0.08);
 }
 function placeGhost(){
@@ -9493,19 +9650,26 @@ function placeGhost(){
     toast("👀 Olet vierailulla — et voi rakentaa isännän tarhaan."); return;
   }
   if(!ghost||!selected) return;
-  var it=ITEMS[selected], size=encOf(selected);
-  if(!spotFree(ghost.x,ghost.z,size,movePicked)){
-    toast("🚧 "+(spotReason(ghost.x,ghost.z,size,movePicked)||"Tähän ei mahdu — napauta toista paikkaa maassa."));
+  var it=ITEMS[selected], size=ghostSize(), ignore=ghostIgnore();
+  var target=(!movePicked&&ghost.target)?ghost.target:null;
+  if(!spotFree(ghost.x,ghost.z,size,ignore)){
+    toast("🚧 "+(spotReason(ghost.x,ghost.z,size,ignore)||"Tähän ei mahdu — napauta toista paikkaa maassa."));
     beep(200,0.2,"square",0.08); return;
   }
   if(movePicked){
-    movePicked.wx=ghost.x; movePicked.wz=ghost.z;
-    movePicked.ax=ghost.x; movePicked.az=ghost.z;
-    movePicked.tx=ghost.x; movePicked.tz=ghost.z;
-    visitors.forEach(function(v){ if(v.target===movePicked&&v.phase!=="leave"){ v.phase="leave"; v.sit=false;
+    var mgroup=encGroupOf(movePicked);
+    var mdx=ghost.x-movePicked.wx, mdz=ghost.z-movePicked.wz;
+    var mlim=Math.max(0.8,size/2-1);
+    mgroup.forEach(function(q){
+      q.wx=ghost.x; q.wz=ghost.z;
+      q.ax=Math.max(ghost.x-mlim,Math.min(ghost.x+mlim,(q.ax!=null?q.ax:q.wx)+mdx));
+      q.az=Math.max(ghost.z-mlim,Math.min(ghost.z+mlim,(q.az!=null?q.az:q.wz)+mdz));
+      q.tx=q.ax; q.tz=q.az; q.toBowl=false;
+    });
+    visitors.forEach(function(v){ if(mgroup.indexOf(v.target)>=0&&v.phase!=="leave"){ v.phase="leave"; v.sit=false;
       v.destFinal={x:v.lane||1.75,z:half()+2.2};
       v.route=routeTo(v,v.destFinal,null,v.lane); } });
-    toast("✋ "+it.name+" siirretty!");
+    toast("✋ "+it.name+" siirretty!"+(mgroup.length>1?" Koko aitaus eläimineen siirtyi mukana.":""));
     sndPlace();
     selected=null; ghost=null; movePicked=null; hint(null);
     renderCards(); save(); updateAction(); return;
@@ -9522,8 +9686,46 @@ function placeGhost(){
   if(it.gift) state.aftonGiftClaimed=true;
   var np={type:selected,wx:ghost.x,wz:ghost.z,happy:95,food:0,seed:Math.random()*10,
     ax:ghost.x,az:ghost.z,tx:ghost.x,tz:ghost.z,pause:0,flip:1,walkPh:0,behavior:"idle"};
+  var expandedFrom=0;
+  if(target){
+    /* Pieni aitaus isonee automaattisesti isomman eläimen kokoon:
+       aita, portti, kuppi, lappu ja koristeet siirtyvät uuteen reunaan,
+       vanhat eläimet jäävät sisään eikä mikään mene päällekkäin. */
+    var group=encGroupOf(target);
+    expandedFrom=placedEnc(target);
+    if(target.encGroup==null)
+      target.encGroup="enc"+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
+    var gid=target.encGroup;
+    var prevHost=null,maxOld=0;
+    group.forEach(function(q){
+      if(isEncHost(q)) prevHost=q;
+      maxOld=Math.max(maxOld,encOf(q.type));
+    });
+    var hostIsNew=encOf(selected)>=maxOld;
+    var dx=ghost.x-target.wx, dz=ghost.z-target.wz;
+    var lim=Math.max(0.8,size/2-1);
+    group.forEach(function(q){
+      q.encGroup=gid; q.encSize=size;
+      q.ax=Math.max(ghost.x-lim,Math.min(ghost.x+lim,(q.ax!=null?q.ax:q.wx)+dx));
+      q.az=Math.max(ghost.z-lim,Math.min(ghost.z+lim,(q.az!=null?q.az:q.wz)+dz));
+      q.tx=Math.max(ghost.x-lim,Math.min(ghost.x+lim,(q.tx!=null?q.tx:q.wx)+dx));
+      q.tz=Math.max(ghost.z-lim,Math.min(ghost.z+lim,(q.tz!=null?q.tz:q.wz)+dz));
+      q.wx=ghost.x; q.wz=ghost.z;
+      q.encHost=(!hostIsNew&&q===prevHost);
+    });
+    np.encGroup=gid; np.encSize=size; np.encHost=hostIsNew;
+    np.ax=ghost.x+size*0.16; np.az=ghost.z-size*0.1;
+    np.tx=np.ax; np.tz=np.az;
+    visitors.forEach(function(v){ if(group.indexOf(v.target)>=0&&v.phase!=="leave"){ v.phase="leave"; v.sit=false;
+      v.destFinal={x:v.lane||1.75,z:half()+2.2};
+      v.route=routeTo(v,v.destFinal,null,v.lane); } });
+    if(typeof workersRt!=="undefined") workersRt.forEach(function(w){
+      if(w.target&&group.indexOf(w.target)>=0&&w.phase==="toBowl") workerGoBowl(w);
+    });
+  }
   state.placed.push(np);
   burst(ghost.x,2,ghost.z,"✨",9);
+  if(target&&size>expandedFrom) burst(ghost.x,3.2,ghost.z,"🏟️",8);
   if(it.cat==="godzilla"){
     shake=8;
     if(selected==="kingGhidorah"){ sndGhidorahAt(ghost.x,ghost.z,1.1,true); ghidorahTimer=3.5; ghidorahCooldown=0; }
@@ -9550,9 +9752,14 @@ function placeGhost(){
     toast(it.emo+" "+it.name+" rakennettu!");
     sndPlace();
   }
+  if(target&&size>expandedFrom)
+    toast("🏟️ AITAUS ISONI "+expandedFrom+" m → "+size+" m! "+it.emo+" "+it.name+
+      " mahtuu nyt sisään aita, portti, kuppi ja lappu mukana — vanhat eläimet jäivät aitaukseen.");
+  else if(target)
+    toast("✅ "+it.emo+" "+it.name+" laitettiin samaan aitaukseen ("+size+" m) muiden eläinten kanssa!");
   if(it.gift||state.coins<it.cost){ selected=null; ghost=null; hint(null); }
   else{
-    var next=findValidSpot(size,null);
+    var next=findValidSpot(encOf(selected),null);
     if(next){ ghost={x:next.x,z:next.z,manual:true};
       hint(it.emo+" "+it.name+" — seuraava vapaa paikka on vihreänä, paina ✅ tai napauta maata vaihtaaksesi. ❌ Peru lopettaa.");
     }else{ selected=null; ghost=null; hint(null);
@@ -9633,12 +9840,12 @@ function renderCards(){
           ghost={x:spot.x,z:spot.z,manual:true};
           hint(it.gift?
             "🎁 LAHJA: "+it.name+" on ILMAINEN! Paina ✅ Rakenna tähän — hän antaa 200 000 🪙 jokaisesta asiakkaasta!":
-            it.emo+" "+it.name+" ("+fmt(it.cost)+" 🪙) — vihreä paikka löytyi! Paina ✅ Rakenna tähän, tai napauta maata vaihtaaksesi paikkaa.");
+            it.emo+" "+it.name+" ("+fmt(it.cost)+" 🪙) — vihreä paikka löytyi ("+size2+" m aitaus)! Paina ✅ Rakenna tähän, napauta maata vaihtaaksesi paikkaa, tai napauta pientä aitausta niin se isonee "+it.name+"lle.");
           if(state.coins<it.cost) toast("🪙 Huom: "+it.name+" maksaa "+fmt(it.cost)+" 🪙, sinulla on "+fmt(state.coins)+" 🪙. Vierailijat tuovat lisää!");
         }else{
           var f=fwd(), dist=size2/2+6.5;
           ghost={x:Math.round((player.x+f.x*dist)*2)/2,z:Math.round((player.z+f.z*dist)*2)/2,manual:true};
-          hint(it.emo+" "+it.name+" — lähellä ei ole vapaata paikkaa. Kävele tyhjälle nurmikolle ja napauta maata, tai osta 🗺️ lisäaluetta.");
+          hint(it.emo+" "+it.name+" tarvitsee "+size2+" m aitauksen — lähellä ei ole vapaata paikkaa. Napauta pientä aitausta niin se isonee, kävele tyhjälle nurmikolle ja napauta maata, tai osta 🗺️ lisäaluetta.");
           toast("🚧 Lähellä ei ole tarpeeksi isoa vapaata aluetta "+it.name+"-kohteelle.");
         }
       }
@@ -10284,7 +10491,10 @@ function mpPlacedSnapshot(p){
     toBowl:!!p.toBowl, landed:!!p.landed, showY:mpRound2(p.showY||0),
     wingFlap:mpRound2(p.wingFlap||0), lookAround:mpRound2(p.lookAround||0),
     headYaw:mpRound2(p.headYaw||0), headPitch:mpRound2(p.headPitch||0),
-    bodyDrop:mpRound2(p.bodyDrop||0), flip:p.flip||1
+    bodyDrop:mpRound2(p.bodyDrop||0), flip:p.flip||1,
+    encSize:mpRound2(placedEnc(p)),
+    encGroup:p.encGroup!=null?String(p.encGroup).slice(0,40):null,
+    encHost:!!p.encHost
   };
 }
 function mpMakeZooSnapshot(){
@@ -10303,7 +10513,8 @@ function mpLayoutSignature(){
   return JSON.stringify([
     state.landLevel||0,
     [mpRound2(state.box.x),mpRound2(state.box.z)],
-    state.placed.map(function(p){return [p.type,mpRound2(p.wx),mpRound2(p.wz)];}),
+    state.placed.map(function(p){return [p.type,mpRound2(p.wx),mpRound2(p.wz),
+      mpRound2(placedEnc(p)),p.encGroup!=null?String(p.encGroup):"",p.encHost?1:0];}),
     (state.workers||[]).map(function(w){return [mpRound2(w.seed||1),w.name||""];})
   ]);
 }
@@ -10359,7 +10570,8 @@ function mpSanitizeZoo(raw){
   raw.placed.slice(0,500).forEach(function(p){
     if(!p||!ITEMS[p.type]) return;
     var wx=mpClamp(p.wx,-lh,lh,0), wz=mpClamp(p.wz,-lh,lh,0);
-    var range=Math.max(0.8,encOf(p.type)/2);
+    var encSize=Math.max(encOf(p.type),mpClamp(p.encSize,0,60,0));
+    var range=Math.max(0.8,encSize/2);
     placed.push({
       type:p.type,wx:wx,wz:wz,
       happy:mpClamp(p.happy,0,100,90),
@@ -10381,6 +10593,9 @@ function mpSanitizeZoo(raw){
       headPitch:mpClamp(p.headPitch,-1,1.5,0),
       bodyDrop:mpClamp(p.bodyDrop,0,1,0),
       flip:mpNum(p.flip,1)<0?-1:1,
+      encSize:encSize,
+      encGroup:(typeof p.encGroup==="string"&&p.encGroup)?p.encGroup.slice(0,40):null,
+      encHost:!!p.encHost,
       moving:false
     });
   });
@@ -10465,7 +10680,7 @@ function mpApplyDynamic(raw){
   var behaviors={idle:1,eat:1,drink:1,sleep:1};
   raw.placed.forEach(function(d,i){
     if(!Array.isArray(d)) return;
-    var p=state.placed[i], range=Math.max(0.8,encOf(p.type)/2);
+    var p=state.placed[i], range=Math.max(0.8,placedEnc(p)/2);
     var targetAx=mpClamp(d[0],p.wx-range,p.wx+range,p.ax);
     var targetAz=mpClamp(d[1],p.wz-range,p.wz+range,p.az);
     if(Math.hypot(targetAx-p.ax,targetAz-p.az)<2.5){
@@ -11343,6 +11558,8 @@ function mpTick(dt){
 var TUT=[
   {emo:"👥", title:"Versio 9 — Moninpeli!",
    text:"Nyt voit tulla toisten eläintarhoihin vierailulle! Paina isoa 👥 Moninpeli-nappia. Isäntä painaa 🏠 Luo huone ja saa 4-numeroisen koodin. Kaveri syöttää koodin kohtaan 🚪 Liity koodilla ja spawnaa portille isännän oikeaan tarhaan. Useampi kaveri voi liittyä samaan huoneeseen. Moninpeli toimii nettilinkissä — Muse-versio näyttää ohjeen ja linkin."},
+  {emo:"🏟️", title:"Isot eläimet mahtuvat alueisiin!",
+   text:"Valitse BUILDista iso eläin (esim. norsu tai GODZILLA) ja napauta pientä aitausta — aitaus isonee automaattisesti eläimen vaatimaan kokoon aita, portti, kuppi ja lappu mukana, ja vanha eläin jää sisään! Myös vapaalle maalle rakentaessa alue kasvaa ja siirtyy lähimpään mahtuvaan kohtaan. Jos ympärillä ei ole tilaa, peli etsii vapaan paikan tai kertoo syyn suomeksi."},
   {emo:"🚪", title:"Vierailulla toisen tarhassa",
    text:"Vierailija näkee isännän eläimet, aitaukset, rakennukset, koristeet ja maa-alueen sekä kävelee omalla hahmollaan nimikyltin kanssa. Isäntä näkee vierailijat liikkuvina hahmoina. 💬 Viesti-napista lähetät pikaviestejä puhekuplina tai oman viestin. Vierailija ei voi rakentaa, myydä tai kuluttaa isännän rahoja. 🚪 Poistu vierailulta palaa omaan tarhaan — oma raha, tarha ja tallennus säilyvät."},
   {emo:"🎁", title:"Päivitys 8 — LAHJA: William Afton!",
@@ -11423,6 +11640,10 @@ window.OmaElaintarha={
     joyShown:joy.classList.contains("active"),
     lookYaw:lookTargetYaw,lookPitch:lookTargetPitch};},
   spawnVisitor:spawnVisitor,triggerGhidorahShow:triggerGhidorahShow,
+  placedEnc:placedEnc,encGroupOf:encGroupOf,isEncHost:isEncHost,
+  enclosureAt:enclosureAt,findSpotNear:findSpotNear,spotFree:spotFree,
+  setGhostFromTap:setGhostFromTap,placeGhost:placeGhost,
+  selectForTest:function(id){ selected=id; movePicked=null; ghost=null; updateAction(); },
   triggerAtomic:triggerAtomic,findPath:findPath,ITEMS:ITEMS,
   updateWorkers:updateWorkers,WORKER_CAP:WORKER_CAP,WORKER_PRICES:WORKER_PRICES,
   openSheet:openSheet,applyHudSize:applyHudSize,
