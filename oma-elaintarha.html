@@ -56,9 +56,13 @@
     padding:10px 18px;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.3);
     pointer-events:none;opacity:0;transition:opacity .25s;z-index:6}
   #toast.show{opacity:1}
-  #joy{position:absolute;left:14px;bottom:14px;width:150px;height:150px;border-radius:50%;z-index:7;
+  /* Kelluva liikkumisnappi: lepotilassa himmeä vasemmassa alakulmassa,
+     vedettäessä ilmestyy siihen kohtaan mistä veto alkoi (vasen puolikas).
+     pointer-events:none = napit ja napautukset toimivat sen läpi normaalisti. */
+  #joy{position:absolute;left:14px;bottom:14px;width:150px;height:150px;border-radius:50%;z-index:6;
     background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),0 4px 14px rgba(0,0,0,.25);
-    touch-action:none}
+    touch-action:none;pointer-events:none;opacity:.32;transition:opacity .18s ease}
+  #joy.active{opacity:1;background:rgba(255,255,255,.30)}
   #joy.running{background:rgba(255,179,64,.34);box-shadow:inset 0 0 0 5px rgba(255,179,64,.95),0 4px 14px rgba(0,0,0,.25)}
   #joyKnob{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;
     background:rgba(255,255,255,.92);box-shadow:0 3px 10px rgba(0,0,0,.35);display:flex;align-items:center;
@@ -4342,27 +4346,53 @@ function project(x,y,z){
   var horizon=H*0.5+camPitch*FOCAL+(!thirdPerson&&player.moving?Math.sin(player.bob)*3:0);
   return {x:W/2+side/depth*FOCAL, y:horizon-(y-camY)/depth*FOCAL, d:depth, s:FOCAL/depth};
 }
-function poly(points,fill){
+/* Maan muodot (nurmikko, polut/kadut, aitausten pohjat) leikataan
+   kameran lähitasoon sen sijaan että koko muoto hylättäisiin, kun yksikin
+   kulma menee kameran taakse. Ennen polkusegmentti katosi kokonaan, kun
+   pelaaja käveli sen yli; nyt polku näkyy aina jalkojen alla asti. */
+function groundPoly(pts,fill){
+  var f=fwd(), rx=Math.cos(player.yaw), rz=Math.sin(player.yaw);
+  var NEAR=0.28, cam=[], i, pt, dx, dz;
+  for(i=0;i<pts.length;i++){
+    pt=pts[i]; dx=pt[0]-camX; dz=pt[2]-camZ;
+    cam.push({side:dx*rx+dz*rz, depth:dx*f.x+dz*f.z, y:pt[1]});
+  }
+  /* Sutherland-Hodgman: pidä vain depth>=NEAR osa monikulmiosta */
+  var clipped=[];
+  for(i=0;i<cam.length;i++){
+    var cur=cam[i], prev=cam[(i+cam.length-1)%cam.length];
+    var curIn=cur.depth>=NEAR, prevIn=prev.depth>=NEAR;
+    if(curIn!==prevIn){
+      var t=(NEAR-prev.depth)/(cur.depth-prev.depth);
+      clipped.push({side:prev.side+(cur.side-prev.side)*t, depth:NEAR,
+        y:prev.y+(cur.y-prev.y)*t});
+    }
+    if(curIn) clipped.push(cur);
+  }
+  if(clipped.length<3) return;
+  var horizon=H*0.5+camPitch*FOCAL+(!thirdPerson&&player.moving?Math.sin(player.bob)*3:0);
   ctx.beginPath();
-  for(var i=0;i<points.length;i++){
-    if(!points[i]) return;
-    if(i===0) ctx.moveTo(points[i].x,points[i].y); else ctx.lineTo(points[i].x,points[i].y);
+  for(i=0;i<clipped.length;i++){
+    pt=clipped[i];
+    var sx=W/2+pt.side/pt.depth*FOCAL;
+    var sy=horizon-(pt.y-camY)/pt.depth*FOCAL;
+    if(i===0) ctx.moveTo(sx,sy); else ctx.lineTo(sx,sy);
   }
   ctx.closePath(); ctx.fillStyle=fill; ctx.fill();
 }
 function groundQuad(x,z,w,fill){
-  poly([project(x-w/2,0,z-w/2),project(x+w/2,0,z-w/2),project(x+w/2,0,z+w/2),project(x-w/2,0,z+w/2)],fill);
+  groundPoly([[x-w/2,0,z-w/2],[x+w/2,0,z-w/2],[x+w/2,0,z+w/2],[x-w/2,0,z+w/2]],fill);
 }
 function groundRect(x1,z1,x2,z2,fill){
-  poly([project(x1,0,z1),project(x2,0,z1),project(x2,0,z2),project(x1,0,z2)],fill);
+  groundPoly([[x1,0,z1],[x2,0,z1],[x2,0,z2],[x1,0,z2]],fill);
 }
 function groundCircle(x,z,r,fill){
   var pts=[];
   for(var i=0;i<14;i++){
     var a=i/14*Math.PI*2;
-    pts.push(project(x+Math.cos(a)*r,0.01,z+Math.sin(a)*r));
+    pts.push([x+Math.cos(a)*r,0.01,z+Math.sin(a)*r]);
   }
-  poly(pts,fill);
+  groundPoly(pts,fill);
 }
 function habitatFor(type){
   var it=ITEMS[type];
@@ -7013,71 +7043,117 @@ window.addEventListener("keydown",function(e){
 });
 window.addEventListener("keyup",function(e){ keys[e.key.toLowerCase()]=false; });
 
-/* joystick */
-var joy=document.getElementById("joy"), knob=document.getElementById("joyKnob"), joyId=null;
-function joyMove(e){
-  var r=joy.getBoundingClientRect();
-  var dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2);
-  var max=r.width/2-10, d=Math.hypot(dx,dy);
+/* ================= PUOLITETTU OHJAUS =================
+   Näyttö puoliksi:
+   - VASEN puoli = liikkuminen. Paina ja VEDÄ: kelluva joystick ilmestyy
+     siihen kohtaan mistä painoit ja hahmo liikkuu vedon suuntaan
+     (analoginen, reunalla juoksu). Pelkkä napautus ei liikuta eikä
+     siirrä nappia; irti päästettäessä nappi palaa himmeänä lepotilaan.
+   - OIKEA puoli = kääntö. Vedä oikealla puolella: kamera kääntyy
+     pehmeästi vedon suuntaan.
+   Molemmat toimivat yhtä aikaa kahdella sormella. Sormi saa ylittää
+   keskilinjan kesken vedon ilman hyppyjä (rooli lukitaan painalluksessa).
+   Napit (BUILD, TOIMI ym.) ovat canvaksen päällä, joten ne eivät
+   laukaise joystickia eivätkä kääntöä. Lyhyt napautus kummalla puolella
+   tahansa toimii yhä kohteen/maan napautuksena (lappu, kuppi, rakentaminen). */
+var joy=document.getElementById("joy"), knob=document.getElementById("joyKnob");
+var movePtr=null; /* {id,startX,startY,ox,oy,active,t} vasemman puolen sormi */
+var lookPtr=null; /* {id,startX,startY,lastX,lastY,active,t} oikean puolen sormi */
+var JOY_DRAG_PX=12, LOOK_DRAG_PX=10;
+function joyShowAt(ox,oy){
+  var r=canvas.getBoundingClientRect();
+  /* pidä nappi melkein kokonaan näytöllä, mutta keskikohta on painokohta */
+  var cx=Math.max(r.left+30,Math.min(r.right-30,ox));
+  var cy=Math.max(r.top+30,Math.min(r.bottom-30,oy));
+  movePtr.ox=cx; movePtr.oy=cy;
+  joy.style.left=(cx-r.left)+"px";
+  joy.style.top=(cy-r.top)+"px";
+  joy.style.bottom="auto";
+  joy.style.transform="translate(-50%,-50%)";
+  joy.classList.add("active");
+  joy.classList.add("dragging");
+}
+function joyHide(){
+  joyVec.x=0; joyVec.y=0;
+  knob.style.transform="";
+  joy.classList.remove("active");
+  joy.classList.remove("dragging");
+  joy.style.left=""; joy.style.top=""; joy.style.bottom=""; joy.style.transform="";
+}
+function joyDragTo(x,y){
+  var max=joy.offsetWidth/2-10;
+  var dx=x-movePtr.ox, dy=y-movePtr.oy;
+  var d=Math.hypot(dx,dy);
   if(d>max){ dx*=max/d; dy*=max/d; }
   knob.style.transform="translate("+dx+"px,"+dy+"px)";
-  joyVec.x=dx/max; joyVec.y=dy/max;
+  joyVec.x=dx/max; joyVec.y=dy/max; /* reunalla |joyVec|~1 -> juoksu */
 }
-joy.addEventListener("pointerdown",function(e){
-  if(joyId!==null) return; /* toinen sormi ohjaimella ei sekoita liikettä */
-  joyId=e.pointerId;
-  try{ joy.setPointerCapture(e.pointerId); }catch(err){}
-  joy.classList.add("dragging");
-  joyMove(e); e.preventDefault();
-});
-joy.addEventListener("pointermove",function(e){ if(e.pointerId===joyId) joyMove(e); });
-function joyEnd(e){
-  if(e.pointerId!==joyId) return;
-  joyId=null; joyVec.x=0; joyVec.y=0; knob.style.transform="";
-  joy.classList.remove("dragging");
-}
-joy.addEventListener("pointerup",joyEnd);
-joy.addEventListener("pointercancel",joyEnd);
-
-/* katseen kääntäminen vetämällä + napautus kohteeseen/maahan */
-var lookId=null, lookLast=null, tapStart=null;
 canvas.addEventListener("pointerdown",function(e){
-  if(lookId!==null) return; /* vain ensimmäinen katse-sormi kääntää */
-  lookId=e.pointerId; lookLast={x:e.clientX,y:e.clientY};
-  tapStart={x:e.clientX,y:e.clientY,t:Date.now()};
-  if(lookTargetYaw===null){ lookTargetYaw=player.yaw; lookTargetPitch=player.pitch; }
+  if(e.pointerType==="mouse" && e.button>0) return;
+  var r=canvas.getBoundingClientRect();
+  var leftHalf=e.clientX < r.left+r.width/2;
+  if(leftHalf){
+    if(movePtr) return; /* vain ensimmäinen vasen sormi liikuttaa */
+    movePtr={id:e.pointerId,startX:e.clientX,startY:e.clientY,
+      ox:e.clientX,oy:e.clientY,active:false,t:Date.now()};
+  }else{
+    if(lookPtr) return; /* vain ensimmäinen oikea sormi kääntää */
+    lookPtr={id:e.pointerId,startX:e.clientX,startY:e.clientY,
+      lastX:e.clientX,lastY:e.clientY,active:false,t:Date.now()};
+    if(lookTargetYaw===null){ lookTargetYaw=player.yaw; lookTargetPitch=player.pitch; }
+  }
   try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
 });
 canvas.addEventListener("pointermove",function(e){
-  if(e.pointerId!==lookId||!lookLast) return;
-  /* kaikki välinäytteet mukaan = tasainen kääntö myös nopealla vedolla */
-  var evs=(e.getCoalescedEvents&&e.getCoalescedEvents().length)?
-    e.getCoalescedEvents():[e];
-  for(var i=0;i<evs.length;i++){
-    var ev=evs[i];
-    var dx=ev.clientX-lookLast.x, dy=ev.clientY-lookLast.y;
-    lookLast={x:ev.clientX,y:ev.clientY};
-    /* rajoita yksittäinen hyppy (esim. sormen lipeäminen) */
-    dx=Math.max(-70,Math.min(70,dx));
-    dy=Math.max(-70,Math.min(70,dy));
-    if(lookTargetYaw===null){ lookTargetYaw=player.yaw; lookTargetPitch=player.pitch; }
-    lookTargetYaw+=dx*0.0043;              /* vedä oikealle -> katse oikealle */
-    lookTargetPitch=Math.max(-0.72,Math.min(0.72,
-      lookTargetPitch-dy*0.0031));         /* vedä ylös -> katse ylös (ei käänteinen) */
+  if(movePtr && e.pointerId===movePtr.id){
+    if(!movePtr.active){
+      /* pelkkä painallus ei tee mitään: nappi tulee vasta vedettäessä */
+      if(Math.hypot(e.clientX-movePtr.startX,e.clientY-movePtr.startY)<JOY_DRAG_PX) return;
+      movePtr.active=true;
+      joyShowAt(movePtr.startX,movePtr.startY);
+    }
+    joyDragTo(e.clientX,e.clientY);
+    e.preventDefault();
+    return;
   }
-  e.preventDefault();
+  if(lookPtr && e.pointerId===lookPtr.id){
+    /* kaikki välinäytteet mukaan = tasainen kääntö myös nopealla vedolla */
+    var evs=(e.getCoalescedEvents&&e.getCoalescedEvents().length)?
+      e.getCoalescedEvents():[e];
+    for(var i=0;i<evs.length;i++){
+      var ev=evs[i];
+      var dx=ev.clientX-lookPtr.lastX, dy=ev.clientY-lookPtr.lastY;
+      lookPtr.lastX=ev.clientX; lookPtr.lastY=ev.clientY;
+      if(!lookPtr.active){
+        if(Math.hypot(ev.clientX-lookPtr.startX,ev.clientY-lookPtr.startY)<LOOK_DRAG_PX) continue;
+        lookPtr.active=true; /* kääntö alkaa tästä ilman hyppyä */
+        continue;
+      }
+      /* rajoita yksittäinen hyppy (esim. sormen lipeäminen) */
+      dx=Math.max(-70,Math.min(70,dx));
+      dy=Math.max(-70,Math.min(70,dy));
+      if(lookTargetYaw===null){ lookTargetYaw=player.yaw; lookTargetPitch=player.pitch; }
+      lookTargetYaw+=dx*0.0043;              /* vedä oikealle -> katse oikealle */
+      lookTargetPitch=Math.max(-0.72,Math.min(0.72,
+        lookTargetPitch-dy*0.0031));         /* vedä ylös -> katse ylös (ei käänteinen) */
+    }
+    if(lookPtr.active) e.preventDefault();
+  }
 });
-function canvasUp(e){
-  if(e.pointerId!==lookId) return;
-  lookId=null; lookLast=null;
-  if(tapStart && Date.now()-tapStart.t<450 &&
-     Math.hypot(e.clientX-tapStart.x,e.clientY-tapStart.y)<16){
+function controlUp(e,cancelled){
+  var ptr=null;
+  if(movePtr && e.pointerId===movePtr.id){ ptr=movePtr; movePtr=null; joyHide(); }
+  else if(lookPtr && e.pointerId===lookPtr.id){ ptr=lookPtr; lookPtr=null; }
+  else return;
+  /* lyhyt napautus ilman vetoa = napautus kohteeseen/maahan, ei liikkumista */
+  if(!cancelled && !ptr.active && Date.now()-ptr.t<450 &&
+     Math.hypot(e.clientX-ptr.startX,e.clientY-ptr.startY)<16){
     handleTap(e.clientX,e.clientY);
   }
-  tapStart=null;
 }
-canvas.addEventListener("pointerup",canvasUp);
-canvas.addEventListener("pointercancel",canvasUp);
+canvas.addEventListener("pointerup",function(e){ controlUp(e,false); });
+canvas.addEventListener("pointercancel",function(e){ controlUp(e,true); });
+canvas.addEventListener("contextmenu",function(e){ e.preventDefault(); });
 
 function groundPoint(sx,sy){
   var r=canvas.getBoundingClientRect();
@@ -8710,6 +8786,8 @@ var TUT=[
    text:"Vierailijat kävelevät portilta aitauksille ja ravintoloihin, katselevat, maksavat ja lähtevät — he löytävät reitin isojenkin aitausten ympäri eivätkä jää jumiin. Työntekijät 👷 liikkuvat ruokkimaan kupit automaattisesti."},
   {emo:"🔊", title:"Äänitestit",
    text:"BUILD-valikossa on napit 🐲 Testaa: Ghidorah Legendary ja 🔵 Testaa: Dragon Breath — kuulet Akun omat äänet heti. Hahmokortissa (napauta lappua) näkyy myös, mikä ääni hahmolla on. Äänet saa pois 🔊-napista ylhäältä."},
+  {emo:"🕹️", title:"Uusi ohjaus: näyttö puoliksi",
+   text:"VASEN puoli liikuttaa: paina vasemmalle puolelle ja VEDÄ — liikkumisnappi ilmestyy siihen kohtaan mihin painoit ja hahmo liikkuu vedon suuntaan (reunalla juostaan 🏃). Pelkkä napautus ei liikuta. OIKEA puoli kääntää: vedä oikealla puolella niin kamera kääntyy. Molemmat toimivat yhtä aikaa kahdella sormella! Polut eivät enää katoa, kun kävelet niiden yli."},
   {emo:"🎨", title:"Grafiikka ja tavoitteet",
    text:"🎨-napista grafiikka: Normaali → Korkea → Kevyt → ⚡ Paras suorituskyky. GODZILLA maksaa yhä 4 000 000 🪙. 🎯 Uudet tavoitteet: Ghidorah-näytös, ensimmäinen FNaF- ja Poppy-hahmo sekä Golden Freddy 1 B!"}
 ];
@@ -8729,7 +8807,7 @@ function showTut(step){
 function endTut(){
   $("tutorial").classList.remove("open");
   state.tutorialDone=true; state.v2Seen=true; state.v3Seen=true; state.v4Seen=true; state.v5Seen=true; state.v6Seen=true; state.v7Seen=true; save();
-  toast("🕹️ Ohjain liikuttaa, vedä toisella sormella kääntääksesi — uudet hahmot BUILD-valikossa 🐻🧸!");
+  toast("🕹️ Näyttö puoliksi: vedä vasemmalla puolella liikkuaksesi (nappi tulee sormesi kohtaan), vedä oikealla puolella kääntääksesi!");
 }
 $("tutNext").onclick=function(){
   beep(760,0.07,"sine",0.08);
@@ -8754,7 +8832,11 @@ if(!state.tutorialDone || !state.v7Seen){ showTut(0); $("tutorial").classList.ad
 else toast("Tervetuloa takaisin eläintarhaasi! 🦁 Versio 7");
 save();
 /* testikoukut (ei näy pelissä) */
-window.OmaElaintarha={state:state,visitors:visitors,workersRt:workersRt,
+window.OmaElaintarha={state:state,visitors:visitors,workersRt:workersRt,joyVec:joyVec,
+  control:function(){return {moveActive:!!(movePtr&&movePtr.active),
+    lookActive:!!(lookPtr&&lookPtr.active),
+    joyShown:joy.classList.contains("active"),
+    lookYaw:lookTargetYaw,lookPitch:lookTargetPitch};},
   spawnVisitor:spawnVisitor,triggerGhidorahShow:triggerGhidorahShow,
   triggerAtomic:triggerAtomic,findPath:findPath,ITEMS:ITEMS,
   ghidorahShow:ghidorahShow,player:player,save:save};
