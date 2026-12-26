@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>Oma Eläintarha 3D</title>
+<title>Oma Eläintarha 3D — Versio 6</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overscroll-behavior:none}
@@ -25,7 +25,7 @@
   .hudBtn + .hudBtn{margin-left:0}
   #fsBtn{font-size:14px}
   .fsShort{display:none}
-  #stage{flex:1;position:relative;min-height:0}
+  #stage{flex:1;position:relative;min-height:0;touch-action:none}
   #map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
   #gl,#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
   .sideBtn{position:absolute;left:14px;z-index:7;width:52px;height:52px;border-radius:50%;
@@ -79,7 +79,7 @@
     font-weight:900;letter-spacing:.5px;border-radius:18px;min-height:60px;
     box-shadow:0 5px 0 #b95f04,0 8px 18px rgba(0,0,0,.3);text-shadow:0 1px 2px rgba(0,0,0,.3)}
   #buildBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #b95f04}
-  .barBtn{background:rgba(255,255,255,.96);border-radius:18px;min-width:70px;min-height:60px;
+  .barBtn{background:rgba(255,255,255,.96);border-radius:18px;min-width:64px;flex:0 1 76px;min-height:60px;
     font-size:12px;font-weight:800;color:#2c5a33;box-shadow:0 4px 10px rgba(0,50,0,.25);padding:4px 6px;line-height:1.15}
   .barBtn span{display:block;font-size:22px;line-height:1.1}
   #sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fffdf4;
@@ -138,6 +138,21 @@
   .goal.done{opacity:.65;border-color:#bfe3c6;background:#f2fbf2}
   .landInfo{background:#eef7e8;border:2px solid #cfe3c2;border-radius:16px;padding:12px;margin:10px 0;
     font-weight:800;font-size:16px;line-height:1.5}
+  #verPill{background:#2e9e4f;color:#fff}
+  #testSoundBtn{background:#fff3c4;color:#7a5200;border-radius:999px;min-height:44px;
+    padding:0 13px;font-weight:900;font-size:14px;white-space:nowrap}
+  .infoFact{display:flex;gap:10px;text-align:left;background:#fff;border:2px solid #e3ecd9;
+    border-radius:16px;padding:10px 13px;margin:8px 0;font-size:15px;line-height:1.4;color:#33513a}
+  .infoFact b{flex:0 0 108px;color:#23402a}
+  .workerRow{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;
+    border:2px solid #cfe3c2;border-radius:16px;padding:10px 13px;margin:8px 0;font-weight:800}
+  .workerRow .wEmo{font-size:28px}
+  .workerRow .wTxt{flex:1;font-size:15px;line-height:1.3}
+  .workerRow .wTxt small{display:block;color:#5a7a5e;font-weight:700}
+  #workersBtn{flex:0 0 98px}
+  #workersBtnTxt{white-space:nowrap;font-size:11px}
+  #joyKnob{transition:none}
+  #joy:not(.dragging) #joyKnob{transition:transform .14s ease-out}
   @media (max-width:560px){
     #hud{gap:4px;padding:6px 6px 4px;flex-wrap:nowrap;overflow:hidden}
     .pill{font-size:12px;padding:5px 7px;min-height:34px}
@@ -157,7 +172,18 @@
     #runBtn{right:10px;bottom:98px;width:58px;height:58px}
     #actionBtn{min-width:104px;min-height:68px;font-size:15px;right:10px;bottom:18px}
     #cancelBtn{right:10px;bottom:96px}
-    .barBtn{min-width:62px}
+    .barBtn{min-width:52px;font-size:10px;padding:4px 2px}
+    .barBtn span{font-size:19px}
+    #buildBtn{font-size:17px}
+    #workersBtn{flex:0 0 80px}
+    #workersBtnTxt{font-size:9.5px}
+    #verPill{font-size:10px;padding:4px 5px}
+    #hud{gap:3px}
+    .pill{font-size:11px;padding:4px 6px;min-height:32px}
+    .hudBtn{min-width:32px;height:36px;font-size:15px;padding:0 3px}
+    #fsBtn{font-size:11px}
+    #testSoundBtn{font-size:12px;padding:0 9px}
+    #sheetHead h2{font-size:16px}
   }
   @media (min-width:900px){
     #sheet{left:50%;right:auto;width:min(880px,96vw);transform:translate(-50%,105%)}
@@ -173,6 +199,7 @@
   <div class="pill" id="visitorPill">🧑‍🤝‍🧑 <span id="visitors">0</span></div>
   <div class="pill" id="animalPill">🐾 <span id="animalCount">0</span></div>
   <div class="pill" title="Kädessä oleva liha">🍖 <span id="meatCount">0</span></div>
+  <div class="pill" id="verPill">Versio 6</div>
   <button class="hudBtn" id="fsBtn" aria-label="Koko näyttö päälle tai pois">⛶ <span class="fsFull">Koko näyttö</span><span class="fsShort">Koko</span></button>
   <button class="hudBtn" id="soundBtn" aria-label="Äänet päälle tai pois">🔊</button>
   <button class="hudBtn" id="helpBtn" aria-label="Ohje">❓</button>
@@ -198,6 +225,7 @@
 
 <div id="bar">
   <button id="buildBtn">🔨 BUILD</button>
+  <button class="barBtn" id="workersBtn"><span>👷</span><span id="workersBtnTxt" style="display:inline;font-size:inherit">Työntekijät</span></button>
   <button class="barBtn" id="landBtn"><span>🗺️</span>Lisäalue</button>
   <button class="barBtn" id="goalsBtn"><span>🎯</span>Tavoitteet</button>
   <button class="barBtn" id="newGameBtn"><span>🔄</span>Uusi peli</button>
@@ -205,7 +233,8 @@
 
 <div id="sheet" aria-hidden="true">
   <div id="sheetHead">
-    <h2>🔨 BUILD — rakenna 3D-tarhaan!</h2>
+    <h2>🔨 BUILD</h2>
+    <button id="testSoundBtn">🔊 Testaa ääni</button>
     <div class="coins">🪙 <span id="sheetCoins">0</span></div>
     <button id="closeSheet" aria-label="Sulje">✕</button>
   </div>
@@ -223,6 +252,7 @@
       <button class="ghost" id="tutSkip">Ohita ⏭️</button>
       <button class="primary" id="tutNext">Seuraava ▶</button>
     </div>
+    <div class="row"><button class="ghost" id="tutSoundBtn" style="flex:1">🔊 Testaa ääni — oikeat eläinten äänet</button></div>
   </div>
 </div>
 
@@ -245,6 +275,41 @@
     <div class="row">
       <button class="ghost" id="landClose">Sulje</button>
       <button class="primary" id="landBuy">Osta lisäalue</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="infoOverlay">
+  <div class="modal">
+    <div class="bigEmo" id="infoEmo">🦁</div>
+    <h2 id="infoName">Eläin</h2>
+    <div id="infoFacts"></div>
+    <div class="row">
+      <button class="ghost" id="infoSoundBtn">🔊 Kuuntele ääni</button>
+      <button class="ghost" id="infoFeedBtn">🍖 Vie ruoka kupille</button>
+    </div>
+    <div class="row"><button class="primary" id="infoClose">Sulje</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="workersOverlay">
+  <div class="modal">
+    <div class="bigEmo">👷</div>
+    <h2>Työntekijät</h2>
+    <p>Työntekijät hakevat ruokaa 📦 LIHABOXISTA ja täyttävät eläinten ruokakupit
+    automaattisesti aina kun ruoka loppuu. Sinun ei tarvitse ruokkia itse!</p>
+    <div class="landInfo" id="workersInfo"></div>
+    <div id="workerList"></div>
+    <div class="row">
+      <button class="ghost" id="workersClose">Sulje</button>
+      <button class="primary" id="hireBtn">Palkkaa työntekijä</button>
+    </div>
+    <div class="row" id="fireRow" style="display:none">
+      <button class="ghost" id="fireBtn" style="flex:1;color:#8a2b1d">Irtisano yksi työntekijä</button>
+    </div>
+    <div class="row" id="fireConfirmRow" style="display:none">
+      <button class="ghost" id="fireCancel">Peruuta</button>
+      <button class="danger" id="fireConfirm">Kyllä, irtisano</button>
     </div>
   </div>
 </div>
@@ -272,6 +337,7 @@ var CATS = [
   {id:"dino",      name:"🦖 Dinosaurukset"},
   {id:"godzilla",  name:"🦎 Godzilla"},
   {id:"koristeet", name:"🎨 Koristeet"},
+  {id:"rakennukset", name:"🍽️ Ravintolat"},
   {id:"tyokalut",  name:"🛠️ Työkalut"}
 ];
 var ITEMS = {
@@ -325,6 +391,9 @@ var ITEMS = {
   karuselli:{cat:"koristeet", emo:"🎠", name:"Karuselli",  cost:150000, inc:15000, deco:true, shop:true},
   joulukuusi:{cat:"koristeet", emo:"🎄", name:"Joulukuusi", cost:2500, deco:true},
   linna:    {cat:"koristeet", emo:"🏰", name:"Linna",      cost:400000, deco:true},
+  kahvila:  {cat:"rakennukset", emo:"☕", name:"Kahvila", cost:30000, inc:3500, enc:7, deco:true, shop:true, restaurant:true},
+  pikaruokala:{cat:"rakennukset", emo:"🍔", name:"Pikaruokala", cost:55000, inc:6000, enc:8, deco:true, shop:true, restaurant:true},
+  ravintola:{cat:"rakennukset", emo:"🍽️", name:"Ravintola", cost:90000, inc:9500, enc:9, deco:true, shop:true, restaurant:true},
   siirra:   {cat:"tyokalut", emo:"✋", name:"Siirrä",      cost:0, tool:"move"},
   poista:   {cat:"tyokalut", emo:"🗑️", name:"Poista (saa puolet takaisin)", cost:0, tool:"erase"}
 };
@@ -335,7 +404,48 @@ var PHRASES = {
   pedot:["Huh, pelottava! 😲","Mikä peto!","Älä tule lähelle!","Vau, vahva!"],
   dino:["DINOSAURUS!! 🦖","Se on valtava!","Kuin Jurassic!","Uskomatonta!"],
   godzilla:["GODZILLAAA!! 😱","Se on jättiläinen!","Mahtavin ikinä!!","Kuva kuva! 📸"],
-  koristeet:["Kaunista! 🌸","Täällä on kivaa!","Ihana paikka!"]
+  koristeet:["Kaunista! 🌸","Täällä on kivaa!","Ihana paikka!"],
+  rakennukset:["Nam, herkullista! 🍽️","Ihana ruoka!","Vielä jälkiruoka? 🍰","Täällä syödään hyvin!"]
+};
+var FOOD_PHRASES=["Nam nam! 🍔","Herkullista! 🍽️","Ihana kahvi! ☕","Paras ruoka ikinä! 😋","Vielä yksi annos! 🍰","Nälkä lähti! 👍"];
+var ANIMAL_INFO={
+  koira:{food:"Lihaa, koiranruokaa ja luita",from:"Koko maailma — ihmisen paras ystävä",fact:"Koiran hajuaisti on jopa 100 000 kertaa tarkempi kuin ihmisen!"},
+  kissa:{food:"Lihaa, kalaa ja kissanruokaa",from:"Koko maailma",fact:"Kissa nukkuu jopa 16 tuntia päivässä ja kehrää tyytyväisenä."},
+  kani:{food:"Heinää, porkkanaa ja salaattia",from:"Eurooppa",fact:"Kanin hampaat kasvavat koko elämän ajan!"},
+  hamsteri:{food:"Siemeniä, jyviä ja kasviksia",from:"Syyria ja Aasia",fact:"Hamsteri varastoi ruokaa poskipusseihinsa kuin ostoskassiin."},
+  papukaija:{food:"Siemeniä, hedelmiä ja pähkinöitä",from:"Etelä-Amerikan sademetsät",fact:"Papukaija osaa matkia ihmisten puhetta!"},
+  possu:{food:"Kasviksia, jyviä ja melkein kaikkea",from:"Koko maailma",fact:"Possu on todella älykäs — se oppii temppuja nopeasti."},
+  hevonen:{food:"Heinää, kauraa ja porkkanaa",from:"Aasian aroilta koko maailmaan",fact:"Hevonen voi nukkua seisaallaan!"},
+  panda:{food:"Bambun versoja — melkein vain bambusta",from:"Kiinan vuoristometsät",fact:"Panda syö bambusta jopa 12 tuntia päivässä."},
+  kala:{food:"Pieniä äyriäisiä ja levää",from:"Lämpimät koralliriutat",fact:"Tropiikkikalojen värit varoittavat petoja tai piilottavat ne riuttaan."},
+  kilpikonna:{food:"Meriruohoa, meduusoja ja kasveja",from:"Lämpimät valtameret",fact:"Kilpikonna voi elää yli 100-vuotiaaksi!"},
+  pingviini:{food:"Kalaa, krilliä ja kalmareita",from:"Etelämanner ja kylmät meret",fact:"Pingviini ui nopeammin kuin ihminen juoksee!"},
+  mustekala:{food:"Rapuja, simpukoita ja kaloja",from:"Kaikki valtameret",fact:"Mustekalalla on kolme sydäntä ja kahdeksan lonkeroa."},
+  delfiini:{food:"Kalaa ja kalmareita",from:"Lämpimät ja lauhkeat meret",fact:"Delfiini nukkuu vain puolella aivoistaan kerrallaan."},
+  hai:{food:"Kalaa, hylkeitä ja merieläimiä",from:"Kaikki valtameret",fact:"Hai haistaa veripisaran valtavasta vesimäärästä."},
+  valas:{food:"Krilliä ja pieniä kaloja — tonneittain!",from:"Kaikki valtameret",fact:"Sinivalas on suurin eläin, joka on koskaan elänyt Maassa."},
+  kettu:{food:"Jäniksiä, myyriä, marjoja ja lintuja",from:"Eurooppa, Aasia ja Pohjois-Amerikka",fact:"Kettu kuulee myyrän kulun lumen alta ja hyppää sen päälle."},
+  susi:{food:"Hirviä, peuroja ja jäniksiä",from:"Pohjoiset metsät",fact:"Sudet ulvovat kertoakseen laumalle, missä ne ovat."},
+  karhu:{food:"Marjoja, kalaa, hunajaa ja kasveja",from:"Pohjoiset metsät",fact:"Karhu nukkuu talviunta monta kuukautta syömättä."},
+  leopardi:{food:"Antilooppeja, apinoita ja lintuja",from:"Afrikka ja Aasia",fact:"Leopardi kantaa saaliinsa puuhun turvaan muilta pedoilta."},
+  tiikeri:{food:"Peuroja ja villisikoja",from:"Aasian viidakot",fact:"Jokaisen tiikerin raidoitus on ainutlaatuinen kuin sormenjälki."},
+  leijona:{food:"Seepraa, gnuuta ja antilooppeja",from:"Afrikan savanni",fact:"Leijonan karjunta kuuluu jopa 8 kilometrin päähän!"},
+  krokotiili:{food:"Kalaa, lintuja ja nisäkkäitä",from:"Trooppiset joet ja suot",fact:"Krokotiili voi odottaa saalista liikkumatta tuntikausia."},
+  kirahvi:{food:"Akaasian lehtiä puiden latvoista",from:"Afrikan savanni",fact:"Kirahvi on maailman korkein maaeläin — jopa 5,5 metriä!"},
+  norsu:{food:"Ruohoa, lehtiä, hedelmiä ja kuorta",from:"Afrikka ja Aasia",fact:"Norsu juo kärsällään ja suihkuttaa vettä selkäänsä viilennykseksi."},
+  stegosaurus:{food:"Matalia kasveja ja saniaisia",from:"Pohjois-Amerikka, 150 milj. vuotta sitten",fact:"Stegosauruksen selkälevyt auttoivat sitä viilentymään."},
+  triceratops:{food:"Kasveja ja pensaita",from:"Pohjois-Amerikka, 68 milj. vuotta sitten",fact:"Triceratopsilla oli kolme sarvea ja valtava niskakilpi."},
+  velociraptor:{food:"Pieniä dinosauruksia ja eläimiä",from:"Mongolia, 75 milj. vuotta sitten",fact:"Velociraptorilla oli sulat, vaikka se ei osannut lentää!"},
+  brachiosaurus:{food:"Puiden latvojen lehtiä",from:"Pohjois-Amerikka ja Afrikka",fact:"Brachiosaurus oli korkeampi kuin nelikerroksinen talo."},
+  trex:{food:"Muita dinosauruksia",from:"Pohjois-Amerikka, 68 milj. vuotta sitten",fact:"T-Rexin puruvoima oli yksi kaikkien aikojen kovimmista."},
+  pterodactyl:{food:"Kalaa ja pieniä eläimiä",from:"Rannikot, 150 milj. vuotta sitten",fact:"Pterodactyl ei ollut dinosaurus vaan lentävä matelija."},
+  babyGodzilla:{food:"Kalaa ja meren herkkuja",from:"Syvältä merestä",fact:"Baby Godzilla kasvaa joskus oikeaksi jättiläiseksi!"},
+  rodan:{food:"Kalaa ja merieläimiä",from:"Tulivuoren uumenista",fact:"Rodanin siipien isku tekee myrskytuulen."},
+  mothra:{food:"Kukkien mettä ja valoa",from:"Infant-saarelta",fact:"Mothra on kiltti jättiläisperhonen, joka suojelee ihmisiä."},
+  kong:{food:"Hedelmia, bambusta ja kasveja",from:"Pääkallosaari",fact:"King Kong kiipeää vaikka pilvenpiirtäjän seinää pitkin!"},
+  mechagodzilla:{food:"Sähköä ja polttoainetta",from:"Tiedemiesten laboratorio",fact:"Mechagodzilla on robottiversio Godzillasta — metallia ja raketteja!"},
+  kingGhidorah:{food:"Energiaa ja salamoita",from:"Avaruudesta!",fact:"King Ghidorahilla on kolme päätä ja se ampuu salamoita."},
+  godzilla:{food:"Meren syvyyksien energiaa",from:"Syvältä valtamerestä",fact:"Godzilla ampuu sinisen ATOMIC BREATH -säteen suustaan!"}
 };
 /* Lisäalueet: puolikas leveys metreinä + hinta seuraavalle */
 var LAND = [
@@ -353,8 +463,34 @@ function fmtShort(n){
   if(n>=1000000){ var m=n/1000000; return (Math.round(m*10)/10).toString().replace(".",",")+" milj."; }
   return fmt(n);
 }
-function encOf(type){ var it=ITEMS[type]; return it.deco?3:(it.enc||ENC); }
+function encOf(type){ var it=ITEMS[type]; return it.enc||(it.deco?3:ENC); }
 function scaleOf(type){ return ITEMS[type].scale||1; }
+var FOOD_MAX=3;
+function isRestaurantType(type){ return !!(ITEMS[type]&&ITEMS[type].restaurant); }
+function restaurants(){ return state.placed.filter(function(p){return isRestaurantType(p.type);}); }
+function waterLevelFor(type){
+  return {kala:1.15,kilpikonna:0.75,pingviini:0.6,mustekala:1.25,
+    delfiini:1.45,hai:1.7,valas:3.0}[type]||0;
+}
+function gateWidthFor(enc){ return Math.min(2.4,Math.max(1.4,enc*0.26)); }
+/* Ruokakuppi kiinni aitaan sisäpuolelle portin vasemmalle puolelle,
+   juomakuppi oikealle puolelle, lappu aidan ulkopuolelle. */
+function bowlPos(p){ var enc=encOf(p.type);
+  return {x:p.wx-gateWidthFor(enc)/2-1.15, z:p.wz+enc/2-0.62}; }
+function waterBowlPos(p){ var enc=encOf(p.type);
+  return {x:p.wx+gateWidthFor(enc)/2+1.15, z:p.wz+enc/2-0.62}; }
+function signPos(p){ var enc=encOf(p.type);
+  return {x:p.wx+gateWidthFor(enc)/2+1.15, z:p.wz+enc/2+0.55}; }
+function restaurantTables(type){
+  if(type==="kahvila") return [{x:-1.7,z:-1.0},{x:1.7,z:-1.0},{x:-1.7,z:1.5},{x:1.7,z:1.5}];
+  if(type==="pikaruokala") return [{x:-2.2,z:-0.9},{x:2.2,z:-0.9},{x:-2.2,z:1.8},{x:2.2,z:1.8}];
+  return [{x:-2.4,z:-1.4},{x:2.4,z:-1.4},{x:-2.4,z:1.7},{x:2.4,z:1.7}];
+}
+function restaurantSeats(p){
+  return restaurantTables(p.type).map(function(tb){
+    return {x:p.wx+tb.x, z:p.wz+tb.z+1.08, tx:p.wx+tb.x, tz:p.wz+tb.z};
+  });
+}
 
 /* ================= TILA + VANHAN TALLENNUKSEN MUUNNOS ================= */
 var SAVE_KEY="omaElaintarhaSave_v1";
@@ -385,13 +521,14 @@ function defaultState(){
   return {coins:2500, landLevel:0, meat:0, meatFed:0, atomicCount:0,
     box:{x:3.2,z:29}, player:{x:0,z:35,yaw:0},
     placed:[
-      {type:"koira",wx:-9,wz:9,happy:90,seed:Math.random()*10},
+      {type:"koira",wx:-9,wz:9,happy:90,food:1,seed:Math.random()*10},
       {type:"puu",wx:-15,wz:-15,happy:100,seed:1},
       {type:"puu",wx:15,wz:-15,happy:100,seed:2},
       {type:"kukka",wx:-4,wz:30,happy:100,seed:3},
       {type:"kukka",wx:14,wz:30,happy:100,seed:4}
     ],
-    totalVisitors:0, goalsDone:{}, tutorialDone:false, v2Seen:true, v3Seen:true, v4Seen:false,
+    totalVisitors:0, goalsDone:{}, tutorialDone:false, v2Seen:true, v3Seen:true, v4Seen:false, v5Seen:false, v6Seen:false,
+    workers:[], workersHired:0,
     muted:false, gfx:"normaali"};
 }
 function load(){
@@ -410,7 +547,7 @@ function save(){
   }catch(e){}
 }
 state=load();
-var player={x:0,z:27,yaw:0,pitch:0,bob:0,moving:0,vx:0,vz:0,run:false};
+var player={x:0,z:27,yaw:0,pitch:0,bob:0,moving:0,vx:0,vz:0,run:false,heading:Math.PI};
 (function migrate(){
   if(typeof state.coins!=="number") state.coins=2500;
   if(typeof state.atomicCount!=="number") state.atomicCount=0;
@@ -419,6 +556,11 @@ var player={x:0,z:27,yaw:0,pitch:0,bob:0,moving:0,vx:0,vz:0,run:false};
     state.gfx=state.lightMode?"kevyt":"normaali";
   if(typeof state.meat!=="number") state.meat=0;
   if(typeof state.meatFed!=="number") state.meatFed=0;
+  if(typeof state.v5Seen!=="boolean") state.v5Seen=false;
+  if(typeof state.v6Seen!=="boolean") state.v6Seen=false;
+  if(!Array.isArray(state.workers)) state.workers=[];
+  state.workers=state.workers.slice(0,5);
+  if(typeof state.workersHired!=="number") state.workersHired=state.workers.length;
   if(!state.goalsDone) state.goalsDone={};
   if(!state.box) state.box={x:3.2,z:half()-11};
   state.placed=state.placed.filter(function(p){return ITEMS[p.type];});
@@ -460,7 +602,7 @@ var player={x:0,z:27,yaw:0,pitch:0,bob:0,moving:0,vx:0,vz:0,run:false};
       for(var r=4;r<half()&&!done;r+=3.5){
         for(var a=0;a<Math.PI*2&&!done;a+=0.35){
           var x=Math.round(Math.cos(a)*r), z=Math.round(Math.sin(a)*r);
-          if(spotFree(x,z,3,null)){ p.wx=x; p.wz=z; done=true; }
+          if(spotFree(x,z,footprint(p),null)){ p.wx=x; p.wz=z; done=true; }
         }
       }
       if(!done){ p.wx=-15; p.wz=15; }
@@ -512,11 +654,11 @@ var player={x:0,z:27,yaw:0,pitch:0,bob:0,moving:0,vx:0,vz:0,run:false};
       state.placed.push(p);
     });
     decs.forEach(function(p){
-      if(!spotFree(p.wx,p.wz,3,null)){
+      if(!spotFree(p.wx,p.wz,footprint(p),null)){
         var done=false;
         for(var gx=-half()+3;gx<=half()-3&&!done;gx+=1.5)
           for(var gz=-half()+3;gz<=half()-3&&!done;gz+=1.5)
-            if(spotFree(gx,gz,3,null)){ p.wx=gx; p.wz=gz; done=true; }
+            if(spotFree(gx,gz,footprint(p),null)){ p.wx=gx; p.wz=gz; done=true; }
       }
       state.placed.push(p);
     });
@@ -524,6 +666,9 @@ var player={x:0,z:27,yaw:0,pitch:0,bob:0,moving:0,vx:0,vz:0,run:false};
   })();
   state.placed.forEach(function(p){
     if(typeof p.happy!=="number") p.happy=90;
+    if(typeof p.food!=="number") p.food=0;
+    p.food=Math.max(0,Math.min(FOOD_MAX,Math.round(p.food)));
+    p.toBowl=false; p.landed=false;
     if(typeof p.seed!=="number") p.seed=Math.random()*10;
     if(!p.behavior) p.behavior="idle";
     if(typeof p.behaviorT!=="number") p.behaviorT=1+Math.random()*3;
@@ -536,12 +681,14 @@ var player={x:0,z:27,yaw:0,pitch:0,bob:0,moving:0,vx:0,vz:0,run:false};
     player.z=Math.max(-half()+1,Math.min(half()-1,state.player.z));
     player.yaw=state.player.yaw||0;
   }else{ player.z=half()-5; }
+  var _f={x:Math.sin(player.yaw),z:-Math.cos(player.yaw)};
+  player.heading=Math.atan2(_f.x,_f.z);
 })();
 
 var visitors=[], particles=[], floaters=[];
 var selected=null, currentTab="lemmikit", movePicked=null;
 var ghost=null; /* {x,z,manual} rakentamisen esikatselu */
-var spawnTimer=1.2, shake=0, roarTimer=14, time=0;
+var spawnTimer=1.2, shake=0, roarTimer=14, time=0, animalSoundTimer=6;
 var atomic={t:0,p:null,dirX:0,dirZ:-1,paid:false}, atomicCooldown=0;
 var actionCtx=null;
 
@@ -555,7 +702,8 @@ function rating(){
   var diversity=Object.keys(cats).length;
   var happyAvg=animals().reduce(function(s,p){return s+p.happy;},0)/a;
   var score=a*4 + diversity*9 + decos().length*2 + happyAvg*0.25
-    + countCat("dino")*7 + countCat("godzilla")*14 + (state.landLevel||0)*6;
+    + countCat("dino")*7 + countCat("godzilla")*14 + (state.landLevel||0)*6
+    + restaurants().length*9;
   return Math.max(1, Math.min(5, Math.round(score/26)));
 }
 function ticketPrice(){
@@ -579,61 +727,296 @@ var GOALS = [
   {id:"g10", emo:"🍖", text:"Vie lihaa boxista eläimille 5 kertaa", reward:20000, test:function(){return state.meatFed>=5;}},
   {id:"g11", emo:"🗺️", text:"Osta ensimmäinen lisäalue", reward:50000, test:function(){return state.landLevel>=1;}},
   {id:"g12", emo:"🦎", text:"Hanki oikea GODZILLA (4 000 000 🪙)!", reward:1000000, test:function(){return state.placed.some(function(p){return p.type==="godzilla";});}},
-  {id:"g13", emo:"🔵", text:"Godzilla tekee ATOMIC BREATHIN!", reward:500000, test:function(){return state.atomicCount>=1;}}
+  {id:"g13", emo:"🔵", text:"Godzilla tekee ATOMIC BREATHIN!", reward:500000, test:function(){return state.atomicCount>=1;}},
+  {id:"g14", emo:"🍽️", text:"Rakenna ravintola, kahvila tai pikaruokala", reward:60000, test:function(){return restaurants().length>=1;}},
+  {id:"g15", emo:"🍖", text:"Täytä eläimen ruokakuppi täyteen (3 ruokaa)", reward:30000, test:function(){return state.placed.some(function(p){return (p.food||0)>=3;});}},
+  {id:"g16", emo:"👷", text:"Palkkaa ensimmäinen työntekijä ruokkimaan eläimiä", reward:10000, test:function(){return (state.workers||[]).length>=1;}}
 ];
 
-/* ================= ÄÄNET ================= */
-var audioCtx=null;
-function beep(freq,dur,type,vol,when){
-  if(state.muted) return;
+/* ================= ÄÄNET: oikeat eläinten äänet WebAudiolla =================
+   Ei bzz-surinaa: jokainen laji syntetisoidaan tunnistettavasti
+   (karjunta, haukku, mauku, trumpetti, hirnunta, sirkutus...). */
+var audioCtx=null, masterGain=null, noiseBuf=null, soundPan=0;
+function connectOut(ctx,g,pan){
+  var pv=(pan!=null?pan:soundPan)||0;
+  if(pv&&ctx.createStereoPanner){
+    var pn=ctx.createStereoPanner();
+    pn.pan.value=Math.max(-0.85,Math.min(0.85,pv));
+    g.connect(pn); pn.connect(masterGain);
+  }else g.connect(masterGain);
+}
+function ensureAudio(){
+  if(state.muted) return null;
   try{
-    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(!audioCtx){
+      audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      var comp=audioCtx.createDynamicsCompressor();
+      comp.threshold.value=-16; comp.knee.value=18; comp.ratio.value=8;
+      comp.attack.value=0.004; comp.release.value=0.24;
+      masterGain=audioCtx.createGain(); masterGain.gain.value=0.9;
+      masterGain.connect(comp); comp.connect(audioCtx.destination);
+      /* pieni luonnollinen kaiku ulkoilmassa — ääni ei kuulosta kuivalta surinalta */
+      try{
+        var conv=audioCtx.createConvolver();
+        var irLen=Math.floor(audioCtx.sampleRate*1.1);
+        var ir=audioCtx.createBuffer(2,irLen,audioCtx.sampleRate);
+        for(var ch=0;ch<2;ch++){
+          var cd=ir.getChannelData(ch);
+          for(var ii=0;ii<irLen;ii++)
+            cd[ii]=(Math.random()*2-1)*Math.pow(1-ii/irLen,2.6)*0.5;
+        }
+        conv.buffer=ir;
+        var wet=audioCtx.createGain(); wet.gain.value=0.13;
+        var damp=audioCtx.createBiquadFilter(); damp.type="lowpass"; damp.frequency.value=3200;
+        masterGain.connect(damp); damp.connect(conv); conv.connect(wet); wet.connect(comp);
+      }catch(e2){}
+      noiseBuf=audioCtx.createBuffer(1,audioCtx.sampleRate,audioCtx.sampleRate);
+      var d=noiseBuf.getChannelData(0), last=0;
+      for(var i=0;i<d.length;i++){ var w=Math.random()*2-1; last=(last+0.04*w)/1.04; d[i]=w*0.55+last*1.6; }
+    }
     if(audioCtx.state==="suspended") audioCtx.resume();
-    var t=audioCtx.currentTime+(when||0);
-    var o=audioCtx.createOscillator(), g=audioCtx.createGain();
-    o.type=type||"sine"; o.frequency.setValueAtTime(freq,t);
-    g.gain.setValueAtTime(vol||0.12,t);
-    g.gain.exponentialRampToValueAtTime(0.001,t+(dur||0.15));
-    o.connect(g); g.connect(audioCtx.destination);
-    o.start(t); o.stop(t+(dur||0.15)+0.02);
+    return audioCtx;
+  }catch(e){ return null; }
+}
+/* Ääni käynnistyy ensimmäisestä napautuksesta (selaimen sääntö). */
+document.addEventListener("pointerdown",function(){ ensureAudio(); },{passive:true});
+function tone(o){
+  var ctx=ensureAudio(); if(!ctx) return;
+  try{
+    var t0=ctx.currentTime+(o.when||0), dur=o.dur||0.3, vol=o.vol||0.14;
+    var osc=ctx.createOscillator(); osc.type=o.type||"sine";
+    if(o.points){
+      osc.frequency.setValueAtTime(o.points[0][1],t0);
+      for(var i=1;i<o.points.length;i++)
+        osc.frequency.exponentialRampToValueAtTime(Math.max(25,o.points[i][1]),t0+o.points[i][0]);
+    }else{
+      osc.frequency.setValueAtTime(o.f0||440,t0);
+      if(o.f1) osc.frequency.exponentialRampToValueAtTime(Math.max(25,o.f1),t0+dur);
+    }
+    if(o.vib){
+      var lfo=ctx.createOscillator(), lg=ctx.createGain();
+      lfo.frequency.value=o.vibRate||22; lg.gain.value=o.vib;
+      lfo.connect(lg); lg.connect(osc.frequency); lfo.start(t0); lfo.stop(t0+dur+0.05);
+    }
+    var g=ctx.createGain();
+    var atk=o.atk!=null?o.atk:Math.min(0.04,dur*0.25);
+    g.gain.setValueAtTime(0.0001,t0);
+    g.gain.exponentialRampToValueAtTime(vol,t0+atk);
+    if(o.hold) g.gain.setValueAtTime(vol,t0+Math.max(atk,dur-o.hold));
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    if(o.trem){
+      var tl=ctx.createOscillator(), tg=ctx.createGain();
+      tl.frequency.value=o.trem; tg.gain.value=vol*0.4;
+      tl.connect(tg); tg.connect(g.gain); tl.start(t0); tl.stop(t0+dur+0.05);
+    }
+    var node=osc;
+    if(o.filter){
+      var f=ctx.createBiquadFilter(); f.type=o.filterType||"bandpass";
+      f.frequency.value=o.filter; f.Q.value=o.q||1.1;
+      if(o.filterEnd) f.frequency.exponentialRampToValueAtTime(o.filterEnd,t0+dur);
+      osc.connect(f); node=f;
+    }
+    node.connect(g); connectOut(ctx,g,o.pan);
+    osc.start(t0); osc.stop(t0+dur+0.06);
   }catch(e){}
 }
-function sndCoin(){ beep(1180,0.09,"square",0.05); beep(1560,0.14,"square",0.05,0.07); }
-function sndPlace(){ beep(420,0.12,"triangle",0.14); beep(640,0.16,"triangle",0.14,0.08); }
-function sndHeart(){ beep(880,0.12,"sine",0.1); beep(1174,0.18,"sine",0.1,0.09); }
-function sndRoar(){ beep(90,0.7,"sawtooth",0.16); beep(65,0.9,"sawtooth",0.14,0.1); beep(140,0.5,"square",0.05,0.05); }
-function sndGoal(){ [660,880,1100,1320].forEach(function(f,i){beep(f,0.18,"triangle",0.13,i*0.11);}); }
+function noiseHit(o){
+  var ctx=ensureAudio(); if(!ctx||!noiseBuf) return;
+  try{
+    var t0=ctx.currentTime+(o.when||0), dur=o.dur||0.3, vol=o.vol||0.12;
+    var src=ctx.createBufferSource(); src.buffer=noiseBuf; src.loop=true;
+    src.playbackRate.value=o.rate||1;
+    var f=ctx.createBiquadFilter(); f.type=o.filterType||"lowpass";
+    f.frequency.setValueAtTime(o.filter||800,t0);
+    if(o.filterEnd) f.frequency.exponentialRampToValueAtTime(o.filterEnd,t0+dur);
+    f.Q.value=o.q||0.8;
+    var g=ctx.createGain();
+    g.gain.setValueAtTime(0.0001,t0);
+    g.gain.exponentialRampToValueAtTime(vol,t0+(o.atk!=null?o.atk:0.03));
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    if(o.trem){
+      var tl=ctx.createOscillator(), tg=ctx.createGain();
+      tl.frequency.value=o.trem; tg.gain.value=vol*0.45;
+      tl.connect(tg); tg.connect(g.gain); tl.start(t0); tl.stop(t0+dur+0.05);
+    }
+    src.connect(f); f.connect(g); connectOut(ctx,g,o.pan);
+    src.start(t0,Math.random()*0.5); src.stop(t0+dur+0.06);
+  }catch(e){}
+}
+function beep(freq,dur,type,vol,when){
+  tone({f0:freq,dur:dur||0.15,type:type||"sine",vol:vol||0.12,when:when||0,atk:0.008});
+}
+function sndCoin(){ beep(1180,0.09,"sine",0.06); beep(1560,0.14,"sine",0.06,0.07); }
+function sndPlace(){ tone({points:[[0,340],[0.1,520],[0.22,660]],dur:0.24,type:"triangle",vol:0.14}); }
+function sndHeart(){ beep(880,0.12,"sine",0.09); beep(1174,0.18,"sine",0.09,0.09); }
+function sndGoal(){ [660,880,1100,1320].forEach(function(f,i){beep(f,0.18,"triangle",0.12,i*0.11);}); }
+function sndStep(){ noiseHit({dur:0.07,vol:0.035,filter:420,atk:0.005}); }
+function splash(vol,when){
+  noiseHit({dur:0.45,vol:0.10*vol,when:when||0,filter:1400,filterEnd:500,filterType:"bandpass",q:0.7});
+  tone({points:[[0,420],[0.12,760],[0.3,520]],dur:0.32,type:"sine",vol:0.05*vol,when:when||0});
+}
+function roarSound(base,dur,vol,when){
+  when=when||0;
+  /* rintakehän jyrinä + kurkun karjunta + hengityksen kohina */
+  tone({points:[[0,base*1.35],[dur*0.3,base*1.05],[dur,base*0.72]],
+    dur:dur,type:"sine",vol:0.24*vol,when:when,atk:0.08,hold:dur*0.3});
+  tone({points:[[0,base*1.5],[dur*0.25,base*1.15],[dur*0.7,base],[dur,base*0.8]],
+    dur:dur,type:"sawtooth",vol:0.16*vol,when:when,filter:base*5.2,filterEnd:base*3.2,q:1.3,trem:11,atk:0.09,hold:dur*0.35});
+  tone({points:[[0,base*2.9],[dur,base*1.9]],dur:dur,type:"triangle",vol:0.10*vol,when:when,
+    filter:base*9,q:1.6,trem:13,atk:0.1});
+  tone({points:[[0,base*4.3],[dur*0.6,base*3.1],[dur,base*2.4]],dur:dur,type:"sawtooth",
+    vol:0.035*vol,when:when,filter:base*11,q:2.2,trem:15,atk:0.12});
+  noiseHit({dur:dur,vol:0.11*vol,when:when,filter:base*6,filterEnd:base*2.6,atk:0.1,trem:11});
+}
+function sndRoar(){ roarSound(58,1.25,1.15); }
 function sndAtomic(){
   if(state.muted) return;
-  try{
-    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-    if(audioCtx.state==="suspended") audioCtx.resume();
-    var t=audioCtx.currentTime;
-    var o=audioCtx.createOscillator(), g=audioCtx.createGain();
-    o.type="sawtooth";
-    o.frequency.setValueAtTime(160,t);
-    o.frequency.exponentialRampToValueAtTime(1500,t+0.65);
-    g.gain.setValueAtTime(0.001,t);
-    g.gain.exponentialRampToValueAtTime(0.09,t+0.6);
-    g.gain.exponentialRampToValueAtTime(0.001,t+0.75);
-    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+0.8);
-    var o2=audioCtx.createOscillator(), g2=audioCtx.createGain();
-    o2.type="sawtooth";
-    o2.frequency.setValueAtTime(95,t+0.7);
-    o2.frequency.linearRampToValueAtTime(60,t+2.6);
-    g2.gain.setValueAtTime(0.001,t+0.7);
-    g2.gain.exponentialRampToValueAtTime(0.16,t+0.85);
-    g2.gain.exponentialRampToValueAtTime(0.001,t+2.7);
-    o2.connect(g2); g2.connect(audioCtx.destination); o2.start(t+0.7); o2.stop(t+2.75);
-    var o3=audioCtx.createOscillator(), g3=audioCtx.createGain();
-    o3.type="square"; o3.frequency.setValueAtTime(880,t+0.7);
-    o3.frequency.linearRampToValueAtTime(660,t+2.6);
-    g3.gain.setValueAtTime(0.035,t+0.7);
-    g3.gain.exponentialRampToValueAtTime(0.001,t+2.7);
-    o3.connect(g3); g3.connect(audioCtx.destination); o3.start(t+0.7); o3.stop(t+2.75);
-  }catch(e){}
+  tone({points:[[0,160],[0.65,1500]],dur:0.75,type:"sawtooth",vol:0.09,filter:2200,q:2});
+  tone({points:[[0,95],[1.9,58]],dur:2.0,type:"sawtooth",vol:0.17,when:0.7,filter:900,q:1.5,trem:9,atk:0.15});
+  tone({points:[[0,880],[1.9,620]],dur:2.0,type:"sine",vol:0.045,when:0.7,vib:14,vibRate:26});
+  noiseHit({dur:2.0,vol:0.10,when:0.7,filter:700,filterEnd:300,atk:0.15,trem:9});
 }
-function sndStep(){ beep(150+Math.random()*40,0.05,"triangle",0.03); }
+function bark(when,vol,base){
+  tone({points:[[0,base*1.35],[0.05,base],[0.13,base*0.62]],dur:0.15,type:"sawtooth",
+    vol:0.15*vol,when:when,filter:base*2.6,q:1.6,atk:0.008});
+  tone({points:[[0,base*0.62],[0.1,base*0.4]],dur:0.12,type:"sine",
+    vol:0.13*vol,when:when,atk:0.005});
+  tone({points:[[0,base*2.7],[0.08,base*1.8]],dur:0.1,type:"triangle",
+    vol:0.05*vol,when:when,atk:0.005});
+  noiseHit({dur:0.11,vol:0.06*vol,when:when,filter:1100,filterType:"bandpass",q:1});
+}
+function chirp(when,vol,f0,f1,dur){
+  tone({points:[[0,f0],[dur*0.5,f1],[dur,f0*0.9]],dur:dur,type:"sine",vol:0.11*vol,when:when,atk:0.01});
+}
+function sndAnimal(type,volScale,delay){
+  if(state.muted) return;
+  var v=(volScale==null?1:volScale), w=delay||0;
+  switch(type){
+    case "koira": bark(w,v,340); bark(w+0.22,v,300); break;
+    case "kissa":
+      tone({points:[[0,520],[0.14,860],[0.32,800],[0.52,460]],dur:0.54,type:"triangle",vol:0.17*v,when:w,vib:15,vibRate:23,filter:950,filterEnd:2100,q:2.4});
+      tone({points:[[0,1040],[0.2,1520],[0.52,860]],dur:0.54,type:"sine",vol:0.05*v,when:w});
+      tone({points:[[0,1560],[0.25,2280],[0.52,1320]],dur:0.54,type:"sine",vol:0.02*v,when:w});
+      break;
+    case "kani": case "hamsteri":
+      chirp(w,v,1250,1750,0.14); chirp(w+0.18,v*0.8,1350,1800,0.12); break;
+    case "papukaija":
+      tone({points:[[0,1900],[0.09,950],[0.18,1500]],dur:0.2,type:"sawtooth",vol:0.10*v,when:w,filter:2600,q:2});
+      tone({points:[[0,1700],[0.08,900],[0.16,1400]],dur:0.18,type:"sawtooth",vol:0.09*v,when:w+0.26,filter:2400,q:2});
+      chirp(w+0.5,v,2400,3100,0.16); break;
+    case "possu":
+      [0,0.24,0.48].forEach(function(dw,i){
+        tone({points:[[0,210],[0.1,120],[0.18,170]],dur:0.19,type:"sawtooth",vol:0.15*v,when:w+dw,filter:620,q:2.2,atk:0.015});
+        noiseHit({dur:0.14,vol:0.05*v,when:w+dw,filter:700,filterType:"bandpass",q:1.4});
+      }); break;
+    case "hevonen":
+      tone({points:[[0,580],[0.14,1150],[0.38,1280],[0.55,980],[0.85,560]],dur:0.9,type:"sawtooth",vol:0.12*v,when:w,vib:70,vibRate:29,filter:1900,q:1.6,atk:0.05,trem:23});
+      tone({points:[[0,1160],[0.38,2560],[0.85,1120]],dur:0.9,type:"triangle",vol:0.04*v,when:w,vib:120,vibRate:29});
+      noiseHit({dur:0.75,vol:0.035*v,when:w+0.05,filter:1700,filterType:"bandpass",q:0.8}); break;
+    case "panda": case "karhu":
+      roarSound(type==="karhu"?66:82,0.95,v*0.9,w);
+      tone({points:[[0,150],[0.3,105]],dur:0.35,type:"triangle",vol:0.10*v,when:w+0.95}); break;
+    case "kala":
+      [0,0.2,0.42].forEach(function(dw){ tone({points:[[0,480],[0.09,920]],dur:0.13,type:"sine",vol:0.09*v,when:w+dw}); });
+      splash(v*0.6,w); break;
+    case "kilpikonna":
+      noiseHit({dur:0.6,vol:0.045*v,when:w,filter:900,filterType:"bandpass",q:0.7,atk:0.12});
+      tone({points:[[0,300],[0.25,240]],dur:0.3,type:"sine",vol:0.05*v,when:w+0.15}); break;
+    case "pingviini":
+      tone({points:[[0,760],[0.14,540]],dur:0.17,type:"square",vol:0.09*v,when:w,filter:1500,q:1.4});
+      tone({points:[[0,820],[0.16,560]],dur:0.19,type:"square",vol:0.09*v,when:w+0.26,filter:1500,q:1.4}); break;
+    case "mustekala":
+      tone({points:[[0,700],[0.3,180]],dur:0.35,type:"sine",vol:0.11*v,when:w});
+      [0.1,0.28,0.45].forEach(function(dw){ tone({points:[[0,520],[0.08,980]],dur:0.12,type:"sine",vol:0.07*v,when:w+dw}); });
+      splash(v*0.7,w); break;
+    case "delfiini":
+      tone({points:[[0,2100],[0.22,3300],[0.45,2500],[0.62,3100]],dur:0.65,type:"sine",vol:0.12*v,when:w,vib:90,vibRate:30});
+      [0,0.09,0.18,0.27].forEach(function(dw){ noiseHit({dur:0.03,vol:0.06*v,when:w+0.7+dw,filter:4200,filterType:"bandpass",q:3,atk:0.002}); });
+      splash(v*0.8,w+0.55); break;
+    case "hai": splash(v,w); roarSound(52,0.7,v*0.45,w+0.1); break;
+    case "valas":
+      tone({points:[[0,520],[0.7,920],[1.4,610],[2.0,840]],dur:2.1,type:"sine",vol:0.15*v,when:w,vib:22,vibRate:6,atk:0.25});
+      tone({points:[[0,1040],[0.7,1840],[1.4,1220]],dur:1.6,type:"sine",vol:0.04*v,when:w+0.1,atk:0.3});
+      tone({points:[[0,520],[0.7,920],[1.4,610]],dur:1.7,type:"sine",vol:0.05*v,when:w+0.55,atk:0.35});
+      splash(v*0.7,w+1.9); break;
+    case "kettu": bark(w,v*0.85,620); bark(w+0.18,v*0.85,660); bark(w+0.38,v*0.7,590); break;
+    case "susi":
+      tone({points:[[0,430],[0.45,820],[1.15,860],[1.7,540]],dur:1.8,type:"triangle",vol:0.16*v,when:w,vib:18,vibRate:7,atk:0.3,filter:1600,q:1});
+      tone({points:[[0,860],[0.45,1640],[1.15,1720],[1.7,1080]],dur:1.8,type:"sine",vol:0.045*v,when:w,atk:0.3});
+      tone({points:[[0,390],[0.5,720],[1.2,760],[1.8,480]],dur:1.9,type:"triangle",vol:0.05*v,when:w+0.85,atk:0.4,filter:1300,q:1}); break;
+    case "leijona": roarSound(62,1.35,v*1.15,w); break;
+    case "tiikeri": roarSound(74,1.1,v,w); break;
+    case "leopardi": roarSound(88,0.85,v*0.9,w); break;
+    case "krokotiili":
+      noiseHit({dur:0.8,vol:0.10*v,when:w,filter:2600,filterEnd:1200,filterType:"bandpass",q:0.6,atk:0.15});
+      noiseHit({dur:0.07,vol:0.16*v,when:w+0.85,filter:900,atk:0.003});
+      roarSound(58,0.6,v*0.6,w+0.9); break;
+    case "kirahvi":
+      tone({points:[[0,175],[0.6,205],[1.1,170]],dur:1.15,type:"sine",vol:0.13*v,when:w,vib:7,vibRate:5,atk:0.25}); break;
+    case "norsu":
+      tone({points:[[0,470],[0.16,860],[0.5,960],[0.95,560]],dur:1.0,type:"sawtooth",vol:0.13*v,when:w,vib:44,vibRate:23,filter:2400,q:1.8,atk:0.05});
+      tone({points:[[0,940],[0.5,1920],[0.95,1120]],dur:1.0,type:"triangle",vol:0.055*v,when:w,vib:80,vibRate:23});
+      tone({points:[[0,235],[0.5,480],[0.95,280]],dur:1.0,type:"sine",vol:0.09*v,when:w});
+      noiseHit({dur:0.85,vol:0.045*v,when:w+0.05,filter:2000,filterType:"bandpass",q:0.8}); break;
+    case "velociraptor":
+      tone({points:[[0,1500],[0.18,2300],[0.4,1200]],dur:0.45,type:"sawtooth",vol:0.10*v,when:w,filter:3000,q:2});
+      bark(w+0.5,v*0.8,520); break;
+    case "pterodactyl": case "rodan":
+      tone({points:[[0,1800],[0.3,2600],[0.65,1300]],dur:0.7,type:"sawtooth",vol:0.10*v,when:w,filter:3200,q:2,vib:120,vibRate:18}); break;
+    case "mothra":
+      [0,0.16,0.32,0.48,0.68].forEach(function(dw,i){ chirp(w+dw,v,1900+i*160,2600+i*160,0.15); }); break;
+    case "kong":
+      [0,0.28,0.56].forEach(function(dw){ tone({points:[[0,95],[0.16,55]],dur:0.2,type:"sine",vol:0.22*v,when:w+dw,atk:0.005}); });
+      roarSound(66,1.0,v,w+0.85); break;
+    case "mechagodzilla":
+      tone({points:[[0,320],[0.5,180]],dur:0.55,type:"square",vol:0.08*v,when:w,filter:1200,q:3,trem:17});
+      roarSound(54,1.0,v*0.9,w+0.4);
+      noiseHit({dur:0.18,vol:0.08*v,when:w+0.15,filter:3400,filterType:"bandpass",q:4}); break;
+    case "kingGhidorah":
+      [0,0.22,0.44].forEach(function(dw,i){
+        tone({points:[[0,1250+i*220],[0.3,1900+i*220],[0.55,950+i*180]],dur:0.6,type:"sawtooth",vol:0.09*v,when:w+dw,filter:3000,q:2});
+      }); break;
+    case "babyGodzilla": roarSound(105,0.75,v*0.85,w); break;
+    case "godzilla":
+      tone({points:[[0,980],[0.28,1420],[0.62,760],[1.0,420]],dur:1.05,type:"sawtooth",
+        vol:0.055*v,when:w,filter:2800,q:3.2,vib:90,vibRate:31,atk:0.06});
+      roarSound(46,1.7,v*1.3,w+0.12);
+      noiseHit({dur:1.5,vol:0.08*v,when:w+0.15,filter:520,filterEnd:180,atk:0.12,trem:9});
+      break;
+    case "trex": roarSound(56,1.3,v*1.1,w); break;
+    case "brachiosaurus": roarSound(64,1.2,v*0.9,w);
+      tone({points:[[0,380],[0.7,520]],dur:0.8,type:"sine",vol:0.07*v,when:w+0.5,atk:0.2}); break;
+    case "stegosaurus": case "triceratops": roarSound(72,0.95,v*0.85,w); break;
+    default:
+      var cat=ITEMS[type]?ITEMS[type].cat:"";
+      if(cat==="vesi") splash(v,w);
+      else if(cat==="godzilla"||cat==="dino") roarSound(66,1.0,v,w);
+      else if(cat==="pedot") roarSound(80,0.9,v,w);
+      else bark(w,v,360);
+  }
+}
+/* Ääni kuuluu sitä hiljempaa ja sivummalta, mitä kauempana eläin on. */
+function sndAnimalAt(type,x,z,baseVol){
+  if(state.muted) return;
+  var dx=x-player.x, dz=z-player.z, d=Math.hypot(dx,dz);
+  var vol=(baseVol==null?1:baseVol)*Math.max(0.1,Math.min(1,17/(d+6)));
+  var f=fwd(), rx=Math.cos(player.yaw), rz=Math.sin(player.yaw);
+  var pan=d>0.5?((dx*rx+dz*rz)/d)*0.8:0;
+  var oldPan=soundPan; soundPan=pan;
+  sndAnimal(type,vol);
+  soundPan=oldPan;
+}
+function sndWhistle(){
+  tone({points:[[0,1560],[0.12,1980],[0.24,1560]],dur:0.28,type:"sine",vol:0.07,vib:25,vibRate:28});
+}
+function sndTestSounds(){
+  if(state.muted){ toast("🔇 Äänet ovat pois päältä — paina 🔊-nappia ensin!"); return; }
+  ensureAudio();
+  sndAnimal("koira",1,0); sndAnimal("kissa",1,0.75);
+  sndAnimal("leijona",1,1.55); sndAnimal("norsu",1,3.2);
+  sndAnimal("susi",0.9,4.5); sndAnimal("papukaija",1,6.6);
+  toast("🔊 Testi: koira 🐶, kissa 🐱, leijona 🦁, norsu 🐘, susi 🐺, papukaija 🦜");
+}
 
 /* ================= 3D-RENDERÖINTI: maa 2D + oikeat 3D-mallit WebGL:llä ================= */
 var canvas=document.getElementById("map"), ctx=canvas.getContext("2d");
@@ -731,10 +1114,11 @@ function drawGroundShadows(){
   }
   state.placed.forEach(function(p){
     var it=ITEMS[p.type];
-    if(it.deco) blob(p.wx,p.wz,1.5);
+    if(it.deco) blob(p.wx,p.wz,isRestaurantType(p.type)?footprint(p)/2:1.5);
     else blob(p.ax,p.az,Math.max(0.7,scaleOf(p.type)*(MODELS[p.type]?MODELS[p.type].s:1)*1.15));
   });
   visitors.forEach(function(v){ blob(v.x,v.z,0.55); });
+  if(typeof workersRt!=="undefined") workersRt.forEach(function(w){ blob(w.x,w.z,0.55); });
   if(thirdPerson) blob(player.x,player.z,0.6);
   blob(state.box.x,state.box.z,1.9);
 }
@@ -743,8 +1127,28 @@ function roundRectC(c,x,y,w,h,r){
   c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r);
   c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath();
 }
-var labelJobs=[];
+var labelJobs=[], signJobs=[];
 function labelAt(x,y,z,text,bg){ labelJobs.push({x:x,y:y,z:z,text:text,bg:bg}); }
+function drawSigns(){
+  signJobs.forEach(function(S){
+    var p=project(S.x,S.y,S.z); if(!p||p.d>52) return;
+    var w=Math.max(64,Math.min(190,2.15*p.s)), h=w*0.62;
+    var x=p.x-w/2, y=p.y-h/2;
+    octx.fillStyle="rgba(255,248,220,.97)";
+    roundRectC(octx,x,y,w,h,10); octx.fill();
+    octx.lineWidth=Math.max(2,w*0.03); octx.strokeStyle="#8a5f30"; octx.stroke();
+    octx.textAlign="center"; octx.textBaseline="middle";
+    octx.font=Math.round(h*0.44)+"px 'Trebuchet MS',sans-serif";
+    octx.fillText(S.emo,p.x,y+h*0.30);
+    octx.fillStyle="#23402a";
+    octx.font="900 "+Math.max(10,Math.round(h*0.20))+"px 'Trebuchet MS',sans-serif";
+    octx.fillText(S.name,p.x,y+h*0.66);
+    octx.font="800 "+Math.max(9,Math.round(h*0.16))+"px 'Trebuchet MS',sans-serif";
+    octx.fillStyle=S.food>0?"#249544":"#b97a00";
+    octx.fillText("kuppi "+S.food+"/"+FOOD_MAX+(S.happy<30?" · nälkäinen!":S.happy>=75?" · onnellinen":""),p.x,y+h*0.87);
+  });
+  signJobs=[];
+}
 function drawLabels(){
   labelJobs.forEach(function(L){
     var p=project(L.x,L.y,L.z); if(!p||p.d>44) return;
@@ -902,9 +1306,10 @@ function initGL(){
       " gl_Position=proj*vp; }";
     var fs="#version 300 es\nprecision mediump float;\n"+
       "in vec3 vNor; in vec4 vCol; in float vFog; in vec3 vWorld; in float vMat;\n"+
-      "uniform float uTime; out vec4 outCol;\n"+
+      "uniform float uTime; uniform float uPass; out vec4 outCol;\n"+
       "float hash(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }\n"+
-      "void main(){ vec3 n=normalize(vNor);\n"+
+      "void main(){ if(uPass<0.5&&vCol.a<0.985) discard;"+
+      " if(uPass>0.5&&vCol.a>=0.985) discard; vec3 n=normalize(vNor);\n"+
       " vec3 sun=normalize(vec3(-0.45,0.85,0.35));\n"+
       " float diff=max(dot(n,sun),0.0);\n"+
       " float amb=0.46+0.30*max(n.y,0.0)+0.10*max(-n.y,0.0);\n"+
@@ -947,6 +1352,7 @@ function part(geo,localMat,color){
   for(var i=0;i<16;i++) g.data[o+i]=m[i];
   g.data[o+16]=rgb[0]; g.data[o+17]=rgb[1]; g.data[o+18]=rgb[2]; g.data[o+19]=curAlpha;
   g.data[o+20]=curMat;
+  if(curAlpha<0.985) g.trans=(g.trans||0)+1;
   g.count++;
 }
 function P(geo,x,y,z,sx,sy,sz,color,rx,ry,rz){
@@ -961,7 +1367,7 @@ function pivotPart(geo,px,py,pz,rx,ry,rz,ox,oy,oz,sx,sy,sz,color){
   m=matMul(m,matS(sx,sy,sz));
   part(geo,m,color);
 }
-function resetInstances(){ for(var k in geos) geos[k].count=0; }
+function resetInstances(){ for(var k in geos){ geos[k].count=0; geos[k].trans=0; } }
 function drawInstances(viewMat){
   if(!glReady) return;
   gl.useProgram(glProg);
@@ -972,13 +1378,28 @@ function drawInstances(viewMat){
   gl.uniform1f(gl.getUniformLocation(glProg,"fogAmt"),
     gfxMode==="korkea"?0.62:gfxMode==="normaali"?0.52:gfxMode==="kevyt"?0.42:0.32);
   gl.uniform1f(gl.getUniformLocation(glProg,"uTime"),gfxMode==="paras"?0:time);
+  var uPass=gl.getUniformLocation(glProg,"uPass");
   for(var k in geos){
     var g=geos[k]; if(!g.count) continue;
     gl.bindVertexArray(g.vao);
     gl.bindBuffer(gl.ARRAY_BUFFER,g.instBuf);
     gl.bufferSubData(gl.ARRAY_BUFFER,0,g.data.subarray(0,g.count*21));
-    gl.drawElementsInstanced(gl.TRIANGLES,g.idxCount,gl.UNSIGNED_SHORT,0,g.count);
   }
+  /* 1. läpinäkymättömät, 2. läpinäkyvät (vesi, lasi) ilman syvyyskirjoitusta,
+     jotta veden alla uiva eläin näkyy veden läpi eikä katoa. */
+  gl.uniform1f(uPass,0); gl.depthMask(true);
+  for(var k2 in geos){
+    var g2=geos[k2]; if(!g2.count) continue;
+    gl.bindVertexArray(g2.vao);
+    gl.drawElementsInstanced(gl.TRIANGLES,g2.idxCount,gl.UNSIGNED_SHORT,0,g2.count);
+  }
+  gl.uniform1f(uPass,1); gl.depthMask(false);
+  for(var k3 in geos){
+    var g3=geos[k3]; if(!g3.count||!g3.trans) continue;
+    gl.bindVertexArray(g3.vao);
+    gl.drawElementsInstanced(gl.TRIANGLES,g3.idxCount,gl.UNSIGNED_SHORT,0,g3.count);
+  }
+  gl.depthMask(true);
   gl.bindVertexArray(null);
 }
 function viewMatrix(){
@@ -1468,10 +1889,23 @@ function buildPerson(seed,moving,phase,opts){
   var skin=opts.skin||SKIN[si], shirt=opts.shirt||SHIRT[shi], hair=opts.hair||HAIR[hi];
   var pants=opts.pants||["#33415c","#5c4a2f","#2f6b4f","#6e3f5c"][Math.floor(seed*17)%4];
   var swing=moving?Math.sin(phase)*0.62:0;
-  leg(-0.17,0,0.92,0.88,0.26,pants,swing,"#2b2b2b");
-  leg(0.17,0,0.92,0.88,0.26,pants,-swing,"#2b2b2b");
-  var bob=moving?Math.abs(Math.sin(phase))*0.07:0;
+  if(opts.sit){
+    leg(-0.17,0,0.92,0.88,0.26,pants,1.35,"#2b2b2b");
+    leg(0.17,0,0.92,0.88,0.26,pants,1.35,"#2b2b2b");
+  }else{
+    leg(-0.17,0,0.92,0.88,0.26,pants,swing,"#2b2b2b");
+    leg(0.17,0,0.92,0.88,0.26,pants,-swing,"#2b2b2b");
+  }
+  var bob=moving&&!opts.sit?Math.abs(Math.sin(phase))*0.07:0;
   P("sph",0,1.32+bob,0,0.72,0.95,0.5,shirt);
+  if(opts.vest){ /* työntekijän huomioliivi heijastinnauhoilla */
+    P("box",0,1.34+bob,0.25,0.58,0.72,0.07,"#f28c13");
+    P("box",0,1.34+bob,-0.25,0.58,0.72,0.07,"#f28c13");
+    P("box",0,1.22+bob,0.29,0.58,0.1,0.04,"#e9ecef");
+    P("box",0,1.22+bob,-0.29,0.58,0.1,0.04,"#e9ecef");
+    P("box",0,1.48+bob,0.29,0.58,0.08,0.04,"#ffe066");
+    P("box",0,1.48+bob,-0.29,0.58,0.08,0.04,"#ffe066");
+  }
   if(curDetail){
     P("box",0,1.38+bob,0.24,0.62,0.16,0.1,"#ffffff");
     P("box",0.18,1.18+bob,0.26,0.2,0.2,0.06,"#ffffff");
@@ -1479,7 +1913,8 @@ function buildPerson(seed,moving,phase,opts){
   }
   P("box",0,0.98+bob,0,0.58,0.22,0.42,pants);
   if(curDetail) P("box",0,1.02+bob,0.22,0.6,0.1,0.06,"#2b2b2b");
-  var armSwing=moving?Math.sin(phase)*0.6:Math.sin(time*1.5+seed)*0.06;
+  var armSwing=opts.sit?-0.95+Math.sin(time*3.2+seed)*0.18:
+    moving?Math.sin(phase)*0.6:Math.sin(time*1.5+seed)*0.06;
   if(opts.meat){
     pivotPart("cyl",-0.44,1.62+bob,0,-armSwing,0,0.16,0,-0.34,0,0.2,0.72,0.2,shirt);
     pivotPart("cyl",0.44,1.62+bob,0,-0.85,0,-0.25,0,-0.34,0,0.2,0.72,0.2,shirt);
@@ -1530,6 +1965,103 @@ function buildMeatChunk(x,y,z,s,rz){
   P("sph",-0.58*s,-0.3*s,0.09*s,0.22*s,0.22*s,0.22*s,"#fff8ec");
   P("sph",-0.58*s,-0.3*s,-0.09*s,0.22*s,0.22*s,0.22*s,"#fff8ec");
   curModel=save;
+}
+/* ---------- ravintolat: ihmiset käyvät sisällä syömässä ---------- */
+function buildRestaurant(p){
+  var type=p.type, enc=encOf(type), halfE=enc/2, w=enc-0.6, hw=w/2;
+  var conf={
+    kahvila:{wall:"#fff7e8",trim:"#8a5f30",roof:"#2e9e8f",sign:"KAHVILA",awning:"#2e9e8f"},
+    pikaruokala:{wall:"#fff3e0",trim:"#c92a2a",roof:"#e03131",sign:"PIKARUOKALA",awning:"#fab005"},
+    ravintola:{wall:"#fdf6ec",trim:"#7a3b00",roof:"#a63d2a",sign:"RAVINTOLA",awning:"#c0392b"}
+  }[type];
+  var wallH=3.1;
+  curMat=1;
+  /* lattia ja terassi oven edessä */
+  P("box",0,0.09,0,w+0.5,0.18,w+0.5,"#d9c9a8");
+  P("box",0,0.07,hw+1.0,3.4,0.14,1.9,"#cbb27e");
+  /* seinät: taka, sivut, etu oven molemmin puolin + palkki oven päällä */
+  P("box",0,wallH/2,-hw,w,wallH,0.28,conf.wall);
+  P("box",-hw,wallH/2,0,0.28,wallH,w,conf.wall);
+  P("box",hw,wallH/2,0,0.28,wallH,w,conf.wall);
+  var doorW=1.9, segW=(w-doorW)/2;
+  P("box",-(doorW/2+segW/2),wallH/2,hw,segW,wallH,0.28,conf.wall);
+  P("box",(doorW/2+segW/2),wallH/2,hw,segW,wallH,0.28,conf.wall);
+  P("box",0,wallH-0.35,hw,doorW,0.7,0.28,conf.wall);
+  P("box",0,wallH+0.1,0,w+1.05,0.22,w+1.05,conf.roof);
+  /* ikkunat lasia: etuseinässä ja sivuilla, sisältä näkyy pöydät */
+  curMat=3; curAlpha=0.42;
+  P("box",-(doorW/2+segW/2),1.85,hw+0.16,segW-0.7,1.5,0.08,"#bfe9ff");
+  P("box",(doorW/2+segW/2),1.85,hw+0.16,segW-0.7,1.5,0.08,"#bfe9ff");
+  P("box",-hw-0.16,1.85,0,0.08,1.4,w*0.55,"#bfe9ff");
+  P("box",hw+0.16,1.85,0,0.08,1.4,w*0.55,"#bfe9ff");
+  curAlpha=1; curMat=1;
+  /* oven kehys ja markiisi */
+  P("box",-doorW/2-0.08,1.25,hw+0.05,0.18,2.5,0.34,conf.trim);
+  P("box",doorW/2+0.08,1.25,hw+0.05,0.18,2.5,0.34,conf.trim);
+  P("box",0,2.62,hw+0.55,3.3,0.12,1.25,conf.awning,0.32,0,0);
+  if(curDetail) for(var ai=0;ai<5;ai++)
+    P("box",-1.32+ai*0.66,2.68,hw+0.55,0.34,0.13,1.28,ai%2?"#ffffff":conf.awning,0.32,0,0);
+  /* katto ja kyltti */
+  P("cone",0,wallH+0.95,0,w+1.5,1.75,w+1.5,conf.roof,0,Math.PI/4,0);
+  P("box",0,wallH+0.62,hw+0.42,Math.min(5.6,w-0.6),0.95,0.18,"#fff3c4");
+  P("box",0,wallH+0.62,hw+0.53,Math.min(5.6,w-0.6)-0.35,0.68,0.06,conf.trim);
+  labelAt(p.wx,wallH+0.62,p.wz+hw+0.62,conf.sign,"rgba(255,243,196,.97)");
+  if(type==="pikaruokala"){
+    P("cyl",0,wallH+2.05,0,1.7,0.42,1.7,"#e8b872");
+    P("cyl",0,wallH+1.78,0,1.85,0.3,1.85,"#7a3b00");
+    P("cyl",0,wallH+1.58,0,1.78,0.18,1.78,"#fab005");
+    P("cyl",0,wallH+1.38,0,1.7,0.36,1.7,"#e8b872");
+  }else if(type==="kahvila"){
+    P("cyl",0,wallH+1.95,0,0.85,0.75,0.85,"#ffffff");
+    P("cyl",0,wallH+2.36,0,0.72,0.12,0.72,"#6e3f1d");
+    P("box",0.55,wallH+1.95,0,0.16,0.5,0.5,"#ffffff");
+  }else{
+    P("cyl",-hw+0.8,wallH+1.35,-hw+0.8,0.55,1.7,0.55,"#9a6a6a");
+    P("sph",-hw+0.8,wallH+2.45,-hw+0.8,0.55,0.7,0.55,"#e9ecef");
+  }
+  /* tarjoilutiski takaseinällä + ruokalista */
+  P("box",0,0.62,-hw+0.85,w*0.72,1.24,0.95,"#8a5f30");
+  P("box",0,1.3,-hw+0.85,w*0.78,0.14,1.1,"#e8c872");
+  P("box",0,2.35,-hw+0.22,w*0.62,1.0,0.1,"#23402a");
+  if(curDetail) for(var mi=0;mi<4;mi++)
+    P("box",-w*0.22,2.62-mi*0.2,-hw+0.3,w*0.4,0.07,0.05,"#fff8dc");
+  if(curDetail){
+    var foodCols=["#e03131","#fab005","#2f9e44","#e64980"];
+    for(var fi=0;fi<4;fi++){
+      P("cyl",-w*0.27+fi*w*0.18,1.48,-hw+0.85,0.42,0.1,0.42,"#ffffff");
+      P("sph",-w*0.27+fi*w*0.18,1.62,-hw+0.85,0.34,0.24,0.34,foodCols[fi]);
+    }
+    P("sph",-1.6,2.78,0,0.34,0.34,0.34,"#ffe066");
+    P("sph",1.6,2.78,0,0.34,0.34,0.34,"#ffe066");
+    P("sph",0,2.85,hw-1.2,0.34,0.34,0.34,"#ffe066");
+  }
+  /* pöydät, tuolit, lautaset ja ruoat — ihmiset istuvat näihin */
+  restaurantTables(type).forEach(function(tb,ti){
+    P("cyl",tb.x,0.78,tb.z,1.45,0.12,1.45,"#ffffff");
+    P("cyl",tb.x,0.4,tb.z,0.18,0.78,0.18,"#6e4a22");
+    P("cyl",tb.x,0.06,tb.z,0.8,0.1,0.8,"#6e4a22");
+    /* tuoli pöydän eteläpuolella (vieras istuu tähän) + toinen pohjoispuolella */
+    [[tb.z+1.08,0],[tb.z-1.08,1]].forEach(function(ch){
+      P("box",tb.x,0.52,ch[0],0.72,0.12,0.66,conf.trim);
+      P("box",tb.x,1.0,ch[0]+(ch[1]?-0.32:0.32),0.72,1.0,0.12,conf.trim);
+      P("box",tb.x-0.3,0.26,ch[0]-0.26,0.1,0.52,0.1,"#5c3d1e");
+      P("box",tb.x+0.3,0.26,ch[0]-0.26,0.1,0.52,0.1,"#5c3d1e");
+      P("box",tb.x-0.3,0.26,ch[0]+0.26,0.1,0.52,0.1,"#5c3d1e");
+      P("box",tb.x+0.3,0.26,ch[0]+0.26,0.1,0.52,0.1,"#5c3d1e");
+    });
+    if(curDetail){
+      P("cyl",tb.x-0.3,0.88,tb.z+0.28,0.44,0.07,0.44,"#e9ecef");
+      P("sph",tb.x-0.3,0.99,tb.z+0.28,0.34,0.18,0.34,ti%2?"#e8590c":"#2f9e44");
+      P("cyl",tb.x+0.34,0.9,tb.z-0.2,0.2,0.22,0.2,"#4dabf7");
+      P("sph",tb.x+0.05,0.96,tb.z-0.42,0.22,0.3,0.22,"#e64980");
+    }
+  });
+  /* kukkaruukut oven vieressä */
+  [-1,1].forEach(function(sd){
+    P("cyl",sd*(doorW/2+0.75),0.32,hw+0.75,0.62,0.64,0.62,"#c0392b");
+    P("sph",sd*(doorW/2+0.75),0.85,hw+0.75,0.72,0.62,0.72,"#2f9e44");
+    if(curDetail) P("sph",sd*(doorW/2+0.75),1.18,hw+0.75,0.24,0.24,0.24,"#e64980");
+  });
 }
 /* ---------- koristeet, aidat, portti, lihaboxi ---------- */
 function buildDeco(p){
@@ -1589,11 +2121,17 @@ function buildDeco(p){
     P("sph",0,3.25,0,0.62,0.62,0.62,"#ffe066");
     P("cone",0,3.7,0,0.85,0.5,0.85,"#343a40");
   }else if(t==="lammikko"){
-    P("cyl",0,0.1,0,3.1,0.2,3.1,"#63c7ee");
-    if(curDetail) P("sph",0.6,0.28,0.4,0.7,0.12,0.5,"#2f9e44");
+    P("cyl",0,0.08,0,3.35,0.16,3.35,"#cbb27e");
+    curAlpha=0.62; P("cyl",0,0.22,0,3.05,0.24,3.05,"#1e9bff"); curAlpha=1;
+    curAlpha=0.4; P("cyl",0,0.36,0,2.9,0.06,2.9,"#a5e3ff"); curAlpha=1;
+    if(curDetail){
+      P("sph",0.6,0.4,0.4,0.7,0.12,0.5,"#2f9e44");
+      P("sph",-0.8,0.4,-0.5,0.55,0.1,0.45,"#37b24d");
+      P("sph",0.55,0.5,0.35,0.2,0.18,0.2,"#e64980");
+    }
   }else if(t==="suihkulahde"){
     P("cyl",0,0.45,0,2.7,0.9,2.7,"#ced4da");
-    P("cyl",0,0.82,0,2.35,0.18,2.35,"#63c7ee");
+    curAlpha=0.65; P("cyl",0,0.84,0,2.35,0.2,2.35,"#1e9bff"); curAlpha=1;
     P("cyl",0,1.5,0,0.4,1.5,0.4,"#adb5bd");
     P("cyl",0,2.15,0,1.25,0.28,1.25,"#ced4da");
     var drop=Math.sin(time*5+p.seed)*0.12;
@@ -1636,6 +2174,8 @@ function buildDeco(p){
       curModel=save;
     }
     labelAt(p.wx,5.9,p.wz,ITEMS[t].name);
+  }else if(isRestaurantType(t)){
+    buildRestaurant(p);
   }else if(t==="linna"){
     P("box",0,1.7,0,3.4,3.4,2.8,"#ced4da");
     [[-1.6,-1.2],[1.6,-1.2],[-1.6,1.2],[1.6,1.2]].forEach(function(c){
@@ -1777,17 +2317,117 @@ function fenceModel(cx,cz,size,height,color,style){
   curModel=save;
 }
 function buildEnclosureSign(p,enc){
-  var it=ITEMS[p.type], save=curModel;
-  var sx=p.wx+Math.min(2.4,Math.max(1.4,enc*0.26))/2+0.85, sz=p.wz+enc/2+0.42;
-  curModel=matTRS(sx,0,sz,0,0,0,1,1,1);
-  P("cyl",0,0.75,0,0.14,1.5,0.14,"#6e4a22");
-  P("box",0,1.62,0,1.9,0.78,0.12,"#fff3c4");
-  P("box",0,1.62,0.07,1.72,0.6,0.04,it.cat==="godzilla"?"#464678":"#2e7a3c");
-  P("cone",0,2.18,0,2.15,0.42,0.7,"#8a5f30",0,Math.PI/4,0);
+  /* Lappu aidan ulkopuolella portin vieressä: kuva, nimi ja tiedot.
+     Napauttamalla lappua aukeaa tietokortti. */
+  var it=ITEMS[p.type], save=curModel, sp=signPos(p);
+  curMat=1;
+  curModel=matTRS(sp.x,0,sp.z,0,0,0,1,1,1);
+  P("cyl",-0.85,0.8,0,0.15,1.6,0.15,"#6e4a22");
+  P("cyl",0.85,0.8,0,0.15,1.6,0.15,"#6e4a22");
+  P("box",0,1.72,0,2.35,1.3,0.13,"#8a5f30");
+  P("box",0,1.72,0.08,2.15,1.12,0.05,"#fff8dc");
+  P("cone",0,2.58,0,2.7,0.5,1.0,"#c0392b",0,Math.PI/4,0);
   curModel=save;
-  if(distToCam(sx,sz)<56)
-    labelAt(sx,1.62,sz+0.12,it.name+(p.happy>=75?"  ♥":p.happy<30?"  nälkäinen!":""),
-      "rgba(255,243,196,.96)");
+  signJobs.push({x:sp.x,y:1.72,z:sp.z+0.14,emo:it.emo,name:it.name,
+    food:p.food||0,happy:p.happy});
+}
+function buildBowlWater(p,enc,it){
+  /* Ruokakuppi kiinni aitaan sisäpuolelle + juomakuppi täynnä vettä.
+     Kuppi näyttää ruoan määrän (0-3). */
+  var save=curModel, bp=bowlPos(p), wp=waterBowlPos(p);
+  var sc=Math.min(1.5,Math.max(0.85,enc/9));
+  curMat=2;
+  /* kiinnitystangot kupista aitaan */
+  curModel=matT(p.wx,0,p.wz);
+  P("box",bp.x-p.wx,0.72,enc/2-0.3,0.12,0.12,0.75,"#495057");
+  P("box",wp.x-p.wx,0.72,enc/2-0.3,0.12,0.12,0.75,"#495057");
+  /* ruokakuppi */
+  curModel=matTRS(bp.x,0,bp.z,0,0,0,sc,sc,sc);
+  P("cyl",0,0.34,0,0.5,0.68,0.5,"#868e96");
+  P("cyl",0,0.72,0,1.25,0.42,1.25,"#c92a2a");
+  P("cyl",0,0.9,0,1.34,0.14,1.34,"#e03131");
+  var food=p.food||0;
+  if(food>0){
+    P("cyl",0,0.86+food*0.07,0,1.02,0.16+food*0.1,1.02,"#a9743f");
+    for(var i=0;i<food;i++)
+      buildMeatChunk(-0.28+i*0.28,1.12+food*0.05,(i%2?0.16:-0.14),0.72,i*0.8);
+  }else{
+    P("cyl",0,0.88,0,1.02,0.08,1.02,"#7d1f1f");
+  }
+  /* juomakuppi täynnä vettä */
+  curModel=matTRS(wp.x,0,wp.z,0,0,0,sc,sc,sc);
+  P("cyl",0,0.32,0,0.5,0.64,0.5,"#868e96");
+  P("cyl",0,0.68,0,1.2,0.4,1.2,"#1971c2");
+  curMat=5; curAlpha=0.78;
+  P("cyl",0,0.9,0,1.04,0.12,1.04,"#35b6ff");
+  curAlpha=0.45;
+  P("cyl",0,0.97+Math.sin(time*2.4+p.seed)*0.015,0,0.9,0.05,0.9,"#c9f1ff");
+  curAlpha=1;
+  curModel=save;
+  var pd=Math.hypot(player.x-bp.x,player.z-bp.z);
+  if(pd<15)
+    labelAt(bp.x,1.85*sc,bp.z+0.3,"Ruokakuppi "+food+"/"+FOOD_MAX,
+      food>0?"rgba(210,245,210,.96)":"rgba(255,243,196,.96)");
+}
+function buildWaterVolume(p,enc,it){
+  /* Oikea vesi: läpinäkyvä sininen tilavuus oikealla korkeudella,
+     aaltoileva pinta, kuplat ja valoläiskät pohjassa. */
+  var save=curModel, seed=p.seed||1;
+  curMat=5;
+  if(p.type==="krokotiili"){
+    var px=p.wx+enc*0.28, pz=p.wz-enc*0.28, pr=Math.min(2.1,enc*0.17);
+    curModel=matT(px,0,pz); curAlpha=0.68;
+    P("cyl",0,0.16,0,pr*2,0.32,pr*2,"#1e9bff");
+    curAlpha=0.42;
+    P("cyl",0,0.34+Math.sin(time*2+seed)*0.02,0,pr*1.85,0.06,pr*1.85,"#a5e3ff");
+    curAlpha=1; curModel=save; return;
+  }
+  if(it.cat!=="vesi") return;
+  var wl=waterLevelFor(p.type);
+  var wave=gfxMode==="paras"?0:Math.sin(time*1.9+seed*3)*0.035;
+  if(p.type==="pingviini"){
+    /* takapuoli uima-allas, etupuoli jäätä jossa pingviini kävelee */
+    curModel=matT(p.wx,0,p.wz-enc/4); curAlpha=0.6;
+    P("box",0,wl/2,0,enc-0.3,wl,enc/2-0.25,"#1593d8");
+    curAlpha=0.42;
+    P("box",0,wl+0.03+wave,0,enc-0.3,0.07,enc/2-0.25,"#8fdcff");
+    curAlpha=1; curMat=4;
+    P("box",0,wl*0.55,enc/4-0.1,enc-0.3,0.22,0.5,"#ffffff");
+    curModel=save; return;
+  }
+  curModel=matT(p.wx,0,p.wz);
+  curAlpha=0.5;
+  P("box",0,wl/2,0,enc-0.28,wl,enc-0.28,"#1288cc");
+  curAlpha=0.34;
+  P("box",0,wl+0.04+wave,0,enc-0.28,0.09,enc-0.28,"#8fdcff");
+  /* hiekkasaarekkeet takakulmissa suojan ja palmun alla */
+  curAlpha=1; curMat=4;
+  var sc2=Math.min(1.7,Math.max(0.7,enc/10));
+  P("cyl",-(enc/2-1.7*sc2),wl-0.32,-(enc/2-1.5*sc2),3.4*sc2,0.7,3.0*sc2,"#e3c98f");
+  P("cyl",(enc/2-1.5*sc2),wl-0.32,-(enc/2-1.5*sc2),3.0*sc2,0.7,3.0*sc2,"#e3c98f");
+  var d=distToCam(p.wx,p.wz);
+  if(d<60&&gfxMode!=="paras"){
+    curMat=5;
+    /* kuplat nousevat vedessä */
+    var nb=gfxMode==="kevyt"?4:10;
+    curAlpha=0.65;
+    for(var bi=0;bi<nb;bi++){
+      var bx=(hash01(seed*31+bi*7)-0.5)*(enc-2.4);
+      var bz=(hash01(seed*37+bi*11)-0.5)*(enc-2.4);
+      var by=((time*0.16+hash01(seed*41+bi))%1)*Math.max(0.3,wl-0.25)+0.12;
+      var bs=0.1+hash01(seed*43+bi)*0.13;
+      P("sph",bx+Math.sin(time*2.2+bi*1.7)*0.09,by,bz,bs,bs,bs,"#e8f8ff");
+    }
+    /* aaltorenkaat pinnalla */
+    for(var ri=0;ri<3;ri++){
+      var ph=((time*0.32+ri*0.33+seed)%1);
+      curAlpha=0.42*(1-ph);
+      P("cyl",Math.sin(seed+ri*2.1)*(enc/2-2.2),wl+0.1,
+        Math.cos(seed+ri*1.7)*(enc/2-2.2),0.8+ph*2.2,0.05,0.8+ph*2.2,"#eaf9ff");
+    }
+    curAlpha=1;
+  }
+  curModel=save;
 }
 function buildEnclosureProps(p,enc,it,dist){
   var save=curModel, seed=p.seed||1;
@@ -1846,16 +2486,7 @@ function buildEnclosureProps(p,enc,it,dist){
   at(flip*(h-2.2*sc),h*0.25,seed*2,sc);
   P("cyl",0,0.42,0,0.8,2.6,0.8,"#8a5f30",0,0,Math.PI/2);
   P("cyl",-1.32,0.42,0,0.66,0.1,0.66,"#e8c872",0,0,Math.PI/2);
-  /* ruokinta-astia portin lähellä + vesiastia */
-  at(-1.5*sc,h-1.25*sc,0,sc);
-  P("cyl",0,0.3,0,1.5,0.6,1.5,"#c92a2a");
-  P("cyl",0,0.62,0,1.28,0.18,1.28,it.cat==="vesi"?"#63c7ee":"#e8b872");
-  if(lod===0){
-    buildMeatChunk(0.25,0.95,0.1,0.85,0.4);
-    at(1.55*sc,h-1.25*sc,0,sc);
-    P("cyl",0,0.26,0,1.3,0.52,1.3,"#1971c2");
-    P("cyl",0,0.54,0,1.1,0.14,1.1,"#a5d8ff");
-  }
+  /* ruoka- ja juomakuppi piirretään erikseen kiinni aitaan (buildBowlWater) */
   if(it.fly){
     at(0,-h*0.15,0,Math.min(2.2,sc*1.4));
     P("cyl",0,1.8,0,0.22,3.6,0.22,"#6e4a22");
@@ -1993,27 +2624,19 @@ function buildWorldModels(){
     curDetail=d<detailDist();
     curAlpha=1;
     if(it.deco){
-      var faceYaw=Math.atan2(-p.wx,-p.wz);
+      var faceYaw=isRestaurantType(p.type)?0:Math.atan2(-p.wx,-p.wz);
       curModel=matTRS(p.wx,0,p.wz,0,faceYaw,0,1,1,1);
       buildDeco(p);
     }else{
       var enc=encOf(p.type);
-      var fenceH=it.cat==="godzilla"?3.4:it.cat==="dino"?2.3:it.cat==="pedot"?1.7:1.1;
+      var fenceH=it.cat==="godzilla"?3.4:it.cat==="dino"?2.3:it.cat==="pedot"?1.7:
+        it.cat==="vesi"?waterLevelFor(p.type)+0.95:1.1;
       fenceModel(p.wx,p.wz,enc,fenceH,
         it.cat==="godzilla"?"#464678":"#7a542a",fenceStyleFor(p.type));
       buildEnclosureProps(p,enc,it,d);
+      buildWaterVolume(p,enc,it);
+      buildBowlWater(p,enc,it);
       buildEnclosureSign(p,enc);
-      if(it.cat==="vesi"&&curDetail){
-        curMat=5;
-        for(var i=0;i<3;i++){
-          var ripple=0.7+((time*0.45+i*0.33+p.seed)%1)*1.7;
-          curAlpha=0.5*(1-((time*0.45+i*0.33+p.seed)%1));
-          curModel=matT(p.wx+Math.sin(p.seed+i*2.1)*(enc/2-2),0.1,
-                        p.wz+Math.cos(p.seed+i*1.7)*(enc/2-2));
-          P("cyl",0,0,0,ripple,0.08,ripple,"#dff6ff");
-        }
-        curAlpha=1;
-      }
       if(it.cat==="godzilla"){
         [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(c){
           curModel=matT(p.wx+c[0]*(enc/2-0.3),fenceH+0.45,p.wz+c[1]*(enc/2-0.3));
@@ -2021,12 +2644,19 @@ function buildWorldModels(){
         });
       }
       var spec=MODELS[p.type];
-      var mScale=scaleOf(p.type);
-      var flyY=it.fly?(it.flyY||3)+Math.sin(time*2+p.seed)*0.45:
-        (spec&&spec.kind==="fish"?spec.s*mScale*0.45+
-          (gfxMode==="paras"?0:Math.sin(time*2.6+p.seed*4)*0.09*mScale):0);
+      var mScale=scaleOf(p.type), scaleY=mScale;
+      var wl2=waterLevelFor(p.type), bobY=gfxMode==="paras"?0:Math.sin(time*2.4+p.seed*4)*0.07;
+      var flyY=0;
+      if(it.fly) flyY=p.landed?0:(it.flyY||3)+Math.sin(time*2+p.seed)*0.45;
+      else if(spec&&spec.kind==="fish"){
+        /* kala ui veden sisällä: selkäevä rikkoo pinnan, vatsa ei maan alla */
+        scaleY=mScale*0.62;
+        flyY=Math.max(0.12,wl2-0.62*spec.s*scaleY)+bobY;
+      }
+      else if(p.type==="kilpikonna") flyY=Math.max(0,wl2-0.34)+bobY*0.7;
+      else if(p.type==="mustekala") flyY=bobY*0.5;
       var heading=p.heading||0;
-      curModel=matTRS(p.ax,flyY,p.az,0,heading,0,mScale,mScale,mScale);
+      curModel=matTRS(p.ax,flyY,p.az,0,heading,0,mScale,scaleY,mScale);
       buildAnimalModel(p.type,{moving:!!p.moving,phase:p.walkPh||0,seed:p.seed,fly:!!it.fly,
         headYaw:p.headYaw||0,headPitch:p.headPitch||0,bodyDrop:p.bodyDrop||0,
         behavior:p.behavior||"idle"});
@@ -2050,10 +2680,24 @@ function buildWorldModels(){
     if(d>maxDist) return;
     curDetail=d<detailDist(); curAlpha=1;
     var jumpY=v.jumpT>0?Math.sin((0.55-v.jumpT)/0.55*Math.PI)*0.5:0;
-    curModel=matTRS(v.x,jumpY,v.z,0,v.heading||Math.PI,0,1,1,1);
-    buildPerson(v.seed,!!v.moving,time*7.5+v.seed*10,{});
+    var sitY=v.sit?-0.42:0;
+    curModel=matTRS(v.x,jumpY+sitY,v.z,0,v.heading||Math.PI,0,1,1,1);
+    buildPerson(v.seed,!!v.moving,time*7.5+v.seed*10,{sit:!!v.sit});
     if(v.bubble&&v.bubbleT>0&&d<40)
       labelAt(v.x,2.75,v.z,v.bubble.replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").trim());
+  });
+  /* työntekijät uniformussa */
+  workersRt.forEach(function(w){
+    var d=distToCam(w.x,w.z);
+    if(d>maxDist) return;
+    curDetail=d<detailDist(); curAlpha=1;
+    curModel=matTRS(w.x,0,w.z,0,w.heading||0,0,1,1,1);
+    buildPerson(w.seed,!!w.moving,w.walkPh||0,
+      {shirt:"#2e9e4f",pants:"#1f4d2e",hair:"#3b2a1a",cap:"#ffd93b",
+       vest:true,meat:w.carry>0});
+    if(d<30) labelAt(w.x,2.85,w.z,"Työntekijä "+w.name,"rgba(220,245,220,.95)");
+    if(w.bubble&&w.bubbleT>0&&d<40)
+      labelAt(w.x,3.45,w.z,w.bubble,"rgba(255,255,255,.96)");
   });
   /* ATOMIC BREATH -säde */
   if(atomic.p && atomic.t>0){
@@ -2106,7 +2750,7 @@ function buildWorldModels(){
   if(thirdPerson){
     var f=fwd();
     curDetail=true; curAlpha=1;
-    curModel=matTRS(player.x,0,player.z,0,Math.atan2(f.x,f.z),0,1,1,1);
+    curModel=matTRS(player.x,0,player.z,0,player.heading,0,1,1,1);
     buildPerson(3.7,!!player.moving,player.bob*2.1,
       {shirt:"#e8590c",pants:"#1971c2",hair:"#2b2b2b",cap:"#ffd93b",meat:state.meat>0});
   }
@@ -2133,8 +2777,8 @@ function buildWorldModels(){
     curAlpha=0.55; curDetail=false;
     var gSpec=MODELS[selected];
     var gScale=git.deco?1:scaleOf(selected);
-    var gY=git.fly?(git.flyY||3):(gSpec&&gSpec.kind==="fish"?gSpec.s*gScale*0.45:0);
-    curModel=matTRS(ghost.x,gY,ghost.z,0,player.yaw+Math.PI,0,gScale,gScale,gScale);
+    var gY=git.fly?(git.flyY||3):(gSpec&&gSpec.kind==="fish"?Math.max(0.12,waterLevelFor(selected)-0.4):0);
+    curModel=matTRS(ghost.x,gY,ghost.z,0,isRestaurantType(selected)?0:player.yaw+Math.PI,0,gScale,gScale,gScale);
     if(git.deco) buildDeco({type:selected,wx:ghost.x,wz:ghost.z,seed:2});
     else buildAnimalModel(selected,{moving:true,phase:time*5,seed:2,fly:!!git.fly});
     curAlpha=1;
@@ -2302,6 +2946,7 @@ function draw(){
       }
     }
     else if(p.type==="lammikko") groundQuad(p.wx,p.wz,3.2,"#63c7ee");
+    else if(isRestaurantType(p.type)) groundQuad(p.wx,p.wz,encOf(p.type),"#e8dcc0");
   });
   drawGroundShadows();
   if(ghost&&selected&&!ITEMS[selected].tool){
@@ -2322,6 +2967,7 @@ function draw(){
   octx.save();
   if(shake>0) octx.translate((Math.random()-0.5)*shake,(Math.random()-0.5)*shake);
   drawLabels();
+  drawSigns();
   particles.forEach(function(pt){
     var p=project(pt.x,pt.y,pt.z); if(p) drawParticleShape(pt,p);
   });
@@ -2352,8 +2998,13 @@ function drawMinimap(){
   }
   state.placed.forEach(function(p){
     var it=ITEMS[p.type], s=footprint(p)*scale;
-    mctx.fillStyle=it.deco?"rgba(255,255,255,.9)":(CAT_BG[it.cat]||"#fff");
+    mctx.fillStyle=isRestaurantType(p.type)?"#f28c13":it.deco?"rgba(255,255,255,.9)":(CAT_BG[it.cat]||"#fff");
     mctx.fillRect(mx(p.wx)-s/2,mz(p.wz)-s/2,s,s);
+    if(isRestaurantType(p.type)){
+      mctx.fillStyle="#fff"; mctx.font="900 11px 'Trebuchet MS',sans-serif";
+      mctx.textAlign="center"; mctx.textBaseline="middle";
+      mctx.fillText("R",mx(p.wx),mz(p.wz)+1);
+    }
     if(!it.deco){
       mctx.fillStyle="#23402a"; mctx.beginPath();
       mctx.arc(mx(p.ax!=null?p.ax:p.wx),mz(p.az!=null?p.az:p.wz),Math.max(2.4,s*0.16),0,7); mctx.fill();
@@ -2367,6 +3018,10 @@ function drawMinimap(){
   mctx.fillStyle="#ffd93b"; mctx.fillRect(mx(0)-10,mz(lh)-5,20,10);
   visitors.forEach(function(v){
     mctx.fillStyle="#fff"; mctx.beginPath(); mctx.arc(mx(v.x),mz(v.z),3,0,7); mctx.fill();
+  });
+  workersRt.forEach(function(w){
+    mctx.fillStyle="#2e9e4f"; mctx.strokeStyle="#fff"; mctx.lineWidth=1.6;
+    mctx.beginPath(); mctx.arc(mx(w.x),mz(w.z),4.4,0,7); mctx.fill(); mctx.stroke();
   });
   if(ghost&&selected){
     mctx.strokeStyle="#f28c13"; mctx.lineWidth=3;
@@ -2389,13 +3044,44 @@ function collides(x,z){
   if(rectsOverlap(x,z,0.55,state.box.x,state.box.z,1.6)) return true;
   for(var i=0;i<state.placed.length;i++){
     var p=state.placed[i], h=footprint(p)/2;
-    if(ITEMS[p.type].deco){ if(Math.hypot(x-p.wx,z-p.wz)<1.1) return true; }
+    if(isRestaurantType(p.type)){
+      /* seinät ovat kiinteät, ovesta (+z) pääsee sisään syömään */
+      var dx=x-p.wx, dz=z-p.wz, hw=(encOf(p.type)-0.6)/2;
+      if(Math.abs(dx)<hw+0.55&&Math.abs(dz)<hw+0.55){
+        var inDoor=Math.abs(dx)<0.95&&dz>hw-1.4;
+        var inside=Math.abs(dx)<hw-0.45&&Math.abs(dz)<hw-0.45;
+        if(!inDoor&&!inside) return true;
+        if(inside){
+          /* pöydät ja tiski eivät kävele läpi */
+          var tables=restaurantTables(p.type);
+          for(var ti=0;ti<tables.length;ti++)
+            if(Math.hypot(dx-tables[ti].x,dz-tables[ti].z)<1.0) return true;
+          if(dz<-hw+1.55&&Math.abs(dx)<hw*0.78) return true;
+        }
+      }
+    }
+    else if(ITEMS[p.type].deco){ if(Math.hypot(x-p.wx,z-p.wz)<(ITEMS[p.type].shop?1.45:1.1)) return true; }
     else if(rectsOverlap(x,z,0.55,p.wx,p.wz,h)) return true;
   }
   return false;
 }
 var stepTimer=0;
+/* Katseen kohde: sormi asettaa kohteen, kamera kääntyy siihen pehmeästi
+   ilman hyppyjä. Vedä oikealle = katse oikealle, vedä ylös = katse ylös. */
+var lookTargetYaw=null, lookTargetPitch=0;
+function angleDiff(a,b){
+  var d=a-b;
+  while(d>Math.PI)d-=Math.PI*2;
+  while(d<-Math.PI)d+=Math.PI*2;
+  return d;
+}
 function updatePlayer(dt){
+  if(lookTargetYaw===null){ lookTargetYaw=player.yaw; lookTargetPitch=player.pitch; }
+  if(keys["q"]) lookTargetYaw-=dt*1.9;
+  if(keys["e"]) lookTargetYaw+=dt*1.9;
+  var lk=1-Math.exp(-dt*17);
+  player.yaw+=angleDiff(lookTargetYaw,player.yaw)*lk;
+  player.pitch+=(lookTargetPitch-player.pitch)*lk;
   var mx=joyVec.x, mz=joyVec.y;
   if(keys["w"]||keys["arrowup"]) mz-=1;
   if(keys["s"]||keys["arrowdown"]) mz+=1;
@@ -2421,6 +3107,12 @@ function updatePlayer(dt){
   player.vz+=(tvz-player.vz)*blend;
   var spd=Math.hypot(player.vx,player.vz);
   player.moving=spd>0.3?1:0;
+  if(spd>0.55){
+    /* hahmo kääntyy pehmeästi kulkusuuntaan (ulkokulmassa näkyy) */
+    var targetHeading=Math.atan2(player.vx,player.vz);
+    player.heading+=angleDiff(targetHeading,player.heading)*
+      Math.min(1,dt*(player.run?9:7));
+  }
   if(!player.moving){ player.vx=0; player.vz=0; return; }
   var dx=player.vx*dt, dz=player.vz*dt;
   /* akselikohtainen liike = liukuu aitaa/seinää pitkin jumittumatta */
@@ -2454,12 +3146,17 @@ function joyMove(e){
   joyVec.x=dx/max; joyVec.y=dy/max;
 }
 joy.addEventListener("pointerdown",function(e){
-  joyId=e.pointerId; joy.setPointerCapture(e.pointerId); joyMove(e); e.preventDefault();
+  if(joyId!==null) return; /* toinen sormi ohjaimella ei sekoita liikettä */
+  joyId=e.pointerId;
+  try{ joy.setPointerCapture(e.pointerId); }catch(err){}
+  joy.classList.add("dragging");
+  joyMove(e); e.preventDefault();
 });
 joy.addEventListener("pointermove",function(e){ if(e.pointerId===joyId) joyMove(e); });
 function joyEnd(e){
   if(e.pointerId!==joyId) return;
   joyId=null; joyVec.x=0; joyVec.y=0; knob.style.transform="";
+  joy.classList.remove("dragging");
 }
 joy.addEventListener("pointerup",joyEnd);
 joy.addEventListener("pointercancel",joyEnd);
@@ -2467,16 +3164,30 @@ joy.addEventListener("pointercancel",joyEnd);
 /* katseen kääntäminen vetämällä + napautus kohteeseen/maahan */
 var lookId=null, lookLast=null, tapStart=null;
 canvas.addEventListener("pointerdown",function(e){
+  if(lookId!==null) return; /* vain ensimmäinen katse-sormi kääntää */
   lookId=e.pointerId; lookLast={x:e.clientX,y:e.clientY};
   tapStart={x:e.clientX,y:e.clientY,t:Date.now()};
-  canvas.setPointerCapture(e.pointerId);
+  if(lookTargetYaw===null){ lookTargetYaw=player.yaw; lookTargetPitch=player.pitch; }
+  try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
 });
 canvas.addEventListener("pointermove",function(e){
   if(e.pointerId!==lookId||!lookLast) return;
-  var dx=e.clientX-lookLast.x, dy=e.clientY-lookLast.y;
-  lookLast={x:e.clientX,y:e.clientY};
-  player.yaw+=dx*0.0049;
-  player.pitch=Math.max(-0.72,Math.min(0.72,player.pitch+dy*0.0034));
+  /* kaikki välinäytteet mukaan = tasainen kääntö myös nopealla vedolla */
+  var evs=(e.getCoalescedEvents&&e.getCoalescedEvents().length)?
+    e.getCoalescedEvents():[e];
+  for(var i=0;i<evs.length;i++){
+    var ev=evs[i];
+    var dx=ev.clientX-lookLast.x, dy=ev.clientY-lookLast.y;
+    lookLast={x:ev.clientX,y:ev.clientY};
+    /* rajoita yksittäinen hyppy (esim. sormen lipeäminen) */
+    dx=Math.max(-70,Math.min(70,dx));
+    dy=Math.max(-70,Math.min(70,dy));
+    if(lookTargetYaw===null){ lookTargetYaw=player.yaw; lookTargetPitch=player.pitch; }
+    lookTargetYaw+=dx*0.0043;              /* vedä oikealle -> katse oikealle */
+    lookTargetPitch=Math.max(-0.72,Math.min(0.72,
+      lookTargetPitch-dy*0.0031));         /* vedä ylös -> katse ylös (ei käänteinen) */
+  }
+  e.preventDefault();
 });
 function canvasUp(e){
   if(e.pointerId!==lookId) return;
@@ -2510,9 +3221,53 @@ function nearestItem(maxDist){
   });
   return best?{p:best,edge:bd}:null;
 }
+var infoP=null;
+function openInfo(p){
+  infoP=p;
+  var it=ITEMS[p.type], info=ANIMAL_INFO[p.type]||{food:"Ruokaa kupista",from:"Eläintarha",fact:"Ihana eläin!"};
+  document.getElementById("infoEmo").textContent=it.emo;
+  document.getElementById("infoName").textContent=it.name;
+  document.getElementById("infoFacts").innerHTML=
+    '<div class="infoFact"><b>🍖 Syö</b><span>'+info.food+'</span></div>'+
+    '<div class="infoFact"><b>🌍 Kotoisin</b><span>'+info.from+'</span></div>'+
+    '<div class="infoFact"><b>💡 Hauska fakta</b><span>'+info.fact+'</span></div>'+
+    '<div class="infoFact"><b>💗 Onnellisuus</b><span>'+Math.round(p.happy)+'% · ruokakuppi '+(p.food||0)+'/'+FOOD_MAX+
+    ' · antaa +'+fmt(it.inc||0)+' 🪙/vieras</span></div>';
+  document.getElementById("infoOverlay").classList.add("open");
+}
+function closeInfo(){ document.getElementById("infoOverlay").classList.remove("open"); infoP=null; }
 function handleTap(sx,sy){
-  /* napautettu kohde ruudulla? */
+  ensureAudio();
   var r=canvas.getBoundingClientRect(), px=sx-r.left, py=sy-r.top;
+  /* 1) lappu aidan ulkopuolella -> tietokortti */
+  var signBest=null, signBd=72;
+  animals().forEach(function(p){
+    var sp=signPos(p), pr=project(sp.x,1.72,sp.z);
+    if(!pr||pr.d>52) return;
+    var d=Math.hypot(pr.x-px,pr.y-py);
+    if(d<signBd){ signBd=d; signBest=p; }
+  });
+  if(signBest && !selected){
+    openInfo(signBest); sndAnimal(signBest.type,0.9); return;
+  }
+  /* 2) ruokakuppi aidassa -> vie ruoka kupille */
+  var bowlBest=null, bowlBd=66;
+  animals().forEach(function(p){
+    var bp=bowlPos(p), pr=project(bp.x,0.95,bp.z);
+    if(!pr||pr.d>40) return;
+    var d=Math.hypot(pr.x-px,pr.y-py);
+    if(d<bowlBd){ bowlBd=d; bowlBest=p; }
+  });
+  if(bowlBest && !selected){
+    var bedge=Math.max(Math.abs(player.x-bowlBest.wx),Math.abs(player.z-bowlBest.wz))-footprint(bowlBest)/2;
+    if(bedge<4.2){
+      if(state.meat>0) feedAnimal(bowlBest);
+      else toast("🍖 "+ITEMS[bowlBest.type].name+"n ruokakuppi: "+(bowlBest.food||0)+"/"+FOOD_MAX+
+        " — hae ruokaa 📦 LIHABOXISTA ja vie se kupille!");
+      return;
+    }
+  }
+  /* 3) napautettu kohde ruudulla */
   var best=null,bd=76;
   state.placed.forEach(function(p){
     var it=ITEMS[p.type];
@@ -2545,16 +3300,35 @@ function handleTap(sx,sy){
     if(best.type==="godzilla" && edge<7 && atomic.t<=0){ triggerAtomic(best,false); return; }
     if(!it.deco && state.meat>0 && edge<3.6){ feedAnimal(best); return; }
     if(!it.deco){
-      toast(it.emo+" "+it.name+" — onnellisuus "+Math.round(best.happy)+"%, antaa +"+fmt(it.inc||0)+" 🪙/vieras"+
-        (state.meat>0?" · kävele aidan viereen ja anna liha 🍖":" · hae lihaa 📦 LIHABOXISTA (kartalla 🍖)"));
+      sndAnimalAt(best.type,best.ax,best.az,1);
+      toast(it.emo+" "+it.name+" — onnellisuus "+Math.round(best.happy)+"%, kuppi "+(best.food||0)+"/"+FOOD_MAX+
+        (state.meat>0?" · kävele kupille ja vie ruoka 🍖":" · napauta lappua ℹ️ tai hae ruokaa LIHABOXISTA"));
+    }else if(isRestaurantType(best.type)){
+      toast(it.emo+" "+it.name+" — ihmiset käyvät täällä syömässä! +"+fmt(it.inc||0)+" 🪙/syöjä. Voit kävellä ovesta sisään!");
+      beep(760,0.09,"triangle",0.09);
     }else{
       toast(it.emo+" "+it.name+(it.shop?" — vierailijat ostavat täältä! 🛍️":" — kaunis koriste!"));
+      beep(900,0.08,"sine",0.07);
     }
-    beep(900,0.08,"sine",0.07);
   }
 }
 
 /* ================= ELÄINTEN LIIKE AITAUKSESSA ================= */
+function consumeFood(p){
+  if((p.food||0)<=0) return;
+  p.food--; p.happy=Math.min(100,p.happy+38);
+  var it=ITEMS[p.type], bp=bowlPos(p);
+  burst(bp.x,1.5,bp.z,"💗",6);
+  floaters.push({x:p.ax,y:(it.h||2)*0.75+1.1,z:p.az,text:"NAM! kuppi "+p.food+"/"+FOOD_MAX,life:1.5,maxLife:1.5});
+  sndAnimalAt(p.type,p.ax,p.az,0.85);
+  updateHUD(); save(); updateAction();
+}
+function bowlApproach(p){
+  var bp=bowlPos(p), enc=encOf(p.type);
+  var range=Math.max(0.8,enc/2-Math.max(0.7,scaleOf(p.type)*1.5));
+  return {x:Math.max(p.wx-range,Math.min(p.wx+range,bp.x)),
+          z:Math.max(p.wz-range,Math.min(p.wz+range,bp.z-1.35))};
+}
 function updateAnimals(dt){
   animals().forEach(function(p){
     var it=ITEMS[p.type];
@@ -2576,12 +3350,31 @@ function updateAnimals(dt){
         p.headPitch=Math.sin(time*0.9+p.seed)*0.08;
         p.bodyDrop*=0.9;
       }
-      if(p.pause<=0){ p.behavior="idle"; p.headPitch=0; p.bodyDrop=0; }
+      if(p.pause<=0){
+        /* kupilla vielä ruokaa -> syö seuraavankin annoksen */
+        if(p.behavior==="eat"&&p.toBowl&&(p.food||0)>0){
+          consumeFood(p); p.pause=3.0;
+          if((p.food||0)<=0) p.toBowl=false;
+        }else{
+          p.behavior="idle"; p.headPitch=0; p.bodyDrop=0; p.landed=false;
+          if(p.toBowl&&(p.food||0)<=0) p.toBowl=false;
+        }
+      }
       return;
     }
     p.headYaw*=0.92; p.headPitch*=0.9; p.bodyDrop=0;
     var dx=p.tx-p.ax, dz=p.tz-p.az, d=Math.hypot(dx,dz);
-    if(d<0.25){
+    if(d<0.3){
+      var bp=bowlPos(p);
+      if(p.toBowl&&(p.food||0)>0){
+        /* saapui kupille: kääntyy kuppiin päin ja syö */
+        p.heading=Math.atan2(bp.x-p.ax,bp.z-p.az);
+        p.behavior="eat"; p.pause=3.2; p.moving=false; p.landed=!!it.fly;
+        consumeFood(p);
+        if((p.food||0)<=0) p.toBowl=false;
+        return;
+      }
+      p.toBowl=false; p.landed=false;
       var roll=Math.random();
       var canRest=!it.fly&&MODELS[p.type]&&MODELS[p.type].kind!=="fish";
       if(canRest&&roll<0.16){ p.behavior="sleep"; p.pause=4+Math.random()*3.5; }
@@ -2589,17 +3382,29 @@ function updateAnimals(dt){
       else if(canRest&&roll<0.64){ p.behavior="drink"; p.pause=1.8+Math.random()*1.6; }
       else{ p.behavior="idle"; p.pause=0.9+Math.random()*2.6; }
       var range=Math.max(0.8,encOf(p.type)/2-Math.max(0.7,scaleOf(p.type)*1.5));
-      p.tx=p.wx+(Math.random()*2-1)*range;
-      p.tz=p.wz+(Math.random()*2-1)*range;
+      if((p.food||0)>0&&p.happy<85&&Math.random()<0.75){
+        var ap=bowlApproach(p); p.tx=ap.x; p.tz=ap.z; p.toBowl=true;
+      }else if(p.type==="pingviini"){
+        /* pingviini kävelee jäällä etupuolella, allas on takana */
+        p.tx=p.wx+(Math.random()*2-1)*range;
+        p.tz=p.wz+encOf(p.type)*0.16+Math.random()*range*0.75;
+      }else{
+        p.tx=p.wx+(Math.random()*2-1)*range;
+        p.tz=p.wz+(Math.random()*2-1)*range;
+      }
       p.moving=false;
       return;
     }
     var speed=Math.max(0.55,Math.min(2.4,0.75+scaleOf(p.type)*0.75))*(it.fly?1.5:1);
     if(p.happy<25) speed*=0.55;
     p.ax+=dx/d*speed*dt; p.az+=dz/d*speed*dt;
+    /* eläin pysyy aina oman aitauksensa sisällä */
+    var lim=Math.max(0.8,encOf(p.type)/2-Math.max(0.55,scaleOf(p.type)*1.25));
+    p.ax=Math.max(p.wx-lim,Math.min(p.wx+lim,p.ax));
+    p.az=Math.max(p.wz-lim,Math.min(p.wz+lim,p.az));
     p.moving=true; p.walkPh+=dt*speed*3.4/Math.max(0.55,scaleOf(p.type));
     if((gfxMode==="korkea"||gfxMode==="normaali")&&Math.random()<dt*1.6&&
-       Math.hypot(p.ax-player.x,p.az-player.z)<34)
+       Math.hypot(p.ax-player.x,p.az-player.z)<34&&it.cat!=="vesi")
       particles.push({x:p.ax,y:0.2,z:p.az,vy:0.45,kind:"puff",
         size:0.4+scaleOf(p.type)*0.25,life:0.7,maxLife:0.7});
     var targetHeading=Math.atan2(dx/d,dz/d);
@@ -2615,9 +3420,44 @@ function updateAnimals(dt){
 
 /* ================= VIERAILIJAT ================= */
 function streetLine(v){ return Math.round(v/STREET)*STREET; }
+function streetRoute(lane,dest){
+  return [{x:lane,z:half()-1},{x:lane,z:streetLine(dest.z)},
+          {x:streetLine(dest.x),z:streetLine(dest.z)},
+          {x:streetLine(dest.x),z:dest.z},dest];
+}
+function backStreetRoute(lane,from){
+  return [{x:streetLine(from.x),z:from.z},
+          {x:streetLine(from.x),z:streetLine(from.z)},
+          {x:lane,z:streetLine(from.z)},{x:lane,z:half()+2}];
+}
 function spawnVisitor(){
-  var list=animals();
-  if(!list.length) return;
+  var list=animals(), rests=restaurants();
+  if(!list.length&&!rests.length) return;
+  var lane=state.box&&state.box.x>0?-1.75:1.75; /* kaista ei kulje LIHABOXIN läpi */
+  /* osa vierailijoista menee syömään ravintolaan */
+  if(rests.length&&(!list.length||Math.random()<0.4)){
+    var rest=rests[Math.floor(Math.random()*rests.length)];
+    var seats=restaurantSeats(rest), seatIdx=0, bestOcc=1e9;
+    seats.forEach(function(s,si){
+      var occ=visitors.filter(function(v){return v.kind==="food"&&v.target===rest&&v.seatIdx===si;}).length;
+      if(occ<bestOcc){ bestOcc=occ; seatIdx=si; }
+    });
+    var seat=seats[seatIdx], enc=encOf(rest.type);
+    var doorOut={x:rest.wx,z:rest.wz+enc/2+1.7};
+    var doorIn={x:rest.wx,z:rest.wz+enc/2-0.8};
+    var aisle={x:seat.x,z:rest.wz+enc/2-1.0};
+    var route=streetRoute(lane,doorOut).concat([doorIn,aisle,{x:seat.x,z:seat.z}]);
+    visitors.push({
+      x:lane,z:half()+1.5,lane:lane,seed:Math.random()*10,route:route,
+      target:rest,kind:"food",seatIdx:seatIdx,seat:seat,
+      backRoute:[aisle,doorIn,doorOut].concat(backStreetRoute(lane,doorOut)),
+      phase:"go",lookT:0,bubble:null,bubbleT:0,paid:false,moving:true,
+      heading:Math.PI,speed:3.1+Math.random()*0.9,sit:false,blockT:0
+    });
+    state.totalVisitors++;
+    updateHUD(); checkGoals();
+    return;
+  }
   /* kalliimmat eläimet houkuttelevat enemmän vieraita */
   var totalW=0;
   list.forEach(function(p){ totalW+=10+Math.sqrt(ITEMS[p.type].cost)/4; });
@@ -2627,62 +3467,94 @@ function spawnVisitor(){
     if(roll<=0){ target=list[wi]; break; }
   }
   var xv=streetLine(target.wx), zh=streetLine(target.wz);
-  var enc=encOf(target.type), route, view;
+  var enc2=encOf(target.type), view;
   if(Math.abs(target.wx-xv)<=Math.abs(target.wz-zh)){
     var sideX=xv>=target.wx?1:-1;
-    view={x:target.wx+sideX*(enc/2+2.2),z:target.wz};
+    view={x:target.wx+sideX*(enc2/2+2.2),z:target.wz};
   }else{
     var sideZ=zh>=target.wz?1:-1;
-    view={x:target.wx,z:target.wz+sideZ*(enc/2+2.2)};
+    view={x:target.wx,z:target.wz+sideZ*(enc2/2+2.2)};
   }
   view.x=Math.max(-half()+1,Math.min(half()-1,view.x));
   view.z=Math.max(-half()+1,Math.min(half()-1,view.z));
-  var lane=Math.random()<0.5?-1.75:1.75;
-  route=[{x:lane,z:half()-1},{x:lane,z:streetLine(view.z)},
-         {x:streetLine(view.x),z:streetLine(view.z)},view];
   visitors.push({
-    x:lane, z:half()+1.5, lane:lane,
-    seed:Math.random()*10, route:route, target:target,
-    phase:"go", lookT:0, bubble:null, bubbleT:0, paid:false, moving:true, heading:Math.PI,
-    speed:3.1+Math.random()*0.9
+    x:lane,z:half()+1.5,lane:lane,seed:Math.random()*10,
+    route:streetRoute(lane,view),target:target,kind:"animal",
+    phase:"go",lookT:0,bubble:null,bubbleT:0,paid:false,moving:true,
+    heading:Math.PI,speed:3.1+Math.random()*0.9,sit:false,blockT:0
   });
   state.totalVisitors++;
   updateHUD(); checkGoals();
+}
+function visitorCollides(x,z,v){
+  if(z>half()+0.5) return Math.abs(x)>3.2&&z<half()+3;
+  if(Math.abs(x)>half()-0.5||z>half()+2.5||z<-half()+0.5) return true;
+  if(rectsOverlap(x,z,0.5,state.box.x,state.box.z,1.6)) return true;
+  for(var i=0;i<state.placed.length;i++){
+    var p=state.placed[i];
+    if(v&&v.kind==="food"&&v.target===p) continue; /* oma ravintola: sisään saa mennä */
+    if(isRestaurantType(p.type)){
+      if(rectsOverlap(x,z,0.55,p.wx,p.wz,footprint(p)/2-0.2)) return true;
+    }else if(ITEMS[p.type].deco){
+      if(Math.hypot(x-p.wx,z-p.wz)<1.05) return true;
+    }else if(rectsOverlap(x,z,0.62,p.wx,p.wz,footprint(p)/2)) return true;
+  }
+  return false;
 }
 function updateVisitors(dt){
   for(var i=visitors.length-1;i>=0;i--){
     var v=visitors[i];
     if(v.bubbleT>0) v.bubbleT-=dt;
     if(v.jumpT>0) v.jumpT-=dt;
-    if(state.placed.indexOf(v.target)<0 && v.phase!=="leave"){
-      v.phase="leave"; v.route=[{x:v.lane||1.75,z:v.z},{x:v.lane||1.75,z:half()+2}];
+    if(state.placed.indexOf(v.target)<0&&v.phase!=="leave"){
+      v.phase="leave"; v.sit=false;
+      v.route=[{x:v.lane||1.75,z:v.z},{x:v.lane||1.75,z:half()+2}];
     }
-    if(v.phase==="look"){
+    if(v.phase==="look"||v.phase==="eat"){
       v.moving=false; v.lookT-=dt;
+      if(v.phase==="eat"&&v.bubbleT<=0&&v.lookT>0.6){
+        v.bubble=FOOD_PHRASES[Math.floor(Math.random()*FOOD_PHRASES.length)];
+        v.bubbleT=2.2;
+      }
       if(v.lookT<=0){
+        v.sit=false;
         v.route=v.backRoute||[{x:0,z:half()+2}];
         v.phase="leave";
       }
       continue;
     }
     if(!v.route.length){
-      if(v.phase==="go"){
+      if(v.phase==="go"&&v.kind==="food"){
+        /* istuu pöytään syömään ja maksaa */
+        v.phase="eat"; v.sit=true; v.lookT=5.5+Math.random()*3.5;
+        v.heading=Math.atan2(v.seat.tx-v.x,v.seat.tz-v.z);
+        v.bubble=FOOD_PHRASES[Math.floor(Math.random()*FOOD_PHRASES.length)];
+        v.bubbleT=2.4;
+        if(!v.paid){
+          v.paid=true;
+          var price=Math.round((ITEMS[v.target.type].inc||0)*(0.85+Math.random()*0.3));
+          state.coins+=price;
+          floaters.push({x:v.x,y:2.6,z:v.z,text:"+"+fmt(price)+" 🪙",life:1.4,maxLife:1.4});
+          if(Math.hypot(v.x-player.x,v.z-player.z)<26) sndCoin();
+          updateHUD(); save();
+        }
+        burst(v.x,2,v.z,"💗",2);
+      }else if(v.phase==="go"){
         v.phase="look"; v.lookT=2.4+Math.random()*2.2;
-      v.heading=Math.atan2(v.target.ax-v.x,v.target.az-v.z);
-        v.backRoute=[{x:v.lane||1.75,z:streetLine(v.z)},{x:v.lane||1.75,z:half()+2}];
-        if(Math.abs(v.x)>2) v.backRoute.unshift({x:v.x,z:streetLine(v.z)});
+        v.heading=Math.atan2(v.target.ax-v.x,v.target.az-v.z);
+        v.backRoute=backStreetRoute(v.lane||1.75,{x:v.x,z:v.z});
         var cat=ITEMS[v.target.type].cat;
         var phrases=PHRASES[cat]||PHRASES.koristeet;
         v.bubble=phrases[Math.floor(Math.random()*phrases.length)];
         v.bubbleT=v.lookT;
         if(!v.paid){
           v.paid=true;
-          var price=visitorPay(v.target);
+          var price2=visitorPay(v.target);
           var shopInc=state.placed.reduce(function(s2,p){
-            return s2+(ITEMS[p.type].shop?(ITEMS[p.type].inc||0):0);},0);
-          if(shopInc && Math.random()<0.4){ price+=shopInc; v.bubble="Ostin herkkuja! 🍦"; }
-          state.coins+=price;
-          floaters.push({x:v.x,y:2.6,z:v.z,text:"+"+fmt(price)+" 🪙",life:1.4,maxLife:1.4});
+            return s2+(ITEMS[p.type].shop&&!isRestaurantType(p.type)?(ITEMS[p.type].inc||0):0);},0);
+          if(shopInc&&Math.random()<0.4){ price2+=shopInc; v.bubble="Ostin herkkuja! 🍦"; }
+          state.coins+=price2;
+          floaters.push({x:v.x,y:2.6,z:v.z,text:"+"+fmt(price2)+" 🪙",life:1.4,maxLife:1.4});
           if(Math.hypot(v.x-player.x,v.z-player.z)<26) sndCoin();
           updateHUD(); save();
         }
@@ -2692,19 +3564,35 @@ function updateVisitors(dt){
       }
       continue;
     }
-    /* vierailija väistää pelaajaa eikä kävele läpi */
     var pd=Math.hypot(v.x-player.x,v.z-player.z);
-    if(pd<1.25&&pd>0.01){
-      v.x+=(v.x-player.x)/pd*dt*2.2;
-      v.z+=(v.z-player.z)/pd*dt*2.2;
+    if(pd<1.25&&pd>0.01&&v.phase!=="eat"){
+      var ax2=v.x+(v.x-player.x)/pd*dt*2.2, az2=v.z+(v.z-player.z)/pd*dt*2.2;
+      if(!visitorCollides(ax2,az2,v)){ v.x=ax2; v.z=az2; }
     }
     var node=v.route[0];
     var dx=node.x-v.x, dz=node.z-v.z, dist=Math.hypot(dx,dz);
     var step=v.speed*dt;
     v.moving=true;
     if(dist>0.01) v.heading=Math.atan2(dx/dist,dz/dist);
-    if(dist<=step){ v.x=node.x; v.z=node.z; v.route.shift(); }
-    else{ v.x+=dx/dist*step; v.z+=dz/dist*step; }
+    if(dist<=Math.max(step,0.32)){ v.x=node.x; v.z=node.z; v.route.shift(); v.blockT=0; }
+    else{
+      /* akselikohtainen liike: liukuu aitaa pitkin, ei koskaan läpi */
+      var nx=v.x+dx/dist*step, nz=v.z+dz/dist*step, moved=false;
+      if(!visitorCollides(nx,nz,v)){ v.x=nx; v.z=nz; moved=true; }
+      else if(!visitorCollides(nx,v.z,v)){ v.x=nx; moved=true; }
+      else if(!visitorCollides(v.x,nz,v)){ v.z=nz; moved=true; }
+      else{
+        var px2=v.x-dz/dist*step, pz2=v.z+dx/dist*step;
+        var px3=v.x+dz/dist*step, pz3=v.z-dx/dist*step;
+        if(!visitorCollides(px2,pz2,v)){ v.x=px2; v.z=pz2; moved=true; }
+        else if(!visitorCollides(px3,pz3,v)){ v.x=px3; v.z=pz3; moved=true; }
+      }
+      if(moved) v.blockT=0;
+      else{
+        v.blockT=(v.blockT||0)+dt;
+        if(v.blockT>1.4){ v.route.shift(); v.blockT=0; }
+      }
+    }
   }
 }
 function burst(x,y,z,emo,n){
@@ -2713,6 +3601,224 @@ function burst(x,y,z,emo,n){
     particles.push({x:x+(Math.random()-0.5)*1.6,y:y+Math.random()*0.5,z:z+(Math.random()-0.5)*1.6,
       vy:1.2+Math.random()*1.2,kind:kind,size:0.55+Math.random()*0.5,life:1.1,maxLife:1.1});
   }
+}
+
+
+/* ================= TYÖNTEKIJÄT: ruokkivat eläimet automaattisesti =================
+   Kertamaksu palkatessa (5 000, 7 500, 11 000, 16 000, 24 000), enintään 5.
+   Ei päiväpalkkaa eikä ruokaveloituksia — ei yllätysveloituksia. */
+var WORKER_PRICES=[5000,7500,11000,16000,24000];
+var WORKER_NAMES=["Matti","Liisa","Onni","Aino","Eero"];
+var workersRt=[];
+function workerIdleSpot(i){
+  return {x:state.box.x-2.4+i*1.25, z:state.box.z+3.15};
+}
+function syncWorkers(){
+  if(!Array.isArray(state.workers)) state.workers=[];
+  while(workersRt.length<state.workers.length){
+    var i=workersRt.length, spot=workerIdleSpot(i);
+    workersRt.push({x:spot.x,z:spot.z,heading:0,seed:state.workers[i].seed||(i*1.7+0.6),
+      name:state.workers[i].name||WORKER_NAMES[i%WORKER_NAMES.length],
+      phase:"idle",target:null,carry:0,route:[],timer:0,moving:false,
+      walkPh:Math.random()*10,bubble:null,bubbleT:0,blockT:0,idx:i});
+  }
+  while(workersRt.length>state.workers.length) workersRt.pop();
+  workersRt.forEach(function(w,i){
+    w.idx=i;
+    w.name=state.workers[i].name||w.name;
+    w.seed=state.workers[i].seed||w.seed;
+  });
+}
+function workerStatus(w){
+  var it=w.target?ITEMS[w.target.type]:null;
+  if(w.phase==="toBox") return "Hakee ruokaa LIHABOXISTA"+(it?" ("+it.emo+" "+it.name+")":"");
+  if(w.phase==="pickup") return "Ottaa ruokaa boxista 🍖";
+  if(w.phase==="toBowl"&&it) return "Vie ruokaa kupille: "+it.emo+" "+it.name;
+  if(w.phase==="fill"&&it) return "Täyttää kupin: "+it.emo+" "+it.name;
+  var hungry=animals().some(function(p){return (p.food||0)<FOOD_MAX;});
+  return hungry?"Lähtee ruokkimaan…":"Kaikki kupit täynnä — odottaa 👍";
+}
+function workerRoute(from,dest){
+  var nodes=[
+    {x:streetLine(from.x),z:from.z},
+    {x:streetLine(from.x),z:streetLine(dest.z)},
+    {x:streetLine(dest.x),z:streetLine(dest.z)},
+    {x:streetLine(dest.x),z:dest.z},
+    {x:dest.x,z:dest.z}
+  ];
+  var out=[], last={x:from.x,z:from.z};
+  nodes.forEach(function(n){
+    n.x=Math.max(-half()+0.9,Math.min(half()-0.9,n.x));
+    n.z=Math.max(-half()+0.9,Math.min(half()-0.9,n.z));
+    if(Math.hypot(n.x-last.x,n.z-last.z)>0.7){ out.push(n); last=n; }
+  });
+  if(!out.length) out.push({x:dest.x,z:dest.z});
+  return out;
+}
+function hungryTargetFor(w){
+  var best=null,bestScore=1e18;
+  animals().forEach(function(p){
+    if((p.food||0)>=FOOD_MAX) return;
+    var claimed=workersRt.some(function(o){return o!==w&&o.target===p;});
+    if(claimed) return;
+    var score=(p.food||0)*1000+Math.hypot(p.wx-w.x,p.wz-w.z);
+    if(score<bestScore){ bestScore=score; best=p; }
+  });
+  return best;
+}
+function workerGoBox(w){
+  w.phase="toBox";
+  var dest={x:state.box.x-1.9+w.idx*0.95, z:state.box.z+2.45};
+  w.dest=dest; w.route=workerRoute(w,dest);
+}
+function workerGoBowl(w){
+  var p=w.target, bp=bowlPos(p);
+  var dest={x:bp.x, z:p.wz+encOf(p.type)/2+1.05}; /* aidan ulkopuolella kupin kohdalla */
+  dest.x=Math.max(-half()+0.9,Math.min(half()-0.9,dest.x));
+  dest.z=Math.max(-half()+0.9,Math.min(half()-0.9,dest.z));
+  w.phase="toBowl"; w.dest=dest; w.route=workerRoute(w,dest);
+}
+function moveWorker(w,dt){
+  if(!w.route.length){ w.moving=false; return true; }
+  var node=w.route[0];
+  var dx=node.x-w.x, dz=node.z-w.z, dist=Math.hypot(dx,dz);
+  var step=4.35*dt;
+  w.moving=true; w.walkPh+=dt*9.5;
+  if(dist>0.05){
+    var th=Math.atan2(dx/dist,dz/dist);
+    w.heading+=angleDiff(th,w.heading)*Math.min(1,dt*10);
+  }
+  if(dist<=Math.max(step,0.42)){ w.x=node.x; w.z=node.z; w.route.shift(); w.blockT=0; }
+  else{
+    var nx=w.x+dx/dist*step, nz=w.z+dz/dist*step, moved=false;
+    if(!visitorCollides(nx,nz,null)){ w.x=nx; w.z=nz; moved=true; }
+    else if(!visitorCollides(nx,w.z,null)){ w.x=nx; moved=true; }
+    else if(!visitorCollides(w.x,nz,null)){ w.z=nz; moved=true; }
+    else{
+      var px2=w.x-dz/dist*step, pz2=w.z+dx/dist*step;
+      var px3=w.x+dz/dist*step, pz3=w.z-dx/dist*step;
+      if(!visitorCollides(px2,pz2,null)){ w.x=px2; w.z=pz2; moved=true; }
+      else if(!visitorCollides(px3,pz3,null)){ w.x=px3; w.z=pz3; moved=true; }
+    }
+    if(moved) w.blockT=0;
+    else{
+      w.blockT+=dt;
+      if(w.blockT>1.15){ w.route.shift(); w.blockT=0; }
+    }
+  }
+  return w.route.length===0;
+}
+function fillBowlByWorker(w){
+  var p=w.target;
+  if(!p||state.placed.indexOf(p)<0) return;
+  var it=ITEMS[p.type], bp=bowlPos(p);
+  p.food=FOOD_MAX;
+  p.happy=Math.min(100,p.happy+25);
+  var ap=bowlApproach(p);
+  p.tx=ap.x; p.tz=ap.z; p.toBowl=true; p.pause=0; p.behavior="idle";
+  burst(bp.x,1.5,bp.z,"🍖",4); burst(bp.x,1.9,bp.z,"💗",4);
+  floaters.push({x:bp.x,y:2.5,z:bp.z,
+    text:"👷 Kuppi täynnä "+FOOD_MAX+"/"+FOOD_MAX,life:1.6,maxLife:1.6});
+  w.bubble="Kuppi täynnä! 👍"; w.bubbleT=2.2;
+  sndAnimalAt(p.type,p.ax,p.az,0.9);
+  if(Math.hypot(w.x-player.x,w.z-player.z)<24) sndPlace();
+  updateHUD(); save(); checkGoals();
+}
+function updateWorkers(dt){
+  syncWorkers();
+  workersRt.forEach(function(w){
+    if(w.bubbleT>0) w.bubbleT-=dt;
+    if(w.target&&(state.placed.indexOf(w.target)<0||(w.target.food||0)>=FOOD_MAX)){
+      if(w.phase!=="fill"){ w.target=null; if(w.phase==="toBowl") w.phase="idle"; }
+    }
+    if(w.phase==="idle"){
+      w.moving=false;
+      var t=hungryTargetFor(w);
+      if(t){
+        w.target=t;
+        if(w.carry>0) workerGoBowl(w); else workerGoBox(w);
+      }else{
+        var spot=workerIdleSpot(w.idx);
+        if(Math.hypot(spot.x-w.x,spot.z-w.z)>0.55){
+          if(!w.route.length) w.route=workerRoute(w,spot);
+          moveWorker(w,dt);
+        }else{
+          w.route=[]; w.moving=false;
+          w.heading+=angleDiff(0,w.heading)*Math.min(1,dt*4);
+        }
+      }
+    }
+    else if(w.phase==="toBox"){
+      if(moveWorker(w,dt)){
+        if(Math.hypot(w.x-state.box.x,w.z-state.box.z)<4.6){
+          w.phase="pickup"; w.timer=0.75; w.moving=false;
+          w.bubble="Ruokaa mukaan! 🍖"; w.bubbleT=1.8;
+        }else w.phase="idle";
+      }
+    }
+    else if(w.phase==="pickup"){
+      w.moving=false;
+      w.heading+=angleDiff(Math.atan2(state.box.x-w.x,state.box.z-w.z),w.heading)*
+        Math.min(1,dt*8);
+      w.timer-=dt;
+      if(w.timer<=0){
+        w.carry=FOOD_MAX;
+        if(Math.hypot(w.x-player.x,w.z-player.z)<26) sndWhistle();
+        if(!w.target||(w.target.food||0)>=FOOD_MAX) w.target=hungryTargetFor(w);
+        if(w.target) workerGoBowl(w); else w.phase="idle";
+      }
+    }
+    else if(w.phase==="toBowl"){
+      if(!w.target){ w.phase="idle"; }
+      else if(moveWorker(w,dt)){
+        var bp=bowlPos(w.target);
+        if(Math.hypot(w.x-bp.x,w.z-bp.z)<3.4){
+          w.phase="fill"; w.timer=1.15; w.moving=false;
+          w.bubble="Täytän kupin… 🍖"; w.bubbleT=1.6;
+        }else w.phase="idle";
+      }
+    }
+    else if(w.phase==="fill"){
+      w.moving=false;
+      if(w.target)
+        w.heading+=angleDiff(Math.atan2(w.target.wx-w.x,w.target.wz-w.z),w.heading)*
+          Math.min(1,dt*8);
+      w.timer-=dt;
+      if(w.timer<=0){
+        fillBowlByWorker(w);
+        w.carry=0; w.target=null; w.phase="idle";
+      }
+    }
+  });
+}
+function hireWorker(){
+  var n=state.workers.length;
+  if(n>=WORKER_PRICES.length){ toast("👷 Sinulla on jo maksimi 5 työntekijää!"); return; }
+  var price=WORKER_PRICES[n];
+  if(state.coins<price){
+    toast("🪙 Työntekijä maksaa "+fmt(price)+" 🪙 — sinulla on "+fmt(state.coins)+" 🪙.");
+    beep(200,0.2,"square",0.08); return;
+  }
+  state.coins-=price;
+  state.workersHired=(state.workersHired||0)+1;
+  var name=WORKER_NAMES[n%WORKER_NAMES.length];
+  state.workers.push({seed:0.6+state.workersHired*1.37,name:name});
+  syncWorkers();
+  var w=workersRt[workersRt.length-1];
+  if(w){ w.x=0; w.z=half()-1.2; w.heading=Math.PI; w.phase="idle"; w.route=[];
+    w.bubble="Hei! Minä ruokin eläimet! 👷"; w.bubbleT=3; }
+  burst(0,2.2,half()-1.2,"🎉",8);
+  sndWhistle(); sndPlace();
+  toast("👷 "+name+" palkattu "+fmt(price)+" 🪙 kertamaksulla! Hän hakee ruokaa LIHABOXISTA ja täyttää kupit automaattisesti.");
+  updateHUD(); save(); checkGoals(); refreshWorkers();
+}
+function fireWorker(){
+  if(!state.workers.length) return;
+  var gone=state.workers.pop();
+  syncWorkers();
+  toast("👷 "+(gone.name||"Työntekijä")+" irtisanottu. Työntekijöitä nyt "+state.workers.length+"/5. (Palkkausmaksua ei palauteta.)");
+  beep(320,0.16,"triangle",0.11);
+  updateHUD(); save(); refreshWorkers();
 }
 
 /* ================= ATOMIC BREATH ================= */
@@ -2774,11 +3880,33 @@ function update(dt){
   updateAnimals(dt);
   spawnTimer-=dt;
   if(spawnTimer<=0){
-    if(visitors.length<16) spawnVisitor();
-    spawnTimer=Math.max(1.2, 4.6-rating()*0.45-Math.min(1.5,animals().length*0.05))*(0.7+Math.random()*0.6);
+    var vCap=16+Math.min(6,restaurants().length*2);
+    if(visitors.length<vCap) spawnVisitor();
+    spawnTimer=Math.max(1.0, 4.6-rating()*0.45-Math.min(1.5,animals().length*0.05)
+      -restaurants().length*0.35)*(0.7+Math.random()*0.6);
+  }
+  /* eläimet ääntelevät välillä itsestään, kun pelaaja on lähellä */
+  animalSoundTimer-=dt;
+  if(animalSoundTimer<=0){
+    animalSoundTimer=4.5+Math.random()*5.5;
+    if(audioCtx&&!state.muted){
+      var nearList=animals().filter(function(p){
+        return Math.hypot(p.ax-player.x,p.az-player.z)<27;});
+      if(nearList.length){
+        var np=nearList[Math.floor(Math.random()*nearList.length)];
+        sndAnimalAt(np.type,np.ax,np.az,0.85);
+      }else if(Math.random()<0.55){
+        /* lintujen sirkutus taustalla */
+        var bf=2400+Math.random()*900;
+        chirp(0,0.5,bf,bf*1.35,0.13);
+        chirp(0.2,0.4,bf*1.1,bf*0.9,0.11);
+        if(Math.random()<0.5) chirp(0.42,0.35,bf*0.95,bf*1.4,0.12);
+      }
+    }
   }
   updateAtomic(dt);
   updateVisitors(dt);
+  updateWorkers(dt);
   roarTimer-=dt;
   if(roarTimer<=0){
     roarTimer=16+Math.random()*14;
@@ -2789,7 +3917,7 @@ function update(dt){
       if(realGz.length && atomicCooldown<=0 && Math.random()<0.45){
         triggerAtomic(realGz[0],true);
       }else{
-        shake=7; sndRoar();
+        shake=7; sndAnimalAt(g.type,g.ax,g.az,1.2);
         burst(g.ax,(ITEMS[g.type].h||6)*0.8,g.az,"💨",5);
         floaters.push({x:g.ax,y:(ITEMS[g.type].h||6)+1.5,z:g.az,text:"ROAAAR! 🦎",life:1.6,maxLife:1.6});
         visitors.forEach(function(v){ if(Math.random()<0.6){ v.bubble="GODZILLAAA!! 😱"; v.bubbleT=1.6; }});
@@ -2802,7 +3930,8 @@ function update(dt){
   });
   floaters=floaters.filter(function(f){ f.life-=dt; f.y+=dt*1.1; return f.life>0; });
   actionTick-=dt;
-  if(actionTick<=0){ actionTick=0.18; updateAction(); }
+  if(actionTick<=0){ actionTick=0.18; updateAction();
+    if($("workersOverlay").classList.contains("open")) refreshWorkers(); }
 }
 var lastTs=0, saveTick=0, actionTick=0, fpsEMA=60, fpsTick=0, fpsShowTick=0;
 function loop(ts){
@@ -2840,6 +3969,8 @@ function updateHUD(){
   for(var i=0;i<5;i++) s+= i<r ? "★" : "☆";
   $("stars").textContent=s;
   $("soundBtn").textContent=state.muted?"🔇":"🔊";
+  var wbt=$("workersBtnTxt");
+  if(wbt) wbt.textContent="Työntekijät"+(state.workers&&state.workers.length?" "+state.workers.length+"/5":"");
   renderCards();
 }
 var toastTimer=null;
@@ -2962,10 +4093,10 @@ function updateAction(){
   if(near && !ITEMS[near.p.type].deco){
     var ait=ITEMS[near.p.type];
     if(state.meat>0){
-      btn.textContent="🍖 Anna liha: "+ait.emo+" "+ait.name;
+      btn.textContent="🍖 Vie ruoka kupille: "+ait.emo+" "+ait.name+" ("+(near.p.food||0)+"/"+FOOD_MAX+")";
       btn.className="show green"; actionCtx={kind:"feed",p:near.p};
     }else{
-      btn.textContent="📦 Hae lihaa LIHABOXISTA 🍖";
+      btn.textContent="📦 Hae ruokaa LIHABOXISTA 🍖";
       btn.className="show"; actionCtx={kind:"gotoBox"};
     }
     return;
@@ -3000,25 +4131,27 @@ function takeMeat(){
   if(state.coins<MEAT_PRICE){ toast("🪙 Liha maksaa "+MEAT_PRICE+" 🪙 — odota vierailijoita portilta!"); beep(200,0.2,"square",0.08); return; }
   state.coins-=MEAT_PRICE; state.meat++;
   burst(state.box.x,1.8,state.box.z,"🍖",4);
-  toast("🍖 Otit lihan boxista! Kädessä: "+state.meat+"/"+MEAT_MAX+" — vie se eläimen aidalle.");
+  toast("🍖 Otit ruoan boxista! Kädessä: "+state.meat+"/"+MEAT_MAX+" — vie se eläimen ruokakupille aidan viereen.");
   sndPlace(); updateHUD(); save(); updateAction();
 }
 function feedAnimal(p){
-  if(state.meat<=0){ toast("🍖 Sinulla ei ole lihaa! Hae sitä 📦 LIHABOXISTA."); return; }
+  if(state.meat<=0){ toast("🍖 Sinulla ei ole ruokaa! Hae sitä 📦 LIHABOXISTA."); return; }
   var it=ITEMS[p.type];
-  if(p.happy>94){ toast(it.emo+" "+it.name+" on jo täynnä ja onnellinen! 💗"); return; }
-  state.meat--; state.meatFed++;
-  p.happy=Math.min(100,p.happy+50);
-  /* eläin tulee aidalle syömään */
-  var range=Math.max(0.8,encOf(p.type)/2-Math.max(0.7,scaleOf(p.type)*1.5));
-  p.tx=Math.max(p.wx-range,Math.min(p.wx+range,player.x));
-  p.tz=Math.max(p.wz-range,Math.min(p.wz+range,player.z));
-  p.pause=0; p.behavior="idle";
-  var fy=(it.h||2)*0.75+0.6;
-  burst(p.ax,fy,p.az,"💗",7); burst(p.ax,fy-0.6,p.az,"🍖",3);
-  floaters.push({x:p.ax,y:fy+1.2,z:p.az,text:it.emo+" NAM! 💗",life:1.5,maxLife:1.5});
-  toast(it.emo+" Annoit lihan: "+it.name+" — onnellisuus "+Math.round(p.happy)+"% (lihaa jäljellä "+state.meat+")");
-  sndHeart(); updateHUD(); save(); checkGoals(); updateAction();
+  if((p.food||0)>=FOOD_MAX){
+    toast(it.emo+" "+it.name+"n ruokakuppi on jo täynnä ("+FOOD_MAX+"/"+FOOD_MAX+")! Odota että se syö.");
+    return;
+  }
+  state.meat--; state.meatFed++; p.food=(p.food||0)+1;
+  /* eläin kävelee kupille syömään */
+  var ap=bowlApproach(p);
+  p.tx=ap.x; p.tz=ap.z; p.toBowl=true; p.pause=0; p.behavior="idle";
+  var bp=bowlPos(p);
+  burst(bp.x,1.5,bp.z,"🍖",4); burst(bp.x,1.8,bp.z,"💗",3);
+  floaters.push({x:bp.x,y:2.4,z:bp.z,text:"Kuppi "+p.food+"/"+FOOD_MAX,life:1.5,maxLife:1.5});
+  toast("🍖 Vedit ruoan kupille: "+it.emo+" "+it.name+" (kuppi "+p.food+"/"+FOOD_MAX+
+    ") — se tulee syömään! Ruokaa kädessä: "+state.meat);
+  sndAnimalAt(p.type,p.ax,p.az,1);
+  updateHUD(); save(); checkGoals(); updateAction();
 }
 function eraseItem(p){
   var refund=Math.floor(ITEMS[p.type].cost/2);
@@ -3046,6 +4179,8 @@ function placeGhost(){
     movePicked.wx=ghost.x; movePicked.wz=ghost.z;
     movePicked.ax=ghost.x; movePicked.az=ghost.z;
     movePicked.tx=ghost.x; movePicked.tz=ghost.z;
+    visitors.forEach(function(v){ if(v.target===movePicked&&v.phase!=="leave"){ v.phase="leave"; v.sit=false;
+      v.route=[{x:v.lane||1.75,z:v.z},{x:v.lane||1.75,z:half()+2}]; } });
     toast("✋ "+it.name+" siirretty!");
     sndPlace();
     selected=null; ghost=null; movePicked=null; hint(null);
@@ -3056,8 +4191,8 @@ function placeGhost(){
     beep(200,0.2,"square",0.08); return;
   }
   state.coins-=it.cost;
-  var np={type:selected,wx:ghost.x,wz:ghost.z,happy:95,seed:Math.random()*10,
-    ax:ghost.x,az:ghost.z,tx:ghost.x,tz:ghost.z,pause:0,flip:1,walkPh:0};
+  var np={type:selected,wx:ghost.x,wz:ghost.z,happy:95,food:0,seed:Math.random()*10,
+    ax:ghost.x,az:ghost.z,tx:ghost.x,tz:ghost.z,pause:0,flip:1,walkPh:0,behavior:"idle"};
   state.placed.push(np);
   burst(ghost.x,2,ghost.z,"✨",9);
   if(it.cat==="godzilla"){
@@ -3065,9 +4200,12 @@ function placeGhost(){
     toast(it.emo+" "+it.name+" saapui valtavaan aitaukseensa!! "+
       (selected==="godzilla"?"Kävele aidalle ja paina 🔵 ATOMIC BREATH!":"Vierailijat rakastavat sitä!"));
     burst(ghost.x,3,ghost.z,"🎉",12);
+  }else if(isRestaurantType(selected)){
+    toast(it.emo+" "+it.name+" rakennettu! Ihmiset tulevat sisään syömään ja maksavat 🍽️");
+    sndGoal();
   }else if(!it.deco){
-    toast(it.emo+" "+it.name+" rakennettu isoon aitaukseen — se liikkuu siellä itse!");
-    sndPlace();
+    toast(it.emo+" "+it.name+" rakennettu aitaukseen kupin ja lapun kanssa — se liikkuu siellä itse!");
+    sndAnimal(selected,0.95);
   }else{
     toast(it.emo+" "+it.name+" rakennettu!");
     sndPlace();
@@ -3104,12 +4242,14 @@ function renderCards(){
     var b=document.createElement("button");
     b.className="card"+(selected===id?" sel":"")+((!it.tool&&state.coins<it.cost)?" poor":"");
     var tag = it.atomic ? '<span class="tag">ATOMIC 🔵</span>' :
+              it.restaurant ? '<span class="tag" style="background:#e8590c">SYÖMÄÄN 🍽️</span>' :
               it.cat==="godzilla" ? '<span class="tag">SUPER</span>' :
               it.cat==="dino" ? '<span class="tag" style="background:#e07b00">DINO</span>' : "";
     b.innerHTML=tag+'<span class="emo">'+it.emo+'</span><span class="nm">'+it.name+'</span>'+
       '<span class="pr">'+(it.tool?"ilmainen":"🪙 "+fmtShort(it.cost))+'</span>'+
-      (it.inc?'<span class="inc">+'+fmtShort(it.inc)+' 🪙 / vieras</span>':"")+
-      (!it.deco&&!it.tool?'<span class="sz">'+(it.fly?"siipiväli":"koko")+' n. '+it.h+' m · aitaus '+it.enc+' m</span>':"");
+      (it.inc?'<span class="inc">+'+fmtShort(it.inc)+' 🪙 / '+(it.restaurant?"syöjä":"vieras")+'</span>':"")+
+      (it.restaurant?'<span class="sz">rakennus '+it.enc+'×'+it.enc+' m · pöydät sisällä</span>':
+       !it.deco&&!it.tool?'<span class="sz">'+(it.fly?"siipiväli":"koko")+' n. '+it.h+' m · aitaus '+it.enc+' m</span>':"");
     b.onclick=function(){
       selected=id; movePicked=null;
       renderCards(); closeSheet();
@@ -3231,11 +4371,78 @@ $("runBtn").onclick=function(){
   beep(820,0.07,"sine",0.08);
 };
 
+/* ================= TYÖNTEKIJÄT-VALIKKO ================= */
+var fireConfirming=false;
+function refreshWorkers(){
+  syncWorkers();
+  var n=state.workers.length;
+  $("workersInfo").innerHTML="Työntekijöitä: <b>"+n+"/5</b> 👷<br>"+
+    "Palkkaus on <b>kertamaksu</b> — ei päiväpalkkaa eikä ruokaveloituksia.<br>"+
+    "Sinulla: "+fmt(state.coins)+" 🪙";
+  var list=$("workerList"); list.innerHTML="";
+  if(!n){
+    list.innerHTML='<div class="workerRow"><span class="wEmo">👷</span>'+
+      '<span class="wTxt">Ei vielä työntekijöitä<small>Palkkaa ensimmäinen, niin kupit pysyvät täynnä itsestään!</small></span></div>';
+  }else{
+    workersRt.forEach(function(w){
+      var div=document.createElement("div");
+      div.className="workerRow";
+      div.innerHTML='<span class="wEmo">👷</span><span class="wTxt">'+w.name+
+        '<small>'+workerStatus(w)+'</small></span>';
+      list.appendChild(div);
+    });
+  }
+  var hb=$("hireBtn");
+  if(n>=WORKER_PRICES.length){
+    hb.disabled=true; hb.textContent="Maksimi 5 työntekijää 👷";
+  }else{
+    var price=WORKER_PRICES[n];
+    hb.disabled=state.coins<price;
+    hb.textContent=state.coins<price?
+      ("Palkkaa: tarvitset vielä "+fmt(price-state.coins)+" 🪙"):
+      ("Palkkaa työntekijä — "+fmt(price)+" 🪙");
+  }
+  $("fireRow").style.display=(n>0&&!fireConfirming)?"flex":"none";
+  $("fireConfirmRow").style.display=(n>0&&fireConfirming)?"flex":"none";
+}
+$("workersBtn").onclick=function(){
+  fireConfirming=false; refreshWorkers();
+  $("workersOverlay").classList.add("open"); beep(620,0.08,"triangle",0.1);
+};
+$("workersClose").onclick=function(){ $("workersOverlay").classList.remove("open"); };
+$("workersOverlay").addEventListener("click",function(e){
+  if(e.target===this) this.classList.remove("open");
+});
+$("hireBtn").onclick=function(){ hireWorker(); };
+$("fireBtn").onclick=function(){
+  fireConfirming=true; refreshWorkers();
+  toast("⚠️ Irtisanotko yhden työntekijän? Palkkausmaksua ei palauteta.");
+};
+$("fireCancel").onclick=function(){
+  fireConfirming=false; refreshWorkers();
+  toast("👍 Hyvä — työntekijä jatkaa ruokkimista!");
+};
+$("fireConfirm").onclick=function(){
+  fireConfirming=false; fireWorker();
+};
+
 /* ================= MUUT NAPIT ================= */
 $("soundBtn").onclick=function(){
   state.muted=!state.muted; updateHUD(); save();
-  if(!state.muted) sndHeart();
-  toast(state.muted?"🔇 Äänet pois":"🔊 Äänet päällä");
+  if(!state.muted){ ensureAudio(); sndAnimal("koira",0.9); }
+  toast(state.muted?"🔇 Äänet pois":"🔊 Äänet päällä — oikeat eläinten äänet!");
+};
+$("testSoundBtn").onclick=function(){ sndTestSounds(); };
+$("tutSoundBtn").onclick=function(){ sndTestSounds(); };
+$("infoClose").onclick=function(){ closeInfo(); };
+$("infoOverlay").addEventListener("click",function(e){ if(e.target===this) closeInfo(); });
+$("infoSoundBtn").onclick=function(){ if(infoP) sndAnimal(infoP.type,1); };
+$("infoFeedBtn").onclick=function(){
+  if(!infoP) return;
+  var edge=Math.max(Math.abs(player.x-infoP.wx),Math.abs(player.z-infoP.wz))-footprint(infoP)/2;
+  if(state.meat<=0){ toast("🍖 Hae ensin ruokaa 📦 LIHABOXISTA!"); return; }
+  if(edge>4.2){ toast("🍖 Kävele ensin aitauksen kupin viereen, sitten vie ruoka kupille!"); return; }
+  feedAnimal(infoP); openInfo(infoP);
 };
 $("goalsBtn").onclick=function(){
   var list=$("goalList"); list.innerHTML="";
@@ -3268,11 +4475,12 @@ $("newGameConfirm").onclick=function(){
   var keepMuted=state.muted, keepThird=thirdPerson, keepLight=lightMode, keepGfx=gfxMode;
   state=defaultState();
   state.muted=keepMuted; state.thirdPerson=keepThird; state.lightMode=keepLight;
-  state.gfx=keepGfx; state.tutorialDone=true; state.v4Seen=true;
-  visitors=[]; particles=[]; floaters=[];
+  state.gfx=keepGfx; state.tutorialDone=true; state.v4Seen=true; state.v5Seen=true; state.v6Seen=true;
+  visitors=[]; particles=[]; floaters=[]; workersRt=[]; syncWorkers();
   selected=null; ghost=null; movePicked=null;
   atomic={t:0,p:null,dirX:0,dirZ:-1,paid:false}; atomicCooldown=0;
   player.x=0; player.z=half()-5; player.yaw=0; player.pitch=0;
+  player.heading=Math.PI; lookTargetYaw=0; lookTargetPitch=0;
   $("newGameOverlay").classList.remove("open");
   closeSheet(); hint(null);
   save(); updateHUD(); updateAction();
@@ -3282,18 +4490,18 @@ $("newGameConfirm").onclick=function(){
 
 /* ================= TUTORIAL ================= */
 var TUT=[
-  {emo:"🦁", title:"100× aidompi 3D-eläintarha!",
-   text:"Aidat ovat nyt oikeita aitoja: puusäleaitaa lemmikeille, verkkoaitaa pedoille ja dinoille, lasia vesieläimille ja raskasta terästä Godzilla-hahmoille. Jokaisessa aitauksessa on portti, nimikyltti, suojakatos, puu, kiviä, ruokinta-astia ja aito pohja — ruohoa, hiekkaa tai vettä!"},
-  {emo:"🐾", title:"Eläimet käyttäytyvät kuin oikeat",
-   text:"Eläimillä on vartalo, liikkuvat jalat, pää, korvat, häntä ja silmät. Ne kääntävät päätään, heiluttavat häntää ja välillä syövät, juovat tai nukkuvat 💤. Ihmisillä on kasvot, hiukset ja vaatteet — ja he väistävät sinua eivätkä kävele läpi!"},
-  {emo:"🕹️", title:"Helpompi ohjata",
-   text:"Iso ohjain vasemmalla: mitä kauemmas työnnät sormea, sitä nopeammin kävelet — reunassa JUOKSET 🏃 (tai paina 🏃-nappia). Käännä katsetta vetämällä ruutua toisella sormella samaan aikaan. Aitaa pitkin voi liukua jumittumatta."},
-  {emo:"🎨", title:"Grafiikka ja FPS",
-   text:"🎨-napista vaihdat grafiikan: Normaali → Korkea → Kevyt → ⚡ Paras suorituskyky. Varjot ja yksityiskohdat ovat päällä Normaali/Korkea-tilassa ja pois kevyissä tiloissa, ettei peli lagaa. Vasemmassa yläkulmassa näkyy FPS-laskuri."},
-  {emo:"🔨", title:"Rakentaminen ja liha toimivat kuten ennen",
-   text:"Paina BUILD ja valitse eläin — peli etsii vihreän vapaan paikan, ✅ Rakenna tähän rakentaa. 📦 LIHABOXISTA saat lihaa (25 🪙, enintään 5) ja viet sen eläimen aidalle. Rahat, eläimet ja hinnat säilyvät — GODZILLA maksaa yhä 4 000 000 🪙 ja osaa ATOMIC BREATHIN 🔵!"},
-  {emo:"🔄", title:"Uusi peli aloittaa alusta",
-   text:"Alapalkin 🔄 Uusi peli -napista voit aloittaa alusta — peli kysyy aina vahvistuksen. 👁️ ulkokulma näyttää hahmosi, ⛶ koko näyttö, 🗺️ lisäalue kasvattaa tarhaa. Hauskaa rakentamista!"}
+  {emo:"👷", title:"Versio 6 — työntekijät, korjattu ohjaus ja paremmat äänet!",
+   text:"Uutta: voit palkata työntekijöitä 👷 ruokkimaan eläimiä automaattisesti, ohjauksen kääntö on korjattu pehmeäksi ja oikeansuuntaiseksi, ja eläinten äänet ovat vielä aidompia — ne kuuluvat hiljempaa kaukaa ja kovaa läheltä! 🔊 Rahat, eläimet ja aitaukset säilyvät."},
+  {emo:"👷", title:"Palkkaa työntekijöitä ruokkimaan",
+   text:"Paina alhaalta 👷 Työntekijät. Ensimmäinen maksaa 5 000 🪙 kertamaksuna (seuraavat kalliimpia, enintään 5) — ei päiväpalkkaa eikä ruokaveloituksia. Työntekijä kävelee 📦 LIHABOXILTA aitausten kuppien luo ja täyttää kupit aina kun ruoka loppuu. Valikossa näet jokaisen työntekijän tilan, ja voit myös irtisanoa."},
+  {emo:"🕹️", title:"Korjattu ohjaus ja kääntö",
+   text:"Iso ohjain vasemmalla liikuttaa (reunassa juokset 🏃) ja toisella sormella vedät katseen: oikealle = katse oikealle, ylös = katse ylös. Molemmat toimivat yhtä aikaa pehmeästi ilman hyppyjä. Hahmosi kääntyy kulkusuuntaan ja liukuu aitaa pitkin. 👁️-napista sisä/ulkokulma."},
+  {emo:"🔊", title:"Oikeat eläinten äänet",
+   text:"Leijona karjuu 🦁, koira haukkuu 🐶, kissa maukuu 🐱, norsu trumpetoi 🐘, hevonen hirnuu 🐴, susi ulvoo 🐺, valas laulaa 🐳 ja GODZILLA karjuu omalla äänellään 🦎! Kokeile 🔊 Testaa ääni -nappia. Äänet saa pois 🔊-napista ylhäältä."},
+  {emo:"🍖", title:"Ruokakupit, laput ja ravintolat",
+   text:"Jokaisessa aitauksessa on ruokakuppi kiinni aidassa (0–3) ja lappu eläimen kuvalla ja tiedoilla — napauta lappua. Voit yhä ruokkia itsekin LIHABOXISTA (25 🪙). 🍽️ Ravintoloissa ihmiset käyvät syömässä ja maksavat, ja vesieläimet uivat oikeassa vedessä 💧."},
+  {emo:"🎨", title:"Grafiikka ja tavoitteet",
+   text:"🎨-napista grafiikka: Normaali → Korkea → Kevyt → ⚡ Paras suorituskyky. GODZILLA maksaa yhä 4 000 000 🪙 ja osaa ATOMIC BREATHIN 🔵! 🎯 Tavoitteista saat palkintoja — uusi tavoite: palkkaa ensimmäinen työntekijä 👷."}
 ];
 var tutStep=0;
 function showTut(step){
@@ -3310,8 +4518,8 @@ function showTut(step){
 }
 function endTut(){
   $("tutorial").classList.remove("open");
-  state.tutorialDone=true; state.v2Seen=true; state.v3Seen=true; state.v4Seen=true; save();
-  toast("🕹️ Iso ohjain liikuttaa, vedä ruutua kääntääksesi, 🏃 juoksee!");
+  state.tutorialDone=true; state.v2Seen=true; state.v3Seen=true; state.v4Seen=true; state.v5Seen=true; state.v6Seen=true; save();
+  toast("🕹️ Ohjain liikuttaa, vedä toisella sormella kääntääksesi — 👷-napista palkkaat ruokkijoita!");
 }
 $("tutNext").onclick=function(){
   beep(760,0.07,"sine",0.08);
@@ -3325,11 +4533,12 @@ initGL();
 thirdPerson=!!state.thirdPerson;
 gfxMode=["kevyt","normaali","korkea","paras"].indexOf(state.gfx)>=0?state.gfx:"normaali";
 applyGfx();
+syncWorkers();
 updateHUD();
 updateAction();
 requestAnimationFrame(loop);
-if(!state.tutorialDone || !state.v4Seen){ showTut(0); $("tutorial").classList.add("open"); }
-else toast("Tervetuloa takaisin eläintarhaasi! 🦁");
+if(!state.tutorialDone || !state.v6Seen){ showTut(0); $("tutorial").classList.add("open"); }
+else toast("Tervetuloa takaisin eläintarhaasi! 🦁 Versio 6");
 save();
 </script>
 </body>
