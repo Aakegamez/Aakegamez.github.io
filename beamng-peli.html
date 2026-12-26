@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>BeamNG-peli — Versio 3</title>
+<title>BeamNG-peli — Versio 4</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overflow:hidden;background:#0b0f14;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f2f5f8;user-select:none;-webkit-user-select:none}
@@ -101,7 +101,7 @@
   #topBtns button.on{background:#f06400;border-color:#ffb066}
   #insideBtn{font-size:14px!important;letter-spacing:.5px}
   #fps{position:absolute;right:12px;top:64px;font-size:11px;color:rgba(255,255,255,.75);font-weight:700;text-shadow:0 1px 3px #000}
-  #toast{position:absolute;left:50%;top:74px;transform:translateX(-50%);max-width:92vw;text-align:center;background:rgba(10,15,21,.78);border:1px solid rgba(255,177,102,.5);color:#ffe1c2;font-weight:800;font-size:16px;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none}
+  #toast{z-index:14;position:absolute;left:50%;top:74px;transform:translateX(-50%);max-width:92vw;text-align:center;background:rgba(10,15,21,.78);border:1px solid rgba(255,177,102,.5);color:#ffe1c2;font-weight:800;font-size:16px;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none}
   #slowTag{position:absolute;left:50%;top:66px;transform:translateX(-50%);font-weight:900;letter-spacing:2px;color:#8fd8ff;text-shadow:0 2px 8px #000;font-size:15px}
   #speedo{position:absolute;left:50%;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);text-align:center;background:rgba(10,15,21,.6);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:5px 16px 7px;min-width:118px}
   #speedNum{font-size:34px;display:inline-block;min-width:52px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
@@ -237,6 +237,113 @@
   body.in-cam #stopHint{display:none}
   body.in-cam .stopBtns button{min-height:46px;font-size:15px;padding:7px 14px}
   @media (max-width:640px){body.on-foot #stopHint{margin-left:134px}}
+
+  /* ===== Versio 4: kokonäyttö + sivuttain (vaaka) ===== */
+  html,body{height:100%;height:100dvh}
+  #app{height:100dvh;width:100dvw}
+  body.css-fs #app{position:fixed;inset:0;height:100dvh;width:100dvw;z-index:50}
+  #menuActions{position:sticky;top:-14px;z-index:6;padding:10px 0 8px;margin-top:4px;
+    background:linear-gradient(180deg,rgba(13,19,28,.97) 78%,rgba(13,19,28,0))}
+  #menuActions .playBtn{margin-top:0}
+  #fsMenuBtn{width:100%;margin-top:9px;padding:15px;border:2px solid #ffb066;border-radius:14px;
+    background:linear-gradient(180deg,rgba(255,140,46,.30),rgba(240,100,0,.18));color:#fff;
+    font-size:20px;font-weight:900;letter-spacing:1px;box-shadow:0 6px 18px rgba(240,100,0,.30)}
+  #fsMenuBtn:active{transform:translateY(2px)}
+  #fsMenuBtn.on{background:linear-gradient(180deg,#35b558,#1e8a3e);border-color:#7ee2a0}
+  #rotateHint{margin-top:7px;text-align:center;font-size:13px;line-height:1.35;color:#ffe1c2}
+  #fsBtn{position:absolute;left:calc(10px + env(safe-area-inset-left,0px));top:186px;width:66px;height:66px;
+    border-radius:16px;border:2px solid #ffb066;background:rgba(10,15,21,.78);color:#fff;font-size:27px;font-weight:900;
+    z-index:13;pointer-events:auto;backdrop-filter:blur(3px);box-shadow:0 8px 20px rgba(0,0,0,.45);touch-action:manipulation}
+  #fsBtn small{display:block;font-size:7px;letter-spacing:0;color:#ffe1c2;white-space:nowrap}
+  #fsBtn.on{background:rgba(30,138,62,.92);border-color:#7ee2a0}
+  #fsBtn:active{background:rgba(240,100,0,.9)}
+  @media (max-width:640px){
+    #fsBtn{left:calc(8px + env(safe-area-inset-left,0px));top:170px;width:62px;height:62px}
+    #menuActions{top:-12px}
+    #fsMenuBtn{padding:13px;font-size:19px}
+  }
+  /* Vaakasuunta puhelimella: matala ruutu, kaikki napit mahtuvat, keskusta vapaa */
+  @media (orientation:landscape) and (max-height:600px){
+    #menu{left:calc(8px + env(safe-area-inset-left,0px));right:auto;top:8px;
+      bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      width:min(690px,calc(100vw - 168px));padding:12px 14px 10px}
+    #menu h1{font-size:26px}
+    #menu .sub{font-size:12.5px;line-height:1.32;margin:5px 0 4px}
+    #menuActions{top:-12px;padding:8px 0 6px}
+    #menuActions .playBtn{padding:12px;font-size:20px}
+    #fsMenuBtn{padding:11px;font-size:18px;margin-top:7px}
+    #rotateHint{font-size:12px;margin-top:5px}
+    .lbl{margin:9px 0 5px}
+    .grid2{grid-template-columns:repeat(3,1fr)}
+    .card{min-height:46px;padding:9px 10px}
+    .card b{font-size:14px}
+    .card span{display:none}
+    .modGrid{grid-template-columns:repeat(4,1fr)}
+    .modBtn{min-height:46px;font-size:12.5px;padding:7px 8px}
+    .sw{width:34px;height:34px}
+    .playBtn{padding:12px;font-size:20px}
+    .rowbtns button{min-height:42px}
+    /* HUD vaaka */
+    #dmg{left:calc(8px + env(safe-area-inset-left,0px));top:8px;width:142px;padding:7px 9px}
+    #dmg .tot{font-size:13px}
+    .bar{font-size:10px;margin-top:4px}
+    .bar .track{height:5px}
+    #score{font-size:11px;margin-top:5px}
+    #minimap{left:calc(158px + env(safe-area-inset-left,0px));right:auto;top:8px;width:82px;height:82px}
+    #fps{left:calc(162px + env(safe-area-inset-left,0px));right:auto;top:94px}
+    #topBtns{right:calc(64px + env(safe-area-inset-right,0px));top:8px;gap:6px}
+    #topBtns button{min-width:44px;height:44px;padding:0 7px;font-size:17px}
+    #insideBtn{font-size:13px!important}
+    #fsBtn{left:auto;right:calc(8px + env(safe-area-inset-right,0px));top:8px;width:50px;height:44px;font-size:21px;border-radius:12px}
+    #fsBtn small{font-size:6.5px;letter-spacing:0}
+    #extraBtns{right:calc(8px + env(safe-area-inset-right,0px));top:58px;grid-template-columns:repeat(3,46px);gap:5px}
+    #extraBtns button{width:46px;height:42px;font-size:17px}
+    #extraBtns button small{font-size:7px}
+    body.btn-big #extraBtns{grid-template-columns:repeat(3,48px)}
+    body.btn-big #extraBtns button{width:48px;height:44px}
+    body.btn-big #minimap{top:8px}
+    body.btn-small #extraBtns{grid-template-columns:repeat(3,42px)}
+    body.btn-small #extraBtns button{width:42px;height:40px}
+    #touchWheel{left:calc(8px + env(safe-area-inset-left,0px));bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:128px;height:128px}
+    body.btn-big #touchWheel{width:140px;height:140px}
+    #steerBtns{left:calc(8px + env(safe-area-inset-left,0px));bottom:calc(142px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:8px}
+    #steerBtns .tbtn{width:60px;height:44px;font-size:23px}
+    body.btn-big #steerBtns{bottom:calc(154px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #sideBtns{left:calc(146px + env(safe-area-inset-left,0px));right:auto;top:auto;
+      bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      grid-template-columns:50px 50px;gap:6px}
+    #sideBtns button{width:50px;height:48px;font-size:20px}
+    #sideBtns button small{font-size:7.5px;letter-spacing:0}
+    body.btn-big #sideBtns{left:calc(158px + env(safe-area-inset-left,0px));grid-template-columns:54px 54px}
+    body.btn-big #sideBtns button{width:54px;height:52px}
+    body.btn-small #sideBtns{grid-template-columns:46px 46px}
+    body.btn-small #sideBtns button{width:46px;height:44px;font-size:18px}
+    #radioPanel{left:calc(146px + env(safe-area-inset-left,0px));
+      bottom:calc(116px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:196px;padding:8px}
+    #pedalBtns{right:calc(8px + env(safe-area-inset-right,0px));
+      bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:8px}
+    #pedalBtns .tbtn{width:62px;height:68px}
+    #gasBtn{width:66px;height:92px}
+    #brakeBtn{height:76px}
+    #handBtn{width:54px;height:54px}
+    body.btn-big #pedalBtns .tbtn{width:68px;height:74px}
+    body.btn-big #gasBtn{height:100px}
+    #nitroBtn{right:calc(8px + env(safe-area-inset-right,0px));
+      bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      width:62px;height:62px;font-size:24px}
+    #speedo{bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-width:104px;padding:4px 12px 6px}
+    #speedNum{font-size:28px;min-width:44px}
+    #stopRow{bottom:calc(116px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%}
+    .stopBtns button{min-height:50px;padding:8px 16px;font-size:16px}
+    #stopHint{font-size:12px;padding:4px 10px}
+    body.on-foot #stopRow{bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      left:auto;right:calc(12px + env(safe-area-inset-right,0px));transform:none;align-items:flex-end}
+    body.on-foot #stopHint{margin-left:0}
+    #joy{left:calc(10px + env(safe-area-inset-left,0px));width:116px;height:116px;
+      bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #toast{top:98px;max-width:52vw;font-size:14px;padding:8px 12px}
+    #slowTag{top:58px}
+  }
   #err{position:absolute;left:10px;right:10px;bottom:10px;z-index:99;background:#5a1010;color:#ffd7d7;border-radius:10px;padding:10px 12px;font-size:13px;display:none;white-space:pre-wrap}
 </style>
 </head>
@@ -252,7 +359,7 @@
       <div class="bar">Moottori<div class="track"><div class="fill" id="barEngine"></div></div></div>
       <div class="bar">Renkaat &amp; ohjaus<div class="track"><div class="fill" id="barTires"></div></div></div>
       <div id="score">★ 0 pistettä</div>
-      <div id="verTag">VERSIO 3</div>
+      <div id="verTag">VERSIO 4</div>
     </div>
     <div id="topBtns">
       <button id="insideBtn" title="Sisäkuva ohjaamosta (V)">👀 SISÄ</button>
@@ -261,6 +368,7 @@
       <button id="repairBtn" title="Korjaa auto (R)">🔧</button>
       <button id="menuBtn" title="Valikko">☰</button>
     </div>
+    <button id="fsBtn" aria-label="Kokonäyttö päälle tai pois" title="Kokonäyttö"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" style="vertical-align:-0.12em" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><small>KOKONÄYTTÖ</small></button>
     <div id="extraBtns">
       <button id="indLBtn" aria-label="Vasen vilkku">◀<small>VILKKU</small></button>
       <button id="hazardBtn" aria-label="Hätävilkut">⚠️<small>HÄTÄ</small></button>
@@ -333,10 +441,14 @@
 
   <div id="menu">
     <h1>BEAM<span class="o">NG</span>-PELI</h1>
-    <span class="verBadge">VERSIO 3 · UUTTA!</span>
-    <p class="sub">VERSIO 3: Nissan GT-R, 🏙️ kaupunki, 🚂 junarata ja kulkeva juna, ite laitettavat vilkut, avattavat ovet/konepelti/takakontti, konepellin alla tärisevä moottori, minimap ja sormella pyöritettävä ratti sisäkuvassa. <b>UUTTA:</b> 🚗 <b>18 erilaista autoa</b> valittavana — yksi jokaisesta mallista (SUV, farmari, ambulanssi, paloauto, taksi, kuorma-auto…), 🛞 iso kosketusratti, korjattu 👀 sisäkulma mittareineen ja radioineen. Kun auto pysähtyy, vedä ruutua ja kamera kiertää auton ympäri 🔄 — tai paina 🚶 ULOS AUTOSTA ja kävele hahmona auton ympärillä! 🫠 Törmäyksessä konepelti, ovet, puskurit, lokasuojat ja katto <b>TAITTUVAT</b> näkyvästi iskun suunnasta — 🔧 korjaus palauttaa. Sisusta on siistitty: penkit, kojelauta, ratti ja konsoli näkyvät ikkunoiden läpi ja ovia avatessa!</p>
+    <span class="verBadge">VERSIO 4 · UUTTA!</span>
+    <p class="sub"><b>VERSIO 4 UUTTA:</b> <b>KOKONÄYTTÖ</b>-nappi valikossa ja pelissä, ja peli toimii kunnolla <b>sivuttain (vaakana)</b> — käännä puhelin sivuttain, niin ratti, kaasu/jarru, vilkut, minimap ja kaikki napit mahtuvat ruudulle. Mukana edelleen: 🚗 <b>18 erilaista autoa</b>, 🛞 kosketusratti, 🚶 ULOS AUTOSTA ja kävely, 🔄 kamera auton ympäri, 💥 taittuvat osat törmäyksessä, 🏙️ kaupunki, 🚂 juna, vilkut, avattavat ovet/konepelti, 👀 sisäkulma ja 🔧 CUSTOM MOD. Pystysuunta toimii yhä normaalisti.</p>
 
-    <button class="playBtn">▶&nbsp; PELAA</button>
+    <div id="menuActions">
+      <button class="playBtn">▶&nbsp; PELAA</button>
+      <button id="fsMenuBtn" aria-label="Kokonäyttö päälle tai pois"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" style="vertical-align:-0.12em" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> KOKONÄYTTÖ</button>
+      <div id="rotateHint">📱↔️ Käännä puhelin <b>sivuttain</b> ja paina KOKONÄYTTÖ — peli täyttää koko ruudun!</div>
+    </div>
     <div class="lbl" id="carLbl">VALITSE AUTO · 18 AUTOA 🚗</div>
     <div class="rowbtns" id="carFilterRow" style="margin:0 0 8px"></div>
     <div class="grid2" id="carGrid"></div>
@@ -366,6 +478,7 @@
       <button id="helpBtn">❓ Ohjeet</button>
     </div>
     <div id="helpBox" class="hidden">
+      <b>KOKONÄYTTÖ ja sivuttain:</b> paina isoa KOKONÄYTTÖ-nappia valikossa tai pelissä ja käännä puhelin vaakaan — ruutu täyttyy kokonaan ja kaikki napit mahtuvat. Sama nappi poistuu kokonäytöstä. Pystysuuntakin toimii.<br>
       <b>Ajaminen:</b> ◀ ▶ ohjaus, ▲ kaasu, ▼ jarru/peruutus, 🅿 käsijarru (drift).<br>
       <b>🛞 RATTI:</b> iso kosketusratti vasemmassa alanurkassa — pyöritä sitä sormella ympyrää, auto kääntyy oikeasti joka kamerassa. Irti päästäessä ratti palaa keskelle.<br>
       <b>🖐️ Sormiohjaus:</b> vedä sormea ruudulla vasemmalle/oikealle — auto kääntyy kuin rattia kääntäisit.<br>
@@ -380,7 +493,7 @@
       <b>💡 VALOT (L)</b> ajovalot, <b>📯 TORVI (H)</b> tööttää — AI-auto väistää/jarruttaa!<br>
       <b>📻 RADIO:</b> phonk-, rauhallinen ja uutiskanava, äänenvoimakkuus paneelista. <b>🌧️ PYYHKIJÄT (G)</b>, <b>vilkut Q/E</b> (tai ohjaamalla). Sisäkuvassa ratti, mittarit, vaihdekeppi ja peilit liikkuvat mukana!<br>
       Radalla ajaa <b>🤖 AI-auto</b>: törmää siihen ja romuta se pisteistä. Kovat törmäykset särkevät lasit 🪟💥<br>
-      <b>Versio 3:</b> 🏎️ <b>Nissan GT-R</b>, 🏙️ <b>Kaupunki</b> ja 🚂 <b>Junarata</b> aloituspaikoissa — juna kulkee oikeasti, varo tasoristeystä!<br>
+      <b>Maailma:</b> 🏎️ <b>Nissan GT-R</b>, 🏙️ <b>Kaupunki</b> ja 🚂 <b>Junarata</b> aloituspaikoissa — juna kulkee oikeasti, varo tasoristeystä!<br>
       <b>Vilkut itse:</b> ◀ ▶ vilkkunapit tai <b>Q/E</b>, ⚠️ hätävilkut (<b>X</b>) — näkyvät ulkoa ja kojelaudassa.<br>
       <b>🚪 Ovet (O), 🔩 Konepelti (K), 🧳 Takakontti (U)</b> aukeavat napeilla. Konepellin alla moottori tärisee käydessään!<br>
       <b>🖐️ Ratti:</b> sisäkuvassa pyöritä rattia sormella ympyrää vetämällä. <b>🗺️ Minimap</b> näyttää sinut, AI-auton ja junan. <b>↺ RESET</b> palauttaa aloitukseen, <b>🎥 kamera</b> kiertää myös konepeltikameran ja vapaan kameran.<br>
@@ -553,7 +666,23 @@ sunLight.shadow.camera.left=-70;sunLight.shadow.camera.right=70;
 sunLight.shadow.camera.top=70;sunLight.shadow.camera.bottom=-70;
 sunLight.shadow.camera.far=260;
 scene.add(sunLight); scene.add(sunLight.target);
-window.addEventListener("resize",function(){camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();applyQuality();});
+var resizeQueued=false;
+function handleResize(){
+  var w=window.innerWidth,h=window.innerHeight;
+  if(!w||!h)return;
+  camera.aspect=w/h;camera.updateProjectionMatrix();
+  renderer.setPixelRatio(quality==="kevyt"?1:Math.min(window.devicePixelRatio||1,1.75));
+  renderer.setSize(w,h);
+}
+function queueResize(){
+  if(resizeQueued)return;resizeQueued=true;
+  requestAnimationFrame(function(){resizeQueued=false;handleResize();});
+}
+window.addEventListener("resize",queueResize);
+window.addEventListener("orientationchange",function(){
+  queueResize();
+  setTimeout(handleResize,250);setTimeout(handleResize,600);
+});
 
 function canvasTex(w,h,draw,rx,ry){
   var c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);
@@ -2865,7 +2994,7 @@ function updateCamera(dt,t){
     camera.lookAt(P.pos.x,P.pos.y+0.8,P.pos.z);
     camera.updateMatrixWorld();
     var right=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0);
-    var shiftX=window.innerWidth>640?-2.4:0, shiftY=window.innerWidth>640?0.8:-2.0;
+    var land=window.innerWidth>window.innerHeight;var shiftX=land?-3.8:(window.innerWidth>640?-2.4:0), shiftY=land?0.6:(window.innerWidth>640?0.8:-2.0);
     camera.lookAt(P.pos.x+right.x*shiftX,P.pos.y+shiftY,P.pos.z+right.z*shiftX);
     if(player.cabin)player.cabin.visible=true;
     if(player.roof)player.roof.visible=player.parts.some(function(p){return p.mesh===player.roof&&p.attached;});
@@ -2877,7 +3006,7 @@ function updateCamera(dt,t){
     P.shake*=Math.pow(0.0018,dt);
   }
   // FOV eases wider inside the car, normal outside
-  var targetFov=((camMode===1&&!onFoot)?90:62)+(nitroFx?6:0);
+  var targetFov=((camMode===1&&!onFoot)?90:(window.innerWidth<window.innerHeight?70:62))+(nitroFx?6:0);
   if(Math.abs(camera.fov-targetFov)>0.05){
     camera.fov+=(targetFov-camera.fov)*Math.min(1,7*dt);
     camera.updateProjectionMatrix();
@@ -3039,6 +3168,89 @@ $("assistBtn").onclick=function(){
   $("assistBtn").textContent="🧲 Ohjausavustin: "+(assistOn?"Päällä":"Pois");
   toast(assistOn?"🧲 Ohjausavustin päällä — auto oikenee itse":"🧲 Avustin pois — varo pyörimistä!",2000);
 };
+
+/* ---- Versio 4: kokonäyttö (guarded) + vaakasuunta ---- */
+var cssFs=false, fsBusy=false;
+function nativeFsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
+function isFullscreen(){return !!nativeFsEl()||cssFs;}
+function syncFsBtns(){
+  var on=isFullscreen();
+  var mb=$("fsMenuBtn"),hb=$("fsBtn");
+  if(mb){mb.innerHTML='<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" style="vertical-align:-0.12em" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> '+(on?"KOKONÄYTTÖ POIS":"KOKONÄYTTÖ");mb.classList.toggle("on",on);}
+  if(hb)hb.classList.toggle("on",on);
+  var hint=$("rotateHint");
+  if(hint)hint.innerHTML=on
+    ?"✅ Kokonäyttö päällä! Käännä puhelin <b>sivuttain</b> 📱↔️"
+    :"📱↔️ Käännä puhelin <b>sivuttain</b> ja paina KOKONÄYTTÖ — peli täyttää koko ruudun!";
+}
+function tryLockLandscape(){
+  try{
+    if(screen.orientation&&screen.orientation.lock){
+      var pr=screen.orientation.lock("landscape");
+      if(pr&&pr.catch)pr.catch(function(){});
+    }
+  }catch(e){}
+}
+function tryUnlockOrientation(){
+  try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();}catch(e){}
+}
+function setCssFs(on){
+  cssFs=on;
+  document.body.classList.toggle("css-fs",on);
+  if(on){try{window.scrollTo(0,1);}catch(e){}}
+  syncFsBtns();queueResize();setTimeout(handleResize,200);
+}
+function toggleFullscreen(){
+  if(fsBusy)return;fsBusy=true;
+  setTimeout(function(){fsBusy=false;},700);
+  try{
+    if(isFullscreen()){
+      tryUnlockOrientation();
+      if(nativeFsEl()){
+        var ex=document.exitFullscreen||document.webkitExitFullscreen;
+        if(ex){var p=ex.call(document);if(p&&p.catch)p.catch(function(){});}
+      }
+      if(cssFs)setCssFs(false);
+      setTimeout(syncFsBtns,150);
+      toast("Kokonäyttö pois",1300);
+      return;
+    }
+    var el=document.documentElement;
+    var req=el.requestFullscreen||el.webkitRequestFullscreen;
+    if(!req){setCssFs(true);tryLockLandscape();toast("Kokonäyttö! Käännä puhelin sivuttain 📱↔️",2200);return;}
+    var done=false;
+    var fallback=function(){
+      if(done)return;done=true;
+      if(!nativeFsEl())setCssFs(true);
+      tryLockLandscape();syncFsBtns();queueResize();
+      toast("Kokonäyttö! Käännä puhelin sivuttain 📱↔️",2200);
+    };
+    var result;
+    try{
+      result=req.call(el,{navigationUI:"hide"});
+    }catch(e1){
+      try{result=req.call(el);}catch(e2){fallback();return;}
+    }
+    if(result&&result.then){
+      result.then(function(){done=true;tryLockLandscape();syncFsBtns();queueResize();setTimeout(handleResize,250);
+        toast("Kokonäyttö! Käännä puhelin sivuttain 📱↔️",2200);})
+        .catch(function(){fallback();});
+      setTimeout(function(){if(!done&&!nativeFsEl())fallback();},900);
+    }else{
+      setTimeout(function(){
+        if(nativeFsEl()){done=true;tryLockLandscape();syncFsBtns();queueResize();}
+        else fallback();
+      },350);
+    }
+  }catch(e){
+    try{setCssFs(!cssFs);}catch(e2){}
+  }
+}
+document.addEventListener("fullscreenchange",function(){syncFsBtns();queueResize();setTimeout(handleResize,250);});
+document.addEventListener("webkitfullscreenchange",function(){syncFsBtns();queueResize();setTimeout(handleResize,250);});
+$("fsMenuBtn").onclick=function(){initAudio();toggleFullscreen();};
+$("fsBtn").onclick=function(){initAudio();toggleFullscreen();};
+syncFsBtns();
 function startPlay(){
   initAudio();
   if(onFoot)forceEnterCleanup();
@@ -3051,6 +3263,8 @@ function startPlay(){
   camPos.set(P.pos.x-forwardVec().x*11,P.pos.y+3.4,P.pos.z-forwardVec().z*11);
   camLook.copy(P.pos);
   updateStopUI();
+  if(window.innerHeight>window.innerWidth&&!isFullscreen())
+    setTimeout(function(){if(playing)toast("📱↔️ Vinkki: käännä puhelin sivuttain ja paina KOKONÄYTTÖ!",2800);},3400);
   toast(spawn.id==="seina"?"🧱 Kaasu pohjaan — seinä odottaa!":spawn.id==="hyppy"?"🚀 Täyttä vauhtia hyppyriin!":spawn.id==="ai"?"🤖 AI-auto ajaa edessä — jahtaa ja romuta se!":spawn.id==="kaupunki"?"🏙️ Kaupunki! Aja katuja, varo junarataa 🚂":spawn.id==="juna"?"🚂 Junarata edessä — juna tulee, varo!":"🏁 Aja ja romuta! 🔧 korjaa auton.",3000);
 }
 function openMenu(){
