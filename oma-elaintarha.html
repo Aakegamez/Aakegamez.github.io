@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>Oma Eläintarha 3D — Versio 8</title>
+<title>Oma Eläintarha 3D — Versio 9</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overscroll-behavior:none}
@@ -420,6 +420,69 @@
       padding:8px 14px 16px 8px;min-height:0}
     .card{min-height:196px}
   }
+  /* ===== MONINPELI (Versio 9): isot napit HUDin reunassa, keskusta vapaana ===== */
+  #mpBtn,#mpChatBtn,#mpExitBtn{position:absolute;left:10px;z-index:36;max-width:min(58vw,330px);
+    min-height:calc(56px*var(--hs));border-radius:999px;padding:9px 18px;
+    font-size:calc(20px*var(--hs));font-weight:900;line-height:1.15;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;box-shadow:0 5px 16px rgba(0,0,0,.36);
+    border:3px solid rgba(255,255,255,.82);touch-action:manipulation}
+  #mpBtn{top:62px;background:linear-gradient(180deg,#9775fa,#7048e8);color:#fff}
+  #mpChatBtn{top:126px;background:rgba(255,255,255,.98);color:#4a2c8a;display:none}
+  #mpExitBtn{top:190px;background:linear-gradient(180deg,#ff922b,#e8590c);color:#fff;display:none}
+  body.mp-room #mpChatBtn{display:block}
+  body.mp-guest #mpExitBtn{display:block}
+  #mpBtn:active,#mpChatBtn:active,#mpExitBtn:active{transform:translateY(2px)}
+  body.mp-guest #buildBtn{filter:saturate(.45) brightness(.92)}
+  body.mp-guest #landBtn,body.mp-guest #goalsBtn,body.mp-guest #newGameBtn,
+  body.mp-guest #workersBtn,body.mp-guest #dailyBtn{opacity:.58}
+  #mpOverlay .modal{max-width:560px;text-align:center;padding:16px 18px 14px}
+  #mpOverlay .bigEmo{font-size:46px;line-height:1.05}
+  #mpOverlay h2{margin:2px 0 5px;font-size:28px}
+  #mpOverlay p{margin:4px 0;font-size:16px;line-height:1.4}
+  #mpOverlay .row{margin-top:10px}
+  #mpOverlay .primary,#mpOverlay .danger,#mpOverlay .ghost{min-height:54px;font-size:18px}
+  .mpGuide{background:#e7f5ff;border:3px solid #74c0fc;border-radius:18px;
+    padding:11px 13px;margin:9px 0;color:#173a56;font-weight:800;line-height:1.4}
+  .mpGuide a{display:flex;align-items:center;justify-content:center;min-height:54px;
+    margin-top:9px;border-radius:16px;background:linear-gradient(180deg,#3fbf5f,#249544);
+    color:#fff;text-decoration:none;font-size:20px;font-weight:900;box-shadow:0 4px 0 #176b30}
+  .mpStatus{background:#f1f8ec;border:2px solid #cfe3c2;border-radius:16px;
+    padding:9px 12px;margin:9px 0;font-size:15.5px;font-weight:800;line-height:1.4;color:#23402a}
+  .mpField{display:block;text-align:left;font-weight:900;color:#23402a;margin:9px 0 4px;font-size:16px}
+  .mpInput{width:100%;min-height:52px;border:3px solid #b9d6ae;border-radius:16px;
+    padding:8px 13px;font:inherit;font-size:19px;font-weight:800;color:#17301a;background:#fff;
+    outline:none;user-select:text;-webkit-user-select:text}
+  .mpInput:focus{border-color:#7048e8;box-shadow:0 0 0 4px rgba(151,117,250,.28)}
+  .mpInput:disabled{background:#eef3ea;color:#718274}
+  #mpJoinCode{text-align:center;font-size:31px;letter-spacing:10px;padding-left:24px}
+  .mpCodeBox{background:#2b1b4d;color:#fff;border-radius:22px;padding:10px 12px 12px;margin:10px 0;
+    box-shadow:inset 0 0 0 3px rgba(255,217,59,.75)}
+  .mpCodeBox small{display:block;font-size:16px;font-weight:900;color:#d0bfff}
+  #mpRoomCode{display:block;font-size:56px;line-height:1.05;font-weight:900;letter-spacing:12px;
+    padding-left:12px;color:#ffd93b;font-variant-numeric:tabular-nums}
+  .mpPlayers{background:#fff;border:2px solid #e3ecd9;border-radius:16px;padding:8px 13px;
+    margin:9px 0;text-align:left;font-weight:800;line-height:1.4}
+  .mpPlayers ul{margin:6px 0 0;padding-left:22px}
+  .mpQuick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
+  .mpQuick button{min-height:49px;border-radius:15px;background:#f3f0ff;color:#4a2c8a;
+    border:2px solid #d0bfff;font-size:16px;font-weight:900;padding:7px;touch-action:manipulation}
+  .mpQuick button:active{transform:translateY(2px)}
+  .mpSmall{font-size:14.5px!important;color:#5a7a5e!important;font-weight:700}
+  .mpDangerBtn{background:linear-gradient(180deg,#e8590c,#d9480f);box-shadow:0 4px 0 #8a2b00}
+  button:disabled{cursor:default}
+  @media (max-width:560px){
+    #mpBtn,#mpChatBtn,#mpExitBtn{left:8px;max-width:62vw;padding:8px 14px}
+    #mpBtn{top:58px}
+    #mpChatBtn{top:120px}
+    #mpExitBtn{top:182px}
+    body.mp-room #hint{left:8px;right:8px;top:246px;max-width:none}
+    #mpRoomCode{font-size:56px;letter-spacing:9px;padding-left:9px}
+    .mpQuick{grid-template-columns:1fr 1fr}
+  }
+  @media (max-height:520px) and (min-width:561px){
+    #mpBtn{top:54px}#mpChatBtn{top:112px}#mpExitBtn{top:170px}
+    #mpOverlay .modal{max-width:640px}
+  }
 </style>
 </head>
 <body>
@@ -430,7 +493,7 @@
   <div class="pill" id="visitorPill">🧑‍🤝‍🧑 <span id="visitors">0</span></div>
   <div class="pill" id="animalPill">🐾 <span id="animalCount">0</span></div>
   <div class="pill" title="Kädessä oleva liha">🍖 <span id="meatCount">0</span></div>
-  <div class="pill" id="verPill">Versio 8</div>
+  <div class="pill" id="verPill">Versio 9</div>
   <button class="hudBtn" id="dailyBtn" aria-label="Daily Rewards — päivittäinen palkinto" title="Daily Rewards">🎁</button>
   <button class="hudBtn" id="fsBtn" aria-label="Koko näyttö päälle tai pois">⛶ <span class="fsFull">Koko näyttö</span><span class="fsShort">Koko</span></button>
   <button class="hudBtn" id="soundBtn" aria-label="Äänet päälle tai pois">🔊</button>
@@ -447,6 +510,9 @@
   <div id="hint"></div>
   <div id="toast"></div>
   <div id="fps" aria-label="Ruudunpäivitys ja grafiikka">FPS --</div>
+  <button type="button" id="mpBtn" aria-label="Moninpeli: luo huone tai liity kaverin eläintarhaan">👥 Moninpeli</button>
+  <button type="button" id="mpChatBtn" aria-label="Lähetä pikaviesti">💬 Viesti</button>
+  <button type="button" id="mpExitBtn" aria-label="Poistu vierailulta omaan eläintarhaan">🚪 Poistu vierailulta</button>
   <button class="sideBtn" id="perfBtn" aria-label="Grafiikka-asetus: Kevyt, Normaali, Korkea tai Paras suorituskyky" title="Grafiikka">🎨</button>
   <div id="gfxLabel">Normaali</div>
   <button class="sideBtn" id="camBtn" aria-label="Sisä- tai ulkokulma" title="Sisä/ulkokulma">👁️</button>
@@ -576,6 +642,69 @@
     <div class="row">
       <button class="ghost" id="newGameCancel">Peruuta</button>
       <button class="danger" id="newGameConfirm">Kyllä, aloita alusta</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="mpOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mpTitle">
+    <div class="bigEmo">👥</div>
+    <h2 id="mpTitle">Moninpeli</h2>
+    <p id="mpIntro">Vieraile kaverin eläintarhassa tai kutsu kavereita omaasi. Vierailija kävelee portilta sisään ja näkee isännän oikean tarhan.</p>
+
+    <div class="mpGuide" id="mpNetGuide" style="display:none">
+      🌐 Moninpeli toimii <b>nettilinkissä</b>. Avaa sama nettilinkki molemmilla puhelimilla: isäntä painaa <b>Luo huone</b> ja vierailija syöttää 4-numeroisen koodin.
+      <a href="https://aakegamez.github.io/oma-elaintarha.html" target="_blank" rel="noopener">🌐 Avaa nettilinkki</a>
+    </div>
+
+    <div class="mpStatus" id="mpStatus" role="status" aria-live="polite">Luo huone tai liity kaverin koodilla.</div>
+
+    <label class="mpField" id="mpNameLabel" for="mpNameInput">Nimesi pelissä</label>
+    <input class="mpInput" id="mpNameInput" type="text" maxlength="16" autocomplete="nickname" placeholder="Esim. Aku">
+
+    <div id="mpIdleBox">
+      <div class="row">
+        <button type="button" class="primary" id="mpCreateBtn">🏠 Luo huone</button>
+      </div>
+      <label class="mpField" for="mpJoinCode">Kaverin 4-numeroinen koodi</label>
+      <input class="mpInput" id="mpJoinCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="1234" aria-label="Kaverin nelinumeroinen huonekoodi">
+      <div class="row">
+        <button type="button" class="primary" id="mpJoinBtn">🚪 Liity koodilla</button>
+      </div>
+    </div>
+
+    <div id="mpHostBox" style="display:none">
+      <div class="mpCodeBox">
+        <small>HUONEKOODISI — kerro tämä kaverille</small>
+        <span id="mpRoomCode">----</span>
+      </div>
+      <div class="row">
+        <button type="button" class="primary" id="mpCopyCodeBtn">📋 Kopioi koodi</button>
+      </div>
+    </div>
+
+    <div class="mpPlayers" id="mpPlayersBox" style="display:none">
+      <b id="mpPlayersTitle">Pelaajat huoneessa</b>
+      <ul id="mpPlayerList"></ul>
+    </div>
+
+    <div id="mpChatBox" style="display:none">
+      <label class="mpField">💬 Pikaviestit</label>
+      <div class="mpQuick" id="mpQuickBox"></div>
+      <label class="mpField" for="mpChatInput">Oma viesti</label>
+      <input class="mpInput" id="mpChatInput" type="text" maxlength="80" placeholder="Kirjoita viesti…" autocomplete="off">
+      <div class="row">
+        <button type="button" class="primary" id="mpSendChatBtn">💬 Lähetä viesti</button>
+      </div>
+    </div>
+
+    <p class="mpSmall">Vierailija ei voi rakentaa, myydä tai kuluttaa isännän rahoja. Oma raha, tarha ja tallennus säilyvät vierailun aikana. Kaverille kulkevat vain nimi, tarha, hahmon paikka ja viestit.</p>
+
+    <div class="row" id="mpLeaveRow" style="display:none">
+      <button type="button" class="danger mpDangerBtn" id="mpLeaveBtn">🚪 Poistu vierailulta</button>
+    </div>
+    <div class="row">
+      <button type="button" class="ghost" id="mpCloseBtn" style="flex:1">Sulje</button>
     </div>
   </div>
 </div>
@@ -833,7 +962,7 @@ function defaultState(){
       {type:"kukka",wx:-4,wz:30,happy:100,seed:3},
       {type:"kukka",wx:14,wz:30,happy:100,seed:4}
     ],
-    totalVisitors:0, goalsDone:{}, tutorialDone:false, v2Seen:true, v3Seen:true, v4Seen:false, v5Seen:false, v6Seen:false, v7Seen:false, v8Seen:false, ghidorahShows:0,
+    totalVisitors:0, goalsDone:{}, tutorialDone:false, v2Seen:true, v3Seen:true, v4Seen:false, v5Seen:false, v6Seen:false, v7Seen:false, v8Seen:false, v9Seen:false, mpName:"", ghidorahShows:0,
     daily:{last:"",streak:0}, aftonGiftClaimed:false,
     workers:[], workersHired:0,
     muted:false, gfx:"normaali", hudSize:"iso"};
@@ -845,8 +974,22 @@ function load(){
   }catch(e){}
   return defaultState();
 }
+var mp=null; /* moninpelin tila täytetään myöhemmin; save() tarvitsee sen jo tässä */
 function save(){
   try{
+    /* Vierailulla state on isännän tarhan kopio. Sitä EI koskaan tallenneta:
+       vain oma tarha, omat rahat ja oma paikka säilyvät tallennuksessa. */
+    if(typeof mpVisiting==="function"&&mpVisiting()&&mp.ownState){
+      var own=mp.ownState;
+      if(mp.ownPlayer) own.player={x:mp.ownPlayer.x,z:mp.ownPlayer.z,yaw:mp.ownPlayer.yaw};
+      own.muted=state.muted;
+      own.hudSize=state.hudSize;
+      if(typeof thirdPerson!=="undefined"){ own.thirdPerson=thirdPerson; own.lightMode=lightMode; }
+      if(typeof gfxMode!=="undefined") own.gfx=gfxMode;
+      if(mp.name) own.mpName=mp.name;
+      localStorage.setItem(SAVE_KEY, JSON.stringify(own));
+      return;
+    }
     state.player={x:player.x,z:player.z,yaw:player.yaw};
     if(typeof thirdPerson!=="undefined"){ state.thirdPerson=thirdPerson; state.lightMode=lightMode; }
     if(typeof gfxMode!=="undefined") state.gfx=gfxMode;
@@ -868,6 +1011,8 @@ var player={x:0,z:27,yaw:0,pitch:0,bob:0,moving:0,vx:0,vz:0,run:false,heading:Ma
   if(typeof state.v6Seen!=="boolean") state.v6Seen=false;
   if(typeof state.v7Seen!=="boolean") state.v7Seen=false;
   if(typeof state.v8Seen!=="boolean") state.v8Seen=false;
+  if(typeof state.v9Seen!=="boolean") state.v9Seen=false;
+  if(typeof state.mpName!=="string") state.mpName="";
   if(!state.daily||typeof state.daily!=="object") state.daily={last:"",streak:0};
   if(typeof state.daily.last!=="string") state.daily.last="";
   if(typeof state.daily.streak!=="number") state.daily.streak=0;
@@ -4717,6 +4862,7 @@ function drawGroundShadows(){
   });
   visitors.forEach(function(v){ blob(v.x,v.z,0.55); });
   if(typeof workersRt!=="undefined") workersRt.forEach(function(w){ blob(w.x,w.z,0.55); });
+  if(mp&&mp.remotePlayers) mp.remotePlayers.forEach(function(rp){ blob(rp.x,rp.z,0.6); });
   if(thirdPerson) blob(player.x,player.z,0.6);
   blob(state.box.x,state.box.z,1.9);
 }
@@ -4759,6 +4905,58 @@ function drawLabels(){
     octx.fillText(L.text,p.x,p.y+1);
   });
   labelJobs=[];
+}
+/* Moninpelin nimikyltit ja puhekuplat piirretään isompina kuin tavalliset
+   laput, jotta kaverin nimi ja viesti näkyvät puhelimella kunnolla. */
+var mpLabelJobs=[];
+function mpLabelAt(x,y,z,name,bubble,isHost){
+  mpLabelJobs.push({x:x,y:y,z:z,name:name,bubble:bubble||"",host:!!isHost});
+}
+function mpWrapBubble(text){
+  var words=String(text||"").split(/\s+/).filter(Boolean), lines=[], line="";
+  words.forEach(function(w){
+    while(w.length>24){ if(line){ lines.push(line); line=""; } lines.push(w.slice(0,24)); w=w.slice(24); }
+    if(!line) line=w;
+    else if((line+" "+w).length<=24) line+=" "+w;
+    else{ lines.push(line); line=w; }
+  });
+  if(line) lines.push(line);
+  if(lines.length>3){ lines=lines.slice(0,3); lines[2]=lines[2].replace(/…?$/,"…"); }
+  return lines;
+}
+function drawMpLabels(){
+  mpLabelJobs.forEach(function(L){
+    var p=project(L.x,L.y,L.z); if(!p||p.d>68) return;
+    var nameFs=Math.max(13,Math.min(22,0.52*p.s));
+    octx.font="900 "+nameFs+"px 'Trebuchet MS',sans-serif";
+    var name=String(L.name||"Pelaaja").slice(0,20);
+    var nameW=octx.measureText(name).width+22, nameH=nameFs*1.55;
+    octx.fillStyle=L.host?"rgba(74,44,138,.96)":"rgba(11,114,133,.96)";
+    roundRectC(octx,p.x-nameW/2,p.y-nameH/2,nameW,nameH,nameH/2); octx.fill();
+    octx.lineWidth=2; octx.strokeStyle="rgba(255,255,255,.9)"; octx.stroke();
+    octx.fillStyle="#fff"; octx.textAlign="center"; octx.textBaseline="middle";
+    octx.fillText(name,p.x,p.y+1);
+    if(L.bubble){
+      var lines=mpWrapBubble(L.bubble);
+      var fs=Math.max(14,Math.min(24,0.58*p.s));
+      octx.font="900 "+fs+"px 'Trebuchet MS',sans-serif";
+      var tw=0;
+      lines.forEach(function(line){ tw=Math.max(tw,octx.measureText(line).width); });
+      var bw=tw+28, bh=lines.length*fs*1.28+18;
+      var bx=p.x-bw/2, by=p.y-nameH/2-bh-13;
+      octx.fillStyle="rgba(255,255,255,.98)";
+      roundRectC(octx,bx,by,bw,bh,15); octx.fill();
+      octx.lineWidth=2.5; octx.strokeStyle=L.host?"#7048e8":"#0b7285"; octx.stroke();
+      octx.beginPath();
+      octx.moveTo(p.x-9,by+bh-2); octx.lineTo(p.x+9,by+bh-2); octx.lineTo(p.x,by+bh+11);
+      octx.closePath(); octx.fillStyle="rgba(255,255,255,.98)"; octx.fill(); octx.stroke();
+      octx.fillStyle="#17301a";
+      lines.forEach(function(line,i){
+        octx.fillText(line,p.x,by+12+fs*0.64+i*fs*1.28);
+      });
+    }
+  });
+  mpLabelJobs=[];
 }
 
 /* ---------- matriisit (column-major) ---------- */
@@ -6951,6 +7149,22 @@ function buildWorldModels(){
     if(w.bubble&&w.bubbleT>0&&d<40)
       labelAt(w.x,w.golf?3.95:3.45,w.z,w.bubble,"rgba(255,255,255,.96)");
   });
+  /* moninpelin toiset pelaajat nimikyltteineen ja puhekuplineen */
+  if(mp&&mp.remotePlayers){
+    mp.remotePlayers.forEach(function(rp){
+      var d=distToCam(rp.x,rp.z);
+      if(d>maxDist+18) return;
+      curDetail=d<detailDist(); curAlpha=1;
+      curModel=matTRS(rp.x,0,rp.z,0,rp.heading||Math.PI,0,1,1,1);
+      buildPerson(rp.seed||2.4,!!rp.moving,rp.walkPh||0,{
+        shirt:rp.host?"#7048e8":"#0b7285",
+        pants:rp.host?"#2b1b4d":"#16425b",
+        hair:"#2b2b2b",cap:"#ffd93b"
+      });
+      mpLabelAt(rp.x,2.72,rp.z,(rp.host?"👑 ":"")+rp.name,
+        rp.bubbleT>0?rp.bubble:"",rp.host);
+    });
+  }
   /* ATOMIC BREATH -säde */
   if(atomic.p && atomic.t>0){
     var gp=atomic.p, gspec=MODELS.godzilla, gs=scaleOf("godzilla");
@@ -7004,7 +7218,11 @@ function buildWorldModels(){
     curDetail=true; curAlpha=1;
     curModel=matTRS(player.x,0,player.z,0,player.heading,0,1,1,1);
     buildPerson(3.7,!!player.moving,player.bob*2.1,
-      {shirt:"#e8590c",pants:"#1971c2",hair:"#2b2b2b",cap:"#ffd93b",meat:state.meat>0});
+      {shirt:"#e8590c",pants:"#1971c2",hair:"#2b2b2b",cap:"#ffd93b",
+       meat:state.meat>0&&!(typeof mpVisiting==="function"&&mpVisiting())});
+    if(mp&&mpInRoom())
+      mpLabelAt(player.x,2.72,player.z,mp.name||"Sinä",
+        mp.selfBubbleT>0?mp.selfBubble:"",mp.role==="host");
   }
   buildMeatBoxModel();
   buildGateModel();
@@ -7044,10 +7262,11 @@ function drawHandModel(){
   /* oikea käsi + hiha näkymän oikeassa alakulmassa */
   pivotPart("cyl",0.62,-0.78,-0.55,1.15,0,-0.5,0,0.34,0,0.21,0.85,0.21,"#e8590c");
   P("sph",0.5,-0.48+sway,-1.05,0.24,0.24,0.24,"#f2c79b");
-  if(state.meat>0) buildMeatChunk(0.5,-0.34+sway,-1.12,0.95,0.45);
+  var showMeat=state.meat>0&&!(typeof mpVisiting==="function"&&mpVisiting());
+  if(showMeat) buildMeatChunk(0.5,-0.34+sway,-1.12,0.95,0.45);
   gl.clear(gl.DEPTH_BUFFER_BIT);
   drawInstances(matIdentity());
-  if(state.meat>0){
+  if(showMeat){
     octx.font="900 16px 'Trebuchet MS',sans-serif"; octx.textAlign="center";
     octx.fillStyle="rgba(255,255,255,.94)";
     roundRectC(octx,W-88,H-176,70,27,13); octx.fill();
@@ -7238,6 +7457,7 @@ function draw(){
   if(shake>0) octx.translate((Math.random()-0.5)*shake,(Math.random()-0.5)*shake);
   drawLabels();
   drawSigns();
+  drawMpLabels();
   particles.forEach(function(pt){
     var p=project(pt.x,pt.y,pt.z); if(p) drawParticleShape(pt,p);
   });
@@ -7292,6 +7512,10 @@ function drawMinimap(){
   workersRt.forEach(function(w){
     mctx.fillStyle="#2e9e4f"; mctx.strokeStyle="#fff"; mctx.lineWidth=1.6;
     mctx.beginPath(); mctx.arc(mx(w.x),mz(w.z),4.4,0,7); mctx.fill(); mctx.stroke();
+  });
+  if(mp&&mp.remotePlayers) mp.remotePlayers.forEach(function(rp){
+    mctx.fillStyle=rp.host?"#7048e8":"#0b7285"; mctx.strokeStyle="#fff"; mctx.lineWidth=2;
+    mctx.beginPath(); mctx.arc(mx(rp.x),mz(rp.z),5.2,0,7); mctx.fill(); mctx.stroke();
   });
   if(ghost&&selected){
     mctx.strokeStyle="#f28c13"; mctx.lineWidth=3;
@@ -7401,11 +7625,19 @@ function updatePlayer(dt){
         size:0.28,life:0.5,maxLife:0.5});
   }
 }
+function mpTypingTarget(e){
+  var t=e&&e.target;
+  return !!(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable));
+}
 window.addEventListener("keydown",function(e){
+  if(mpTypingTarget(e)) return; /* nimen, koodin ja viestin kirjoitus ei liikuta hahmoa */
   keys[e.key.toLowerCase()]=true;
   if(e.key===" "){ e.preventDefault(); doAction(); }
 });
-window.addEventListener("keyup",function(e){ keys[e.key.toLowerCase()]=false; });
+window.addEventListener("keyup",function(e){
+  if(mpTypingTarget(e)) return;
+  keys[e.key.toLowerCase()]=false;
+});
 
 /* ================= PUOLITETTU OHJAUS =================
    Näyttö puoliksi:
@@ -7555,6 +7787,12 @@ function openInfo(p){
      p.type==="godzilla"?'<div class="infoFact"><b>🔊 Ääni</b><span>Atomic breath: Dragon Breath 🔵</span></div>':
      it.cat==="fnaf"?'<div class="infoFact"><b>🔊 Ääni</b><span>Musiikkirasia ja murina — paina Kuuntele ääni</span></div>':
      it.cat==="poppy"?'<div class="infoFact"><b>🔊 Ääni</b><span>Vinkulelu ja kikatus — paina Kuuntele ääni</span></div>':"");
+  var feedBtn=document.getElementById("infoFeedBtn");
+  if(feedBtn){
+    var visiting=typeof mpVisiting==="function"&&mpVisiting();
+    feedBtn.disabled=visiting;
+    feedBtn.textContent=visiting?"👀 Vain katselu vierailulla":"🍖 Vie ruoka kupille";
+  }
   document.getElementById("infoOverlay").classList.add("open");
 }
 function closeInfo(){ document.getElementById("infoOverlay").classList.remove("open"); infoP=null; }
@@ -7583,7 +7821,9 @@ function handleTap(sx,sy){
   if(bowlBest && !selected){
     var bedge=Math.max(Math.abs(player.x-bowlBest.wx),Math.abs(player.z-bowlBest.wz))-footprint(bowlBest)/2;
     if(bedge<4.2){
-      if(state.meat>0) feedAnimal(bowlBest);
+      if(typeof mpVisiting==="function"&&mpVisiting())
+        toast("👀 Olet vierailulla — et voi ruokkia tai muuttaa isännän tarhaa.");
+      else if(state.meat>0) feedAnimal(bowlBest);
       else toast("🍖 "+ITEMS[bowlBest.type].name+"n ruokakuppi: "+(bowlBest.food||0)+"/"+FOOD_MAX+
         " — hae ruokaa 📦 LIHABOXISTA ja vie se kupille!");
       return;
@@ -7600,7 +7840,15 @@ function handleTap(sx,sy){
   });
   var boxPr=project(state.box.x,1.4,state.box.z);
   if(boxPr && Math.hypot(boxPr.x-px,boxPr.y-py)<70 && (!best||boxPr.d<20)){
-    takeMeat(); return;
+    if(typeof mpVisiting==="function"&&mpVisiting())
+      toast("👀 Olet vierailulla — et voi ottaa ruokaa isännän LIHABOXISTA.");
+    else takeMeat();
+    return;
+  }
+  if(typeof mpVisiting==="function"&&mpVisiting()&&selected){
+    selected=null; ghost=null; movePicked=null; hint(null); updateAction();
+    toast("👀 Olet vierailulla — et voi rakentaa, siirtää tai poistaa isännän tarhassa.");
+    return;
   }
   if(selected && ITEMS[selected].tool==="erase" && best){ eraseItem(best); return; }
   if(selected && ITEMS[selected].tool==="move"){
@@ -7619,13 +7867,15 @@ function handleTap(sx,sy){
   if(best){
     var it=ITEMS[best.type];
     var edge=Math.max(Math.abs(player.x-best.wx),Math.abs(player.z-best.wz))-footprint(best)/2;
-    if(best.type==="godzilla" && edge<7 && atomic.t<=0){ triggerAtomic(best,false); return; }
-    if(best.type==="kingGhidorah" && edge<7 && ghidorahShow.t<=0){ triggerGhidorahShow(best,false); return; }
-    if(!it.deco && state.meat>0 && edge<3.6){ feedAnimal(best); return; }
+    var visitingTap=typeof mpVisiting==="function"&&mpVisiting();
+    if(best.type==="godzilla" && edge<7 && atomic.t<=0&&!visitingTap){ triggerAtomic(best,false); return; }
+    if(best.type==="kingGhidorah" && edge<7 && ghidorahShow.t<=0&&!visitingTap){ triggerGhidorahShow(best,false); return; }
+    if(!it.deco && state.meat>0 && edge<3.6&&!visitingTap){ feedAnimal(best); return; }
     if(!it.deco){
       sndAnimalAt(best.type,best.ax,best.az,1);
       toast(it.emo+" "+it.name+" — onnellisuus "+Math.round(best.happy)+"%, kuppi "+(best.food||0)+"/"+FOOD_MAX+
-        (state.meat>0?" · kävele kupille ja vie ruoka 🍖":" · napauta lappua ℹ️ tai hae ruokaa LIHABOXISTA"));
+        (visitingTap?" · 👀 vierailulla vain katsellaan":
+         state.meat>0?" · kävele kupille ja vie ruoka 🍖":" · napauta lappua ℹ️ tai hae ruokaa LIHABOXISTA"));
     }else if(isRestaurantType(best.type)){
       toast(it.emo+" "+it.name+" — ihmiset käyvät täällä syömässä! +"+fmt(it.inc||0)+" 🪙/syöjä. Voit kävellä ovesta sisään!");
       beep(760,0.09,"triangle",0.09);
@@ -7638,6 +7888,7 @@ function handleTap(sx,sy){
 
 /* ================= ELÄINTEN LIIKE AITAUKSESSA ================= */
 function consumeFood(p){
+  if(typeof mpVisiting==="function"&&mpVisiting()) return;
   if((p.food||0)<=0) return;
   p.food--; p.happy=Math.min(100,p.happy+38);
   var it=ITEMS[p.type], bp=bowlPos(p);
@@ -7653,9 +7904,10 @@ function bowlApproach(p){
           z:Math.max(p.wz-range,Math.min(p.wz+range,bp.z-1.35))};
 }
 function updateAnimals(dt){
+  var visiting=typeof mpVisiting==="function"&&mpVisiting();
   animals().forEach(function(p){
     var it=ITEMS[p.type];
-    p.happy=Math.max(0,p.happy-dt*0.35);
+    if(!visiting) p.happy=Math.max(0,p.happy-dt*0.35);
     if(ghidorahShow.p===p) return; /* kallionäytös ohjaa Ghidorahia */
     if(p.pause>0){
       p.pause-=dt; p.moving=false;
@@ -7676,7 +7928,7 @@ function updateAnimals(dt){
       }
       if(p.pause<=0){
         /* kupilla vielä ruokaa -> syö seuraavankin annoksen */
-        if(p.behavior==="eat"&&p.toBowl&&(p.food||0)>0){
+        if(p.behavior==="eat"&&p.toBowl&&(p.food||0)>0&&!visiting){
           consumeFood(p); p.pause=3.0;
           if((p.food||0)<=0) p.toBowl=false;
         }else{
@@ -7694,7 +7946,7 @@ function updateAnimals(dt){
         /* saapui kupille: kääntyy kuppiin päin ja syö */
         p.heading=Math.atan2(bp.x-p.ax,bp.z-p.az);
         p.behavior="eat"; p.pause=3.2; p.moving=false; p.landed=!!it.fly;
-        consumeFood(p);
+        if(!visiting) consumeFood(p);
         if((p.food||0)<=0) p.toBowl=false;
         return;
       }
@@ -8355,6 +8607,9 @@ function updateWorkers(dt){
   });
 }
 function hireWorker(){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    toast("👀 Olet vierailulla — et voi palkata työntekijöitä isännän tarhaan."); return;
+  }
   var n=state.workers.length;
   if(n>=WORKER_PRICES.length){ toast("👷 Sinulla on jo maksimi 5 työntekijää!"); return; }
   var price=WORKER_PRICES[n];
@@ -8378,6 +8633,9 @@ function hireWorker(){
   updateHUD(); save(); checkGoals(); refreshWorkers();
 }
 function fireWorker(){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    toast("👀 Olet vierailulla — et voi irtisanoa isännän työntekijöitä."); return;
+  }
   if(!state.workers.length) return;
   var gone=state.workers.pop();
   syncWorkers();
@@ -8392,6 +8650,10 @@ function fireWorker(){
    katsovat ympärilleen ja Akun Ghidorah Legendary -ääni soi.
    Vierailijat ihastelevat ja näytöksestä saa bonuksen. */
 function triggerGhidorahShow(p,auto){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    if(!auto) toast("👀 Olet vierailulla — isäntä päättää näytöksistä.");
+    return false;
+  }
   if(ghidorahShow.t>0||!p) return false;
   if(ghidorahCooldown>0){
     if(!auto) toast("🐲 Ghidorah lepää vielä "+Math.ceil(ghidorahCooldown)+" s…");
@@ -8495,6 +8757,10 @@ function updateGhidorahShow(dt){
 
 /* ================= ATOMIC BREATH ================= */
 function triggerAtomic(p,auto){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    if(!auto) toast("👀 Olet vierailulla — isäntä päättää Atomic Breathista.");
+    return false;
+  }
   if(atomic.t>0) return false;
   if(atomicCooldown>0){
     if(!auto) toast("🔵 Atomic Breath latautuu vielä "+Math.ceil(atomicCooldown)+" s…");
@@ -8548,8 +8814,56 @@ function updateAtomic(dt){
 function update(dt){
   time+=dt;
   if(shake>0) shake=Math.max(0,shake-dt*14);
+  var visiting=typeof mpVisiting==="function"&&mpVisiting();
   updatePlayer(dt);
   updateAnimals(dt);
+  if(typeof mpUpdateRemote==="function") mpUpdateRemote(dt);
+  if(typeof mpTick==="function") mpTick(dt);
+  if(visiting){
+    /* Vierailulla isännän asiakkaat, työntekijät ja näytökset tulevat
+       isännältä verkossa. Vieras ei synnytä omia asiakkaita, ei täytä
+       kuppeja eikä saa bonuksia isännän tarhasta. */
+    if(atomic.t>0) atomic.t=Math.max(0,atomic.t-dt);
+    if(ghidorahShow.t>0) ghidorahShow.t=Math.max(0,ghidorahShow.t-dt);
+    visitors.forEach(function(v){
+      if(v.bubbleT>0) v.bubbleT-=dt;
+      if(v.jumpT>0) v.jumpT-=dt;
+      if(typeof v.tx==="number"){
+        var vk=1-Math.exp(-dt*7);
+        v.x+=(v.tx-v.x)*vk; v.z+=(v.tz-v.z)*vk;
+        v.heading+=angleDiff(v.theading||v.heading,v.heading)*Math.min(1,dt*9);
+      }
+      if(v.moving) v.walkPh=(v.walkPh||0)+dt*9;
+    });
+    workersRt.forEach(function(w){
+      if(w.bubbleT>0) w.bubbleT-=dt;
+      if(typeof w.tx==="number"){
+        var wk=1-Math.exp(-dt*7);
+        w.x+=(w.tx-w.x)*wk; w.z+=(w.tz-w.z)*wk;
+        w.heading+=angleDiff(w.theading||w.heading,w.heading)*Math.min(1,dt*9);
+      }
+      if(w.moving) w.walkPh=(w.walkPh||0)+dt*(w.golf?3:9.5);
+    });
+    animalSoundTimer-=dt;
+    if(animalSoundTimer<=0){
+      animalSoundTimer=4.5+Math.random()*5.5;
+      if(audioCtx&&!state.muted){
+        var nearVisit=animals().filter(function(p){
+          return Math.hypot(p.ax-player.x,p.az-player.z)<27;});
+        if(nearVisit.length){
+          var nv=nearVisit[Math.floor(Math.random()*nearVisit.length)];
+          sndAnimalAt(nv.type,nv.ax,nv.az,0.85);
+        }
+      }
+    }
+    particles=particles.filter(function(pt){
+      pt.life-=dt; pt.y+=pt.vy*dt; return pt.life>0;
+    });
+    floaters=floaters.filter(function(f){ f.life-=dt; f.y+=dt*1.1; return f.life>0; });
+    actionTick-=dt;
+    if(actionTick<=0){ actionTick=0.18; updateAction(); }
+    return;
+  }
   spawnTimer-=dt;
   if(spawnTimer<=0){
     var vCap=16+Math.min(6,restaurants().length*2);
@@ -8670,6 +8984,7 @@ function hint(msg){
   else h.classList.remove("show");
 }
 function checkGoals(){
+  if(typeof mpVisiting==="function"&&mpVisiting()) return;
   GOALS.forEach(function(g){
     if(!state.goalsDone[g.id] && g.test()){
       state.goalsDone[g.id]=true;
@@ -8742,6 +9057,11 @@ function setGhostFromTap(x,z){
 function updateAction(){
   var btn=$("actionBtn"), cancel=$("cancelBtn");
   actionCtx=null;
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    selected=null; ghost=null; movePicked=null;
+    btn.className=""; btn.textContent=""; cancel.classList.remove("show");
+    return;
+  }
   if(selected){
     cancel.classList.add("show");
     if(ITEMS[selected].tool==="erase"){
@@ -8807,6 +9127,10 @@ function updateAction(){
   btn.className=""; btn.textContent="";
 }
 function doAction(){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    toast("👀 Olet vierailulla — voit kävellä, katsella ja viestitellä, mutta et muuttaa isännän tarhaa.");
+    return;
+  }
   if(!actionCtx){ updateAction(); if(!actionCtx) return; }
   var a=actionCtx;
   if(a.kind==="meat") takeMeat();
@@ -8829,6 +9153,9 @@ $("cancelBtn").onclick=function(){
   toast("Rakentaminen peruttu.");
 };
 function takeMeat(){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    toast("👀 Olet vierailulla — et voi ottaa ruokaa isännän LIHABOXISTA."); return;
+  }
   var d=Math.hypot(player.x-state.box.x,player.z-state.box.z);
   if(d>6){ toast("📦 Kävele ensin LIHABOXIN viereen — se on kartalla 🍖"); return; }
   if(state.meat>=MEAT_MAX){ toast("🍖 Kätesi ovat täynnä lihaa ("+MEAT_MAX+")! Vie se eläimille."); return; }
@@ -8839,6 +9166,9 @@ function takeMeat(){
   sndPlace(); updateHUD(); save(); updateAction();
 }
 function feedAnimal(p){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    toast("👀 Olet vierailulla — et voi ruokkia isännän eläimiä."); return;
+  }
   if(state.meat<=0){ toast("🍖 Sinulla ei ole ruokaa! Hae sitä 📦 LIHABOXISTA."); return; }
   var it=ITEMS[p.type];
   if((p.food||0)>=FOOD_MAX){
@@ -8858,6 +9188,9 @@ function feedAnimal(p){
   updateHUD(); save(); checkGoals(); updateAction();
 }
 function eraseItem(p){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    toast("👀 Olet vierailulla — et voi poistaa isännän tarhasta mitään."); return;
+  }
   var refund=Math.floor(ITEMS[p.type].cost/2);
   state.placed=state.placed.filter(function(q){return q!==p;});
   state.coins+=refund;
@@ -8866,6 +9199,9 @@ function eraseItem(p){
   updateHUD(); save(); updateAction();
 }
 function pickMove(p){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    toast("👀 Olet vierailulla — et voi siirtää isännän tarhaa."); return;
+  }
   movePicked=p; selected=p.type;
   var f=fwd();
   ghost={x:p.wx,z:p.wz,manual:true};
@@ -8873,6 +9209,10 @@ function pickMove(p){
   renderCards(); updateAction(); beep(760,0.07,"sine",0.08);
 }
 function placeGhost(){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    selected=null; ghost=null; movePicked=null; hint(null); updateAction();
+    toast("👀 Olet vierailulla — et voi rakentaa isännän tarhaan."); return;
+  }
   if(!ghost||!selected) return;
   var it=ITEMS[selected], size=encOf(selected);
   if(!spotFree(ghost.x,ghost.z,size,movePicked)){
@@ -8995,6 +9335,10 @@ function renderCards(){
        it.restaurant?'<span class="sz">rakennus '+it.enc+'×'+it.enc+' m · pöydät sisällä</span>':
        !it.deco&&!it.tool?'<span class="sz">'+(it.fly?"siipiväli":"koko")+' n. '+it.h+' m · aitaus '+it.enc+' m</span>':"");
     b.onclick=function(){
+      if(typeof mpVisiting==="function"&&mpVisiting()){
+        toast("👀 Olet vierailulla — rakentaminen onnistuu vain omassa tarhassa.");
+        closeSheet(); return;
+      }
       if(it.gift&&state.placed.some(function(p){return p.type===id;})){
         toast("🎁 William Afton on jo eläintarhassasi! Lahja lunastetaan vain kerran — hän antaa 200 000 🪙 jokaisesta asiakkaasta.");
         beep(520,0.08,"triangle",0.08); return;
@@ -9026,6 +9370,11 @@ function renderCards(){
   });
 }
 function openSheet(){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    toast("👀 Olet vierailulla kaverin tarhassa — BUILD toimii vain omassa tarhassa. Paina 🚪 Poistu vierailulta palataksesi.");
+    beep(240,0.14,"square",0.07);
+    return;
+  }
   document.querySelectorAll(".overlay.open").forEach(function(o){ o.classList.remove("open"); });
   renderTabs(); renderCards();
   $("sheet").classList.add("open"); $("sheet").setAttribute("aria-hidden","false");
@@ -9051,10 +9400,18 @@ function refreshLand(){
       ("Osta lisäalue "+fmt(cur.price)+" 🪙");
   }
 }
-$("landBtn").onclick=function(){ refreshLand(); $("landOverlay").classList.add("open"); beep(620,0.08,"triangle",0.1); };
+$("landBtn").onclick=function(){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    toast("👀 Olet vierailulla — et voi ostaa lisäaluetta isännän tarhaan."); return;
+  }
+  refreshLand(); $("landOverlay").classList.add("open"); beep(620,0.08,"triangle",0.1);
+};
 $("landClose").onclick=function(){ $("landOverlay").classList.remove("open"); };
 $("landOverlay").addEventListener("click",function(e){ if(e.target===this) this.classList.remove("open"); });
 $("landBuy").onclick=function(){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    toast("👀 Olet vierailulla — isännän rahoja ei voi kuluttaa."); return;
+  }
   var lvl=state.landLevel||0;
   if(lvl>=LAND.length-1) return;
   var price=LAND[lvl].price;
@@ -9128,6 +9485,7 @@ $("runBtn").onclick=function(){
 /* ================= TYÖNTEKIJÄT-VALIKKO ================= */
 var fireConfirming=false;
 function refreshWorkers(){
+  if(typeof mpVisiting==="function"&&mpVisiting()) return;
   syncWorkers();
   var n=state.workers.length;
   $("workersInfo").innerHTML="Työntekijöitä: <b>"+n+"/5</b> 👷<br>"+
@@ -9165,6 +9523,9 @@ function refreshWorkers(){
   $("fireConfirmRow").style.display=(n>0&&fireConfirming)?"flex":"none";
 }
 $("workersBtn").onclick=function(){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    toast("👀 Olet vierailulla — isännän työntekijät ruokkivat eläimet."); return;
+  }
   fireConfirming=false; refreshWorkers();
   $("workersOverlay").classList.add("open"); beep(620,0.08,"triangle",0.1);
 };
@@ -9230,6 +9591,9 @@ $("infoClose").onclick=function(){ closeInfo(); };
 $("infoOverlay").addEventListener("click",function(e){ if(e.target===this) closeInfo(); });
 $("infoSoundBtn").onclick=function(){ if(infoP) sndAnimal(infoP.type,1); };
 $("infoFeedBtn").onclick=function(){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    toast("👀 Olet vierailulla — vain katselu, ei ruokintaa."); return;
+  }
   if(!infoP) return;
   var edge=Math.max(Math.abs(player.x-infoP.wx),Math.abs(player.z-infoP.wz))-footprint(infoP)/2;
   if(state.meat<=0){ toast("🍖 Hae ensin ruokaa 📦 LIHABOXISTA!"); return; }
@@ -9237,6 +9601,9 @@ $("infoFeedBtn").onclick=function(){
   feedAnimal(infoP); openInfo(infoP);
 };
 $("goalsBtn").onclick=function(){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    toast("👀 Tavoitteet ovat omassa tarhassasi — palaa 🚪 Poistu vierailulta -napilla."); return;
+  }
   var list=$("goalList"); list.innerHTML="";
   GOALS.forEach(function(g){
     var done=!!state.goalsDone[g.id];
@@ -9254,6 +9621,12 @@ $("goalsOverlay").addEventListener("click",function(e){ if(e.target===this) this
 
 /* ================= UUSI PELI ================= */
 $("newGameBtn").onclick=function(){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    toast("👀 Olet vierailulla — uusi peli aloitetaan omassa tarhassa vierailun jälkeen."); return;
+  }
+  if(mp&&mp.role==="host"&&mpGuestCount()>0){
+    toast("👥 Sulje ensin moninpelihuone, niin vieraat eivät putoa kesken vierailun."); return;
+  }
   $("newGameOverlay").classList.add("open"); beep(300,0.12,"triangle",0.1);
 };
 $("newGameCancel").onclick=function(){
@@ -9264,12 +9637,21 @@ $("newGameOverlay").addEventListener("click",function(e){
   if(e.target===this) this.classList.remove("open");
 });
 $("newGameConfirm").onclick=function(){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    $("newGameOverlay").classList.remove("open");
+    toast("👀 Olet vierailulla — oma tarhasi säilyy ennallaan."); return;
+  }
+  if(mp&&mp.role==="host"&&mpGuestCount()>0){
+    $("newGameOverlay").classList.remove("open");
+    toast("👥 Sulje ensin moninpelihuone."); return;
+  }
   var keepMuted=state.muted, keepThird=thirdPerson, keepLight=lightMode, keepGfx=gfxMode, keepHudSize=state.hudSize;
   var keepDaily=state.daily;
+  var keepMpName=state.mpName||"";
   state=defaultState();
   state.muted=keepMuted; state.thirdPerson=keepThird; state.lightMode=keepLight;
   state.daily=keepDaily||state.daily;
-  state.gfx=keepGfx; state.hudSize=keepHudSize||"iso"; applyHudSize(state.hudSize); state.tutorialDone=true; state.v4Seen=true; state.v5Seen=true; state.v6Seen=true; state.v7Seen=true; state.v8Seen=true;
+  state.gfx=keepGfx; state.hudSize=keepHudSize||"iso"; state.mpName=keepMpName; applyHudSize(state.hudSize); state.tutorialDone=true; state.v4Seen=true; state.v5Seen=true; state.v6Seen=true; state.v7Seen=true; state.v8Seen=true; state.v9Seen=true;
   visitors=[]; particles=[]; floaters=[]; workersRt=[]; syncWorkers();
   selected=null; ghost=null; movePicked=null;
   atomic={t:0,p:null,dirX:0,dirZ:-1,paid:false}; atomicCooldown=0;
@@ -9302,6 +9684,11 @@ function dailyPendingDay(){
 }
 function refreshDailyBtn(){
   var b=$("dailyBtn"); if(!b) return;
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    b.classList.remove("claimable"); b.textContent="🎁";
+    b.title="Daily Rewards lunastetaan omassa tarhassa";
+    return;
+  }
   var pending=dailyPendingDay();
   b.classList.toggle("claimable",pending>0);
   b.textContent=pending>0?"🎁":"✅";
@@ -9336,8 +9723,16 @@ function refreshDaily(){
     "Lunasta "+fmt(DAILY_REWARDS[pending-1])+" 🪙 🎁";
   refreshDailyBtn();
 }
-function openDaily(){ refreshDaily(); $("dailyOverlay").classList.add("open"); }
+function openDaily(){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    toast("🎁 Daily Rewards lunastetaan omassa tarhassa vierailun jälkeen."); return;
+  }
+  refreshDaily(); $("dailyOverlay").classList.add("open");
+}
 function claimDaily(){
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    toast("🎁 Daily Rewards lunastetaan omassa tarhassa vierailun jälkeen."); return;
+  }
   var pending=dailyPendingDay();
   if(pending<=0){ toast("✅ Daily Reward on jo lunastettu tänään — tule huomenna uudestaan! 🎁"); return; }
   var amt=DAILY_REWARDS[pending-1];
@@ -9355,8 +9750,1294 @@ $("dailyOverlay").addEventListener("click",function(e){
 });
 $("dailyClaimBtn").onclick=function(){ claimDaily(); };
 
+/* ================= MONINPELI (Versio 9) =================
+   Isäntä luo 4-numeroisen huonekoodin ja vierailijat liittyvät sillä
+   isännän oikeaan eläintarhaan. Netti-versiossa (GitHub Pages) yhteys
+   muodostetaan PeerJS-välittäjän avulla ja pelidata kulkee suoraan
+   pelaajien välillä WebRTC-yhteydellä. Muse-versiossa ulkoista
+   palvelua ei ladata lainkaan, vaan näytetään ohje nettilinkkiin.
+   Vierailulla näytetään isännän tarhan kopio; oma state, rahat ja
+   tallennus pidetään erillään eivätkä muutu vierailun aikana. */
+mp={
+  role:null, connecting:false, welcomed:false, leaving:false,
+  peer:null, conn:null, conns:{}, code:"", name:"", hostName:"",
+  guestId:"", nextGuest:1, remotePlayers:[], roster:[],
+  ownState:null, ownPlayer:null, ownVisitors:null, ownWorkersRt:null,
+  ownAtomic:null, ownGhidorah:null, ownAtomicCooldown:0, ownGhidorahCooldown:0,
+  selfBubble:"", selfBubbleT:0, lastHostSeen:0, lastChatAt:0,
+  posTimer:0, worldTimer:0, layoutTimer:0, layoutSig:"", layoutVersion:0,
+  remoteLayoutVersion:-1, resyncAt:0, peerLoading:null,
+  connectTimer:null, joinResolve:null, status:""
+};
+var MP_PEER_PREFIX="oma-elaintarha-aku-v9-";
+var MP_MAX_GUESTS=8;
+var MP_QUICK_MESSAGES=[
+  "Moi! 👋","Hieno eläintarha! 🦁","Vau! 😲","Katso tätä! 👀",
+  "Kiitos! ❤️","Nähdään portilla! 🚪","GODZILLA! 🦎","Hauskaa peliä! 🎮"
+];
+function mpVisiting(){ return !!(mp&&mp.role==="guest"&&mp.welcomed); }
+function mpInRoom(){ return !!(mp&&((mp.role==="host"&&mp.code)||mpVisiting())); }
+function mpGuestCount(){
+  if(!mp||!mp.conns) return 0;
+  return Object.keys(mp.conns).filter(function(id){return mp.conns[id].active;}).length;
+}
+function mpIsNetVersion(){
+  var h=((window.location&&window.location.hostname)||"").toLowerCase();
+  return h==="aakegamez.github.io"||/\.github\.io$/.test(h);
+}
+function mpCleanName(value,fallback){
+  var s=String(value==null?"":value)
+    .replace(/[\u0000-\u001f\u007f<>]/g," ")
+    .replace(/\s+/g," ").trim().slice(0,16).trim();
+  return s||fallback||"Pelaaja";
+}
+function mpCleanChat(value){
+  return String(value==null?"":value)
+    .replace(/[\u0000-\u001f\u007f<>]/g," ")
+    .replace(/\s+/g," ").trim().slice(0,80).trim();
+}
+function mpRandomRoomCode(){
+  return String(Math.floor(Math.random()*10000)).padStart(4,"0");
+}
+function mpSeedFor(id){
+  var s=String(id||"pelaaja"), h=0;
+  for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))%997;
+  return 0.7+(h%89)/10;
+}
+function mpNum(value,fallback){
+  var n=Number(value);
+  return isFinite(n)?n:(fallback||0);
+}
+function mpClamp(value,min,max,fallback){
+  return Math.max(min,Math.min(max,mpNum(value,fallback)));
+}
+function mpRound2(value){ return Math.round(mpNum(value,0)*100)/100; }
+function mpStatus(message){
+  mp.status=message||"";
+  var el=$("mpStatus");
+  if(el) el.textContent=mp.status;
+}
+function mpRosterForUI(){
+  if(mp.role==="host"&&mp.code) return mpHostRoster();
+  if(mpVisiting()&&mp.roster&&mp.roster.length) return mp.roster;
+  return [];
+}
+function mpRefreshUI(){
+  var net=mpIsNetVersion();
+  var guide=$("mpNetGuide"), idle=$("mpIdleBox"), hostBox=$("mpHostBox"),
+      playersBox=$("mpPlayersBox"), chatBox=$("mpChatBox"), leaveRow=$("mpLeaveRow");
+  if(guide) guide.style.display=net?"none":"block";
+  if(idle) idle.style.display=(!mp.role||mp.connecting)?"block":"none";
+  if(hostBox) hostBox.style.display=(mp.role==="host"&&mp.code)?"block":"none";
+  if(chatBox) chatBox.style.display=mpInRoom()?"block":"none";
+  if(leaveRow) leaveRow.style.display=(mpInRoom()||mp.connecting)?"flex":"none";
+  var codeEl=$("mpRoomCode");
+  if(codeEl) codeEl.textContent=mp.code||"----";
+  var intro=$("mpIntro"), nameLabel=$("mpNameLabel");
+  if(intro) intro.style.display=mpInRoom()?"none":"block";
+  if(nameLabel) nameLabel.style.display=mpInRoom()?"none":"block";
+  var nameInput=$("mpNameInput");
+  if(nameInput){
+    nameInput.style.display=mpInRoom()?"none":"block";
+    if(document.activeElement!==nameInput)
+      nameInput.value=mp.name||state.mpName||(mp.ownState?mp.ownState.mpName:"")||"";
+    nameInput.disabled=!!mp.connecting||mpInRoom();
+  }
+  var createBtn=$("mpCreateBtn"), joinBtn=$("mpJoinBtn"), joinInput=$("mpJoinCode");
+  if(createBtn) createBtn.disabled=!net||!!mp.connecting||!!mp.role;
+  if(joinBtn) joinBtn.disabled=!net||!!mp.connecting||!!mp.role;
+  if(joinInput) joinInput.disabled=!net||!!mp.connecting||!!mp.role;
+  var leaveBtn=$("mpLeaveBtn");
+  if(leaveBtn){
+    leaveBtn.textContent=mp.connecting?"❌ Peruuta yhteys":
+      mp.role==="host"?"🚪 Sulje huone":"🚪 Poistu vierailulta";
+  }
+  var roster=mpRosterForUI().map(function(p){
+    return {id:p.id,name:p.name,host:!!p.host,
+      self:!!p.self||p.id===mp.guestId};
+  });
+  if(playersBox) playersBox.style.display=roster.length?"block":"none";
+  var list=$("mpPlayerList");
+  if(list){
+    list.innerHTML="";
+    roster.forEach(function(p){
+      var li=document.createElement("li");
+      li.textContent=(p.host?"👑 ":"👥 ")+p.name+(p.self?" (sinä)":"");
+      list.appendChild(li);
+    });
+  }
+  var title=$("mpPlayersTitle");
+  if(title) title.textContent="Pelaajat huoneessa ("+roster.length+")";
+  var btn=$("mpBtn");
+  if(btn){
+    btn.textContent=mp.connecting?"👥 Yhdistetään…":
+      mp.role==="host"&&mp.code?("👥 Huone "+mp.code):
+      mpVisiting()?("👥 "+(mp.hostName||"Vierailulla")):
+      "👥 Moninpeli";
+  }
+  document.body.classList.toggle("mp-room",mpInRoom());
+  document.body.classList.toggle("mp-guest",mpVisiting());
+  document.body.classList.toggle("mp-host",mp.role==="host"&&!!mp.code);
+  var buildBtn=$("buildBtn");
+  if(buildBtn) buildBtn.textContent=mpVisiting()?"👀 VIERAILU — vain katselu":"🔨 BUILD";
+  if(!mp.status){
+    mpStatus(net?
+      "🏠 Luo huone ja kerro 4-numeroinen koodi kaverille — tai liity kaverin koodilla hänen tarhaansa.":
+      "🦁 Yksinpeli toimii täällä normaalisti.");
+  }else{
+    var statusEl=$("mpStatus");
+    if(statusEl) statusEl.textContent=mp.status;
+  }
+}
+function mpOpenModal(focusChat){
+  closeSheet();
+  document.querySelectorAll(".overlay.open").forEach(function(o){
+    if(o.id!=="mpOverlay") o.classList.remove("open");
+  });
+  var overlay=$("mpOverlay");
+  overlay.classList.add("open");
+  overlay.setAttribute("aria-hidden","false");
+  mpRefreshUI();
+  if(focusChat&&mpInRoom()){
+    setTimeout(function(){
+      var input=$("mpChatInput");
+      if(input){ try{ input.focus(); }catch(e){} }
+    },180);
+  }
+  beep(660,0.07,"triangle",0.08);
+}
+function mpCloseModal(){
+  var overlay=$("mpOverlay");
+  overlay.classList.remove("open");
+  overlay.setAttribute("aria-hidden","true");
+}
+function mpLoadPeerJs(){
+  if(window.Peer) return Promise.resolve(window.Peer);
+  if(!mpIsNetVersion()) return Promise.reject(new Error("not-net"));
+  if(mp.peerLoading) return mp.peerLoading;
+  mp.peerLoading=new Promise(function(resolve,reject){
+    var script=document.createElement("script");
+    var done=false;
+    var timer=setTimeout(function(){
+      if(done) return; done=true; mp.peerLoading=null;
+      reject(new Error("peerjs-timeout"));
+    },15000);
+    script.src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js";
+    script.async=true;
+    script.onload=function(){
+      if(done) return; done=true; clearTimeout(timer);
+      if(window.Peer) resolve(window.Peer);
+      else { mp.peerLoading=null; reject(new Error("peerjs-missing")); }
+    };
+    script.onerror=function(){
+      if(done) return; done=true; clearTimeout(timer); mp.peerLoading=null;
+      reject(new Error("peerjs-load"));
+    };
+    document.head.appendChild(script);
+  });
+  return mp.peerLoading;
+}
+function mpBrokerErrorText(err){
+  var t=err&&err.type;
+  if(t==="peer-unavailable")
+    return "❌ Huonetta ei löytynyt. Tarkista 4-numeroinen koodi ja että isäntä on luonut huoneen 🏠";
+  if(t==="network"||t==="server-error"||t==="socket-error"||t==="socket-closed")
+    return "❌ Ei yhteyttä nettiin tai yhteyspalvelimeen. Tarkista nettiyhteys ja yritä uudelleen 🌐";
+  if(t==="browser-incompatible")
+    return "❌ Tämä selain ei tue moninpeliä. Kokeile toista selainta — yksinpeli toimii normaalisti 🦁";
+  if(t==="ssl-unavailable")
+    return "❌ Turvallista yhteyttä ei saatu muodostettua. Avaa peli nettilinkin https-osoitteesta 🌐";
+  return "❌ Yhteys epäonnistui. Tarkista nettiyhteys ja yritä hetken päästä uudelleen 🌐";
+}
+function mpSendConn(conn,obj){
+  if(!conn||!conn.open) return false;
+  try{ conn.send(JSON.stringify(obj)); return true; }catch(e){ return false; }
+}
+function mpBroadcast(obj,exceptId){
+  Object.keys(mp.conns||{}).forEach(function(id){
+    var guest=mp.conns[id];
+    if(id!==exceptId&&guest.active) mpSendConn(guest.conn,obj);
+  });
+}
+function mpSendHost(obj){ return mpSendConn(mp.conn,obj); }
+function mpParseMessage(data){
+  if(typeof data==="string"){
+    if(data.length>600000) return null;
+    try{ data=JSON.parse(data); }catch(e){ return null; }
+  }
+  return data&&typeof data==="object"&&typeof data.t==="string"?data:null;
+}
+function mpPlacedSnapshot(p){
+  return {
+    type:p.type, wx:mpRound2(p.wx), wz:mpRound2(p.wz),
+    happy:mpRound2(p.happy), food:p.food||0, seed:mpRound2(p.seed),
+    ax:mpRound2(p.ax), az:mpRound2(p.az), tx:mpRound2(p.tx), tz:mpRound2(p.tz),
+    pause:mpRound2(p.pause), behavior:p.behavior||"idle",
+    heading:mpRound2(p.heading||0), walkPh:mpRound2(p.walkPh||0),
+    toBowl:!!p.toBowl, landed:!!p.landed, showY:mpRound2(p.showY||0),
+    wingFlap:mpRound2(p.wingFlap||0), lookAround:mpRound2(p.lookAround||0),
+    headYaw:mpRound2(p.headYaw||0), headPitch:mpRound2(p.headPitch||0),
+    bodyDrop:mpRound2(p.bodyDrop||0), flip:p.flip||1
+  };
+}
+function mpMakeZooSnapshot(){
+  return {
+    version:mp.layoutVersion,
+    landLevel:state.landLevel||0,
+    box:{x:mpRound2(state.box.x),z:mpRound2(state.box.z)},
+    totalVisitors:state.totalVisitors||0,
+    placed:state.placed.map(mpPlacedSnapshot),
+    workers:(state.workers||[]).map(function(w){
+      return {seed:mpRound2(w.seed||1),name:mpCleanName(w.name,"Työntekijä")};
+    })
+  };
+}
+function mpLayoutSignature(){
+  return JSON.stringify([
+    state.landLevel||0,
+    [mpRound2(state.box.x),mpRound2(state.box.z)],
+    state.placed.map(function(p){return [p.type,mpRound2(p.wx),mpRound2(p.wz)];}),
+    (state.workers||[]).map(function(w){return [mpRound2(w.seed||1),w.name||""];})
+  ]);
+}
+function mpDynamicSnapshot(){
+  return {
+    version:mp.layoutVersion,
+    totalVisitors:state.totalVisitors||0,
+    placed:state.placed.map(function(p){
+      return [
+        mpRound2(p.ax),mpRound2(p.az),mpRound2(p.heading||0),p.moving?1:0,
+        mpRound2(p.walkPh||0),p.food||0,mpRound2(p.happy),
+        mpRound2(p.showY||0),mpRound2(p.wingFlap||0),mpRound2(p.lookAround||0),
+        mpRound2(p.headYaw||0),mpRound2(p.headPitch||0),mpRound2(p.bodyDrop||0),
+        p.behavior||"idle",mpRound2(p.pause||0),p.toBowl?1:0,p.landed?1:0,
+        mpRound2(p.tx),mpRound2(p.tz)
+      ];
+    }),
+    visitors:visitors.slice(0,30).map(function(v){
+      return {
+        seed:mpRound2(v.seed||1),x:mpRound2(v.x),z:mpRound2(v.z),
+        heading:mpRound2(v.heading||0),moving:!!v.moving,
+        walkPh:mpRound2(v.walkPh||0),bubble:mpCleanChat(v.bubble||""),
+        bubbleT:mpRound2(v.bubbleT||0),sit:!!v.sit,jumpT:mpRound2(v.jumpT||0)
+      };
+    }),
+    workers:workersRt.slice(0,5).map(function(w){
+      return {
+        idx:w.idx||0,golf:!!w.golf,carry:w.carry||0,
+        name:mpCleanName(w.name,"Työntekijä"),seed:mpRound2(w.seed||1),
+        x:mpRound2(w.x),z:mpRound2(w.z),heading:mpRound2(w.heading||0),
+        moving:!!w.moving,walkPh:mpRound2(w.walkPh||0),
+        bubble:mpCleanChat(w.bubble||""),bubbleT:mpRound2(w.bubbleT||0)
+      };
+    }),
+    atomic:{
+      t:mpRound2(atomic.t||0),
+      index:atomic.p?state.placed.indexOf(atomic.p):-1,
+      dirX:mpRound2(atomic.dirX||0),dirZ:mpRound2(atomic.dirZ||-1)
+    },
+    ghidorah:{
+      t:mpRound2(ghidorahShow.t||0),
+      index:ghidorahShow.p?state.placed.indexOf(ghidorahShow.p):-1,
+      phase:ghidorahShow.phase||""
+    }
+  };
+}
+function mpSanitizeZoo(raw){
+  if(!raw||typeof raw!=="object"||!Array.isArray(raw.placed)) return null;
+  var landLevel=Math.max(0,Math.min(LAND.length-1,Math.floor(mpNum(raw.landLevel,0))));
+  var lh=LAND[landLevel].half;
+  var behaviors={idle:1,eat:1,drink:1,sleep:1};
+  var placed=[];
+  raw.placed.slice(0,500).forEach(function(p){
+    if(!p||!ITEMS[p.type]) return;
+    var wx=mpClamp(p.wx,-lh,lh,0), wz=mpClamp(p.wz,-lh,lh,0);
+    var range=Math.max(0.8,encOf(p.type)/2);
+    placed.push({
+      type:p.type,wx:wx,wz:wz,
+      happy:mpClamp(p.happy,0,100,90),
+      food:Math.max(0,Math.min(FOOD_MAX,Math.round(mpNum(p.food,0)))),
+      seed:mpClamp(p.seed,-100,100,1),
+      ax:mpClamp(p.ax,wx-range,wx+range,wx),
+      az:mpClamp(p.az,wz-range,wz+range,wz),
+      tx:mpClamp(p.tx,wx-range,wx+range,wx),
+      tz:mpClamp(p.tz,wz-range,wz+range,wz),
+      pause:mpClamp(p.pause,0,20,0),
+      behavior:behaviors[p.behavior]?p.behavior:"idle",
+      heading:mpClamp(p.heading,-Math.PI*2,Math.PI*2,0),
+      walkPh:mpClamp(p.walkPh,-1000,1000,0),
+      toBowl:!!p.toBowl,landed:!!p.landed,
+      showY:mpClamp(p.showY,0,10,0),
+      wingFlap:mpClamp(p.wingFlap,0,1,0),
+      lookAround:mpClamp(p.lookAround,0,1,0),
+      headYaw:mpClamp(p.headYaw,-1.5,1.5,0),
+      headPitch:mpClamp(p.headPitch,-1,1.5,0),
+      bodyDrop:mpClamp(p.bodyDrop,0,1,0),
+      flip:mpNum(p.flip,1)<0?-1:1,
+      moving:false
+    });
+  });
+  var workers=Array.isArray(raw.workers)?raw.workers.slice(0,5).map(function(w){
+    return {seed:mpClamp(w&&w.seed,-100,100,1),
+      name:mpCleanName(w&&w.name,"Työntekijä")};
+  }):[];
+  return {
+    version:Math.max(0,Math.floor(mpNum(raw.version,0))),
+    landLevel:landLevel,
+    box:{
+      x:mpClamp(raw.box&&raw.box.x,-lh+1,lh-1,3.2),
+      z:mpClamp(raw.box&&raw.box.z,-lh+1,lh-1,lh-11)
+    },
+    totalVisitors:Math.max(0,Math.min(100000000,Math.floor(mpNum(raw.totalVisitors,0)))),
+    placed:placed,
+    workers:workers
+  };
+}
+function mpStateFromZoo(zoo,own){
+  var s=defaultState();
+  s.landLevel=zoo.landLevel;
+  s.box=zoo.box;
+  s.placed=zoo.placed;
+  s.workers=zoo.workers;
+  s.workersHired=zoo.workers.length;
+  s.totalVisitors=zoo.totalVisitors;
+  /* HUD näyttää vierailijan omat rahat ja ruoan määrän; isännän rahoja
+     ei lähetetä eikä niitä voi kuluttaa. */
+  s.coins=own?own.coins:state.coins;
+  s.meat=own?own.meat:0;
+  s.daily=own&&own.daily?{last:own.daily.last||"",streak:own.daily.streak||0}:{last:"",streak:0};
+  s.goalsDone=own&&own.goalsDone?JSON.parse(JSON.stringify(own.goalsDone)):{};
+  s.muted=own?!!own.muted:!!state.muted;
+  s.hudSize=own?own.hudSize||"iso":state.hudSize||"iso";
+  s.gfx=own?own.gfx||"normaali":state.gfx||"normaali";
+  s.mpName=mp.name||"";
+  s.tutorialDone=true; s.v9Seen=true;
+  s.aftonGiftClaimed=zoo.placed.some(function(p){return p.type==="williamAfton";});
+  return s;
+}
+function mpSpawnAtGate(x){
+  var lh=half();
+  player.x=mpClamp(x,-3.2,3.2,0);
+  player.z=lh-6.8;
+  player.yaw=0; player.pitch=0; player.heading=Math.PI;
+  player.vx=0; player.vz=0; player.moving=0; player.bob=0;
+  lookTargetYaw=0; lookTargetPitch=0;
+}
+function mpApplyZooUpdate(raw){
+  if(!mpVisiting()) return false;
+  var zoo=mpSanitizeZoo(raw);
+  if(!zoo) return false;
+  mp.remoteLayoutVersion=zoo.version;
+  state.landLevel=zoo.landLevel;
+  state.box=zoo.box;
+  state.placed=zoo.placed;
+  state.workers=zoo.workers;
+  state.workersHired=zoo.workers.length;
+  state.totalVisitors=zoo.totalVisitors;
+  selected=null; ghost=null; movePicked=null; closeInfo();
+  atomic={t:0,p:null,dirX:0,dirZ:-1,paid:true};
+  ghidorahShow={t:0,p:null,phase:"",paid:true,fromX:0,fromZ:0};
+  if(collides(player.x,player.z)) mpSpawnAtGate(player.x);
+  updateHUD(); updateAction();
+  return true;
+}
+function mpRequestResync(){
+  var now=Date.now();
+  if(now-mp.resyncAt<2500) return;
+  mp.resyncAt=now;
+  mpSendHost({t:"resync"});
+}
+function mpApplyDynamic(raw){
+  if(!mpVisiting()||!raw||typeof raw!=="object") return false;
+  if(Math.floor(mpNum(raw.version,-1))!==mp.remoteLayoutVersion){
+    mpRequestResync(); return false;
+  }
+  if(!Array.isArray(raw.placed)||raw.placed.length!==state.placed.length){
+    mpRequestResync(); return false;
+  }
+  var behaviors={idle:1,eat:1,drink:1,sleep:1};
+  raw.placed.forEach(function(d,i){
+    if(!Array.isArray(d)) return;
+    var p=state.placed[i], range=Math.max(0.8,encOf(p.type)/2);
+    var targetAx=mpClamp(d[0],p.wx-range,p.wx+range,p.ax);
+    var targetAz=mpClamp(d[1],p.wz-range,p.wz+range,p.az);
+    if(Math.hypot(targetAx-p.ax,targetAz-p.az)<2.5){
+      p.ax+=(targetAx-p.ax)*0.68;
+      p.az+=(targetAz-p.az)*0.68;
+    }else{
+      p.ax=targetAx; p.az=targetAz;
+    }
+    var targetHeading=mpClamp(d[2],-Math.PI*2,Math.PI*2,p.heading||0);
+    p.heading=(p.heading||0)+angleDiff(targetHeading,p.heading||0)*0.68;
+    p.moving=!!d[3];
+    p.walkPh=mpClamp(d[4],-1000,1000,p.walkPh||0);
+    p.food=Math.max(0,Math.min(FOOD_MAX,Math.round(mpNum(d[5],p.food||0))));
+    p.happy=mpClamp(d[6],0,100,p.happy);
+    p.showY=mpClamp(d[7],0,10,0);
+    p.wingFlap=mpClamp(d[8],0,1,0);
+    p.lookAround=mpClamp(d[9],0,1,0);
+    p.headYaw=mpClamp(d[10],-1.5,1.5,0);
+    p.headPitch=mpClamp(d[11],-1,1.5,0);
+    p.bodyDrop=mpClamp(d[12],0,1,0);
+    p.behavior=behaviors[d[13]]?d[13]:"idle";
+    p.pause=mpClamp(d[14],0,20,0);
+    p.toBowl=!!d[15]; p.landed=!!d[16];
+    p.tx=mpClamp(d[17],p.wx-range,p.wx+range,p.ax);
+    p.tz=mpClamp(d[18],p.wz-range,p.wz+range,p.az);
+  });
+  if(Array.isArray(raw.visitors)){
+    var oldVisitors={};
+    visitors.forEach(function(v){ oldVisitors[String(v.seed)]=v; });
+    visitors=raw.visitors.slice(0,30).map(function(v){
+      var seed=mpClamp(v&&v.seed,-100,100,1);
+      var tx=mpClamp(v&&v.x,-half()-4,half()+4,0);
+      var tz=mpClamp(v&&v.z,-half()-4,half()+5,half());
+      var heading=mpClamp(v&&v.heading,-Math.PI*2,Math.PI*2,Math.PI);
+      var old=oldVisitors[String(seed)];
+      return {
+        seed:seed,
+        x:old&&Math.hypot(tx-old.x,tz-old.z)<4?old.x:tx,
+        z:old&&Math.hypot(tx-old.x,tz-old.z)<4?old.z:tz,
+        tx:tx,tz:tz,
+        heading:old?old.heading:heading,theading:heading,
+        moving:!!(v&&v.moving),
+        walkPh:old?old.walkPh:mpClamp(v&&v.walkPh,-1000,1000,0),
+        bubble:mpCleanChat(v&&v.bubble||""),
+        bubbleT:mpClamp(v&&v.bubbleT,0,6,0),
+        sit:!!(v&&v.sit),jumpT:mpClamp(v&&v.jumpT,0,1,0)
+      };
+    });
+  }
+  if(Array.isArray(raw.workers)){
+    var oldWorkers={};
+    workersRt.forEach(function(w){ oldWorkers[w.idx]=w; });
+    workersRt=raw.workers.slice(0,5).map(function(w,i){
+      var idx=Math.max(0,Math.min(4,Math.floor(mpNum(w&&w.idx,i))));
+      var tx2=mpClamp(w&&w.x,-half(),half(),0);
+      var tz2=mpClamp(w&&w.z,-half(),half(),0);
+      var heading2=mpClamp(w&&w.heading,-Math.PI*2,Math.PI*2,0);
+      var old2=oldWorkers[idx];
+      return {
+        idx:idx,
+        golf:!!(w&&w.golf)||idx===4,
+        carry:Math.max(0,Math.min(20,Math.floor(mpNum(w&&w.carry,0)))),
+        name:mpCleanName(w&&w.name,"Työntekijä"),
+        seed:mpClamp(w&&w.seed,-100,100,1),
+        x:old2&&Math.hypot(tx2-old2.x,tz2-old2.z)<5?old2.x:tx2,
+        z:old2&&Math.hypot(tx2-old2.x,tz2-old2.z)<5?old2.z:tz2,
+        tx:tx2,tz:tz2,
+        heading:old2?old2.heading:heading2,theading:heading2,
+        moving:!!(w&&w.moving),
+        walkPh:old2?old2.walkPh:mpClamp(w&&w.walkPh,-1000,1000,0),
+        bubble:mpCleanChat(w&&w.bubble||""),
+        bubbleT:mpClamp(w&&w.bubbleT,0,6,0),
+        phase:"idle",target:null,route:[],timer:0,blockT:0
+      };
+    });
+  }
+  state.totalVisitors=Math.max(0,Math.min(100000000,
+    Math.floor(mpNum(raw.totalVisitors,state.totalVisitors||0))));
+  var ai=raw.atomic?Math.floor(mpNum(raw.atomic.index,-1)):-1;
+  atomic={
+    t:mpClamp(raw.atomic&&raw.atomic.t,0,10,0),
+    p:ai>=0&&state.placed[ai]?state.placed[ai]:null,
+    dirX:mpClamp(raw.atomic&&raw.atomic.dirX,-1,1,0),
+    dirZ:mpClamp(raw.atomic&&raw.atomic.dirZ,-1,1,-1),
+    paid:true
+  };
+  if(atomic.t<=0) atomic.p=null;
+  var gi=raw.ghidorah?Math.floor(mpNum(raw.ghidorah.index,-1)):-1;
+  ghidorahShow={
+    t:mpClamp(raw.ghidorah&&raw.ghidorah.t,0,20,0),
+    p:gi>=0&&state.placed[gi]?state.placed[gi]:null,
+    phase:String(raw.ghidorah&&raw.ghidorah.phase||"").slice(0,20),
+    paid:true,fromX:0,fromZ:0
+  };
+  if(ghidorahShow.t<=0) ghidorahShow.p=null;
+  updateHUD();
+  return true;
+}
+function mpUpsertRemotePlayer(raw){
+  if(!raw||!raw.id) return null;
+  var id=String(raw.id).slice(0,40);
+  if(mp.role==="guest"&&id===mp.guestId) return null;
+  var rp=null;
+  mp.remotePlayers.forEach(function(p){ if(p.id===id) rp=p; });
+  var lh=half();
+  var x=mpClamp(raw.x,-lh,lh,0), z=mpClamp(raw.z,-lh,lh,lh-2.2);
+  if(!rp){
+    rp={
+      id:id,name:mpCleanName(raw.name,id==="host"?"Isäntä":"Vieras"),
+      x:x,z:z,tx:x,tz:z,heading:mpClamp(raw.heading,-Math.PI*2,Math.PI*2,Math.PI),
+      theading:mpClamp(raw.heading,-Math.PI*2,Math.PI*2,Math.PI),
+      moving:!!raw.moving,walkPh:Math.random()*10,seed:mpSeedFor(id),
+      host:!!raw.host,bubble:"",bubbleT:0
+    };
+    mp.remotePlayers.push(rp);
+  }else{
+    rp.name=mpCleanName(raw.name,rp.name);
+    rp.host=!!raw.host;
+    rp.tx=x; rp.tz=z;
+    rp.theading=mpClamp(raw.heading,-Math.PI*2,Math.PI*2,rp.heading);
+    rp.moving=!!raw.moving;
+  }
+  return rp;
+}
+function mpRemoveRemotePlayer(id){
+  mp.remotePlayers=mp.remotePlayers.filter(function(p){return p.id!==id;});
+}
+function mpSetRemotePlayers(list){
+  if(!Array.isArray(list)) return;
+  var seen={};
+  list.slice(0,MP_MAX_GUESTS+1).forEach(function(raw){
+    var rp=mpUpsertRemotePlayer(raw);
+    if(rp) seen[rp.id]=true;
+  });
+  mp.remotePlayers=mp.remotePlayers.filter(function(p){return seen[p.id];});
+}
+function mpUpdateRemote(dt){
+  if(mp.selfBubbleT>0) mp.selfBubbleT-=dt;
+  mp.remotePlayers.forEach(function(rp){
+    if(rp.bubbleT>0) rp.bubbleT-=dt;
+    var k=1-Math.exp(-dt*12);
+    var oldX=rp.x, oldZ=rp.z;
+    rp.x+=(rp.tx-rp.x)*k;
+    rp.z+=(rp.tz-rp.z)*k;
+    rp.heading+=angleDiff(rp.theading,rp.heading)*Math.min(1,dt*12);
+    var moved=Math.hypot(rp.x-oldX,rp.z-oldZ);
+    if(rp.moving||moved>0.002) rp.walkPh+=dt*9.2;
+  });
+}
+function mpSetBubble(id,name,text){
+  text=mpCleanChat(text);
+  if(!text) return;
+  if((mp.role==="host"&&id==="host")||(mp.role==="guest"&&id===mp.guestId)){
+    mp.selfBubble=text; mp.selfBubbleT=4.5; return;
+  }
+  var rp=null;
+  mp.remotePlayers.forEach(function(p){ if(p.id===id) rp=p; });
+  if(!rp){
+    rp=mpUpsertRemotePlayer({id:id,name:name,x:0,z:half()-2.2,
+      heading:Math.PI,moving:false,host:id==="host"});
+  }
+  if(rp){ rp.bubble=text; rp.bubbleT=4.5; }
+}
+function mpChatToastIfFar(id,name,text){
+  if(id===mp.guestId||(mp.role==="host"&&id==="host")){
+    toast("💬 Sinä: "+text); return;
+  }
+  var rp=null;
+  mp.remotePlayers.forEach(function(p){ if(p.id===id) rp=p; });
+  if(!rp||Math.hypot(rp.x-player.x,rp.z-player.z)>34)
+    toast("💬 "+name+": "+text);
+}
+function mpHostRoster(){
+  var roster=[{id:"host",name:mp.name||"Isäntä",host:true,self:mp.role==="host"}];
+  Object.keys(mp.conns||{}).forEach(function(id){
+    var guest=mp.conns[id];
+    if(guest.active)
+      roster.push({id:id,name:guest.name,host:false,self:id===mp.guestId});
+  });
+  return roster;
+}
+function mpPlayersSnapshot(){
+  var players=[{
+    id:"host",name:mp.name||"Isäntä",host:true,
+    x:mpRound2(player.x),z:mpRound2(player.z),
+    heading:mpRound2(player.heading),moving:!!player.moving
+  }];
+  Object.keys(mp.conns||{}).forEach(function(id){
+    var guest=mp.conns[id];
+    if(!guest.active) return;
+    players.push({
+      id:id,name:guest.name,host:false,
+      x:mpRound2(guest.pos.x),z:mpRound2(guest.pos.z),
+      heading:mpRound2(guest.pos.heading),moving:!!guest.pos.moving
+    });
+  });
+  return players;
+}
+function mpBroadcastRoster(){
+  mp.roster=mpHostRoster();
+  mpBroadcast({t:"roster",players:mp.roster});
+  mpRefreshUI();
+}
+function mpBroadcastPlayers(){
+  mpBroadcast({t:"players",players:mpPlayersSnapshot()});
+}
+function mpRemoveGuest(id,reason){
+  var guest=mp.conns[id];
+  if(!guest) return;
+  var wasActive=guest.active, name=guest.name;
+  clearTimeout(guest.timer);
+  delete mp.conns[id];
+  mpRemoveRemotePlayer(id);
+  try{ if(guest.conn) guest.conn.close(); }catch(e){}
+  if(wasActive&&mp.role==="host"&&!mp.leaving){
+    var msg=reason||("👥 "+name+" lähti vierailulta.");
+    toast(msg);
+    mpStatus(msg+" Huone "+mp.code+" on yhä auki.");
+    mpBroadcast({t:"system",text:msg});
+  }
+  if(mp.role==="host"){
+    mpBroadcastRoster();
+    mpBroadcastPlayers();
+  }
+  mpRefreshUI();
+}
+function mpHostMessage(id,msg){
+  var guest=mp.conns[id];
+  if(!guest||mp.role!=="host") return;
+  guest.lastSeen=Date.now();
+  if(msg.t==="hello"){
+    if(guest.active) return;
+    guest.name=mpCleanName(msg.name,"Vieras");
+    guest.active=true;
+    clearTimeout(guest.timer);
+    mpUpsertRemotePlayer({
+      id:id,name:guest.name,x:guest.pos.x,z:guest.pos.z,
+      heading:guest.pos.heading,moving:false,host:false
+    });
+    mpSendConn(guest.conn,{
+      t:"welcome",guestId:id,hostName:mp.name,code:mp.code,
+      spawn:{x:guest.pos.x,z:guest.pos.z},
+      zoo:mpMakeZooSnapshot(),dynamic:mpDynamicSnapshot(),
+      players:mpPlayersSnapshot(),roster:mpHostRoster()
+    });
+    var joinMsg="👥 "+guest.name+" tuli vierailulle eläintarhaasi portilta!";
+    toast(joinMsg);
+    mpStatus(joinMsg+" Vieraita nyt "+mpGuestCount()+".");
+    sndGoal();
+    mpBroadcast({t:"system",text:"👥 "+guest.name+" tuli vierailulle!"},id);
+    mpBroadcastRoster();
+    mpBroadcastPlayers();
+    mpRefreshUI();
+  }
+  else if(msg.t==="pos"){
+    if(!guest.active) return;
+    var lh=half()-0.8;
+    guest.pos.x=mpClamp(msg.x,-lh,lh,guest.pos.x);
+    guest.pos.z=mpClamp(msg.z,-lh,lh,guest.pos.z);
+    guest.pos.heading=mpClamp(msg.heading,-Math.PI*2,Math.PI*2,guest.pos.heading);
+    guest.pos.moving=!!msg.moving;
+    mpUpsertRemotePlayer({
+      id:id,name:guest.name,x:guest.pos.x,z:guest.pos.z,
+      heading:guest.pos.heading,moving:guest.pos.moving,host:false
+    });
+  }
+  else if(msg.t==="chat"){
+    if(!guest.active) return;
+    var now=Date.now();
+    if(now-guest.lastChatAt<450) return;
+    guest.lastChatAt=now;
+    var text=mpCleanChat(msg.text);
+    if(!text) return;
+    mpSetBubble(id,guest.name,text);
+    mpBroadcast({t:"chat",id:id,name:guest.name,text:text});
+    mpChatToastIfFar(id,guest.name,text);
+    mpStatus("💬 "+guest.name+": "+text);
+  }
+  else if(msg.t==="resync"){
+    if(!guest.active) return;
+    mpSendConn(guest.conn,{t:"zoo",zoo:mpMakeZooSnapshot()});
+    mpSendConn(guest.conn,{t:"dynamic",dynamic:mpDynamicSnapshot()});
+  }
+  else if(msg.t==="bye"){
+    mpRemoveGuest(id,"👥 "+guest.name+" poistui vierailulta omaan tarhaansa.");
+  }
+}
+function mpHostAccept(conn){
+  var pending=Object.keys(mp.conns).length;
+  if(pending>=MP_MAX_GUESTS){
+    var tellFull=function(){
+      mpSendConn(conn,{t:"full",text:"Huone on täynnä."});
+      setTimeout(function(){ try{ conn.close(); }catch(e){} },350);
+    };
+    if(conn.open) tellFull(); else conn.on("open",tellFull);
+    return;
+  }
+  var id="vieras"+(mp.nextGuest++);
+  var offsets=[-2.4,-1.2,0,1.2,2.4,-1.8,1.8,0.6];
+  var spawnX=offsets[(mp.nextGuest-2)%offsets.length];
+  var guest={
+    id:id,conn:conn,name:"Vieras",active:false,lastSeen:Date.now(),
+    lastChatAt:0,timer:null,
+    pos:{x:spawnX,z:half()-6.8,heading:Math.PI,moving:false}
+  };
+  mp.conns[id]=guest;
+  guest.timer=setTimeout(function(){
+    if(mp.conns[id]&&!mp.conns[id].active) mpRemoveGuest(id);
+  },20000);
+  conn.on("data",function(data){
+    var msg=mpParseMessage(data);
+    if(msg) mpHostMessage(id,msg);
+  });
+  var gone=function(){
+    if(mp.conns[id]&&mp.conns[id].conn===conn&&!mp.leaving)
+      mpRemoveGuest(id,"🔌 Yhteys vierailijaan "+guest.name+" katkesi.");
+  };
+  conn.on("close",gone);
+  conn.on("error",gone);
+}
+function mpEnterVisit(welcome){
+  if(mpVisiting()) return false;
+  var zoo=mpSanitizeZoo(welcome&&welcome.zoo);
+  if(!zoo) return false;
+  mp.ownState=state;
+  mp.ownPlayer={
+    x:player.x,z:player.z,yaw:player.yaw,pitch:player.pitch,
+    heading:player.heading,bob:player.bob,
+    lookYaw:lookTargetYaw,lookPitch:lookTargetPitch
+  };
+  mp.ownVisitors=visitors;
+  mp.ownWorkersRt=workersRt;
+  mp.ownAtomic=atomic;
+  mp.ownGhidorah=ghidorahShow;
+  mp.ownAtomicCooldown=atomicCooldown;
+  mp.ownGhidorahCooldown=ghidorahCooldown;
+  mp.guestId=String(welcome.guestId||"vieras").slice(0,40);
+  mp.hostName=mpCleanName(welcome.hostName,"Isäntä");
+  mp.code=String(welcome.code||mp.code||"").replace(/\D/g,"").slice(0,4);
+  mp.remoteLayoutVersion=zoo.version;
+  state=mpStateFromZoo(zoo,mp.ownState);
+  visitors=[]; workersRt=[]; particles=[]; floaters=[];
+  selected=null; ghost=null; movePicked=null; closeInfo(); closeSheet();
+  atomic={t:0,p:null,dirX:0,dirZ:-1,paid:true};
+  ghidorahShow={t:0,p:null,phase:"",paid:true,fromX:0,fromZ:0};
+  atomicCooldown=0; ghidorahCooldown=0;
+  mpSpawnAtGate(welcome.spawn&&welcome.spawn.x);
+  mp.welcomed=true;
+  mp.connecting=false;
+  mp.lastHostSeen=Date.now();
+  mp.roster=Array.isArray(welcome.roster)?welcome.roster:[];
+  mp.remotePlayers=[];
+  mpSetRemotePlayers(welcome.players||[]);
+  if(welcome.dynamic) mpApplyDynamic(welcome.dynamic);
+  updateHUD(); updateAction(); mpRefreshUI();
+  save(); /* tallentaa vain oman tarhan, ei isännän kopiota */
+  return true;
+}
+function mpExitVisit(reason){
+  if(!mpVisiting()) return false;
+  var own=mp.ownState;
+  if(own){
+    own.muted=state.muted;
+    own.hudSize=state.hudSize;
+    own.gfx=gfxMode;
+    own.thirdPerson=thirdPerson;
+    own.mpName=mp.name||own.mpName||"";
+  }
+  state=own||state;
+  visitors=mp.ownVisitors||[];
+  workersRt=mp.ownWorkersRt||[];
+  atomic=mp.ownAtomic||{t:0,p:null,dirX:0,dirZ:-1,paid:false};
+  ghidorahShow=mp.ownGhidorah||{t:0,p:null,phase:"",paid:false,fromX:0,fromZ:0};
+  atomicCooldown=mp.ownAtomicCooldown||0;
+  ghidorahCooldown=mp.ownGhidorahCooldown||0;
+  if(mp.ownPlayer){
+    player.x=mp.ownPlayer.x; player.z=mp.ownPlayer.z;
+    player.yaw=mp.ownPlayer.yaw; player.pitch=mp.ownPlayer.pitch;
+    player.heading=mp.ownPlayer.heading; player.bob=mp.ownPlayer.bob||0;
+    lookTargetYaw=mp.ownPlayer.lookYaw;
+    lookTargetPitch=mp.ownPlayer.lookPitch;
+  }
+  player.vx=0; player.vz=0; player.moving=0;
+  selected=null; ghost=null; movePicked=null; closeInfo(); closeSheet();
+  particles=[]; floaters=[];
+  mp.welcomed=false;
+  mp.role=null;
+  mp.code=""; mp.hostName=""; mp.guestId="";
+  mp.remotePlayers=[]; mp.roster=[];
+  mp.ownState=null; mp.ownPlayer=null; mp.ownVisitors=null; mp.ownWorkersRt=null;
+  mp.ownAtomic=null; mp.ownGhidorah=null;
+  mp.connecting=false;
+  syncWorkers();
+  updateHUD(); updateAction(); mpRefreshUI();
+  save();
+  if(reason){
+    toast(reason);
+    mpStatus(reason);
+  }
+  return true;
+}
+function mpDestroyTransport(){
+  clearTimeout(mp.connectTimer);
+  var conn=mp.conn, peer=mp.peer;
+  mp.conn=null; mp.peer=null;
+  try{ if(conn) conn.close(); }catch(e){}
+  try{ if(peer) peer.destroy(); }catch(e){}
+}
+function mpFinishJoin(ok){
+  if(mp.joinResolve){
+    var resolve=mp.joinResolve;
+    mp.joinResolve=null;
+    resolve(!!ok);
+  }
+}
+function mpGuestFail(message){
+  var wasVisiting=mpVisiting();
+  mpDestroyTransport();
+  if(wasVisiting) mpExitVisit(message);
+  else{
+    mp.role=null; mp.connecting=false; mp.welcomed=false; mp.code="";
+    mp.remotePlayers=[]; mp.roster=[];
+    toast(message);
+    mpStatus(message);
+    mpRefreshUI();
+  }
+  mpFinishJoin(false);
+}
+function mpHostFail(message){
+  var peer=mp.peer;
+  mp.peer=null;
+  Object.keys(mp.conns||{}).forEach(function(id){
+    clearTimeout(mp.conns[id].timer);
+    try{ mp.conns[id].conn.close(); }catch(e){}
+  });
+  mp.conns={}; mp.remotePlayers=[]; mp.roster=[];
+  mp.role=null; mp.connecting=false; mp.code="";
+  try{ if(peer) peer.destroy(); }catch(e){}
+  toast(message);
+  mpStatus(message);
+  mpRefreshUI();
+}
+function mpGuestMessage(msg){
+  mp.lastHostSeen=Date.now();
+  if(msg.t==="welcome"){
+    if(mpEnterVisit(msg)){
+      mpCloseModal();
+      var text="🚪 Tervetuloa "+mp.hostName+"n tarhaan! Oma rahasi ja tarhasi säilyvät.";
+      toast(text);
+      mpStatus(text);
+      sndGoal();
+      mpFinishJoin(true);
+    }else{
+      mpGuestFail("❌ Isännän eläintarhaa ei voitu ladata. Yritä liittyä uudelleen.");
+    }
+  }
+  else if(msg.t==="zoo"){
+    if(mpApplyZooUpdate(msg.zoo)) mpStatus("🏠 Isännän tarha päivittyi.");
+  }
+  else if(msg.t==="dynamic"){
+    mpApplyDynamic(msg.dynamic);
+  }
+  else if(msg.t==="players"){
+    mpSetRemotePlayers(msg.players||[]);
+  }
+  else if(msg.t==="roster"){
+    mp.roster=Array.isArray(msg.players)?msg.players.slice(0,MP_MAX_GUESTS+1):[];
+    mpRefreshUI();
+  }
+  else if(msg.t==="chat"){
+    var name=mpCleanName(msg.name,msg.id==="host"?mp.hostName:"Vieras");
+    var text2=mpCleanChat(msg.text);
+    if(!text2) return;
+    mpSetBubble(String(msg.id||""),name,text2);
+    mpChatToastIfFar(String(msg.id||""),name,text2);
+    mpStatus("💬 "+name+": "+text2);
+  }
+  else if(msg.t==="system"){
+    var systemText=mpCleanChat(msg.text);
+    if(systemText){ toast(systemText); mpStatus(systemText); }
+  }
+  else if(msg.t==="host-left"){
+    var reason="🚪 Isäntä lähti tai sulki huoneen. Palasit omaan eläintarhaasi — rahasi ja tarhasi säilyivät.";
+    mpDestroyTransport();
+    mpExitVisit(reason);
+    mpFinishJoin(false);
+  }
+  else if(msg.t==="full"){
+    mpGuestFail("👥 Huone on täynnä. Pyydä isäntää tekemään uusi huone tai odota hetki.");
+  }
+  else if(msg.t==="error"){
+    mpGuestFail(mpCleanChat(msg.text)||"❌ Yhteys epäonnistui. Yritä uudelleen.");
+  }
+}
+function mpReadName(fallback){
+  var input=$("mpNameInput");
+  mp.name=mpCleanName(input?input.value:mp.name,fallback||"Pelaaja");
+  if(input) input.value=mp.name;
+  if(mpVisiting()){
+    if(mp.ownState) mp.ownState.mpName=mp.name;
+  }else{
+    state.mpName=mp.name;
+  }
+  save();
+  return mp.name;
+}
+function mpCreateRoom(){
+  if(mp.role||mp.connecting) return Promise.resolve(false);
+  if(!mpIsNetVersion()){
+    mpOpenModal(false);
+    mpStatus("🌐 Moninpeli toimii nettilinkissä. Avaa nettilinkki molemmilla puhelimilla ja luo huone siellä.");
+    return Promise.resolve(false);
+  }
+  mpReadName("Isäntä");
+  mp.role="host"; mp.connecting=true; mp.leaving=false;
+  mp.code=""; mp.conns={}; mp.remotePlayers=[]; mp.roster=[];
+  mp.layoutVersion=0; mp.layoutSig=mpLayoutSignature();
+  mpOpenModal(false);
+  mpStatus("⏳ Ladataan yhteyttä ja luodaan huonetta…");
+  mpRefreshUI();
+  return mpLoadPeerJs().then(function(){
+    return new Promise(function(resolve){
+      var attempts=0, settled=false;
+      var done=function(ok){ if(!settled){ settled=true; resolve(!!ok); } };
+      clearTimeout(mp.connectTimer);
+      mp.connectTimer=setTimeout(function(){
+        if(mp.role==="host"&&mp.connecting){
+          mpHostFail("❌ Huoneen luonti kesti liian kauan. Tarkista nettiyhteys ja yritä uudelleen 🌐");
+          done(false);
+        }
+      },25000);
+      var tryCode=function(){
+        if(mp.role!=="host"||!mp.connecting){ done(false); return; }
+        attempts++;
+        var code=mpRandomRoomCode();
+        var peer;
+        try{ peer=new Peer(MP_PEER_PREFIX+code,{debug:0}); }
+        catch(e){ mpHostFail(mpBrokerErrorText(e)); done(false); return; }
+        mp.peer=peer;
+        peer.on("open",function(){
+          if(mp.peer!==peer||mp.role!=="host") return;
+          clearTimeout(mp.connectTimer);
+          mp.code=code;
+          mp.connecting=false;
+          mp.roster=mpHostRoster();
+          var text="🏠 Huone auki! Koodisi on "+code+" — kerro se kaverille, niin hän pääsee vierailulle tarhaasi.";
+          mpStatus(text);
+          toast("🏠 Huonekoodi: "+code);
+          sndGoal();
+          mpRefreshUI();
+          done(true);
+        });
+        peer.on("connection",function(conn){
+          if(mp.peer===peer&&mp.role==="host"&&mp.code) mpHostAccept(conn);
+        });
+        peer.on("disconnected",function(){
+          if(mp.peer===peer&&mp.role==="host"&&!mp.leaving){
+            try{ peer.reconnect(); }catch(e){}
+          }
+        });
+        peer.on("error",function(err){
+          if(mp.peer!==peer||mp.role!=="host"||mp.leaving) return;
+          if(err&&err.type==="unavailable-id"){
+            try{ peer.destroy(); }catch(e){}
+            if(attempts<25){
+              mpStatus("⏳ Koodi oli varattu, arvotaan uusi…");
+              tryCode();
+            }else{
+              mpHostFail("❌ Vapaata huonekoodia ei löytynyt. Yritä uudelleen hetken päästä.");
+              done(false);
+            }
+            return;
+          }
+          if(!mp.code){ mpHostFail(mpBrokerErrorText(err)); done(false); }
+          else mpStatus(mpBrokerErrorText(err));
+        });
+      };
+      tryCode();
+    });
+  }).catch(function(){
+    mpHostFail("❌ Moninpelin yhteyspalvelua ei saatu ladattua. Tarkista nettiyhteys ja lataa sivu uudelleen 🌐 Yksinpeli toimii normaalisti.");
+    return false;
+  });
+}
+function mpJoinRoom(codeOverride){
+  if(mp.role||mp.connecting) return Promise.resolve(false);
+  if(!mpIsNetVersion()){
+    mpOpenModal(false);
+    mpStatus("🌐 Moninpeli toimii nettilinkissä. Avaa nettilinkki molemmilla puhelimilla ja syötä koodi siellä.");
+    return Promise.resolve(false);
+  }
+  var input=$("mpJoinCode");
+  var raw=codeOverride!==undefined?String(codeOverride):(input?input.value:"");
+  var code=raw.replace(/\D/g,"").slice(0,4);
+  if(!/^\d{4}$/.test(code)){
+    mpOpenModal(false);
+    mpStatus("⚠️ Syötä kaverin 4-numeroinen koodi, esimerkiksi 1234.");
+    toast("⚠️ Koodissa pitää olla 4 numeroa");
+    if(input){ input.value=code; try{ input.focus(); }catch(e){} }
+    return Promise.resolve(false);
+  }
+  mpReadName("Vieras");
+  mp.role="guest"; mp.connecting=true; mp.welcomed=false; mp.leaving=false;
+  mp.code=code; mp.remotePlayers=[]; mp.roster=[];
+  mpOpenModal(false);
+  mpStatus("⏳ Yhdistetään huoneeseen "+code+"…");
+  mpRefreshUI();
+  return mpLoadPeerJs().then(function(){
+    return new Promise(function(resolve){
+      mp.joinResolve=resolve;
+      var peer;
+      try{ peer=new Peer({debug:0}); }
+      catch(e){ mpGuestFail(mpBrokerErrorText(e)); return; }
+      mp.peer=peer;
+      clearTimeout(mp.connectTimer);
+      mp.connectTimer=setTimeout(function(){
+        if(mp.role==="guest"&&mp.connecting&&!mp.welcomed){
+          mpGuestFail("❌ Huonetta koodilla "+code+" ei löytynyt tai yhteys kesti liian kauan. Tarkista koodi ja että isännän huone on auki 🏠");
+        }
+      },25000);
+      peer.on("open",function(){
+        if(mp.peer!==peer||mp.role!=="guest") return;
+        var conn;
+        try{
+          conn=peer.connect(MP_PEER_PREFIX+code,{
+            reliable:true,metadata:{name:mp.name}
+          });
+        }catch(e){ mpGuestFail(mpBrokerErrorText(e)); return; }
+        mp.conn=conn;
+        conn.on("open",function(){
+          if(mp.conn!==conn) return;
+          mp.lastHostSeen=Date.now();
+          mpStatus("⏳ Yhdistetty — odotetaan isännän eläintarhaa…");
+          mpSendConn(conn,{t:"hello",name:mp.name});
+        });
+        conn.on("data",function(data){
+          if(mp.conn!==conn) return;
+          var msg=mpParseMessage(data);
+          if(msg) mpGuestMessage(msg);
+        });
+        var gone=function(){
+          if(mp.conn!==conn||mp.leaving) return;
+          if(mpVisiting()){
+            var reason="🔌 Yhteys katkesi — isäntä lähti tai verkko katkesi. Palasit omaan eläintarhaasi.";
+            mpDestroyTransport();
+            mpExitVisit(reason);
+          }else if(mp.connecting){
+            mpGuestFail("❌ Yhteys katkesi ennen liittymistä. Tarkista koodi ja yritä uudelleen.");
+          }
+        };
+        conn.on("close",gone);
+        conn.on("error",gone);
+      });
+      peer.on("disconnected",function(){
+        if(mp.peer===peer&&mp.role==="guest"&&mp.welcomed&&!mp.leaving){
+          try{ peer.reconnect(); }catch(e){}
+        }
+      });
+      peer.on("error",function(err){
+        if(mp.peer!==peer||mp.role!=="guest"||mp.leaving) return;
+        if(!mp.welcomed) mpGuestFail(mpBrokerErrorText(err));
+        else mpStatus(mpBrokerErrorText(err));
+      });
+    });
+  }).catch(function(){
+    mpGuestFail("❌ Moninpelin yhteyspalvelua ei saatu ladattua. Tarkista nettiyhteys ja lataa sivu uudelleen 🌐 Yksinpeli toimii normaalisti.");
+    return false;
+  });
+}
+function mpCloseRoom(){
+  if(mp.role!=="host") return false;
+  mp.leaving=true;
+  mpBroadcast({t:"host-left"});
+  var peer=mp.peer;
+  var conns=Object.keys(mp.conns||{}).map(function(id){return mp.conns[id].conn;});
+  Object.keys(mp.conns||{}).forEach(function(id){ clearTimeout(mp.conns[id].timer); });
+  mp.conns={}; mp.remotePlayers=[]; mp.roster=[];
+  mp.role=null; mp.connecting=false; mp.code=""; mp.peer=null;
+  setTimeout(function(){
+    conns.forEach(function(conn){ try{ conn.close(); }catch(e){} });
+    try{ if(peer) peer.destroy(); }catch(e){}
+  },300);
+  mp.leaving=false;
+  var text="🚪 Huone suljettu. Vierailijat palasivat omiin tarhoihinsa.";
+  toast(text);
+  mpStatus(text);
+  mpRefreshUI();
+  return true;
+}
+function mpLeave(){
+  if(mp.connecting){
+    mp.leaving=true;
+    if(mp.role==="host") mpHostFail("❌ Huoneen luonti peruttu.");
+    else mpGuestFail("❌ Liittyminen peruttu.");
+    mp.leaving=false;
+    return true;
+  }
+  if(mp.role==="host") return mpCloseRoom();
+  if(mpVisiting()){
+    mp.leaving=true;
+    var conn=mp.conn, peer=mp.peer;
+    mpSendConn(conn,{t:"bye"});
+    mp.conn=null; mp.peer=null;
+    mpExitVisit("🚪 Poistuit vierailulta ja palasit omaan eläintarhaasi. Rahasi ja tarhasi säilyivät.");
+    setTimeout(function(){
+      try{ if(conn) conn.close(); }catch(e){}
+      try{ if(peer) peer.destroy(); }catch(e){}
+    },250);
+    mp.leaving=false;
+    mpCloseModal();
+    return true;
+  }
+  return false;
+}
+function mpSendChat(rawText){
+  var text=mpCleanChat(rawText);
+  if(!text){
+    toast("💬 Kirjoita viesti ensin.");
+    return false;
+  }
+  if(!mpInRoom()){
+    toast("👥 Luo huone tai liity kaverin tarhaan ensin, niin voit viestitellä.");
+    return false;
+  }
+  var now=Date.now();
+  if(now-mp.lastChatAt<450) return false;
+  mp.lastChatAt=now;
+  if(mp.role==="host"){
+    mpSetBubble("host",mp.name,text);
+    mpBroadcast({t:"chat",id:"host",name:mp.name,text:text});
+    mpStatus("💬 Sinä: "+text);
+    toast("💬 Sinä: "+text);
+    mpCloseModal();
+    return true;
+  }
+  if(mpVisiting()){
+    if(!mpSendHost({t:"chat",text:text})){
+      toast("❌ Viestiä ei voitu lähettää — yhteys isäntään katkesi.");
+      return false;
+    }
+    mpStatus("💬 Sinä: "+text);
+    mpCloseModal();
+    return true;
+  }
+  return false;
+}
+function mpCopyCode(){
+  if(!mp.code) return;
+  var done=function(){
+    toast("📋 Huonekoodi "+mp.code+" kopioitu! Kerro se kaverille.");
+    mpStatus("📋 Koodi "+mp.code+" kopioitu. Kaveri syöttää sen kohtaan Liity koodilla.");
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(mp.code).then(done).catch(function(){
+      toast("🏠 Huonekoodisi on "+mp.code+" — kerro se kaverille.");
+    });
+  }else{
+    var ta=document.createElement("textarea");
+    ta.value=mp.code;
+    ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(e){ toast("🏠 Huonekoodisi on "+mp.code+" — kerro se kaverille."); }
+    document.body.removeChild(ta);
+  }
+}
+function mpTick(dt){
+  if(!mp) return;
+  if(mp.role==="host"&&mp.code){
+    mp.posTimer+=dt; mp.worldTimer+=dt; mp.layoutTimer+=dt;
+    if(mp.posTimer>=0.1){
+      mp.posTimer=0;
+      if(mpGuestCount()>0) mpBroadcastPlayers();
+    }
+    if(mp.worldTimer>=0.5){
+      mp.worldTimer=0;
+      if(mpGuestCount()>0)
+        mpBroadcast({t:"dynamic",dynamic:mpDynamicSnapshot()});
+    }
+    if(mp.layoutTimer>=0.5){
+      mp.layoutTimer=0;
+      var sig=mpLayoutSignature();
+      if(sig!==mp.layoutSig){
+        mp.layoutSig=sig;
+        mp.layoutVersion++;
+        if(mpGuestCount()>0){
+          mpBroadcast({t:"zoo",zoo:mpMakeZooSnapshot()});
+          mpBroadcast({t:"dynamic",dynamic:mpDynamicSnapshot()});
+        }
+      }
+      var now=Date.now();
+      Object.keys(mp.conns||{}).slice().forEach(function(id){
+        var guest=mp.conns[id];
+        if(guest&&guest.active&&now-guest.lastSeen>20000)
+          mpRemoveGuest(id,"🔌 Yhteys vierailijaan "+guest.name+" katkesi.");
+      });
+    }
+  }
+  if(mpVisiting()){
+    mp.posTimer+=dt;
+    if(mp.posTimer>=0.1){
+      mp.posTimer=0;
+      mpSendHost({
+        t:"pos",x:mpRound2(player.x),z:mpRound2(player.z),
+        heading:mpRound2(player.heading),moving:!!player.moving
+      });
+    }
+    if(mp.lastHostSeen&&Date.now()-mp.lastHostSeen>18000){
+      var reason="🔌 Yhteys isäntään katkesi. Palasit omaan eläintarhaasi — rahasi ja tarhasi säilyivät.";
+      mpDestroyTransport();
+      mpExitVisit(reason);
+    }
+  }
+}
+(function mpInitUI(){
+  var quick=$("mpQuickBox");
+  if(quick){
+    MP_QUICK_MESSAGES.forEach(function(text){
+      var b=document.createElement("button");
+      b.type="button";
+      b.textContent=text;
+      b.onclick=function(){ mpSendChat(text); };
+      quick.appendChild(b);
+    });
+  }
+  $("mpBtn").onclick=function(){ mpOpenModal(false); };
+  $("mpChatBtn").onclick=function(){ mpOpenModal(true); };
+  $("mpExitBtn").onclick=function(){ mpLeave(); };
+  $("mpCloseBtn").onclick=function(){ mpCloseModal(); };
+  $("mpCreateBtn").onclick=function(){ mpCreateRoom(); };
+  $("mpJoinBtn").onclick=function(){ mpJoinRoom(); };
+  $("mpCopyCodeBtn").onclick=function(){ mpCopyCode(); };
+  $("mpLeaveBtn").onclick=function(){ mpLeave(); };
+  $("mpSendChatBtn").onclick=function(){
+    var input=$("mpChatInput");
+    if(mpSendChat(input?input.value:"")&&input) input.value="";
+  };
+  var chatInput=$("mpChatInput");
+  if(chatInput){
+    chatInput.addEventListener("keydown",function(e){
+      if(e.key==="Enter"){
+        e.preventDefault();
+        if(mpSendChat(chatInput.value)) chatInput.value="";
+      }
+    });
+  }
+  var codeInput=$("mpJoinCode");
+  if(codeInput){
+    codeInput.addEventListener("input",function(){
+      codeInput.value=codeInput.value.replace(/\D/g,"").slice(0,4);
+    });
+    codeInput.addEventListener("keydown",function(e){
+      if(e.key==="Enter"){ e.preventDefault(); mpJoinRoom(); }
+    });
+  }
+  var nameInput=$("mpNameInput");
+  if(nameInput){
+    nameInput.addEventListener("change",function(){
+      if(!mpInRoom()&&!mp.connecting) mpReadName("Pelaaja");
+    });
+  }
+  $("mpOverlay").addEventListener("click",function(e){
+    if(e.target===this) mpCloseModal();
+  });
+  window.addEventListener("pagehide",function(){
+    if(mp.role==="host"&&mp.code) mpBroadcast({t:"host-left"});
+    else if(mpVisiting()) mpSendHost({t:"bye"});
+  });
+  mp.name=mpCleanName(state.mpName,"");
+  mpRefreshUI();
+})();
+
 /* ================= TUTORIAL ================= */
 var TUT=[
+  {emo:"👥", title:"Versio 9 — Moninpeli!",
+   text:"Nyt voit tulla toisten eläintarhoihin vierailulle! Paina isoa 👥 Moninpeli-nappia. Isäntä painaa 🏠 Luo huone ja saa 4-numeroisen koodin. Kaveri syöttää koodin kohtaan 🚪 Liity koodilla ja spawnaa portille isännän oikeaan tarhaan. Useampi kaveri voi liittyä samaan huoneeseen. Moninpeli toimii nettilinkissä — Muse-versio näyttää ohjeen ja linkin."},
+  {emo:"🚪", title:"Vierailulla toisen tarhassa",
+   text:"Vierailija näkee isännän eläimet, aitaukset, rakennukset, koristeet ja maa-alueen sekä kävelee omalla hahmollaan nimikyltin kanssa. Isäntä näkee vierailijat liikkuvina hahmoina. 💬 Viesti-napista lähetät pikaviestejä puhekuplina tai oman viestin. Vierailija ei voi rakentaa, myydä tai kuluttaa isännän rahoja. 🚪 Poistu vierailulta palaa omaan tarhaan — oma raha, tarha ja tallennus säilyvät."},
   {emo:"🎁", title:"Päivitys 8 — LAHJA: William Afton!",
    text:"🎁 LAHJA sinulle: BUILD → 🐻 FNaF -välilehdeltä löytyy William Afton ILMAISEKSI! Lunasta hänet kerran aitaukseensa — hän antaa +200 000 🪙 jokaisesta asiakkaasta! Lisäksi 🎀 Poppy Playtime -välilehdelle tuli uusi Prototype 2B metallikynsineen, BUILD-valikko on nyt isompi ja selkeämpi, ja 🎁 Daily Rewards antaa joka päivä kasvavan kolikkopalkinnon. Rahat, eläimet ja tallennukset säilyvät!"},
   {emo:"🎁", title:"Daily Rewards — joka päivä palkinto",
@@ -9393,9 +11074,9 @@ function showTut(step){
 }
 function endTut(){
   $("tutorial").classList.remove("open");
-  state.tutorialDone=true; state.v2Seen=true; state.v3Seen=true; state.v4Seen=true; state.v5Seen=true; state.v6Seen=true; state.v7Seen=true; state.v8Seen=true; save();
-  toast("🕹️ Näyttö puoliksi: vedä vasemmalla puolella liikkuaksesi (nappi tulee sormesi kohtaan), vedä oikealla puolella kääntääksesi!");
-  if(dailyPendingDay()>0) setTimeout(openDaily,650);
+  state.tutorialDone=true; state.v2Seen=true; state.v3Seen=true; state.v4Seen=true; state.v5Seen=true; state.v6Seen=true; state.v7Seen=true; state.v8Seen=true; state.v9Seen=true; save();
+  toast("👥 Versio 9: paina Moninpeli-nappia, luo huone tai liity kaverin 4-numeroisella koodilla!");
+  if(!mpVisiting()&&dailyPendingDay()>0) setTimeout(openDaily,650);
 }
 $("tutNext").onclick=function(){
   beep(760,0.07,"sine",0.08);
@@ -9417,15 +11098,19 @@ visitors.forEach(function(v,i){ v.z=half()+1.5+i*2.6; v.lastZ=v.z; });
 updateHUD();
 updateAction();
 requestAnimationFrame(loop);
-if(!state.tutorialDone || !state.v8Seen){ showTut(0); $("tutorial").classList.add("open"); }
+if(!state.tutorialDone || !state.v9Seen){ showTut(0); $("tutorial").classList.add("open"); }
 else{
-  toast("Tervetuloa takaisin eläintarhaasi! 🦁 Versio 8");
+  toast("Tervetuloa takaisin eläintarhaasi! 🦁 Versio 9 · 👥 Moninpeli");
   if(dailyPendingDay()>0) setTimeout(openDaily,800);
 }
 refreshDailyBtn();
 save();
 /* testikoukut (ei näy pelissä) */
-window.OmaElaintarha={state:state,visitors:visitors,workersRt:workersRt,joyVec:joyVec,
+window.OmaElaintarha={
+  get state(){return state;},
+  get visitors(){return visitors;},
+  get workersRt(){return workersRt;},
+  joyVec:joyVec,
   control:function(){return {moveActive:!!(movePtr&&movePtr.active),
     lookActive:!!(lookPtr&&lookPtr.active),
     joyShown:joy.classList.contains("active"),
@@ -9436,7 +11121,28 @@ window.OmaElaintarha={state:state,visitors:visitors,workersRt:workersRt,joyVec:j
   openSheet:openSheet,applyHudSize:applyHudSize,
   buildState:function(){return {selected:selected,currentTab:currentTab,ghost:ghost,
     sheetOpen:$("sheet").classList.contains("open"),hudSize:state.hudSize};},
-  ghidorahShow:ghidorahShow,player:player,save:save};
+  get ghidorahShow(){return ghidorahShow;},
+  player:player,save:save,
+  mp:{
+    get state(){return mp;},
+    isNetVersion:mpIsNetVersion,
+    visiting:mpVisiting,
+    inRoom:mpInRoom,
+    guestCount:mpGuestCount,
+    randomRoomCode:mpRandomRoomCode,
+    cleanName:mpCleanName,
+    cleanChat:mpCleanChat,
+    makeZooSnapshot:mpMakeZooSnapshot,
+    dynamicSnapshot:mpDynamicSnapshot,
+    sanitizeZoo:mpSanitizeZoo,
+    enterVisit:mpEnterVisit,
+    exitVisit:mpExitVisit,
+    hostMessage:mpHostMessage,
+    guestMessage:mpGuestMessage,
+    sendChat:mpSendChat,
+    leave:mpLeave,
+    refreshUI:mpRefreshUI
+  }};
 </script>
 </body>
 </html>
