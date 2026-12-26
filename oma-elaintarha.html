@@ -220,6 +220,206 @@
     #sheet{left:50%;right:auto;width:min(880px,96vw);transform:translate(-50%,105%)}
     #sheet.open{transform:translate(-50%,0)}
   }
+
+  /* ===== ISO HUD + ISO BUILD-PANEELI (Versio 8) =====
+     Oletus on Iso. Pieni/Normaali/Iso vaihtuu 🔎 HUD-napista ja
+     tallentuu samaan tallennukseen. HUD on reunoilla, keskusta jää vapaaksi. */
+  body{--hs:1}
+  body.hud-pieni{--hs:.8}
+  body.hud-normaali{--hs:.91}
+  body.hud-iso{--hs:1}
+  #hud{gap:7px;padding:9px 10px 8px;background:linear-gradient(180deg,rgba(63,165,232,.98),rgba(63,165,232,.78));
+    box-shadow:0 3px 14px rgba(0,50,80,.28);position:relative}
+  .pill{background:rgba(255,255,255,.98);border:2px solid rgba(20,70,35,.22);padding:8px 14px;
+    font-size:calc(20px*var(--hs));min-height:calc(50px*var(--hs));justify-content:center;
+    box-shadow:0 3px 9px rgba(0,45,20,.32);color:#12351b}
+  #hud .pill:first-child{font-size:calc(22px*var(--hs))}
+  #stars{color:#d98200;letter-spacing:1px}
+  .hudBtn{margin-left:auto;background:rgba(255,255,255,.98);border:2px solid rgba(20,70,35,.22);
+    min-width:calc(58px*var(--hs));height:calc(56px*var(--hs));padding:0 13px;
+    font-size:calc(25px*var(--hs));box-shadow:0 3px 9px rgba(0,45,20,.32)}
+  .hudBtn + .hudBtn{margin-left:0}
+  #fsBtn{font-size:calc(17px*var(--hs))}
+  #fps{left:10px;top:10px;background:rgba(12,42,20,.94);color:#eaffdf;border:2px solid rgba(255,255,255,.55);
+    font-size:calc(17px*var(--hs));padding:9px 14px;z-index:12}
+  #minimap{right:10px;top:10px;width:116px;height:116px;z-index:11}
+  #hudSizeBtn{position:absolute;right:10px;top:136px;z-index:30;min-width:118px;
+    min-height:calc(54px*var(--hs));border-radius:999px;padding:6px 14px;
+    background:rgba(255,255,255,.98);border:3px solid #2e9e4f;color:#174d29;
+    font-size:calc(18px*var(--hs));font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.34);
+    touch-action:manipulation}
+  #hudSizeBtn:active{transform:translateY(2px)}
+  .sideBtn{left:14px;width:calc(66px*var(--hs));height:calc(66px*var(--hs));
+    font-size:calc(31px*var(--hs));background:rgba(255,255,255,.97);
+    border:3px solid rgba(20,70,35,.25);z-index:30;touch-action:manipulation}
+  #camBtn{bottom:calc(28px + 164px*var(--hs))}
+  #perfBtn{bottom:calc(104px + 164px*var(--hs))}
+  #gfxLabel{left:calc(92px*var(--hs));bottom:calc(120px + 164px*var(--hs));
+    background:rgba(12,42,20,.94);border:2px solid rgba(255,255,255,.5);
+    font-size:calc(17px*var(--hs));padding:8px 13px;z-index:29}
+  #runBtn{right:14px;bottom:calc(118px*var(--hs));width:calc(78px*var(--hs));height:calc(78px*var(--hs));
+    font-size:calc(36px*var(--hs));background:rgba(255,255,255,.97);
+    border:3px solid rgba(20,70,35,.25);z-index:30;touch-action:manipulation}
+  #hint{top:12px;max-width:min(58%,760px);background:rgba(12,42,20,.95);
+    border:3px solid rgba(255,255,255,.65);font-size:calc(20px*var(--hs));line-height:1.3;
+    padding:13px 20px;border-radius:22px;z-index:28;box-shadow:0 5px 18px rgba(0,0,0,.35)}
+  #toast{bottom:calc(132px*var(--hs));max-width:min(94%,760px);background:#fff3bf;color:#4d3600;
+    border:3px solid #f2b705;font-size:calc(21px*var(--hs));line-height:1.32;font-weight:900;
+    padding:14px 20px;border-radius:22px;z-index:34;box-shadow:0 6px 22px rgba(0,0,0,.38)}
+  #joy{left:14px;bottom:14px;width:calc(164px*var(--hs));height:calc(164px*var(--hs));z-index:20}
+  #joyKnob{width:calc(76px*var(--hs));height:calc(76px*var(--hs));
+    margin:calc(-38px*var(--hs));font-size:calc(32px*var(--hs))}
+  #actionBtn{right:14px;bottom:18px;z-index:32;min-width:calc(176px*var(--hs));
+    max-width:min(46vw,330px);min-height:calc(94px*var(--hs));border-radius:26px;
+    padding:12px 16px;font-size:calc(21px*var(--hs));line-height:1.25;touch-action:manipulation}
+  #stage:has(#cancelBtn.show) #runBtn{bottom:calc(202px*var(--hs))}
+  #cancelBtn{right:14px;bottom:calc(126px*var(--hs));z-index:32;
+    min-height:calc(62px*var(--hs));padding:0 22px;font-size:calc(19px*var(--hs));
+    border:3px solid rgba(138,43,29,.35);touch-action:manipulation}
+  #bar{gap:9px;padding:10px;background:linear-gradient(0deg,rgba(28,96,38,.98),rgba(28,96,38,.78));
+    box-shadow:0 -3px 14px rgba(0,50,20,.3);position:relative}
+  #buildBtn{font-size:calc(28px*var(--hs));min-height:calc(76px*var(--hs));border-radius:22px;
+    border:3px solid rgba(255,255,255,.55);touch-action:manipulation}
+  .barBtn{background:rgba(255,255,255,.98);border:2px solid rgba(20,70,35,.22);border-radius:20px;
+    min-width:calc(88px*var(--hs));flex-basis:calc(104px*var(--hs));min-height:calc(76px*var(--hs));
+    font-size:calc(16px*var(--hs));line-height:1.18;padding:6px 7px;touch-action:manipulation}
+  .barBtn span{font-size:calc(29px*var(--hs))}
+  #workersBtn{flex-basis:calc(124px*var(--hs))}
+  #workersBtnTxt{font-size:calc(15px*var(--hs))!important}
+
+  /* BUILD on iso paneeli, ei koko ruutu: peliä näkyy ylhäältä ja reunoilta.
+     Suljettuna se ei ota napautuksia vastaan lainkaan. */
+  #sheet{left:50%;right:auto;bottom:10px;width:min(880px,92vw);height:min(84dvh,780px);
+    max-height:none;border-radius:30px;border:4px solid rgba(46,158,79,.55);
+    transform:translate(-50%,calc(100% + 28px));visibility:hidden;pointer-events:none;
+    transition:transform .28s ease,visibility 0s linear .28s;z-index:60;
+    touch-action:pan-y;overscroll-behavior:contain}
+  #sheet.open{transform:translate(-50%,0);visibility:visible;pointer-events:auto;
+    transition:transform .28s ease}
+  #sheetHead{gap:9px;padding:16px 16px 8px;flex:0 0 auto}
+  #sheetHead h2{font-size:31px;white-space:nowrap}
+  #sheetHead .coins{font-size:22px;padding:10px 16px;border:2px solid #f2c94c}
+  #closeSheet{width:56px;height:56px;flex:0 0 auto;font-size:25px;background:#ffe3e3;color:#8a1a1a}
+  #testSoundBtn{min-height:54px;padding:0 16px;font-size:17px}
+  #soundTests{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;
+    padding:4px 16px 2px!important;flex:0 0 auto}
+  #soundTests button{min-height:54px!important;font-size:16px!important;padding:8px 12px!important;
+    line-height:1.25;touch-action:manipulation}
+  #tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;
+    padding:12px 16px 4px;flex:0 0 auto}
+  .tab{min-height:60px;padding:10px 8px;font-size:18px;line-height:1.18;white-space:normal;
+    border:2px solid rgba(20,70,35,.18);touch-action:manipulation}
+  #cardsHead{margin:12px 16px 4px;padding:13px 14px;font-size:22px;line-height:1.25;flex:0 0 auto}
+  #cards{grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:12px;
+    padding:10px 16px 20px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;touch-action:pan-y}
+  .card{min-height:214px;padding:16px 8px 13px;border-radius:22px;border-width:4px;
+    touch-action:manipulation}
+  .card:active{transform:scale(.98)}
+  .card .emo{font-size:60px}
+  .card .nm{font-size:20px;line-height:1.22;margin-top:5px}
+  .card .pr{font-size:21px;margin-top:6px;color:#9a6200}
+  .card .inc{font-size:16px;margin-top:5px;line-height:1.3}
+  .card .sz{font-size:15px;margin-top:5px;line-height:1.35;color:#496b50}
+  .card .tag{font-size:12.5px;padding:5px 9px;top:8px;right:8px}
+  .overlay{z-index:80}
+  .modal{max-width:520px;padding:24px 22px 20px}
+  .modal h2{font-size:29px}
+  .modal p{font-size:18px;line-height:1.5}
+  .primary,.danger{min-height:64px;font-size:20px}
+  .ghost{min-height:64px;font-size:18px}
+
+  @media (max-width:900px){
+    #visitorPill,#animalPill{display:none}
+    #minimap{width:96px;height:96px}
+    #hudSizeBtn{top:116px;min-width:112px}
+  }
+  @media (max-width:560px){
+    #hud{display:grid;grid-template-columns:minmax(106px,1.18fr) minmax(104px,1.18fr) minmax(54px,.62fr) minmax(76px,.88fr);
+      gap:6px;padding:8px 8px 7px;overflow:visible}
+    .pill{font-size:calc(19px*var(--hs));padding:7px 8px;min-height:calc(50px*var(--hs))}
+    #hud .pill:first-child{font-size:calc(20px*var(--hs));white-space:nowrap}
+    #hud .pill:nth-child(2){font-size:calc(18px*var(--hs))}
+    #verPill{font-size:calc(16px*var(--hs))}
+    .pill small{display:none}
+    #stars{letter-spacing:0}
+    .hudBtn{margin:0;width:100%;min-width:0;height:calc(54px*var(--hs));
+      font-size:calc(24px*var(--hs));padding:0 6px}
+    #fsBtn{font-size:calc(16px*var(--hs))}
+    .fsFull{display:none}.fsShort{display:inline}
+    #fps{font-size:calc(16px*var(--hs));padding:8px 12px}
+    #minimap{width:92px;height:92px;right:8px;top:8px}
+    #hudSizeBtn{right:8px;top:108px;min-width:108px;font-size:calc(17px*var(--hs))}
+    #hint{left:84px;right:8px;top:calc(112px + 54px*var(--hs));transform:none;max-width:none;
+      font-size:calc(18px*var(--hs));line-height:1.25;padding:11px 15px}
+    #toast{bottom:calc(178px*var(--hs));font-size:calc(20px*var(--hs));padding:13px 17px}
+    #joy{left:10px;bottom:10px;width:calc(150px*var(--hs));height:calc(150px*var(--hs))}
+    #camBtn{left:10px;bottom:calc(24px + 150px*var(--hs))}
+    #perfBtn{left:10px;bottom:calc(96px + 150px*var(--hs))}
+    /* FPS-pilleri näyttää grafiikkatilan jo ylhäällä; erillinen lappu
+       peittäisi vihjeen pystyasennossa. */
+    #gfxLabel{display:none}
+    #runBtn{right:10px;bottom:calc(118px*var(--hs));width:calc(72px*var(--hs));height:calc(72px*var(--hs))}
+    #actionBtn{right:10px;bottom:14px;min-width:calc(158px*var(--hs));max-width:52vw;
+      min-height:calc(90px*var(--hs));font-size:calc(20px*var(--hs))}
+    #stage:has(#cancelBtn.show) #runBtn{bottom:calc(192px*var(--hs))}
+    #cancelBtn{right:10px;bottom:calc(118px*var(--hs))}
+    #bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:8px}
+    #buildBtn{grid-column:1/-1;min-height:calc(68px*var(--hs));font-size:calc(29px*var(--hs))}
+    .barBtn,#workersBtn{min-width:0;min-height:calc(66px*var(--hs));font-size:calc(15px*var(--hs));
+      padding:5px 3px}
+    .barBtn span{font-size:calc(27px*var(--hs))}
+    #workersBtnTxt{font-size:calc(14px*var(--hs))!important}
+    #sheet{width:94vw;height:82dvh;bottom:8px;border-radius:28px}
+    #sheetHead{padding:11px 10px 5px;gap:6px}
+    #sheetHead h2{font-size:24px}
+    #sheetHead .coins{font-size:18px;padding:8px 10px}
+    #closeSheet{width:48px;height:48px;font-size:22px}
+    #testSoundBtn{font-size:0;min-height:48px;padding:0 10px}
+    #testSoundBtn::after{content:"🔊 Ääni";font-size:15px}
+    #soundTests{padding:2px 10px 1px!important;gap:7px!important}
+    #soundTests button{font-size:14px!important;min-height:50px!important;padding:6px 8px!important}
+    /* Kaikki 10 välilehteä näkyvät kahdessa rivissä, jotta isot kortit
+       mahtuvat näkyviin heti eivätkä jää paneelin alareunan alle. */
+    #tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px 10px 2px}
+    .tab{min-height:66px;font-size:15px;padding:7px 3px;border-radius:18px;overflow-wrap:anywhere}
+    #cardsHead{margin:8px 10px 2px;font-size:20px;padding:10px}
+    #cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:8px 10px 18px}
+    .card{min-height:208px}
+    .card .emo{font-size:58px}
+    .card .nm{font-size:19px}
+    .card .pr{font-size:20px}
+  }
+  @media (max-height:520px) and (min-width:561px){
+    #hud{padding:6px 8px 5px}
+    .pill{min-height:calc(44px*var(--hs));font-size:calc(18px*var(--hs));padding:6px 11px}
+    .hudBtn{height:calc(48px*var(--hs));min-width:calc(52px*var(--hs))}
+    #bar{padding:7px 9px}
+    #buildBtn,.barBtn{min-height:calc(62px*var(--hs))}
+    #minimap{width:82px;height:82px}
+    #hudSizeBtn{top:100px;min-width:106px;min-height:calc(48px*var(--hs))}
+    #hint{top:8px;max-width:46%;font-size:calc(18px*var(--hs));padding:10px 16px}
+    #stage:has(#cancelBtn.show) #runBtn{opacity:0;pointer-events:none}
+    #toast{bottom:calc(104px*var(--hs));font-size:calc(19px*var(--hs))}
+    #sheet{width:min(920px,92vw);height:88dvh;bottom:6px;display:grid;
+      grid-template-columns:196px minmax(0,1fr);
+      grid-template-rows:auto auto auto minmax(0,1fr);
+      grid-template-areas:"head head" "sound sound" "tabs cardsHead" "tabs cards"}
+    #sheetHead{grid-area:head;padding:10px 14px 4px}
+    #sheetHead h2{font-size:27px}
+    #sheetHead .coins{font-size:20px;padding:8px 13px}
+    #closeSheet{width:50px;height:50px}
+    #testSoundBtn{min-height:48px}
+    #soundTests{grid-area:sound;padding:2px 14px!important}
+    #soundTests button{min-height:46px!important;font-size:15px!important}
+    #tabs{grid-area:tabs;display:flex;flex-direction:column;overflow-y:auto;
+      padding:10px 4px 14px 14px;min-height:0;touch-action:pan-y}
+    .tab{flex:0 0 auto;min-height:54px;font-size:17px}
+    #cardsHead{grid-area:cardsHead;margin:10px 14px 3px 8px;padding:10px 12px;font-size:20px}
+    #cards{grid-area:cards;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));
+      padding:8px 14px 16px 8px;min-height:0}
+    .card{min-height:196px}
+  }
 </style>
 </head>
 <body>
@@ -242,6 +442,7 @@
   <canvas id="gl"></canvas>
   <canvas id="overlay"></canvas>
   <canvas id="minimap" width="208" height="208" aria-hidden="true"></canvas>
+  <button type="button" id="hudSizeBtn" aria-label="HUD-koko: pieni, normaali tai iso">🔎 HUD: Iso</button>
   <div id="cross"></div>
   <div id="hint"></div>
   <div id="toast"></div>
@@ -251,12 +452,12 @@
   <button class="sideBtn" id="camBtn" aria-label="Sisä- tai ulkokulma" title="Sisä/ulkokulma">👁️</button>
   <div id="joy" aria-label="Liikkumisohjain"><div id="joyKnob">🕹️</div></div>
   <button id="runBtn" aria-label="Juoksu päälle tai pois" title="Juoksu">🏃</button>
-  <button id="cancelBtn">❌ Peru</button>
-  <button id="actionBtn"></button>
+  <button type="button" id="cancelBtn">❌ Peru</button>
+  <button type="button" id="actionBtn"></button>
 </div>
 
 <div id="bar">
-  <button id="buildBtn">🔨 BUILD</button>
+  <button type="button" id="buildBtn">🔨 BUILD</button>
   <button class="barBtn" id="workersBtn"><span>👷</span><span id="workersBtnTxt" style="display:inline;font-size:inherit">Työntekijät</span></button>
   <button class="barBtn" id="landBtn"><span>🗺️</span>Lisäalue</button>
   <button class="barBtn" id="goalsBtn"><span>🎯</span>Tavoitteet</button>
@@ -635,7 +836,7 @@ function defaultState(){
     totalVisitors:0, goalsDone:{}, tutorialDone:false, v2Seen:true, v3Seen:true, v4Seen:false, v5Seen:false, v6Seen:false, v7Seen:false, v8Seen:false, ghidorahShows:0,
     daily:{last:"",streak:0}, aftonGiftClaimed:false,
     workers:[], workersHired:0,
-    muted:false, gfx:"normaali"};
+    muted:false, gfx:"normaali", hudSize:"iso"};
 }
 function load(){
   try{
@@ -660,6 +861,7 @@ var player={x:0,z:27,yaw:0,pitch:0,bob:0,moving:0,vx:0,vz:0,run:false,heading:Ma
   if(typeof state.landLevel!=="number") state.landLevel=0;
   if(["kevyt","normaali","korkea","paras"].indexOf(state.gfx)<0)
     state.gfx=state.lightMode?"kevyt":"normaali";
+  if(["pieni","normaali","iso"].indexOf(state.hudSize)<0) state.hudSize="iso";
   if(typeof state.meat!=="number") state.meat=0;
   if(typeof state.meatFed!=="number") state.meatFed=0;
   if(typeof state.v5Seen!=="boolean") state.v5Seen=false;
@@ -8452,7 +8654,9 @@ function updateHUD(){
   var wbt=$("workersBtnTxt");
   if(wbt) wbt.textContent="Työntekijät"+(state.workers&&state.workers.length?" "+state.workers.length+"/5":"");
   if(typeof refreshDailyBtn==="function") refreshDailyBtn();
-  renderCards();
+  /* ÄLÄ rakenna BUILD-kortteja tässä uudelleen: vierailijan maksu kesken
+     sormen painalluksen vaihtaisi napin alta ja napautus katoaisi.
+     Kortit päivitetään avattaessa, välilehteä vaihdettaessa ja rakennettaessa. */
 }
 var toastTimer=null;
 function toast(msg){
@@ -8512,6 +8716,16 @@ function findValidSpot(size,ignore){
       }
     }
     if(best&&r>3) break;
+  }
+  if(!best){
+    /* Varmuus-spawnaus: etsi vielä koko tarhasta lähin vapaa paikka. */
+    var lh=half();
+    for(var gx=-lh+size/2+1;gx<=lh-size/2-1;gx+=1.5)
+      for(var gz=-lh+size/2+1;gz<=lh-size/2-1;gz+=1.5){
+        if(!spotFree(gx,gz,size,ignore)) continue;
+        var sc2=Math.hypot(gx-player.x,gz-player.z);
+        if(sc2<bestScore){ bestScore=sc2; best={x:Math.round(gx*2)/2,z:Math.round(gz*2)/2}; }
+      }
   }
   return best;
 }
@@ -8734,6 +8948,7 @@ function renderTabs(){
   var tabs=$("tabs"); tabs.innerHTML="";
   CATS.forEach(function(c){
     var b=document.createElement("button");
+    b.type="button";
     b.className="tab tab-"+c.id+(c.id===currentTab?" on":"");
     b.setAttribute("data-cat",c.id);
     b.textContent=c.name;
@@ -8759,6 +8974,7 @@ function renderCards(){
     var it=ITEMS[id];
     if(it.cat!==currentTab) return;
     var b=document.createElement("button");
+    b.type="button"; b.setAttribute("data-id",id);
     var giftOwned=!!it.gift&&state.placed.some(function(p){return p.type===id;});
     b.className="card"+(selected===id?" sel":"")+((!it.tool&&state.coins<it.cost)?" poor":"")+
       (it.gift?" giftCard":"");
@@ -8809,7 +9025,11 @@ function renderCards(){
     box.appendChild(b);
   });
 }
-function openSheet(){ $("sheet").classList.add("open"); $("sheet").setAttribute("aria-hidden","false"); renderTabs(); renderCards(); }
+function openSheet(){
+  document.querySelectorAll(".overlay.open").forEach(function(o){ o.classList.remove("open"); });
+  renderTabs(); renderCards();
+  $("sheet").classList.add("open"); $("sheet").setAttribute("aria-hidden","false");
+}
 function closeSheet(){ $("sheet").classList.remove("open"); $("sheet").setAttribute("aria-hidden","true"); }
 $("buildBtn").onclick=function(){ openSheet(); beep(520,0.08,"triangle",0.1); };
 $("closeSheet").onclick=function(){ closeSheet(); };
@@ -8965,6 +9185,27 @@ $("fireConfirm").onclick=function(){
   fireConfirming=false; fireWorker();
 };
 
+/* ================= HUD-KOKO ================= */
+function applyHudSize(size){
+  if(["pieni","normaali","iso"].indexOf(size)<0) size="iso";
+  state.hudSize=size;
+  document.body.classList.remove("hud-pieni","hud-normaali","hud-iso");
+  document.body.classList.add("hud-"+size);
+  var label=size==="pieni"?"Pieni":size==="normaali"?"Normaali":"Iso";
+  var btn=$("hudSizeBtn");
+  if(btn){ btn.textContent="🔎 HUD: "+label;
+    btn.setAttribute("aria-label","HUD-koko nyt "+label+". Paina vaihtaaksesi kokoa."); }
+  return size;
+}
+$("hudSizeBtn").onclick=function(){
+  var order=["iso","pieni","normaali"];
+  var next=order[(order.indexOf(state.hudSize||"iso")+1)%order.length];
+  applyHudSize(next); save();
+  toast("🔎 HUD-koko: "+(next==="iso"?"ISO":next==="normaali"?"NORMAALI":"PIENI")+
+    " — rahat, tähdet ja napit "+(next==="iso"?"näkyvät isolla!":"vaihtuivat."));
+  beep(760,0.07,"sine",0.08);
+};
+
 /* ================= MUUT NAPIT ================= */
 $("soundBtn").onclick=function(){
   state.muted=!state.muted; updateHUD(); save();
@@ -9023,12 +9264,12 @@ $("newGameOverlay").addEventListener("click",function(e){
   if(e.target===this) this.classList.remove("open");
 });
 $("newGameConfirm").onclick=function(){
-  var keepMuted=state.muted, keepThird=thirdPerson, keepLight=lightMode, keepGfx=gfxMode;
+  var keepMuted=state.muted, keepThird=thirdPerson, keepLight=lightMode, keepGfx=gfxMode, keepHudSize=state.hudSize;
   var keepDaily=state.daily;
   state=defaultState();
   state.muted=keepMuted; state.thirdPerson=keepThird; state.lightMode=keepLight;
   state.daily=keepDaily||state.daily;
-  state.gfx=keepGfx; state.tutorialDone=true; state.v4Seen=true; state.v5Seen=true; state.v6Seen=true; state.v7Seen=true; state.v8Seen=true;
+  state.gfx=keepGfx; state.hudSize=keepHudSize||"iso"; applyHudSize(state.hudSize); state.tutorialDone=true; state.v4Seen=true; state.v5Seen=true; state.v6Seen=true; state.v7Seen=true; state.v8Seen=true;
   visitors=[]; particles=[]; floaters=[]; workersRt=[]; syncWorkers();
   selected=null; ghost=null; movePicked=null;
   atomic={t:0,p:null,dirX:0,dirZ:-1,paid:false}; atomicCooldown=0;
@@ -9165,6 +9406,7 @@ $("helpBtn").onclick=function(){ showTut(0); $("tutorial").classList.add("open")
 
 /* ================= KÄYNNISTYS ================= */
 initGL();
+applyHudSize(state.hudSize||"iso");
 thirdPerson=!!state.thirdPerson;
 gfxMode=["kevyt","normaali","korkea","paras"].indexOf(state.gfx)>=0?state.gfx:"normaali";
 applyGfx();
@@ -9191,6 +9433,9 @@ window.OmaElaintarha={state:state,visitors:visitors,workersRt:workersRt,joyVec:j
   spawnVisitor:spawnVisitor,triggerGhidorahShow:triggerGhidorahShow,
   triggerAtomic:triggerAtomic,findPath:findPath,ITEMS:ITEMS,
   updateWorkers:updateWorkers,WORKER_CAP:WORKER_CAP,WORKER_PRICES:WORKER_PRICES,
+  openSheet:openSheet,applyHudSize:applyHudSize,
+  buildState:function(){return {selected:selected,currentTab:currentTab,ghost:ghost,
+    sheetOpen:$("sheet").classList.contains("open"),hudSize:state.hudSize};},
   ghidorahShow:ghidorahShow,player:player,save:save};
 </script>
 </body>
