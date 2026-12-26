@@ -669,6 +669,83 @@
     .bigEmo{font-size:46px}
     .dailyGrid{grid-template-columns:repeat(7,1fr)}
   }
+
+  /* ===== BUILD SIVUTTAIN (vaaka-asento, matala ruutu) =====
+     Paneeli on suunniteltu matalaan vaakanäkymään (esim. 844×390):
+     otsikkorivi sulkunappeineen on aina näkyvissä, kaikki 10 välilehteä
+     näkyvät kerralla vasemmalla kahdessa sarakkeessa (myös 🐻 FNaF ja
+     🎀 Poppy Playtime) ja kortit vierittyvät oikealla. Mikään ei jää
+     ruudun ulkopuolelle eikä joystick/ohjausalue peitä nappeja.
+     Paneeli ei ole koko ruudun kokoinen: peliä näkyy reunoilta. */
+  body.sheet-open #joy,body.sheet-open #runBtn,body.sheet-open #camBtn,
+  body.sheet-open #actionBtn,body.sheet-open #cancelBtn{visibility:hidden!important}
+  @media (orientation:landscape) and (max-height:600px){
+    body{height:100%;height:100dvh}
+    #hud,#bar{flex:0 0 auto}
+    #bar{position:relative;z-index:35}
+    #buildBtn{position:relative;z-index:2}
+    #sheet{
+      left:calc(50% + (var(--sal) - var(--sar))/2);right:auto;
+      bottom:calc(6px + var(--sab));
+      width:min(920px,calc(100dvw - var(--sal) - var(--sar) - 16px));
+      height:calc(100dvh - var(--sat) - var(--sab) - 16px);
+      max-height:none;padding-bottom:8px;z-index:90;
+      display:grid;
+      grid-template-columns:minmax(238px,34%) minmax(0,1fr);
+      grid-template-rows:auto auto minmax(0,1fr);
+      grid-template-areas:"head head" "tabs cardsHead" "tabs cards";
+    }
+    #sheetHead{grid-area:head;flex:none;gap:8px;padding:9px 12px 5px;min-height:0}
+    #sheetHead h2{font-size:24px}
+    #sheetHead .coins{font-size:18px;padding:7px 12px}
+    #testSoundBtn{min-height:44px;padding:0 11px;font-size:14px;white-space:nowrap}
+    #closeSheet{width:50px;height:50px;flex:0 0 auto;font-size:23px}
+    /* Äänitestit ovat pystyasennossa; vaakana tila annetaan korteille.
+       🔊 Testaa ääni jää otsikkoriviin. */
+    #soundTests{display:none!important}
+    #tabs{grid-area:tabs;display:grid;grid-template-columns:1fr 1fr;
+      align-content:start;gap:6px;padding:8px 6px 10px 12px;
+      min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+      overscroll-behavior:contain;touch-action:pan-y}
+    .tab{min-height:48px;padding:7px 4px;font-size:14.5px;line-height:1.15;
+      border-radius:16px;white-space:normal;overflow-wrap:anywhere}
+    #cardsHead{grid-area:cardsHead;margin:8px 12px 4px 6px;padding:8px 12px;
+      font-size:18px;line-height:1.2}
+    #cards{grid-area:cards;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+      gap:9px;padding:6px 12px 14px 6px;min-height:0;overflow-y:auto;
+      -webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+    .card{min-height:172px;padding:11px 6px 9px;border-radius:18px}
+    .card .emo{font-size:44px}
+    .card .nm{font-size:17px;margin-top:3px}
+    .card .pr{font-size:18px;margin-top:4px}
+    .card .inc{font-size:14px;margin-top:3px}
+    .card .sz{font-size:13px;margin-top:3px}
+    .card .tag{font-size:11px;padding:4px 7px;top:6px;right:6px}
+    /* Modaalit mahtuvat matalaan ruutuun, napit eivät jää piiloon */
+    .overlay{align-items:center}
+    .modal{max-height:calc(100dvh - var(--sat) - var(--sab) - 16px);
+      padding:14px 18px 12px;overflow-y:auto}
+    .modal .bigEmo{font-size:38px}
+    .modal h2{font-size:23px;margin:2px 0 5px}
+    .modal p{font-size:15.5px;margin:4px 0}
+    .modal .row{margin-top:10px}
+    .modal .primary,.modal .danger,.modal .ghost{min-height:52px;font-size:17px}
+    .dots{margin:8px 0 2px}
+  }
+  /* Erittäin matala vaakanäkymä (esim. selainpalkin kanssa) */
+  @media (orientation:landscape) and (max-height:380px){
+    #sheetHead{padding:6px 10px 3px}
+    #sheetHead h2{font-size:20px}
+    #sheetHead .coins{font-size:16px;padding:5px 10px}
+    #testSoundBtn{min-height:40px;font-size:13px}
+    #closeSheet{width:44px;height:44px;font-size:20px}
+    .tab{min-height:42px;font-size:13.5px;padding:5px 3px}
+    #cardsHead{font-size:16px;padding:6px 10px;margin-top:6px}
+    .card{min-height:150px}
+    .card .emo{font-size:38px}
+    .card .nm{font-size:16px}
+    .card .pr{font-size:17px}
+  }
 </style>
 </head>
 <body>
@@ -9580,8 +9657,14 @@ function openSheet(){
   document.querySelectorAll(".overlay.open").forEach(function(o){ o.classList.remove("open"); });
   renderTabs(); renderCards();
   $("sheet").classList.add("open"); $("sheet").setAttribute("aria-hidden","false");
+  /* Ohjaimet piiloon paneelin alta, etteivät ne peitä nappeja sivuttain;
+     kortin valinta sulkee paneelin ja ✅ Rakenna tähän tulee esiin. */
+  document.body.classList.add("sheet-open");
 }
-function closeSheet(){ $("sheet").classList.remove("open"); $("sheet").setAttribute("aria-hidden","true"); }
+function closeSheet(){
+  $("sheet").classList.remove("open"); $("sheet").setAttribute("aria-hidden","true");
+  document.body.classList.remove("sheet-open");
+}
 $("buildBtn").onclick=function(){ openSheet(); beep(520,0.08,"triangle",0.1); };
 $("closeSheet").onclick=function(){ closeSheet(); };
 
