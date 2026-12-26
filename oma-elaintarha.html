@@ -5357,7 +5357,7 @@ function geoBox(){
   return makeGeo(pos,nor,idx);
 }
 function geoSphere(){
-  var seg=9,rings=7,pos=[],nor=[],idx=[];
+  var seg=11,rings=8,pos=[],nor=[],idx=[];
   for(var r=0;r<=rings;r++){
     var phi=r/rings*Math.PI, y=Math.cos(phi)*0.5, rad=Math.sin(phi)*0.5;
     for(var s2=0;s2<=seg;s2++){
@@ -5372,7 +5372,7 @@ function geoSphere(){
   return makeGeo(pos,nor,idx);
 }
 function geoCone(){
-  var seg=9,pos=[],nor=[],idx=[];
+  var seg=11,pos=[],nor=[],idx=[];
   for(var s=0;s<=seg;s++){
     var th=s/seg*Math.PI*2,x=Math.cos(th)*0.5,z=Math.sin(th)*0.5;
     pos.push(x,-0.5,z,0,0.5,0);
@@ -5389,7 +5389,7 @@ function geoCone(){
   return makeGeo(pos,nor,idx);
 }
 function geoCylinder(){
-  var seg=9,pos=[],nor=[],idx=[];
+  var seg=11,pos=[],nor=[],idx=[];
   for(var s=0;s<=seg;s++){
     var th=s/seg*Math.PI*2,x=Math.cos(th)*0.5,z=Math.sin(th)*0.5;
     pos.push(x,-0.5,z,x,0.5,z); nor.push(x*2,0,z*2,x*2,0,z*2);
@@ -5417,33 +5417,44 @@ function initGL(){
       "layout(location=4) in vec4 m2; layout(location=5) in vec4 m3;\n"+
       "layout(location=6) in vec4 col; layout(location=7) in float mat;\n"+
       "uniform mat4 proj; uniform mat4 view; uniform float fogAmt;\n"+
-      "out vec3 vNor; out vec4 vCol; out float vFog; out vec3 vWorld; out float vMat;\n"+
+      "out vec3 vNor; out vec4 vCol; out float vFog; out vec3 vWorld; out float vMat; out vec3 vView;\n"+
       "void main(){ mat4 model=mat4(m0,m1,m2,m3);\n"+
       " vec4 wp=model*vec4(pos,1.0);\n"+
       " vNor=normalize(mat3(model)*nor); vCol=col; vWorld=wp.xyz; vMat=mat;\n"+
-      " vec4 vp=view*wp; vFog=clamp((-vp.z-70.0)/125.0,0.0,1.0)*fogAmt;\n"+
+      " vec4 vp=view*wp; vView=-vp.xyz; vFog=clamp((-vp.z-70.0)/125.0,0.0,1.0)*fogAmt;\n"+
       " gl_Position=proj*vp; }";
     var fs="#version 300 es\nprecision mediump float;\n"+
-      "in vec3 vNor; in vec4 vCol; in float vFog; in vec3 vWorld; in float vMat;\n"+
+      "in vec3 vNor; in vec4 vCol; in float vFog; in vec3 vWorld; in float vMat; in vec3 vView;\n"+
       "uniform float uTime; uniform float uPass; out vec4 outCol;\n"+
       "float hash(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }\n"+
       "void main(){ if(uPass<0.5&&vCol.a<0.985) discard;"+
       " if(uPass>0.5&&vCol.a>=0.985) discard; vec3 n=normalize(vNor);\n"+
       " vec3 sun=normalize(vec3(-0.45,0.85,0.35));\n"+
+      " vec3 vd=normalize(vView);\n"+
       " float diff=max(dot(n,sun),0.0);\n"+
-      " float amb=0.46+0.30*max(n.y,0.0)+0.10*max(-n.y,0.0);\n"+
-      " float rim=pow(1.0-abs(n.z),3.0)*0.16;\n"+
-      " vec3 base=vCol.rgb; float spec=0.0;\n"+
-      " if(vMat>0.5&&vMat<1.5){ float g=sin((vWorld.x+vWorld.z)*14.0+vWorld.y*3.0)*0.5+0.5;"+ 
+      " float wrap=pow(clamp((dot(n,sun)+0.55)/1.55,0.0,1.0),1.6);\n"+
+      " float amb=0.42+0.34*max(n.y,0.0)+0.12*max(-n.y,0.0);\n"+
+      " float fres=pow(1.0-max(dot(n,vd),0.0),3.0);\n"+
+      " vec3 base=vCol.rgb; float spec=0.0; float rim=fres*0.14;\n"+
+      " vec3 hv=normalize(sun+vd); float blinn=pow(max(dot(n,hv),0.0),42.0);\n"+
+      " if(vMat>0.5&&vMat<1.5){ float g=sin((vWorld.x+vWorld.z)*14.0+vWorld.y*3.0)*0.5+0.5;"+
       "   base*=0.88+0.18*g; }\n"+
-      " else if(vMat>1.5&&vMat<2.5){ spec=pow(diff,6.0)*0.55; base*=0.92+0.10*hash(floor(vWorld*6.0)); }\n"+
-      " else if(vMat>2.5&&vMat<3.5){ spec=pow(1.0-abs(n.z),2.0)*0.65+pow(diff,8.0)*0.4; }\n"+
+      " else if(vMat>1.5&&vMat<2.5){ spec=blinn*0.5; base*=0.92+0.10*hash(floor(vWorld*6.0)); }\n"+
+      " else if(vMat>2.5&&vMat<3.5){ spec=fres*0.65+blinn*0.5; }\n"+
       " else if(vMat>3.5&&vMat<4.5){ base*=0.82+0.30*hash(floor(vWorld*5.0)); }\n"+
-      " else if(vMat>4.5&&vMat<5.5){ float w=sin(vWorld.x*3.1+uTime*2.2)*sin(vWorld.z*2.7-uTime*1.7);"+ 
-      "   base+=vec3(0.10,0.16,0.18)*max(w,0.0); spec=pow(diff,10.0)*0.7; }\n"+
-      " else if(vMat>5.5&&vMat<6.5){ base*=0.94+0.10*hash(floor(vWorld*9.0)); }\n"+
-      " else if(vMat>6.5){ base*=0.95+0.08*sin(vWorld.y*22.0); }\n"+
-      " vec3 c=base*(amb+0.72*diff)+vec3(1.0,0.92,0.72)*(rim*diff+spec);\n"+
+      " else if(vMat>4.5&&vMat<5.5){ float w=sin(vWorld.x*3.1+uTime*2.2)*sin(vWorld.z*2.7-uTime*1.7);"+
+      "   base+=vec3(0.10,0.16,0.18)*max(w,0.0); spec=blinn*0.7; }\n"+
+      " else if(vMat>5.5&&vMat<6.5){ float fur=hash(vec3(floor(vWorld.x*26.0),floor(vWorld.y*7.0),floor(vWorld.z*26.0)));"+
+      "   base*=0.90+0.16*fur; rim=fres*0.22; }\n"+
+      " else if(vMat>6.5&&vMat<7.5){ base*=0.95+0.08*sin(vWorld.y*22.0); }\n"+
+      " else if(vMat>7.5&&vMat<8.5){ vec3 cell=floor(vec3(vWorld.x*7.0,vWorld.y*7.0,vWorld.z*7.0));"+
+      "   float sc=hash(cell); base*=0.80+0.34*sc; spec=blinn*0.28; }\n"+
+      " else if(vMat>8.5&&vMat<9.5){ spec=blinn*0.95+fres*0.35; }\n"+
+      " else if(vMat>9.5&&vMat<10.5){ float fe=sin(vWorld.y*20.0+sin(vWorld.x*9.0)*1.4)*0.5+0.5;"+
+      "   base*=0.90+0.15*fe; rim=fres*0.2; }\n"+
+      " else if(vMat>10.5&&vMat<11.5){ base*=0.93+0.07*sin(vWorld.y*30.0+vWorld.x*4.0); spec=blinn*0.22; }\n"+
+      " else if(vMat>11.5){ spec=blinn*0.75+fres*0.3; base*=0.96+0.06*hash(floor(vWorld*11.0)); }\n"+
+      " vec3 c=base*(amb+0.62*wrap)+vec3(1.0,0.92,0.72)*(rim*diff+spec);\n"+
       " c=mix(c,vec3(0.72,0.87,0.97),vFog);\n"+
       " outCol=vec4(c,vCol.a); }";
     function sh(type,src){
@@ -5463,7 +5474,8 @@ function initGL(){
   }catch(e){ glReady=false; }
 }
 var curModel=matIdentity(), curAlpha=1, curDetail=true, curMat=0;
-/* materiaalit: 0 normaali 1 puu 2 metalli 3 lasi 4 kivi/ruoho 5 vesi 6 turkki 7 kangas */
+/* materiaalit: 0 normaali 1 puu 2 metalli 3 lasi 4 kivi/ruoho 5 vesi 6 turkki 7 kangas
+   8 suomut 9 kiiltävä (silmä/kuono/hammas) 10 höyhenet 11 iho 12 märkä iho */
 function part(geo,localMat,color){
   if(!glReady) return;
   var g=geos[geo]; if(!g||g.count>=MAX_INST) return;
@@ -5545,24 +5557,24 @@ var MODELS={
   hamsteri:{kind:"quad",c:"#e0aa6e",b:"#fff1dc",a:"#b97f45",s:0.6,ears:"round",tail:"ball"},
   papukaija:{kind:"bird",c:"#37b24d",b:"#ffd93b",a:"#e03131",s:0.8,beak:"#f08c00"},
   possu:{kind:"quad",c:"#f7a8b8",b:"#ffd3dc",a:"#e56b8c",s:0.95,ears:"point",tail:"curl",snout:"disc"},
-  hevonen:{kind:"quad",c:"#9a6238",b:"#c99a68",a:"#4a2f1a",s:1.35,ears:"point",tail:"long",mane:true,neck:true},
+  hevonen:{kind:"quad",c:"#8a5630",b:"#c99a68",a:"#4a2f1a",s:1.35,ears:"point",tail:"long",mane:true,neck:true},
   panda:{kind:"quad",c:"#f5f5f5",b:"#ffffff",a:"#222222",s:1.15,ears:"roundDark",tail:"ball",panda:true},
   kala:{kind:"fish",c:"#ff922b",b:"#ffe8cc",a:"#1971c2",s:0.8},
-  kilpikonna:{kind:"turtle",c:"#5da653",b:"#d8e8b0",a:"#2f6b2f",s:1.0},
-  pingviini:{kind:"penguin",c:"#2b3a4a",b:"#ffffff",a:"#f08c00",s:0.95},
+  kilpikonna:{kind:"turtle",c:"#7a8a52",b:"#e4dcb0",a:"#5c6e34",s:1.0},
+  pingviini:{kind:"penguin",c:"#23272e",b:"#ffffff",a:"#f08c00",s:0.95},
   mustekala:{kind:"octopus",c:"#9775fa",b:"#d0bfff",a:"#7048e8",s:1.1},
-  delfiini:{kind:"fish",c:"#74c0fc",b:"#e7f5ff",a:"#1971c2",s:1.35,dolphin:true},
-  hai:{kind:"fish",c:"#868e96",b:"#f1f3f5",a:"#495057",s:1.5,shark:true},
-  valas:{kind:"fish",c:"#4dabf7",b:"#dbeafe",a:"#1864ab",s:1.9,whale:true},
+  delfiini:{kind:"fish",c:"#7d99ae",b:"#e7f5ff",a:"#1971c2",s:1.35,dolphin:true},
+  hai:{kind:"fish",c:"#7c8a94",b:"#eef2f4",a:"#5a6a74",s:1.5,shark:true},
+  valas:{kind:"fish",c:"#5b84a8",b:"#d7e6f2",a:"#3d5f7d",s:1.9,whale:true},
   kettu:{kind:"quad",c:"#e8590c",b:"#fff4e6",a:"#7a3b00",s:1.0,ears:"point",tail:"bushy"},
   susi:{kind:"quad",c:"#868e96",b:"#dee2e6",a:"#495057",s:1.1,ears:"point",tail:"bushy"},
-  karhu:{kind:"quad",c:"#7a4a21",b:"#b98a5a",a:"#4a2c10",s:1.35,ears:"round",tail:"ball"},
+  karhu:{kind:"quad",c:"#6e4525",b:"#c9a06a",a:"#4a2c10",s:1.35,ears:"round",tail:"ball"},
   leopardi:{kind:"quad",c:"#f2c14e",b:"#fff3d6",a:"#5c3d00",s:1.15,ears:"round",tail:"long",spots:true},
   tiikeri:{kind:"quad",c:"#f08c1e",b:"#fff4e6",a:"#222222",s:1.25,ears:"round",tail:"long",stripes:true},
-  leijona:{kind:"quad",c:"#e0aa4e",b:"#f7e3b0",a:"#8a5a10",s:1.3,ears:"round",tail:"tuft",maneBig:true},
-  krokotiili:{kind:"quad",c:"#4c9440",b:"#cfe8a8",a:"#2f6b2f",s:1.3,ears:"none",tail:"longFlat",low:true,longSnout:true},
-  kirahvi:{kind:"quad",c:"#f2c14e",b:"#fff3d6",a:"#b97a1e",s:1.35,ears:"point",tail:"tuft",spots:true,longNeck:true},
-  norsu:{kind:"quad",c:"#9aa5b1",b:"#c3ccd6",a:"#6e7a88",s:1.5,ears:"big",tail:"short",trunk:true},
+  leijona:{kind:"quad",c:"#d9a45c",b:"#f2dfba",a:"#8a5510",s:1.3,ears:"round",tail:"tuft",maneBig:true},
+  krokotiili:{kind:"quad",c:"#6b7a44",b:"#cfd8a8",a:"#4a5a30",s:1.3,ears:"none",tail:"longFlat",low:true,longSnout:true},
+  kirahvi:{kind:"quad",c:"#eac078",b:"#fff3d6",a:"#a86a28",s:1.35,ears:"point",tail:"tuft",spots:true,longNeck:true},
+  norsu:{kind:"quad",c:"#969da6",b:"#b8bec6",a:"#767e88",s:1.5,ears:"big",tail:"short",trunk:true},
   stegosaurus:{kind:"quad",c:"#8a9a5b",b:"#d8e0b8",a:"#e8590c",s:1.6,ears:"none",tail:"spike",plates:true},
   triceratops:{kind:"quad",c:"#a08b62",b:"#e0d4b0",a:"#f5f0dc",s:1.6,ears:"none",tail:"short",frill:true},
   velociraptor:{kind:"biped",c:"#b08968",b:"#e8d8c0",a:"#6f4e2e",s:1.15,arms:"small",tail:"long"},
@@ -5601,18 +5613,43 @@ var MODELS={
   prototype2b:{kind:"toy",c:"#8a1c1c",b:"#e8d8c8",a:"#2b2b2b",s:1.18,ears:"none",longArms:true,bigSmile:true,prototype:true},
   huggy:{kind:"toy",c:"#1971c2",b:"#a5d8ff",a:"#e03131",s:1.22,ears:"none",longArms:true,bigSmile:true,bowtie:true}
 };
-function eyes(x,y,z,spread,size){
-  if(!curDetail) return;
-  [-1,1].forEach(function(sd){
-    P("sph",x+sd*spread,y,z,size*1.55,size*1.55,size*0.9,"#ffffff");
-    P("sph",x+sd*spread,y,z+size*0.42,size,size,size*0.7,"#161616");
-    P("sph",x+sd*spread+size*0.28,y+size*0.3,z+size*0.72,size*0.34,size*0.34,size*0.3,"#ffffff");
-  });
+/* ===== Aidot eläimet: lajikohtaiset mittasuhteet ja piirteet =====
+   REAL: jalkojen paksuus/pituus, rungon pituus/pyöreys, hartia­kyttyrä,
+   selän lasku (kirahvi/brachiosaurus). Käytetään buildQuadissa. */
+var REAL={
+  koira:{leg:0.27,body:1.0}, kissa:{leg:0.2,body:0.95}, kani:{leg:0.2,body:0.85,round:1.05},
+  hamsteri:{leg:0.16,body:0.78,round:1.18}, possu:{leg:0.24,body:1.05,round:1.12},
+  hevonen:{leg:0.2,legLen:1.28,body:1.12}, panda:{leg:0.31,body:1.0,round:1.14},
+  kettu:{leg:0.18,body:0.95}, susi:{leg:0.21,body:1.06}, karhu:{leg:0.35,body:1.1,round:1.1,hump:1},
+  leopardi:{leg:0.2,body:1.06}, tiikeri:{leg:0.25,body:1.13,round:1.05}, leijona:{leg:0.27,body:1.1},
+  krokotiili:{leg:0.23,body:1.28}, kirahvi:{leg:0.18,legLen:1.5,body:1.0,slope:1},
+  norsu:{leg:0.44,legLen:1.02,body:1.16,round:1.16}, stegosaurus:{leg:0.35,body:1.16,round:1.05},
+  triceratops:{leg:0.37,body:1.12,round:1.08}, brachiosaurus:{leg:0.37,legLen:1.22,body:1.16,slope:1}
+};
+/* osa omalla materiaalilla (9=kiiltävä silmä/kuono, 8=suomut jne.) */
+function PM(mat,geo,x,y,z,sx,sy,sz,color,rx,ry,rz){
+  var old=curMat; curMat=mat;
+  P(geo,x,y,z,sx,sy,sz,color,rx,ry,rz);
+  curMat=old;
 }
-function leg(x,z,hipY,len,thick,color,swing,paw){
+function eyes(x,y,z,spread,size,iris){
+  if(!curDetail) return;
+  var old=curMat; curMat=9;
+  [-1,1].forEach(function(sd){
+    /* silmänvalkuainen vain hieman näkyvissä, iiris + pupilli + kiilto */
+    P("sph",x+sd*spread,y,z,size*1.5,size*1.5,size*0.95,"#f5efe4");
+    P("sph",x+sd*spread,y,z+size*0.4,size*1.12,size*1.12,size*0.75,iris||"#4a2c10");
+    P("sph",x+sd*spread,y,z+size*0.66,size*0.62,size*0.72,size*0.5,"#0d0d0d");
+    P("sph",x+sd*spread+size*0.3,y+size*0.34,z+size*0.92,size*0.3,size*0.3,size*0.24,"#ffffff");
+  });
+  curMat=old;
+}
+function leg(x,z,hipY,len,thick,color,swing,paw,opts){
+  opts=opts||{};
+  var splay=opts.splay||0;
   if(!curDetail){
-    pivotPart("cyl",x,hipY,z,swing,0,0,0,-len/2,0,thick,len,thick,color);
-    if(paw) pivotPart("box",x,hipY,z,swing,0,0,0,-len,0.06,thick*1.15,thick*0.7,thick*1.7,paw);
+    pivotPart("cyl",x,hipY,z,swing,0,splay,0,-len/2,0,thick,len,thick,color);
+    if(paw) pivotPart("sph",x,hipY,z,swing,0,splay,0,-len,0.05,thick*1.2,thick*0.72,thick*1.8,paw);
     return;
   }
   var upper=len*0.54, lower=len*0.52;
@@ -5620,10 +5657,29 @@ function leg(x,z,hipY,len,thick,color,swing,paw){
   var kneeY=hipY-Math.cos(swing)*upper, kneeZ=z-Math.sin(swing)*upper;
   var lowSwing=swing-bend;
   var footY=kneeY-Math.cos(lowSwing)*lower, footZ=kneeZ-Math.sin(lowSwing)*lower;
-  pivotPart("cyl",x,hipY,z,swing,0,0,0,-upper/2,0,thick*1.18,upper,thick*1.18,color);
-  P("sph",x,kneeY,kneeZ,thick*1.05,thick*1.05,thick*1.05,color);
-  pivotPart("cyl",x,kneeY,kneeZ,lowSwing,0,0,0,-lower/2,0,thick*0.82,lower,thick*0.82,color);
-  if(paw) P("box",x,Math.max(0.05,footY),footZ+0.07,thick*1.18,thick*0.68,thick*1.85,paw);
+  var footX=x+Math.sin(splay)*len*0.8;
+  /* reisi-/olkalihas ylhäällä, kapeneva sääri */
+  P("sph",x,hipY-upper*0.28,z-Math.sin(swing)*upper*0.28,
+    thick*1.55,upper*1.05,thick*1.7,color,swing*0.7,0,splay);
+  pivotPart("cyl",x,hipY,z,swing,0,splay,0,-upper/2,0,thick*1.12,upper,thick*1.12,color);
+  P("sph",x+Math.sin(splay)*upper*0.7,kneeY,kneeZ,thick*0.98,thick*0.98,thick*0.98,color);
+  pivotPart("cyl",x+Math.sin(splay)*upper*0.7,kneeY,kneeZ,lowSwing,0,splay,0,-lower/2,0,thick*0.74,lower,thick*0.74,color);
+  if(!paw) return;
+  var py=Math.max(thick*0.36,footY);
+  if(opts.hoof){
+    /* kavio */
+    P("cyl",footX,py,footZ+thick*0.22,thick*1.18,thick*0.95,thick*1.35,opts.hoof);
+    return;
+  }
+  /* tassu + varpaat (+ kynnet) */
+  P("sph",footX,py,footZ+thick*0.42,thick*1.22,thick*0.72,thick*1.95,paw);
+  for(var ti=-1;ti<=1;ti++){
+    P("sph",footX+ti*thick*0.42,py-thick*0.08,footZ+thick*1.28,
+      thick*0.4,thick*0.42,thick*0.62,paw);
+    if(opts.claw)
+      PM(9,"cone",footX+ti*thick*0.42,py-thick*0.16,footZ+thick*1.62,
+        thick*0.16,thick*0.5,thick*0.16,opts.claw,1.85,0,0);
+  }
 }
 function armSeg(x,y,z,len,thick,color,swing,rz,hand){
   var upper=len*0.52, fore=len*0.5;
@@ -5637,164 +5693,413 @@ function armSeg(x,y,z,len,thick,color,swing,rz,hand){
   return {x:x,y:handY,z:handZ};
 }
 function tailParts(spec,baseY,baseZ,wag){
-  var c=spec.c,a=spec.a;
-  if(spec.tail==="ball"){ P("sph",0,baseY+0.08,baseZ-0.12,0.34,0.34,0.34,spec.b); }
-  else if(spec.tail==="up"||spec.tail==="curl"){
-    pivotPart("cyl",0,baseY+0.15,baseZ,0.9,0,wag,0,0.28,0,0.16,0.62,0.16,c);
+  var c=spec.c,a=spec.a,s=spec.s,t=spec.type;
+  if(spec.tail==="ball"){
+    P("sph",0,baseY+0.05*s,baseZ-0.14*s,0.36*s,0.36*s,0.36*s,t==="karhu"?c:spec.b);
+    if(curDetail) P("sph",0,baseY+0.14*s,baseZ-0.24*s,0.26*s,0.26*s,0.26*s,t==="karhu"?c:"#ffffff");
+  }else if(t==="possu"){
+    /* possun kihara häntä: pieni spiraali */
+    for(var pi=0;pi<7;pi++){
+      var pa=pi/6*Math.PI*2.6;
+      P("sph",Math.cos(pa)*0.13*s,baseY+(0.16+pi*0.035)*s+Math.sin(pa)*0.13*s,
+        baseZ-(0.1+pi*0.045)*s,0.11*s,0.11*s,0.11*s,c);
+    }
+  }else if(t==="hevonen"){
+    /* hevosen jouhihäntä: useita suortuvia */
+    for(var hi=-2;hi<=2;hi++)
+      pivotPart("cone",hi*0.09*s,baseY+0.18*s,baseZ,-0.42,0,wag+hi*0.1,
+        0,-0.62*s,0,0.17*s,1.45*s,0.17*s,a);
+  }else if(t==="norsu"){
+    pivotPart("cyl",0,baseY+0.1*s,baseZ,0.5,0,wag,0,-0.42*s,0,0.1*s,0.95*s,0.1*s,c);
+    P("cone",Math.sin(wag)*0.35*s,baseY-0.72*s,baseZ-0.42*s,0.2*s,0.5*s,0.2*s,a,Math.PI,0,0);
+  }else if(spec.tail==="up"||spec.tail==="curl"){
+    /* koiran häntä: kapenevat palat ylöspäin, heiluu */
+    var px=0,py=baseY+0.12*s,pz=baseZ;
+    for(var di=0;di<3;di++){
+      var ang=0.75-di*0.28;
+      px+=Math.sin(wag)*(0.16+di*0.1)*s; py+=Math.cos(ang)*0.3*s; pz-=Math.sin(ang)*0.3*s;
+      P("sph",px,py,pz,(0.24-di*0.045)*s,0.42*s,(0.24-di*0.045)*s,di===2?spec.b:c,ang,0,wag*0.6);
+    }
   }else if(spec.tail==="bushy"){
-    pivotPart("sph",0,baseY,baseZ,-0.5,0,wag,0,0,-0.42,0.5,0.5,1.05,c);
-    pivotPart("sph",0,baseY,baseZ,-0.5,0,wag,0,0.08,-0.85,0.36,0.36,0.4,spec.b);
-  }else if(spec.tail==="longFlat"||spec.tail==="spike"||spec.tail==="long"){
-    pivotPart("cone",0,baseY,baseZ,-Math.PI/2+0.25,0,wag,0,0.55,0,0.42,1.5,0.3,c);
+    /* ketun/suden tuuhea häntä, valkoinen kärki ketulla */
+    pivotPart("sph",0,baseY,baseZ,-0.55,0,wag,0,0,-0.4*s,0.52*s,0.52*s,1.0*s,c);
+    pivotPart("sph",0,baseY,baseZ,-0.55,0,wag,0,0.05*s,-0.82*s,0.42*s,0.42*s,0.62*s,c);
+    if(t==="kettu") pivotPart("sph",0,baseY,baseZ,-0.55,0,wag,0,0.1*s,-1.14*s,0.32*s,0.32*s,0.42*s,"#ffffff");
+  }else if(spec.tail==="longFlat"){
+    /* krokotiilin litteä, suomuinen häntä paloina */
+    for(var ci=0;ci<4;ci++){
+      var cw=(0.52-ci*0.1)*s;
+      P("sph",Math.sin(wag)*(ci*0.16)*s,baseY-ci*0.05*s,baseZ-(0.42+ci*0.52)*s,
+        cw,cw*0.72,0.72*s,c,0,wag*0.7,0);
+      if(curDetail) P("cone",Math.sin(wag)*(ci*0.16)*s,baseY+(0.2-ci*0.05)*s,
+        baseZ-(0.42+ci*0.52)*s,0.16*s,0.3*s,0.16*s,a);
+    }
+  }else if(spec.tail==="spike"||spec.tail==="long"||spec.tail==="short"){
+    var segs=spec.tail==="short"?2:4, tlen=spec.tail==="short"?0.55:0.52;
+    for(var li=0;li<segs;li++){
+      var lw=(0.4-li*0.07)*s, lift=(t==="kissa"||t==="leopardi"||t==="tiikeri")?li*li*0.055:li*0.01;
+      var tc=(t==="tiikeri"&&li%2===1)?"#222222":(t==="kissa"&&li===segs-1)?a:c;
+      P("sph",Math.sin(wag)*(li*0.2)*s,baseY+(lift-0.02)*s,baseZ-(0.3+li*tlen)*s,
+        lw,lw*0.95,0.68*s,tc,0,wag*0.8,0);
+    }
     if(spec.tail==="spike"&&curDetail){
-      P("cone",-0.18,baseY+0.32,baseZ-1.25,0.12,0.5,0.12,spec.a,0,0,0.5);
-      P("cone",0.18,baseY+0.32,baseZ-1.25,0.12,0.5,0.12,spec.a,0,0,-0.5);
+      P("cone",-0.2*s,baseY+0.3*s,baseZ-2.05*s,0.13*s,0.55*s,0.13*s,a,0,0,0.55);
+      P("cone",0.2*s,baseY+0.3*s,baseZ-2.05*s,0.13*s,0.55*s,0.13*s,a,0,0,-0.55);
+      P("cone",-0.16*s,baseY+0.24*s,baseZ-1.62*s,0.11*s,0.42*s,0.11*s,a,0,0,0.5);
+      P("cone",0.16*s,baseY+0.24*s,baseZ-1.62*s,0.11*s,0.42*s,0.11*s,a,0,0,-0.5);
     }
   }else if(spec.tail==="tuft"){
-    pivotPart("cyl",0,baseY,baseZ,0.7,0,wag,0,0.3,0,0.13,0.75,0.13,c);
-    P("sph",Math.sin(wag)*0.3,baseY+0.62,baseZ-0.42,0.3,0.3,0.3,a);
+    pivotPart("cyl",0,baseY,baseZ,0.65,0,wag,0,-0.34*s,0,0.11*s,0.85*s,0.11*s,c);
+    P("sph",Math.sin(wag)*0.32*s,baseY-0.72*s,baseZ-0.5*s,0.3*s,0.42*s,0.3*s,a);
   }else if(spec.tail==="double"){
-    pivotPart("cone",-0.3,baseY,baseZ,-Math.PI/2+0.3,0,wag,0,0.7,0,0.4,1.8,0.35,c);
-    pivotPart("cone",0.3,baseY,baseZ,-Math.PI/2+0.3,0,-wag,0,0.7,0,0.4,1.8,0.35,c);
-  }else if(spec.tail==="short"){
-    pivotPart("cone",0,baseY,baseZ,-Math.PI/2+0.4,0,wag,0,0.35,0,0.36,0.9,0.3,c);
+    pivotPart("cone",-0.3*s,baseY,baseZ,-Math.PI/2+0.3,0,wag,0,0.7*s,0,0.4*s,1.8*s,0.35*s,c);
+    pivotPart("cone",0.3*s,baseY,baseZ,-Math.PI/2+0.3,0,-wag,0,0.7*s,0,0.4*s,1.8*s,0.35*s,c);
   }
 }
 function headQuad(spec,hx,hy,hz,bob,headScale){
-  var hs=headScale||1;
-  var hy2=hy+bob;
-  if(spec.maneBig) P("sph",hx,hy2,hz-0.12,1.05*hs,1.1*hs,0.75*hs,spec.a);
-  P("sph",hx,hy2,hz,0.78*hs,0.72*hs,0.8*hs,spec.c);
-  /* kuono */
-  var snoutLen=spec.longSnout?0.95:0.5;
-  P("box",hx,hy2-0.1*hs,hz+(0.42+snoutLen/2-0.18)*hs,0.46*hs,0.36*hs,snoutLen*hs,spec.b);
-  P("sph",hx,hy2-0.02*hs,hz+(0.42+snoutLen-0.2)*hs,0.2*hs,0.16*hs,0.16*hs,
-    spec.snout==="disc"?"#e56b8c":"#2b2b2b");
-  if(spec.snout==="disc")
-    P("cyl",hx,hy2-0.08*hs,hz+0.62*hs,0.42*hs,0.14*hs,0.42*hs,"#f28bab",Math.PI/2,0,0);
-  if(spec.longSnout&&curDetail){
-    for(var i=0;i<4;i++){
-      P("cone",hx-0.2*hs,hy2-0.3*hs,hz+(0.55+i*0.22)*hs,0.09,0.2,0.09,"#ffffff",Math.PI,0,0);
-      P("cone",hx+0.2*hs,hy2-0.3*hs,hz+(0.55+i*0.22)*hs,0.09,0.2,0.09,"#ffffff",Math.PI,0,0);
+  var hs=headScale||1, t=spec.type, hy2=hy+bob;
+  var twitch=curDetail&&Math.sin(time*0.9+hx*7)>0.93?Math.sin(time*26)*0.22:0;
+  /* leijonan harja: kaksi kerrosta tuuheaa karvaa pään ympärillä */
+  if(spec.maneBig){
+    var maneN=curDetail?12:9;
+    for(var mi=0;mi<maneN;mi++){
+      var ma=mi/maneN*Math.PI*2;
+      P("sph",hx+Math.cos(ma)*0.46*hs,hy2+Math.sin(ma)*0.48*hs,hz-0.24*hs,
+        0.42*hs,0.48*hs,0.42*hs,mi%2?"#8a5510":"#a66a1c");
+    }
+    if(curDetail) for(var mj=0;mj<9;mj++){
+      var mb=mj/9*Math.PI*2+0.3;
+      P("sph",hx+Math.cos(mb)*0.4*hs,hy2+Math.sin(mb)*0.42*hs,hz-0.06*hs,
+        0.36*hs,0.4*hs,0.36*hs,mj%2?"#c98a2e":"#b5761f");
+    }
+    P("sph",hx,hy2+0.62*hs,hz-0.12*hs,0.62*hs,0.4*hs,0.55*hs,"#a66a1c");
+  }
+  /* kallo + posket */
+  var skullW=t==="norsu"?0.95:t==="karhu"||t==="panda"?0.86:t==="hevonen"?0.62:0.78;
+  P("sph",hx,hy2,hz,skullW*hs,0.74*hs,0.82*hs,spec.c);
+  if(curDetail){
+    P("sph",hx-0.3*hs,hy2-0.18*hs,hz+0.18*hs,0.42*hs,0.44*hs,0.5*hs,spec.c);
+    P("sph",hx+0.3*hs,hy2-0.18*hs,hz+0.18*hs,0.42*hs,0.44*hs,0.5*hs,spec.c);
+    P("sph",hx,hy2+0.3*hs,hz+0.08*hs,0.66*hs,0.42*hs,0.62*hs,spec.c);
+  }
+  /* kuono: kapeneva, leuka alla */
+  var longFace=(t==="hevonen"||t==="kirahvi"||t==="kettu"||t==="susi");
+  var snoutLen=spec.longSnout?1.15:longFace?0.85:t==="norsu"?0.3:t==="krokotiili"?1.15:0.52;
+  var snoutW=t==="krokotiili"?0.62:t==="karhu"?0.5:longFace?0.4:0.46;
+  var snoutC=(t==="leijona"||t==="tiikeri"||t==="leopardi"||t==="kettu"||t==="susi"||t==="karhu")?spec.b:spec.c;
+  if(t!=="norsu"){
+    P("sph",hx,hy2-0.12*hs,hz+(0.34+snoutLen/2)*hs,snoutW*hs,
+      (t==="krokotiili"?0.3:0.4)*hs,snoutLen*hs,snoutC);
+    if(curDetail) P("sph",hx,hy2-0.3*hs,hz+(0.3+snoutLen/2)*hs,
+      snoutW*0.82*hs,0.26*hs,snoutLen*0.88*hs,spec.b);
+  }
+  var noseZ=hz+(0.36+snoutLen)*hs, noseY=hy2-(t==="hevonen"?0.2:0.04)*hs;
+  if(spec.snout==="disc"){
+    /* possun kärsä: levy + sieraimet */
+    P("cyl",hx,hy2-0.1*hs,hz+0.78*hs,0.46*hs,0.18*hs,0.46*hs,"#f28bab",Math.PI/2,0,0);
+    if(curDetail){
+      PM(9,"sph",hx-0.13*hs,hy2-0.1*hs,hz+0.88*hs,0.13*hs,0.18*hs,0.08*hs,"#c94f78");
+      PM(9,"sph",hx+0.13*hs,hy2-0.1*hs,hz+0.88*hs,0.13*hs,0.18*hs,0.08*hs,"#c94f78");
+    }
+  }else if(t!=="norsu"&&t!=="krokotiili"){
+    var noseC=(t==="kissa"||t==="kani"||t==="hamsteri")?"#e56b8c":
+      (t==="leijona"||t==="tiikeri"||t==="leopardi")?"#8a4a3a":"#26221f";
+    PM(9,"sph",hx,noseY,noseZ,(t==="hevonen"?0.34:0.22)*hs,0.17*hs,0.16*hs,noseC);
+    if(curDetail&&(t==="hevonen"||t==="koira"||t==="karhu")){
+      PM(9,"sph",hx-0.11*hs,noseY-0.03*hs,noseZ+0.05*hs,0.1*hs,0.12*hs,0.08*hs,"#171310");
+      PM(9,"sph",hx+0.11*hs,noseY-0.03*hs,noseZ+0.05*hs,0.1*hs,0.12*hs,0.08*hs,"#171310");
+    }
+    if(curDetail) P("box",hx,noseY-0.2*hs,noseZ-0.04*hs,0.05*hs,0.16*hs,0.05*hs,"#4a3428");
+  }
+  if(t==="hevonen"&&curDetail){
+    /* valkoinen läsi otsasta turpaan */
+    P("box",hx,hy2+0.12*hs,hz+0.52*hs,0.2*hs,0.72*hs,0.6*hs,"#f5efe2",0.62,0,0);
+    P("sph",hx-0.3*hs,hy2-0.3*hs,hz+0.3*hs,0.34*hs,0.4*hs,0.44*hs,spec.c);
+    P("sph",hx+0.3*hs,hy2-0.3*hs,hz+0.3*hs,0.34*hs,0.4*hs,0.44*hs,spec.c);
+  }
+  if(t==="koira"&&curDetail){
+    /* tumma läikkä toisen silmän päällä + kieli välillä ulkona */
+    P("sph",hx-0.27*hs,hy2+0.16*hs,hz+0.3*hs,0.36*hs,0.4*hs,0.24*hs,spec.a);
+    if(Math.sin(time*0.7+hx*3)>0.25)
+      P("sph",hx,hy2-0.42*hs,hz+0.72*hs,0.2*hs,0.34*hs,0.3*hs,"#f28bab",0.5,0,0);
+  }
+  if(t==="krokotiili"){
+    /* silmät ja sieraimet kuonon päällä, hampaat ylä- ja alaleuassa */
+    [-1,1].forEach(function(sd){
+      P("sph",hx+sd*0.26*hs,hy2+0.3*hs,hz+0.28*hs,0.26*hs,0.22*hs,0.3*hs,spec.a);
+      P("sph",hx+sd*0.15*hs,hy2+0.1*hs,hz+1.32*hs,0.16*hs,0.14*hs,0.2*hs,spec.a);
+    });
+    eyes(hx,hy2+0.38*hs,hz+0.34*hs,0.26*hs,0.1*hs,"#c9a227");
+    if(curDetail) for(var ti=0;ti<5;ti++){
+      var tz=hz+(0.62+ti*0.2)*hs;
+      PM(9,"cone",hx-0.27*hs,hy2-0.3*hs,tz,0.09*hs,0.24*hs,0.09*hs,"#fff8ec",Math.PI,0,0);
+      PM(9,"cone",hx+0.27*hs,hy2-0.3*hs,tz,0.09*hs,0.24*hs,0.09*hs,"#fff8ec",Math.PI,0,0);
+      if(ti<4){
+        PM(9,"cone",hx-0.22*hs,hy2-0.42*hs,tz+0.1*hs,0.08*hs,0.2*hs,0.08*hs,"#fff8ec");
+        PM(9,"cone",hx+0.22*hs,hy2-0.42*hs,tz+0.1*hs,0.08*hs,0.2*hs,0.08*hs,"#fff8ec");
+      }
+    }
+  }else{
+    var iris=t==="kissa"?"#3f9e4d":t==="susi"?"#c9a227":
+      (t==="leijona"||t==="tiikeri"||t==="leopardi")?"#b5761f":"#4a2c10";
+    var eyeSpread=(t==="hevonen"||t==="kirahvi"||t==="norsu")?0.32:0.25;
+    eyes(hx,hy2+0.15*hs,hz+0.33*hs,eyeSpread*hs,(t==="norsu"?0.1:0.125)*hs,iris);
+    if(curDetail){ /* kulmakarvat / silmäluomet */
+      P("sph",hx-eyeSpread*hs,hy2+0.3*hs,hz+0.34*hs,0.26*hs,0.12*hs,0.16*hs,spec.c,0,0,0.25);
+      P("sph",hx+eyeSpread*hs,hy2+0.3*hs,hz+0.34*hs,0.26*hs,0.12*hs,0.16*hs,spec.c,0,0,-0.25);
     }
   }
-  eyes(hx,hy2+0.14*hs,hz+0.34*hs,0.24*hs,0.13*hs);
   if(spec.panda&&curDetail){
-    P("sph",hx-0.24*hs,hy2+0.14*hs,hz+0.3*hs,0.26*hs,0.3*hs,0.14*hs,"#222222");
-    P("sph",hx+0.24*hs,hy2+0.14*hs,hz+0.3*hs,0.26*hs,0.3*hs,0.14*hs,"#222222");
-    eyes(hx,hy2+0.14*hs,hz+0.38*hs,0.24*hs,0.11*hs);
+    P("sph",hx-0.26*hs,hy2+0.15*hs,hz+0.3*hs,0.28*hs,0.36*hs,0.16*hs,"#222222",0,0,0.35);
+    P("sph",hx+0.26*hs,hy2+0.15*hs,hz+0.3*hs,0.28*hs,0.36*hs,0.16*hs,"#222222",0,0,-0.35);
+    eyes(hx,hy2+0.15*hs,hz+0.4*hs,0.26*hs,0.1*hs,"#2b1a08");
+  }
+  if(curDetail&&(t==="tiikeri"||t==="kissa")){
+    /* otsan ja poskien raidat */
+    for(var si=-1;si<=1;si++)
+      P("box",hx+si*0.16*hs,hy2+0.42*hs,hz+0.3*hs,0.07*hs,0.3*hs,0.1*hs,
+        t==="tiikeri"?"#222222":spec.a,0.4,0,si*0.25);
+    if(t==="tiikeri") [-1,1].forEach(function(sd){
+      P("box",hx+sd*0.4*hs,hy2-0.05*hs,hz+0.3*hs,0.08*hs,0.36*hs,0.12*hs,"#222222",0,0,sd*0.5);
+      P("box",hx+sd*0.36*hs,hy2-0.28*hs,hz+0.38*hs,0.07*hs,0.3*hs,0.1*hs,"#222222",0,0,sd*0.7);
+    });
+  }
+  if(curDetail&&(t==="leijona"||t==="tiikeri"||t==="leopardi"||t==="kissa")){
+    /* viiksityynyt */
+    P("sph",hx-0.15*hs,hy2-0.18*hs,hz+0.6*hs,0.19*hs,0.15*hs,0.19*hs,"#ffffff");
+    P("sph",hx+0.15*hs,hy2-0.18*hs,hz+0.6*hs,0.19*hs,0.15*hs,0.19*hs,"#ffffff");
   }
   /* korvat */
-  var ey=hy2+0.36*hs;
-  var twitch=curDetail&&Math.sin(time*0.9+hx*7)>0.93?Math.sin(time*26)*0.22:0;
+  var ey=hy2+0.38*hs;
   if(spec.ears==="point"){
-    P("cone",hx-0.26*hs,ey,hz-0.05,0.3*hs,0.5*hs,0.3*hs,spec.c,0,0,0.25+twitch);
-    P("cone",hx+0.26*hs,ey,hz-0.05,0.3*hs,0.5*hs,0.3*hs,spec.c,0,0,-0.25-twitch);
+    var earC=t==="kettu"?"#5c3d1e":spec.c;
+    P("cone",hx-0.27*hs,ey,hz-0.05,0.3*hs,0.52*hs,0.26*hs,earC,0,0,0.24+twitch);
+    P("cone",hx+0.27*hs,ey,hz-0.05,0.3*hs,0.52*hs,0.26*hs,earC,0,0,-0.24-twitch);
+    if(curDetail){
+      P("sph",hx-0.27*hs,ey-0.02*hs,hz+0.06*hs,0.15*hs,0.3*hs,0.08*hs,
+        t==="kissa"?"#f2a7bb":spec.b,0,0,0.24);
+      P("sph",hx+0.27*hs,ey-0.02*hs,hz+0.06*hs,0.15*hs,0.3*hs,0.08*hs,
+        t==="kissa"?"#f2a7bb":spec.b,0,0,-0.24);
+    }
   }else if(spec.ears==="flop"){
-    P("sph",hx-0.42*hs,hy2+0.05,hz-0.02,0.24*hs,0.55*hs,0.34*hs,spec.a,twitch,0,0.3);
-    P("sph",hx+0.42*hs,hy2+0.05,hz-0.02,0.24*hs,0.55*hs,0.34*hs,spec.a,-twitch,0,-0.3);
+    pivotPart("sph",hx-0.4*hs,hy2+0.28*hs,hz-0.02,twitch,0,0.32,0,-0.3*hs,0,0.26*hs,0.72*hs,0.38*hs,spec.a);
+    pivotPart("sph",hx+0.4*hs,hy2+0.28*hs,hz-0.02,-twitch,0,-0.32,0,-0.3*hs,0,0.26*hs,0.72*hs,0.38*hs,spec.a);
   }else if(spec.ears==="long"){
     var wig=Math.sin(time*3+hx)*0.08;
-    pivotPart("sph",hx-0.2*hs,ey,hz,wig,0,0.15,0,0.42*hs,0,0.24*hs,0.95*hs,0.14*hs,spec.c);
-    pivotPart("sph",hx+0.2*hs,ey,hz,-wig,0,-0.15,0,0.42*hs,0,0.24*hs,0.95*hs,0.14*hs,spec.c);
-    P("sph",hx-0.2*hs,ey+0.42*hs,hz+0.05,0.13*hs,0.7*hs,0.07*hs,spec.a,0,0,0.15);
-    P("sph",hx+0.2*hs,ey+0.42*hs,hz+0.05,0.13*hs,0.7*hs,0.07*hs,spec.a,0,0,-0.15);
+    pivotPart("sph",hx-0.2*hs,ey,hz,wig,0,0.15,0,0.44*hs,0,0.25*hs,1.0*hs,0.15*hs,spec.c);
+    pivotPart("sph",hx+0.2*hs,ey,hz,-wig,0,-0.15,0,0.44*hs,0,0.25*hs,1.0*hs,0.15*hs,spec.c);
+    if(curDetail){
+      P("sph",hx-0.26*hs,ey+0.44*hs,hz+0.05*hs,0.13*hs,0.74*hs,0.07*hs,"#f2a7bb",0,0,0.15);
+      P("sph",hx+0.26*hs,ey+0.44*hs,hz+0.05*hs,0.13*hs,0.74*hs,0.07*hs,"#f2a7bb",0,0,-0.15);
+    }
   }else if(spec.ears==="big"){
-    P("sph",hx-0.52*hs,hy2,hz-0.1,0.22*hs,0.85*hs,0.75*hs,spec.c,0,0,0.35);
-    P("sph",hx+0.52*hs,hy2,hz-0.1,0.22*hs,0.85*hs,0.75*hs,spec.c,0,0,-0.35);
+    /* norsun isot korvat, sisäpuoli vaaleampi, lepattavat */
+    var flap=Math.sin(time*2.2+hx)*0.1;
+    pivotPart("sph",hx-0.48*hs,hy2+0.1*hs,hz-0.18*hs,0,0.3,0.4+flap,-0.28*hs,-0.15*hs,0,0.2*hs,1.05*hs,0.9*hs,spec.c);
+    pivotPart("sph",hx+0.48*hs,hy2+0.1*hs,hz-0.18*hs,0,-0.3,-0.4-flap,0.28*hs,-0.15*hs,0,0.2*hs,1.05*hs,0.9*hs,spec.c);
+    if(curDetail){
+      P("sph",hx-0.7*hs,hy2-0.04*hs,hz-0.12*hs,0.08*hs,0.62*hs,0.5*hs,"#b8a49e",0,0,0.4);
+      P("sph",hx+0.7*hs,hy2-0.04*hs,hz-0.12*hs,0.08*hs,0.62*hs,0.5*hs,"#b8a49e",0,0,-0.4);
+    }
   }else if(spec.ears==="round"||spec.ears==="roundDark"){
     var ec=spec.ears==="roundDark"?"#222222":spec.c;
-    P("sph",hx-0.3*hs,ey,hz-0.05,0.32*hs,0.32*hs,0.18*hs,ec);
-    P("sph",hx+0.3*hs,ey,hz-0.05,0.32*hs,0.32*hs,0.18*hs,ec);
-  }
-  if(spec.trunk){
-    pivotPart("cyl",hx,hy2-0.1*hs,hz+0.62*hs,0.35+Math.sin(time*2.2)*0.12,0,0,
-      0,-0.55*hs,0.12*hs,0.3*hs,1.25*hs,0.3*hs,spec.c);
-    P("cone",hx-0.3*hs,hy2-0.42*hs,hz+0.55*hs,0.13*hs,0.6*hs,0.13*hs,"#fff8ec",1.9,0,0.25);
-    P("cone",hx+0.3*hs,hy2-0.42*hs,hz+0.55*hs,0.13*hs,0.6*hs,0.13*hs,"#fff8ec",1.9,0,-0.25);
-  }
-  if(curDetail&&spec.type==="kissa"){
-    [-1,1].forEach(function(sd){
-      for(var w=0;w<3;w++)
-        P("cyl",hx+sd*0.48*hs,hy2-(0.08+w*0.09)*hs,hz+0.62*hs,0.07*hs,0.62*hs,0.07*hs,
-          "#ffffff",0,0,sd*(1.25+w*0.16));
-    });
-    P("sph",hx-0.26*hs,ey+0.08*hs,hz+0.08*hs,0.16*hs,0.3*hs,0.08*hs,"#ffd3dc",0,0,0.25);
-    P("sph",hx+0.26*hs,ey+0.08*hs,hz+0.08*hs,0.16*hs,0.3*hs,0.08*hs,"#ffd3dc",0,0,-0.25);
-  }
-  if(curDetail&&spec.type==="kani"){
-    P("box",hx,hy2-0.34*hs,hz+0.62*hs,0.2*hs,0.28*hs,0.08*hs,"#ffffff");
-    P("sph",hx,hy2-0.12*hs,hz+0.66*hs,0.16*hs,0.13*hs,0.12*hs,"#f28bab");
-  }
-  if(curDetail&&spec.type==="hamsteri"){
-    P("sph",hx-0.42*hs,hy2-0.16*hs,hz+0.34*hs,0.42*hs,0.42*hs,0.42*hs,spec.b);
-    P("sph",hx+0.42*hs,hy2-0.16*hs,hz+0.34*hs,0.42*hs,0.42*hs,0.42*hs,spec.b);
-  }
-  if(curDetail&&spec.type==="kirahvi"){
-    [-1,1].forEach(function(sd){
-      P("cyl",hx+sd*0.2*hs,ey+0.18*hs,hz-0.05,0.13*hs,0.42*hs,0.13*hs,spec.a,0,0,sd*-0.18);
-      P("sph",hx+sd*0.26*hs,ey+0.42*hs,hz-0.05,0.2*hs,0.2*hs,0.2*hs,"#7a4a10");
-    });
-  }
-  if(curDetail&&spec.type==="hevonen")
-    P("box",hx,ey+0.12*hs,hz-0.12*hs,0.24*hs,0.62*hs,0.5*hs,spec.a,-0.35,0,0);
-  if(curDetail&&(spec.type==="kettu"||spec.type==="susi")){
-    P("sph",hx-0.34*hs,hy2-0.18*hs,hz+0.3*hs,0.34*hs,0.3*hs,0.34*hs,spec.b);
-    P("sph",hx+0.34*hs,hy2-0.18*hs,hz+0.3*hs,0.34*hs,0.3*hs,0.34*hs,spec.b);
-  }
-  if(spec.frill){
-    P("cyl",hx,hy2+0.15*hs,hz-0.42*hs,1.5*hs,0.14*hs,1.5*hs,spec.a,Math.PI/2-0.25,0,0);
-    P("cone",hx,hy2+0.1*hs,hz+0.85*hs,0.16*hs,0.55*hs,0.16*hs,"#f5f0dc",Math.PI/2,0,0);
-    P("cone",hx-0.34*hs,hy2+0.42*hs,hz+0.3*hs,0.14*hs,0.6*hs,0.14*hs,"#f5f0dc",-0.5,0,0.2);
-    P("cone",hx+0.34*hs,hy2+0.42*hs,hz+0.3*hs,0.14*hs,0.6*hs,0.14*hs,"#f5f0dc",-0.5,0,-0.2);
-  }
-}
-function buildQuad(spec,anim){
-  var s=spec.s, moving=anim.moving, ph=anim.phase;
-  var hop=spec.hop&&moving?Math.abs(Math.sin(ph*1.4))*0.35:0;
-  var breathe=1+Math.sin(time*(anim.behavior==="sleep"?1.1:2.1)+anim.seed)*0.018;
-  var bodyY=((spec.low?0.62:1.05)-(anim.bodyDrop||0))*s+hop;
-  var legLen=(spec.low?0.55:0.95)*s;
-  var swing=moving?Math.sin(ph)*0.65:0;
-  var legC=spec.panda?"#222222":spec.c;
-  leg(-0.34*s,0.55*s,bodyY-0.1*s,legLen,0.3*s,legC,swing,spec.a);
-  leg(0.34*s,0.55*s,bodyY-0.1*s,legLen,0.3*s,legC,-swing,spec.a);
-  leg(-0.34*s,-0.6*s,bodyY-0.1*s,legLen,0.32*s,legC,-swing,spec.a);
-  leg(0.34*s,-0.6*s,bodyY-0.1*s,legLen,0.32*s,legC,swing,spec.a);
-  /* runko + vatsa + hartiat/lantio */
-  P("sph",0,bodyY,0,1.05*s*breathe,0.95*s*breathe,1.85*s,spec.c);
-  P("sph",0,bodyY-0.22*s,0.08*s,0.88*s,0.7*s,1.55*s,spec.b);
-  if(curDetail){
-    P("sph",0,bodyY+0.08*s,0.62*s,0.92*s,0.82*s,0.78*s,spec.c);
-    P("sph",0,bodyY+0.1*s,-0.62*s,0.96*s,0.86*s,0.82*s,spec.c);
-    P("sph",0,bodyY+0.34*s,0.88*s,0.62*s,0.58*s,0.62*s,spec.c);
-  }
-  if(spec.spots&&curDetail){
-    [[-0.45,0.25,0.4],[0.48,0.1,-0.2],[-0.4,0.35,-0.55],[0.42,0.3,0.65],[0,0.48,0],
-     [-0.5,-0.02,-0.05],[0.5,0.38,-0.72],[-0.28,0.44,0.78]].forEach(function(p){
-      P("sph",p[0]*s,bodyY+p[1]*s,p[2]*s,0.24*s,0.15*s,0.3*s,spec.a);
-    });
-  }
-  if(spec.stripes&&curDetail){
-    for(var i=0;i<6;i++)
-      P("box",0,bodyY+(0.3-(i%2)*0.12)*s,(0.68-i*0.27)*s,1.04*s,0.42*s,0.11*s,spec.a,0,0,(i%2?0.08:-0.08));
-  }
-  if(curDetail&&spec.type==="krokotiili"){
-    for(var ci=0;ci<6;ci++)
-      P("cone",0,bodyY+0.48*s,(0.65-ci*0.3)*s,0.2*s,0.34*s,0.2*s,spec.a);
-  }
-  if(curDetail&&spec.type==="norsu"){
-    for(var wi=0;wi<3;wi++)
-      P("box",0,bodyY+(0.18-wi*0.22)*s,0.72*s,0.9*s,0.07*s,0.12*s,spec.a);
-  }
-  if(spec.plates&&curDetail){
-    for(var j=0;j<5;j++){
-      var pz=(0.65-j*0.36)*s, ph2=(0.85-Math.abs(j-2)*0.14)*s;
-      P("cone",0,bodyY+0.55*s,pz,0.14*s,ph2,0.5*s,spec.a);
+    P("sph",hx-0.31*hs,ey,hz-0.05,0.34*hs,0.34*hs,0.18*hs,ec);
+    P("sph",hx+0.31*hs,ey,hz-0.05,0.34*hs,0.34*hs,0.18*hs,ec);
+    if(curDetail&&spec.ears!=="roundDark"){
+      P("sph",hx-0.31*hs,ey,hz+0.05*hs,0.18*hs,0.18*hs,0.08*hs,spec.b);
+      P("sph",hx+0.31*hs,ey,hz+0.05*hs,0.18*hs,0.18*hs,0.08*hs,spec.b);
     }
   }
-  if(spec.mane) P("box",0,bodyY+0.62*s,0.78*s,0.22*s,0.9*s,0.7*s,spec.a,-0.5,0,0);
-  tailParts(spec,bodyY+0.12*s,-0.92*s,Math.sin(time*4+anim.seed)*0.35);
+  if(spec.trunk){
+    /* kärsä: kapenevat palat kaarella, kärki taipuu, ryppyjä */
+    var sway=Math.sin(time*2.2)*0.14, tx=hx, ty=hy2-0.05*hs, tz=hz+0.42*hs;
+    var pts=[[0,0,0],[sway*0.3,-0.42,0.3],[sway*0.7,-0.85,0.42],[sway,-1.22,0.38],[sway*1.25,-1.48,0.55]];
+    for(var ki=0;ki<pts.length-1;ki++){
+      var p0=pts[ki],p1=pts[ki+1];
+      var mx=tx+(p0[0]+p1[0])/2*hs, my=ty+(p0[1]+p1[1])/2*hs, mz=tz+(p0[2]+p1[2])/2*hs;
+      var segLen=Math.hypot(p1[0]-p0[0],p1[1]-p0[1],p1[2]-p0[2])*hs;
+      var segR=(0.34-ki*0.055)*hs;
+      P("cyl",mx,my,mz,segR,segLen*1.15,segR,spec.c,
+        Math.atan2(p1[2]-p0[2],-(p1[1]-p0[1])),0,Math.atan2(p1[0]-p0[0],-(p1[1]-p0[1]))*0.6);
+      if(curDetail) P("cyl",tx+p1[0]*hs,ty+p1[1]*hs,tz+p1[2]*hs,
+        segR*1.02,0.07*hs,segR*1.02,spec.a,Math.atan2(p1[2]-p0[2],-(p1[1]-p0[1])),0,0);
+    }
+    P("cone",tx+sway*1.35*hs,ty-1.58*hs,tz+0.66*hs,0.13*hs,0.3*hs,0.13*hs,spec.c,2.2,0,0);
+    /* syöksyhampaat kaarella */
+    [-1,1].forEach(function(sd){
+      PM(9,"cone",hx+sd*0.3*hs,hy2-0.5*hs,hz+0.52*hs,0.13*hs,0.62*hs,0.13*hs,"#fff6e0",2.15,0,sd*-0.18);
+      PM(9,"cone",hx+sd*0.36*hs,hy2-0.78*hs,hz+0.78*hs,0.1*hs,0.45*hs,0.1*hs,"#fff6e0",2.5,0,sd*-0.15);
+    });
+    if(curDetail) P("sph",hx,hy2+0.42*hs,hz+0.18*hs,0.62*hs,0.4*hs,0.55*hs,spec.c);
+  }
+  if(curDetail&&t==="kissa"){
+    [-1,1].forEach(function(sd){
+      for(var w=0;w<3;w++)
+        P("cyl",hx+sd*0.46*hs,hy2-(0.08+w*0.09)*hs,hz+0.6*hs,0.028*hs,0.54*hs,0.028*hs,
+          "#ffffff",0,0,sd*(1.3+w*0.15));
+    });
+  }
+  if(curDetail&&t==="kani"){
+    PM(9,"box",hx-0.07*hs,hy2-0.36*hs,hz+0.66*hs,0.11*hs,0.26*hs,0.07*hs,"#ffffff");
+    PM(9,"box",hx+0.07*hs,hy2-0.36*hs,hz+0.66*hs,0.11*hs,0.26*hs,0.07*hs,"#ffffff");
+    P("sph",hx-0.3*hs,hy2-0.2*hs,hz+0.42*hs,0.36*hs,0.36*hs,0.36*hs,"#ffffff");
+    P("sph",hx+0.3*hs,hy2-0.2*hs,hz+0.42*hs,0.36*hs,0.36*hs,0.36*hs,"#ffffff");
+  }
+  if(curDetail&&t==="hamsteri"){
+    P("sph",hx-0.44*hs,hy2-0.18*hs,hz+0.3*hs,0.44*hs,0.44*hs,0.44*hs,spec.b);
+    P("sph",hx+0.44*hs,hy2-0.18*hs,hz+0.3*hs,0.44*hs,0.44*hs,0.44*hs,spec.b);
+  }
+  if(curDetail&&t==="kirahvi"){
+    [-1,1].forEach(function(sd){
+      P("cyl",hx+sd*0.19*hs,ey+0.16*hs,hz-0.05,0.12*hs,0.4*hs,0.12*hs,spec.c,0,0,sd*-0.16);
+      P("sph",hx+sd*0.25*hs,ey+0.4*hs,hz-0.05,0.19*hs,0.19*hs,0.19*hs,"#6e4510");
+      /* ripset */
+      P("box",hx+sd*0.36*hs,hy2+0.26*hs,hz+0.38*hs,0.2*hs,0.05*hs,0.08*hs,"#3a2a18",0,0,sd*-0.4);
+    });
+    P("sph",hx,hy2-0.18*hs,hz+0.95*hs,0.42*hs,0.36*hs,0.4*hs,"#e8cfa0");
+  }
+  if(curDetail&&t==="hevonen")
+    P("box",hx,ey+0.1*hs,hz-0.14*hs,0.26*hs,0.66*hs,0.5*hs,spec.a,-0.4,0,0);
+  if(curDetail&&(t==="kettu"||t==="susi")){
+    P("sph",hx-0.36*hs,hy2-0.2*hs,hz+0.26*hs,0.36*hs,0.34*hs,0.36*hs,spec.b);
+    P("sph",hx+0.36*hs,hy2-0.2*hs,hz+0.26*hs,0.36*hs,0.34*hs,0.36*hs,spec.b);
+  }
+  if(spec.frill){
+    /* triceratopsin niskakilpi + sarvet + nokka */
+    P("cyl",hx,hy2+0.18*hs,hz-0.44*hs,1.55*hs,0.13*hs,1.55*hs,spec.c,Math.PI/2-0.28,0,0);
+    if(curDetail) for(var fi=0;fi<7;fi++){
+      var fa=fi/6*Math.PI*1.5+Math.PI*0.75;
+      P("sph",hx+Math.cos(fa)*0.78*hs,hy2+0.18*hs+Math.sin(fa)*0.78*hs,hz-0.5*hs,
+        0.17*hs,0.17*hs,0.13*hs,spec.a);
+    }
+    PM(9,"cone",hx,hy2+0.12*hs,hz+0.92*hs,0.15*hs,0.6*hs,0.15*hs,"#f5f0dc",Math.PI/2,0,0);
+    PM(9,"cone",hx-0.34*hs,hy2+0.44*hs,hz+0.3*hs,0.13*hs,0.66*hs,0.13*hs,"#f5f0dc",-0.55,0,0.2);
+    PM(9,"cone",hx+0.34*hs,hy2+0.44*hs,hz+0.3*hs,0.13*hs,0.66*hs,0.13*hs,"#f5f0dc",-0.55,0,-0.2);
+    P("cone",hx,hy2-0.24*hs,hz+0.78*hs,0.3*hs,0.42*hs,0.26*hs,spec.a,1.9,0,0);
+  }
+  if(curDetail&&t==="brachiosaurus")
+    P("sph",hx,hy2+0.42*hs,hz+0.18*hs,0.4*hs,0.34*hs,0.44*hs,spec.a);
+  if(curDetail&&t==="stegosaurus")
+    P("cone",hx,hy2-0.26*hs,hz+0.72*hs,0.3*hs,0.44*hs,0.28*hs,spec.b,1.9,0,0);
+}
+function buildQuad(spec,anim){
+  var s=spec.s, t=spec.type, R=REAL[t]||{leg:0.27,body:1};
+  var moving=anim.moving, ph=anim.phase;
+  var hop=spec.hop&&moving?Math.abs(Math.sin(ph*1.4))*0.35:0;
+  var breathe=1+Math.sin(time*(anim.behavior==="sleep"?1.1:2.1)+anim.seed)*0.018;
+  var legLen=(spec.low?0.55:0.95)*(R.legLen||1)*s;
+  var bodyY=((spec.low?0.62:1.05)*(R.legLen?0.82+0.18*R.legLen:1)-(anim.bodyDrop||0))*s+hop;
+  var swing=moving?Math.sin(ph)*0.65:0;
+  var legC=spec.panda?"#222222":t==="kettu"?"#5c3d1e":spec.c;
+  var pawC=t==="hevonen"||t==="kirahvi"||t==="norsu"?spec.c:
+    t==="kissa"||t==="kani"||t==="hamsteri"?"#ffffff":spec.a;
+  var legOpts={};
+  if(t==="hevonen"||t==="kirahvi") legOpts.hoof="#3a2e24";
+  if(t==="karhu"||t==="leijona"||t==="tiikeri"||t==="leopardi"||t==="krokotiili")
+    legOpts.claw=t==="karhu"?"#e8dcc8":"#f5efe2";
+  if(t==="krokotiili"){ legOpts.splay=0.5; }
+  var lx=(t==="norsu"?0.4:t==="krokotiili"?0.5:0.34)*s;
+  var lzF=0.55*(R.body||1)*s, lzB=-0.6*(R.body||1)*s;
+  leg(-lx,lzF,bodyY-0.08*s,legLen,R.leg*s,legC,swing,pawC,
+    t==="krokotiili"?{splay:0.5,claw:legOpts.claw}:legOpts);
+  leg(lx,lzF,bodyY-0.08*s,legLen,R.leg*s,legC,-swing,pawC,
+    t==="krokotiili"?{splay:-0.5,claw:legOpts.claw}:legOpts);
+  leg(-lx,lzB,bodyY-0.08*s,legLen,R.leg*1.08*s,legC,-swing,pawC,
+    t==="krokotiili"?{splay:0.5,claw:legOpts.claw}:legOpts);
+  leg(lx,lzB,bodyY-0.08*s,legLen,R.leg*1.08*s,legC,swing,pawC,
+    t==="krokotiili"?{splay:-0.5,claw:legOpts.claw}:legOpts);
+  if(t==="kani"&&curDetail){ /* pitkät takajalat */
+    P("sph",-0.36*s,0.14*s,-0.55*s,0.24*s,0.18*s,0.85*s,"#ffffff");
+    P("sph",0.36*s,0.14*s,-0.55*s,0.24*s,0.18*s,0.85*s,"#ffffff");
+  }
+  if(t==="norsu"&&curDetail){ /* varpaankynnet */
+    [-lx,lx].forEach(function(fx){ [lzF,lzB].forEach(function(fz){
+      for(var ni=-1;ni<=1;ni++)
+        PM(9,"sph",fx+ni*0.16*s,0.14*s,fz+0.34*s,0.15*s,0.16*s,0.1*s,"#e8e0d0");
+    });});
+  }
+  /* runko: rinta, vatsa, lantio — lajikohtainen muoto */
+  var bw=(R.round||1)*s, bl=1.85*(R.body||1)*s;
+  var slope=R.slope?0.16:0;
+  P("sph",0,bodyY,0,1.05*bw*breathe,0.95*bw*breathe,bl,spec.c,slope,0,0);
+  P("sph",0,bodyY-0.24*s,0.06*s,0.88*bw,0.7*bw,bl*0.84,spec.b,slope,0,0);
+  if(curDetail){
+    P("sph",0,bodyY+(0.08+slope*0.8)*s,0.62*(R.body||1)*s,0.92*bw,0.84*bw,0.8*s,spec.c);
+    P("sph",0,bodyY+(0.1-slope*0.8)*s,-0.62*(R.body||1)*s,0.97*bw,0.88*bw,0.84*s,spec.c);
+    /* kaulan tyvi sulautuu runkoon */
+    P("sph",0,bodyY+(0.32+slope)*s,0.88*(R.body||1)*s,0.62*bw,0.6*bw,0.62*s,spec.c);
+    if(R.hump) P("sph",0,bodyY+0.42*s,0.45*s,0.8*s,0.55*s,0.8*s,spec.c);
+    if(t==="susi") P("sph",0,bodyY+0.34*s,-0.1*s,0.9*s,0.5*s,1.5*s,"#5f666d");
+    if(t==="panda") P("sph",0,bodyY+0.1*s,0.66*s,1.02*s,0.92*s,0.42*s,"#222222");
+    if(t==="koira") P("sph",0.42*s,bodyY+0.28*s,-0.35*s,0.3*s,0.44*s,0.7*s,spec.a);
+    if(t==="kissa") for(var ci2=0;ci2<4;ci2++)
+      P("box",0,bodyY+0.42*s,(0.55-ci2*0.36)*s,0.9*s,0.24*s,0.1*s,spec.a,0,0,ci2%2?0.1:-0.1);
+  }
+  if(spec.spots&&curDetail){
+    /* kirahvin isot läikät / leopardin ruusukkeet */
+    var spots=[[-0.46,0.28,0.42],[0.48,0.12,-0.2],[-0.42,0.36,-0.55],[0.44,0.32,0.66],
+      [0,0.5,0.05],[-0.5,0.0,-0.08],[0.5,0.4,-0.72],[-0.3,0.46,0.8],[0.34,0.48,-0.35],[-0.48,0.3,-0.85]];
+    spots.forEach(function(p){
+      var big=t==="kirahvi"?1.7:1;
+      P("sph",p[0]*bw,bodyY+p[1]*s,p[2]*(R.body||1)*s,
+        0.26*s*big,0.2*s*big,0.34*s*big,spec.a);
+      if(t==="leopardi") for(var ri=0;ri<4;ri++){
+        var ra=ri/4*Math.PI*2+0.6;
+        P("sph",p[0]*bw+Math.cos(ra)*0.13*s,bodyY+p[1]*s+Math.sin(ra)*0.11*s,
+          p[2]*(R.body||1)*s+Math.sin(ra)*0.08*s,0.09*s,0.09*s,0.09*s,"#3a2a10");
+      }
+    });
+    if(t==="kirahvi"){ /* läikkiä myös jaloissa */
+      [-lx,lx].forEach(function(fx){ [lzF,lzB].forEach(function(fz){
+        P("sph",fx,bodyY-0.55*s,fz,0.19*s,0.28*s,0.19*s,spec.a);
+        P("sph",fx,bodyY-1.05*s,fz+0.05*s,0.16*s,0.24*s,0.16*s,spec.a);
+      });});
+    }
+  }
+  if(spec.stripes&&curDetail){
+    /* tiikerin raidat kiertävät kylkiä, myös jaloissa */
+    for(var i=0;i<7;i++){
+      var sz=(0.78-i*0.26)*(R.body||1)*s, tilt=i%2?0.16:-0.16;
+      P("box",0,bodyY+0.44*s,sz,0.6*bw,0.2*s,0.07*s,"#2b2118",0,0,tilt);
+      P("box",-0.5*bw,bodyY+0.16*s,sz,0.09*s,0.48*s,0.07*s,"#2b2118",0,0,0.35+tilt);
+      P("box",0.5*bw,bodyY+0.16*s,sz,0.09*s,0.48*s,0.07*s,"#2b2118",0,0,-0.35+tilt);
+    }
+    [-lx,lx].forEach(function(fx){ [lzF,lzB].forEach(function(fz){
+      P("box",fx,bodyY-0.42*s,fz,0.28*s,0.08*s,0.28*s,"#2b2118");
+      P("box",fx,bodyY-0.78*s,fz,0.24*s,0.07*s,0.24*s,"#2b2118");
+    });});
+  }
+  if(curDetail&&t==="krokotiili"){
+    /* kaksi riviä selkäkilpiä + kylkisuomut */
+    for(var ci=0;ci<7;ci++){
+      var cz=(0.8-ci*0.3)*(R.body||1)*s;
+      P("cone",-0.17*s,bodyY+0.42*s,cz,0.15*s,0.26*s,0.2*s,spec.a);
+      P("cone",0.17*s,bodyY+0.42*s,cz,0.15*s,0.26*s,0.2*s,spec.a);
+      if(ci<5){
+        P("sph",-0.52*s,bodyY+0.05*s,cz,0.11*s,0.24*s,0.28*s,spec.a);
+        P("sph",0.52*s,bodyY+0.05*s,cz,0.11*s,0.24*s,0.28*s,spec.a);
+      }
+    }
+  }
+  if(curDetail&&t==="norsu"){
+    for(var wi=0;wi<3;wi++)
+      P("box",0,bodyY+(0.2-wi*0.24)*s,0.78*s,0.95*s,0.06*s,0.1*s,spec.a);
+  }
+  if(spec.plates&&curDetail){
+    /* stegosauruksen levyt kahdessa vuorottelevassa rivissä */
+    for(var j=0;j<6;j++){
+      var pz=(0.78-j*0.34)*(R.body||1)*s, ph2=(0.95-Math.abs(j-2.5)*0.16)*s;
+      P("cone",(j%2?0.16:-0.16)*s,bodyY+0.62*s,pz,0.13*s,ph2,0.52*s,
+        j%2?spec.a:"#c95a1e",0,0,j%2?-0.18:0.18);
+    }
+  }
+  if(spec.mane){
+    /* hevosen harja suortuvina kaulan sivulla */
+    for(var mi2=0;mi2<(curDetail?6:3);mi2++)
+      P("box",0.16*s,bodyY+(0.95-mi2*0.17)*s,(0.95-mi2*0.14)*s,
+        0.14*s,0.62*s,0.34*s,spec.a,-0.55,0,0.18);
+  }
+  tailParts(spec,bodyY+0.14*s,-0.94*(R.body||1)*s,Math.sin(time*4+anim.seed)*0.35);
   /* kaula + pää */
   var bob=moving?Math.sin(ph*2)*0.05*s:Math.sin(time*1.8+anim.seed)*0.03*s;
   var headX=Math.sin(anim.headYaw||0)*0.42*s;
@@ -5802,37 +6107,60 @@ function buildQuad(spec,anim){
   if(spec.longNeck){
     pivotPart("cyl",0,bodyY+0.25*s,0.75*s,-0.65+(anim.headPitch||0)*0.28,0,(anim.headYaw||0)*0.22,
       0,1.05*s,0,0.52*s,2.3*s,0.52*s,spec.c);
-    if(spec.spots&&curDetail) for(var ni=0;ni<4;ni++)
-      P("sph",(ni%2?0.24:-0.24)*s,bodyY+(0.75+ni*0.48)*s,(1.02+ni*0.3)*s,0.2*s,0.24*s,0.2*s,spec.a);
+    if(curDetail){
+      pivotPart("cyl",0,bodyY+0.2*s,0.7*s,-0.65+(anim.headPitch||0)*0.28,0,(anim.headYaw||0)*0.22,
+        0,0.45*s,0,0.68*s,1.0*s,0.68*s,spec.c);
+      if(t==="kirahvi"){
+        for(var ni=0;ni<5;ni++)
+          P("sph",(ni%2?0.17:-0.17)*s,bodyY+(0.72+ni*0.42)*s,(1.0+ni*0.3)*s,
+            0.26*s,0.32*s,0.26*s,spec.a);
+        for(var gi=0;gi<6;gi++)
+          P("box",0,bodyY+(0.88+gi*0.35)*s,(0.8+gi*0.26)*s,0.09*s,0.36*s,0.2*s,"#7a4a10",-0.65,0,0);
+      }
+    }
     headQuad(spec,headX,bodyY+2.35*s-headDrop,1.85*s,bob,0.85*s);
   }else if(spec.neck){
     pivotPart("cyl",0,bodyY+0.2*s,0.8*s,-0.55+(anim.headPitch||0)*0.3,0,(anim.headYaw||0)*0.2,
       0,0.5*s,0,0.55*s,1.15*s,0.55*s,spec.c);
+    if(curDetail) pivotPart("cyl",0,bodyY+0.15*s,0.75*s,-0.55+(anim.headPitch||0)*0.3,0,(anim.headYaw||0)*0.2,
+      0,0.25*s,0,0.72*s,0.7*s,0.72*s,spec.c);
     headQuad(spec,headX,bodyY+0.95*s-headDrop,1.45*s,bob,1.05*s);
   }else{
-    headQuad(spec,headX,bodyY+(spec.low?0.18:0.42)*s-headDrop,1.12*s,bob,(spec.low?1.15:1)*s);
+    headQuad(spec,headX,bodyY+(spec.low?0.18:0.42)*s-headDrop,1.12*(R.body||1)*s,bob,(spec.low?1.15:1)*s);
   }
 }
 function buildBiped(spec,anim){
-  var s=spec.s,moving=anim.moving,ph=anim.phase;
+  var s=spec.s,moving=anim.moving,ph=anim.phase,t=spec.type;
   var swing=moving?Math.sin(ph)*0.6:0;
   var hipY=(1.05-(anim.bodyDrop||0)*0.55)*s;
-  leg(-0.32*s,0,hipY,1.0*s,0.42*s,spec.c,swing,spec.a);
-  leg(0.32*s,0,hipY,1.0*s,0.42*s,spec.c,-swing,spec.a);
+  var footOpts=spec.ape?{}:{claw:"#f5efe2"};
+  leg(-0.32*s,0,hipY,1.0*s,0.44*s,spec.c,swing,spec.a,footOpts);
+  leg(0.32*s,0,hipY,1.0*s,0.44*s,spec.c,-swing,spec.a,footOpts);
   var lean=spec.ape?0.28:0.12;
   var torsoY=hipY+0.62*s;
   P("sph",0,torsoY,0.08*s,1.05*s,1.35*s,0.9*s,spec.c,lean,0,0);
   P("sph",0,torsoY-0.12*s,0.38*s,0.82*s,1.05*s,0.55*s,spec.b,lean,0,0);
+  if(curDetail&&!spec.ape&&!spec.robot){
+    /* vatsalevyt */
+    for(var bi=0;bi<4;bi++)
+      P("box",0,torsoY+(0.34-bi*0.3)*s,0.62*s,0.62*s,0.2*s,0.12*s,spec.b,lean+0.15,0,0);
+    P("sph",0,torsoY+0.42*s,0.3*s,0.85*s,0.55*s,0.6*s,spec.c);
+  }
   if(spec.robot&&curDetail){
     P("box",0,torsoY+0.25*s,0.52*s,0.55*s,0.4*s,0.14*s,spec.a);
     P("sph",-0.55*s,torsoY+0.55*s,0,0.42*s,0.42*s,0.42*s,spec.a);
     P("sph",0.55*s,torsoY+0.55*s,0,0.42*s,0.42*s,0.42*s,spec.a);
+    P("box",0,torsoY-0.3*s,0.5*s,0.7*s,0.12*s,0.1*s,"#868e96");
   }
   if(spec.spikes&&curDetail){
-    var glow=spec.type==="godzilla"&&(atomic.t>0||atomicCooldown<=0);
+    var glow=t==="godzilla"&&(atomic.t>0||atomicCooldown<=0);
     var spikeC=glow?(Math.sin(time*5)>0?"#54c8ff":"#bfe8ff"):spec.a;
     for(var i=0;i<5;i++)
-      P("cone",0,torsoY+(0.62-i*0.4)*s,(-0.4-i*0.12)*s,0.36*s,(0.72-i*0.09)*s,0.22*s,spikeC,-0.35,0,0);
+      P("cone",0,torsoY+(0.62-i*0.4)*s,(-0.4-i*0.12)*s,0.38*s,(0.78-i*0.09)*s,0.24*s,spikeC,-0.35,0,0);
+  }
+  if(curDetail&&(t==="velociraptor"||t==="trex")){
+    for(var di=0;di<5;di++)
+      P("cone",0,torsoY+(0.58-di*0.34)*s,(-0.38-di*0.1)*s,0.16*s,0.34*s,0.16*s,spec.a,-0.4,0,0);
   }
   tailParts(spec,hipY+0.05*s,-0.42*s,Math.sin(time*2.6+anim.seed)*0.3);
   /* kädet / siivet */
@@ -5840,14 +6168,25 @@ function buildBiped(spec,anim){
   if(spec.arms==="wings"){
     var flapAmp=0.35+(anim.wingFlap||0)*0.85;
     var flap=Math.sin(time*(3.2+(anim.wingFlap||0)*3.4)+anim.seed)*flapAmp;
-    pivotPart("box",-0.5*s,torsoY+0.45*s,-0.1*s,0,0,0.5+flap,-0.95*s,0,0,2.0*s,0.1*s,1.05*s,spec.a);
-    pivotPart("box",0.5*s,torsoY+0.45*s,-0.1*s,0,0,-0.5-flap,0.95*s,0,0,2.0*s,0.1*s,1.05*s,spec.a);
+    [-1,1].forEach(function(sd){
+      pivotPart("sph",sd*0.5*s,torsoY+0.45*s,-0.1*s,0,sd*-0.2,sd*(-0.5-flap),
+        sd*0.8*s,0,0,1.7*s,0.14*s,1.05*s,spec.a);
+      if(curDetail) for(var wi=0;wi<3;wi++)
+        pivotPart("box",sd*0.5*s,torsoY+0.45*s,-0.1*s,0,sd*(-0.2-wi*0.12),sd*(-0.5-flap-wi*0.06),
+          sd*(1.5+wi*0.22)*s,0,-wi*0.16*s,1.1*s,0.08*s,0.5*s,spec.a);
+    });
   }else{
     var armLen=spec.arms==="long"?1.5*s:spec.arms==="tiny"?0.42*s:spec.arms==="small"?0.62*s:0.95*s;
     var armThick=spec.arms==="long"?0.4*s:0.26*s;
+    var handL,handR;
     if(curDetail){
-      armSeg(-0.58*s,torsoY+0.42*s,0.1*s,armLen,armThick,spec.c,-armSwing,0.22,spec.b);
-      armSeg(0.58*s,torsoY+0.42*s,0.1*s,armLen,armThick,spec.c,armSwing,-0.22,spec.b);
+      handL=armSeg(-0.58*s,torsoY+0.42*s,0.1*s,armLen,armThick,spec.c,-armSwing,0.22,spec.b);
+      handR=armSeg(0.58*s,torsoY+0.42*s,0.1*s,armLen,armThick,spec.c,armSwing,-0.22,spec.b);
+      if(!spec.ape&&!spec.robot) [handL,handR].forEach(function(hd){
+        for(var ci=0;ci<3;ci++)
+          PM(9,"cone",hd.x+(ci-1)*0.11*s,hd.y-0.14*s,hd.z+0.12*s,
+            0.08*s,0.34*s,0.08*s,"#f5efe2",2.4,0,(ci-1)*0.35);
+      });
     }else{
       pivotPart("cyl",-0.58*s,torsoY+0.42*s,0.1*s,-armSwing,0,0.22,0,-armLen/2,0,armThick,armLen,armThick,spec.c);
       pivotPart("cyl",0.58*s,torsoY+0.42*s,0.1*s,armSwing,0,-0.22,0,-armLen/2,0,armThick,armLen,armThick,spec.c);
@@ -5862,21 +6201,40 @@ function buildBiped(spec,anim){
   function dinoHead(hx,hy,hz,hs,neckFrom){
     if(neckFrom) pivotPart("cyl",neckFrom[0],neckFrom[1],neckFrom[2],
       Math.atan2(hz-neckFrom[2],hy-neckFrom[1]),0,Math.atan2(neckFrom[0]-hx,hy-neckFrom[1]),
-      0,Math.hypot(hx-neckFrom[0],hy-neckFrom[1],hz-neckFrom[2])/2,0,0.4*hs,
-      Math.hypot(hx-neckFrom[0],hy-neckFrom[1],hz-neckFrom[2]),0.4*hs,spec.c);
+      0,Math.hypot(hx-neckFrom[0],hy-neckFrom[1],hz-neckFrom[2])/2,0,0.42*hs,
+      Math.hypot(hx-neckFrom[0],hy-neckFrom[1],hz-neckFrom[2]),0.42*hs,spec.c);
     P("sph",hx,hy+bob,hz,0.82*hs,0.78*hs,0.95*hs,spec.c);
-    P("box",hx,hy-0.14*hs+bob,hz+0.55*hs,0.55*hs,0.42*hs,0.75*hs,spec.b);
-    if(curDetail) for(var i=0;i<3;i++){
-      P("cone",hx-0.2*hs,hy-0.38*hs+bob,hz+(0.4+i*0.26)*hs,0.1*hs,0.24*hs,0.1*hs,"#ffffff",Math.PI,0,0);
-      P("cone",hx+0.2*hs,hy-0.38*hs+bob,hz+(0.4+i*0.26)*hs,0.1*hs,0.24*hs,0.1*hs,"#ffffff",Math.PI,0,0);
-    }
-    eyes(hx,hy+0.16*hs+bob,hz+0.36*hs,0.27*hs,spec.robot?0.17*hs:0.14*hs);
-    if(spec.robot) P("box",hx,hy+0.48*hs+bob,hz-0.05,0.16*hs,0.4*hs,0.7*hs,spec.a);
     if(spec.ape){
-      P("sph",hx-0.45*hs,hy+0.1*hs+bob,hz,0.26*hs,0.3*hs,0.14*hs,spec.b);
-      P("sph",hx+0.45*hs,hy+0.1*hs+bob,hz,0.26*hs,0.3*hs,0.14*hs,spec.b);
-      P("sph",hx,hy+0.42*hs+bob,hz-0.08,0.85*hs,0.45*hs,0.8*hs,spec.a);
+      P("sph",hx,hy-0.18*hs+bob,hz+0.42*hs,0.62*hs,0.5*hs,0.5*hs,spec.b);
+      P("box",hx,hy+0.28*hs+bob,hz+0.4*hs,0.72*hs,0.2*hs,0.3*hs,spec.a);
+      PM(9,"sph",hx,hy-0.02*hs+bob,hz+0.68*hs,0.3*hs,0.18*hs,0.14*hs,"#5c4632");
+      if(curDetail){
+        P("sph",hx-0.45*hs,hy+0.1*hs+bob,hz,0.26*hs,0.3*hs,0.14*hs,spec.b);
+        P("sph",hx+0.45*hs,hy+0.1*hs+bob,hz,0.26*hs,0.3*hs,0.14*hs,spec.b);
+        P("sph",hx,hy+0.44*hs+bob,hz-0.08,0.85*hs,0.45*hs,0.8*hs,spec.a);
+        P("box",hx,hy-0.36*hs+bob,hz+0.62*hs,0.44*hs,0.08*hs,0.08*hs,"#4a3428");
+      }
+    }else{
+      /* kuono + alaleuka + hampaat */
+      P("sph",hx,hy-0.12*hs+bob,hz+0.52*hs,0.58*hs,0.44*hs,0.8*hs,spec.c);
+      P("sph",hx,hy-0.34*hs+bob,hz+0.48*hs,0.5*hs,0.28*hs,0.72*hs,spec.b);
+      if(curDetail){
+        P("sph",hx,hy+0.3*hs+bob,hz+0.3*hs,0.7*hs,0.34*hs,0.55*hs,spec.c);
+        PM(9,"sph",hx-0.14*hs,hy+0.12*hs+bob,hz+0.86*hs,0.1*hs,0.09*hs,0.1*hs,"#2b2b2b");
+        PM(9,"sph",hx+0.14*hs,hy+0.12*hs+bob,hz+0.86*hs,0.1*hs,0.09*hs,0.1*hs,"#2b2b2b");
+        for(var i=0;i<4;i++){
+          PM(9,"cone",hx-0.22*hs,hy-0.36*hs+bob,hz+(0.34+i*0.24)*hs,0.1*hs,0.28*hs,0.1*hs,"#fff8ec",Math.PI,0,0);
+          PM(9,"cone",hx+0.22*hs,hy-0.36*hs+bob,hz+(0.34+i*0.24)*hs,0.1*hs,0.28*hs,0.1*hs,"#fff8ec",Math.PI,0,0);
+          if(i<3){
+            PM(9,"cone",hx-0.18*hs,hy-0.44*hs+bob,hz+(0.46+i*0.24)*hs,0.08*hs,0.2*hs,0.08*hs,"#fff8ec");
+            PM(9,"cone",hx+0.18*hs,hy-0.44*hs+bob,hz+(0.46+i*0.24)*hs,0.08*hs,0.2*hs,0.08*hs,"#fff8ec");
+          }
+        }
+      }
     }
+    eyes(hx,hy+0.17*hs+bob,hz+0.36*hs,0.28*hs,spec.robot?0.17*hs:0.135*hs,
+      spec.robot?"#e03131":"#c9a227");
+    if(spec.robot) P("box",hx,hy+0.48*hs+bob,hz-0.05,0.16*hs,0.4*hs,0.7*hs,spec.a);
   }
   var bhx=Math.sin(anim.headYaw||0)*0.4*s, bhy=headY-(anim.headPitch||0)*0.55*s-(anim.bodyDrop||0)*s;
   if(spec.heads===3){
@@ -5887,11 +6245,10 @@ function buildBiped(spec,anim){
     dinoHead(bhx+Math.sin(cYaw)*0.55*s,bhy+0.35*s+Math.abs(Math.cos(cYaw))*0.06*s,0.35*s+Math.cos(cYaw)*0.18*s,0.95*s,[0,torsoY+0.6*s,0.1*s]);
     dinoHead(-0.95*s+bhx*0.6+Math.sin(lYaw)*0.5*s,bhy+0.1*s+Math.sin(time*1.7+anim.seed)*0.08*s,0.3*s+Math.cos(lYaw)*0.15*s,0.85*s,[-0.35*s,torsoY+0.55*s,0.05*s]);
     dinoHead(0.95*s+bhx*0.6+Math.sin(rYaw)*0.5*s,bhy+0.1*s+Math.cos(time*1.5+anim.seed)*0.08*s,0.3*s+Math.cos(rYaw)*0.15*s,0.85*s,[0.35*s,torsoY+0.55*s,0.05*s]);
-    if(spec.type==="kingGhidorah"&&curDetail){
-      /* kultaiset sarvet joka päähän */
+    if(t==="kingGhidorah"&&curDetail){
       [[bhx+Math.sin(cYaw)*0.55*s,bhy+0.35*s,0.35*s],[-0.95*s+Math.sin(lYaw)*0.5*s,bhy+0.1*s,0.3*s],[0.95*s+Math.sin(rYaw)*0.5*s,bhy+0.1*s,0.3*s]].forEach(function(hp){
-        P("cone",hp[0]-0.3*s,hp[1]+0.48*s,hp[2]-0.1*s,0.16*s,0.62*s,0.16*s,"#fff3b0",-0.4,0,0.45);
-        P("cone",hp[0]+0.3*s,hp[1]+0.48*s,hp[2]-0.1*s,0.16*s,0.62*s,0.16*s,"#fff3b0",-0.4,0,-0.45);
+        PM(9,"cone",hp[0]-0.3*s,hp[1]+0.48*s,hp[2]-0.1*s,0.16*s,0.62*s,0.16*s,"#fff3b0",-0.4,0,0.45);
+        PM(9,"cone",hp[0]+0.3*s,hp[1]+0.48*s,hp[2]-0.1*s,0.16*s,0.62*s,0.16*s,"#fff3b0",-0.4,0,-0.45);
       });
     }
   }else{
@@ -5899,127 +6256,236 @@ function buildBiped(spec,anim){
   }
 }
 function buildBird(spec,anim){
-  var s=spec.s,fly=anim.fly;
+  var s=spec.s,fly=anim.fly,t=spec.type;
   var bodyY=fly?0:0.85*s;
   if(!fly){
     leg(-0.2*s,0,bodyY-0.1*s,0.75*s,0.14*s,spec.a,anim.moving?Math.sin(anim.phase)*0.6:0,spec.a);
     leg(0.2*s,0,bodyY-0.1*s,0.75*s,0.14*s,spec.a,anim.moving?-Math.sin(anim.phase)*0.6:0,spec.a);
+    if(curDetail&&t==="papukaija") [-1,1].forEach(function(sd){
+      for(var toe=0;toe<3;toe++)
+        P("cyl",sd*0.2*s+(toe-1)*0.1*s,0.06*s,0.16*s,0.06*s,0.3*s,0.06*s,"#8a8f96",1.35,(toe-1)*0.5,0);
+    });
   }
   P("sph",0,bodyY,0,0.85*s,0.8*s,1.35*s,spec.c,fly?0.15:-0.25,0,0);
   P("sph",0,bodyY-0.18*s,0.3*s,0.66*s,0.6*s,0.95*s,spec.b,-0.25,0,0);
   var flap=fly?Math.sin(time*7+anim.seed)*0.75:0.12;
-  var wingC=spec.wings==="moth"?spec.a:spec.c;
+  var wingC=spec.wings==="moth"?"#f2d8a8":spec.c;
   var wingLen=spec.wings?1.9*s:0.95*s, wingWid=spec.wings==="moth"?1.25*s:0.8*s;
-  pivotPart("box",-0.35*s,bodyY+0.22*s,-0.05*s,0,0.25,0.25+flap,-wingLen/2,0,0,wingLen,0.09*s,wingWid,wingC);
-  pivotPart("box",0.35*s,bodyY+0.22*s,-0.05*s,0,-0.25,-0.25-flap,wingLen/2,0,0,wingLen,0.09*s,wingWid,wingC);
+  [-1,1].forEach(function(sd){
+    /* siipi: peitinhöyhenet + pitkät sulat kärjessä */
+    pivotPart("sph",sd*0.35*s,bodyY+0.22*s,-0.05*s,0,sd*-0.25,sd*(-0.25-flap),
+      sd*wingLen*0.32,0,0,wingLen*0.72,0.16*s,wingWid,wingC);
+    var featherN=curDetail?4:2;
+    for(var fi=0;fi<featherN;fi++){
+      var fc=t==="papukaija"?(fi<2?"#1971c2":"#e03131"):
+        spec.wings==="skin"?spec.a:wingC;
+      pivotPart("box",sd*0.35*s,bodyY+0.2*s,-0.05*s,0,sd*(-0.25-fi*0.1),sd*(-0.25-flap-fi*0.05),
+        sd*wingLen*(0.62+fi*0.1),0,-fi*0.09*s,wingLen*0.55,0.07*s,wingWid*0.34,fc);
+    }
+    if(spec.wings==="skin"&&curDetail)
+      pivotPart("cyl",sd*0.35*s,bodyY+0.26*s,0.12*s,0,sd*-0.2,sd*(-0.25-flap),
+        sd*wingLen*0.5,0,0,wingLen,0.09*s,0.09*s,spec.a);
+  });
   if(spec.wings==="moth"&&curDetail){
-    P("sph",-1.55*s,bodyY+0.55*s,-0.1*s,0.34*s,0.1*s,0.34*s,"#1971c2");
-    P("sph",1.55*s,bodyY+0.55*s,-0.1*s,0.34*s,0.1*s,0.34*s,"#1971c2");
+    P("sph",-1.55*s,bodyY+0.55*s,-0.1*s,0.36*s,0.1*s,0.36*s,"#1971c2");
+    P("sph",1.55*s,bodyY+0.55*s,-0.1*s,0.36*s,0.1*s,0.36*s,"#1971c2");
+    P("sph",0,bodyY+0.1*s,0,0.55*s,0.6*s,1.1*s,"#e8d8b8");
   }
-  /* pyrstö: viuhka höyhenistä */
+  /* pyrstö: viuhka höyhenistä, papukaijalla pitkä */
+  var tailLen=t==="papukaija"?1.5:0.95;
   if(curDetail){
     for(var tf=-2;tf<=2;tf++)
-      P("box",tf*0.16*s,bodyY+0.05*s,-0.88*s,0.2*s,0.07*s,0.95*s,tf%2?spec.a:spec.c,0.35,tf*0.16,0);
+      P("box",tf*0.15*s,bodyY+0.02*s,(-0.55-tailLen/2)*s,0.19*s,0.06*s,tailLen*s,
+        t==="papukaija"?(tf%2?"#1971c2":"#2f9e44"):tf%2?spec.a:spec.c,0.32,tf*0.15,0);
   }else P("box",0,bodyY+0.05*s,-0.85*s,0.55*s,0.09*s,0.85*s,spec.a,0.35,0,0);
   /* pää + nokka */
   var hx2=Math.sin(anim.headYaw||0)*0.3*s;
   var hy=bodyY+0.62*s-(anim.headPitch||0)*0.5*s,hz=0.62*s;
   P("sph",hx2,hy,hz,0.62*s,0.6*s,0.62*s,spec.c);
-  P("cone",hx2,hy-0.05*s,hz+0.55*s,0.34*s,0.85*s,0.3*s,spec.beak||"#f08c00",Math.PI/2,0,0);
-  if(curDetail&&spec.type==="papukaija"){
-    P("sph",hx2,hy+0.34*s,hz-0.05*s,0.42*s,0.3*s,0.42*s,"#ffd93b");
-    P("sph",hx2-0.3*s,hy-0.08*s,hz+0.24*s,0.24*s,0.3*s,0.2*s,"#ffffff");
-    P("sph",hx2+0.3*s,hy-0.08*s,hz+0.24*s,0.24*s,0.3*s,0.2*s,"#ffffff");
+  if(t==="papukaija"){
+    /* käyrä nokka: yläosa koukussa, alaosa pieni */
+    PM(9,"cone",hx2,hy-0.02*s,hz+0.4*s,0.3*s,0.52*s,0.28*s,"#f2e3c8",1.85,0,0);
+    PM(9,"cone",hx2,hy-0.3*s,hz+0.36*s,0.26*s,0.34*s,0.26*s,"#8a8f96",2.2,0,0);
+    if(curDetail){
+      P("sph",hx2,hy+0.32*s,hz-0.08*s,0.44*s,0.32*s,0.44*s,"#ffd93b");
+      P("sph",hx2-0.29*s,hy-0.04*s,hz+0.2*s,0.26*s,0.32*s,0.2*s,"#ffffff");
+      P("sph",hx2+0.29*s,hy-0.04*s,hz+0.2*s,0.26*s,0.32*s,0.2*s,"#ffffff");
+      P("sph",hx2,hy-0.34*s,hz+0.28*s,0.34*s,0.3*s,0.3*s,"#e03131");
+    }
+  }else{
+    P("cone",hx2,hy-0.05*s,hz+0.55*s,0.34*s,0.9*s,0.3*s,spec.beak||"#f08c00",Math.PI/2,0,0);
+    if(curDetail&&spec.wings==="skin")
+      P("cone",hx2,hy-0.22*s,hz+0.48*s,0.24*s,0.7*s,0.2*s,spec.beak||"#f08c00",Math.PI/2+0.18,0,0);
   }
-  eyes(hx2,hy+0.12*s,hz+0.24*s,0.22*s,0.12*s);
-  if(spec.crest) P("cone",0,hy+0.42*s,hz-0.3*s,0.16*s,0.8*s,0.4*s,spec.a,-0.9,0,0);
+  eyes(hx2,hy+0.12*s,hz+0.24*s,0.23*s,0.115*s,t==="papukaija"?"#e8c832":"#2b1a08");
+  if(spec.crest){
+    P("cone",hx2,hy+0.42*s,hz-0.32*s,0.15*s,0.85*s,0.42*s,spec.a,-0.95,0,0);
+    if(curDetail) P("cone",hx2,hy+0.3*s,hz-0.18*s,0.12*s,0.55*s,0.34*s,"#e8590c",-0.8,0,0);
+  }
   if(spec.antennae){
-    pivotPart("cyl",-0.14*s,hy+0.28*s,hz,0,0,0.55,0,0.4*s,0,0.07*s,0.85*s,0.07*s,spec.a);
-    pivotPart("cyl",0.14*s,hy+0.28*s,hz,0,0,-0.55,0,0.4*s,0,0.07*s,0.85*s,0.07*s,spec.a);
+    pivotPart("cyl",-0.14*s,hy+0.28*s,hz,0,0,0.55,0,0.4*s,0,0.06*s,0.85*s,0.06*s,spec.a);
+    pivotPart("cyl",0.14*s,hy+0.28*s,hz,0,0,-0.55,0,0.4*s,0,0.06*s,0.85*s,0.06*s,spec.a);
+    P("sph",-0.55*s,hy+0.68*s,hz,0.16*s,0.2*s,0.16*s,spec.a);
+    P("sph",0.55*s,hy+0.68*s,hz,0.16*s,0.2*s,0.16*s,spec.a);
   }
 }
 function buildFish(spec,anim){
-  var s=spec.s,sway=Math.sin(time*3.4+anim.seed)*0.22;
+  var s=spec.s,t=spec.type,sway=Math.sin(time*3.4+anim.seed)*0.22;
   var y=0.15;
-  P("sph",0,y,0.25*s,0.85*s,0.95*s,2.0*s,spec.c,0,sway*0.4,0);
-  P("sph",0,y-0.28*s,0.35*s,0.7*s,0.6*s,1.7*s,spec.b,0,sway*0.4,0);
+  var bodyL=t==="valas"?2.3:t==="hai"?2.2:2.0;
+  P("sph",0,y,0.25*s,0.85*s,0.95*s,bodyL*s,spec.c,0,sway*0.4,0);
+  P("sph",0,y-0.28*s,0.35*s,0.7*s,0.6*s,bodyL*0.85*s,spec.b,0,sway*0.4,0);
+  if(curDetail) P("sph",0,y+0.05*s,1.0*s,0.72*s,0.8*s,0.7*s,spec.c,0,sway*0.4,0);
   /* pyrstö heiluu */
-  pivotPart("box",0,y,-0.65*s,0,sway,0,0,0,-0.55*s,0.12*s,0.95*s,1.0*s,spec.a);
-  if(spec.dolphin||spec.shark||spec.whale){
-    P("cone",0,y+0.62*s,-0.1*s,0.14*s,0.75*s,0.65*s,spec.a,-0.35,0,0);
-    pivotPart("box",-0.45*s,y-0.25*s,0.45*s,0,0,0.55,-0.4*s,0,0,0.95*s,0.1*s,0.5*s,spec.c);
-    pivotPart("box",0.45*s,y-0.25*s,0.45*s,0,0,-0.55,0.4*s,0,0,0.95*s,0.1*s,0.5*s,spec.c);
+  if(t==="delfiini"||t==="valas"){
+    /* vaakasuora pyrstöevä */
+    pivotPart("box",0,y,-0.72*s,sway*0.5,sway,0,-0.42*s,0,-0.4*s,0.95*s,0.09*s,0.62*s,spec.c);
+    pivotPart("box",0,y,-0.72*s,sway*0.5,sway,0,0.42*s,0,-0.4*s,0.95*s,0.09*s,0.62*s,spec.c);
+  }else if(t==="hai"){
+    /* epäsymmetrinen hai­pyrstö: iso yläloisko */
+    pivotPart("box",0,y,-0.72*s,0,sway,0,0,0.42*s,-0.42*s,0.11*s,1.15*s,0.6*s,spec.a,-0.5,0,0);
+    pivotPart("box",0,y,-0.72*s,0,sway,0,0,-0.3*s,-0.32*s,0.11*s,0.7*s,0.5*s,spec.a,0.45,0,0);
   }else{
-    pivotPart("box",-0.4*s,y-0.05*s,0.35*s,0,0,0.7+sway,-0.3*s,0,0,0.65*s,0.08*s,0.45*s,spec.a);
-    pivotPart("box",0.4*s,y-0.05*s,0.35*s,0,0,-0.7+sway,0.3*s,0,0,0.65*s,0.08*s,0.45*s,spec.a);
-    P("cone",0,y+0.58*s,0,0.12*s,0.6*s,0.7*s,spec.a);
+    pivotPart("box",0,y,-0.65*s,0,sway,0,0,0.3*s,-0.5*s,0.1*s,0.85*s,0.85*s,"#ffa94d",-0.4,0,0);
+    pivotPart("box",0,y,-0.65*s,0,sway,0,0,-0.3*s,-0.5*s,0.1*s,0.85*s,0.85*s,"#ffa94d",0.4,0,0);
   }
-  if(curDetail&&!spec.dolphin&&!spec.shark&&!spec.whale){
-    for(var fi=0;fi<3;fi++)
-      P("box",0,y,(0.72-fi*0.48)*s,0.88*s,0.72*s,0.13*s,fi%2?spec.b:spec.a,0,sway*0.4,0);
+  if(spec.dolphin||spec.shark||spec.whale){
+    P("cone",0,y+0.62*s,-0.1*s,0.13*s,0.78*s,0.66*s,spec.a,-0.4,0,0);
+    pivotPart("sph",-0.45*s,y-0.25*s,0.45*s,0,0,0.55,-0.42*s,0,0,1.0*s,0.12*s,0.52*s,spec.c);
+    pivotPart("sph",0.45*s,y-0.25*s,0.45*s,0,0,-0.55,0.42*s,0,0,1.0*s,0.12*s,0.52*s,spec.c);
+  }else{
+    pivotPart("sph",-0.4*s,y-0.05*s,0.35*s,0,0,0.7+sway,-0.3*s,0,0,0.68*s,0.09*s,0.48*s,"#ffa94d");
+    pivotPart("sph",0.4*s,y-0.05*s,0.35*s,0,0,-0.7+sway,0.3*s,0,0,0.68*s,0.09*s,0.48*s,"#ffa94d");
+    P("cone",0,y+0.58*s,-0.05*s,0.11*s,0.62*s,0.72*s,"#ffa94d",-0.25,0,0);
+    if(curDetail){
+      P("cone",0,y-0.58*s,-0.15*s,0.1*s,0.5*s,0.6*s,"#ffa94d",Math.PI+0.3,0,0);
+      /* kiduskansi + suu */
+      P("sph",-0.4*s,y+0.05*s,0.78*s,0.14*s,0.62*s,0.5*s,"#f08c1e");
+      P("sph",0.4*s,y+0.05*s,0.78*s,0.14*s,0.62*s,0.5*s,"#f08c1e");
+      PM(9,"sph",0,y-0.18*s,1.28*s,0.24*s,0.18*s,0.14*s,"#c95a1e");
+    }
   }
-  if(curDetail&&spec.whale){
-    P("sph",0,y+0.62*s,0.85*s,0.34*s,0.22*s,0.34*s,spec.a);
+  if(curDetail&&t==="valas"){
+    /* kurkku-uurteet + puhallusaukko + vesipatsas */
+    for(var gi=0;gi<4;gi++)
+      P("box",0,y-(0.42+gi*0.02)*s,(0.95-gi*0.3)*s,0.62*s,0.07*s,0.09*s,spec.a,0.25,0,0);
+    P("sph",0,y+0.6*s,0.9*s,0.32*s,0.2*s,0.32*s,spec.a);
     for(var wd=0;wd<4;wd++)
-      P("sph",(wd-1.5)*0.16*s,y+(0.95+Math.sin(time*4+wd)*0.12)*s,0.82*s,0.15*s,0.3*s,0.15*s,"#dff6ff");
+      P("sph",(wd-1.5)*0.16*s,y+(0.92+Math.sin(time*4+wd)*0.12)*s,0.86*s,0.15*s,0.32*s,0.15*s,"#dff6ff");
   }
-  if(spec.dolphin) P("cone",0,y-0.05*s,1.45*s,0.34*s,0.8*s,0.3*s,spec.c,Math.PI/2,0,0);
-  if(spec.shark&&curDetail) for(var i=0;i<4;i++)
-    P("cone",(-0.24+i*0.16)*s,y-0.42*s,1.05*s,0.1*s,0.26*s,0.1*s,"#ffffff",Math.PI,0,0);
-  eyes(0,y+0.18*s,1.05*s,0.3*s,0.13*s);
+  if(t==="delfiini"){
+    /* meloni + nokka + hymy */
+    P("sph",0,y+0.22*s,1.05*s,0.62*s,0.55*s,0.62*s,spec.c);
+    P("cone",0,y-0.08*s,1.5*s,0.32*s,0.85*s,0.28*s,spec.c,Math.PI/2,0,0);
+    if(curDetail){
+      P("box",0,y-0.26*s,1.32*s,0.4*s,0.06*s,0.5*s,"#3a5a72",0.15,0,0);
+      P("sph",-0.36*s,y+0.14*s,1.02*s,0.14*s,0.12*s,0.3*s,"#2b3a4a");
+      P("sph",0.36*s,y+0.14*s,1.02*s,0.14*s,0.12*s,0.3*s,"#2b3a4a");
+    }
+  }
+  if(t==="hai"){
+    P("cone",0,y+0.02*s,1.35*s,0.55*s,0.9*s,0.62*s,spec.c,Math.PI/2,0,0);
+    if(curDetail){
+      for(var hi2=0;hi2<3;hi2++){
+        P("box",-0.42*s,y+0.05*s,(0.62-hi2*0.18)*s,0.05*s,0.38*s,0.06*s,"#5f666d",0,0,0.25);
+        P("box",0.42*s,y+0.05*s,(0.62-hi2*0.18)*s,0.05*s,0.38*s,0.06*s,"#5f666d",0,0,-0.25);
+      }
+      P("sph",0,y-0.34*s,1.12*s,0.52*s,0.3*s,0.55*s,"#7a2b2b");
+      for(var i=0;i<6;i++)
+        PM(9,"cone",(-0.26+i*0.105)*s,y-0.42*s,1.3*s,0.09*s,0.26*s,0.09*s,"#ffffff",Math.PI,0,0);
+    }
+  }
+  eyes(0,y+0.2*s,(t==="hai"?1.18:1.05)*s,0.31*s,0.12*s,"#161616");
 }
 function buildTurtle(spec,anim){
   var s=spec.s;
   var swing=anim.moving?Math.sin(anim.phase)*0.4:0;
   [[-0.62,0.55,swing],[0.62,0.55,-swing],[-0.62,-0.55,-swing],[0.62,-0.55,swing]].forEach(function(l){
-    pivotPart("box",l[0]*s,0.32*s,l[1]*s,l[2],0,l[0]>0?-0.5:0.5,(l[0]>0?0.28:-0.28)*s,0,0,0.62*s,0.16*s,0.5*s,spec.c);
+    pivotPart("sph",l[0]*s,0.34*s,l[1]*s,l[2],0,l[0]>0?-0.5:0.5,(l[0]>0?0.3:-0.3)*s,0,0,0.66*s,0.2*s,0.52*s,spec.c);
+    if(curDetail) for(var ci=0;ci<3;ci++)
+      PM(9,"cone",(l[0]+(l[0]>0?0.62:-0.62))*s,0.16*s,(l[1]+(ci-1)*0.16)*s,
+        0.08*s,0.24*s,0.08*s,"#e8dcc8",0,0,l[0]>0?-1.9:1.9);
   });
-  P("sph",0,0.52*s,0,1.55*s,0.85*s,1.85*s,spec.a);
-  P("sph",0,0.72*s,0,1.3*s,0.7*s,1.55*s,spec.c);
+  /* kilpi: reuna, kupu ja kilpilevyt */
+  P("cyl",0,0.46*s,0,1.7*s,0.3*s,2.0*s,"#8a6a3a");
+  P("sph",0,0.56*s,0,1.55*s,0.88*s,1.85*s,"#6b7a3a");
+  P("sph",0,0.74*s,0,1.32*s,0.72*s,1.58*s,spec.c);
   if(curDetail){
-    P("cyl",0,1.02*s,0,0.85*s,0.14*s,1.0*s,spec.b);
-    [[0,0.45],[-0.42,0],[0.42,0],[0,-0.45],[-0.42,-0.72],[0.42,0.72]].forEach(function(sp){
-      P("cyl",sp[0]*s,0.98*s,sp[1]*s,0.42*s,0.12*s,0.42*s,spec.a);
+    var plates=[[0,0.55,1.12],[0,0,1.18],[0,-0.55,1.1],[-0.45,0.3,1.02],[0.45,0.3,1.02],
+      [-0.48,-0.3,1.0],[0.48,-0.3,1.0],[-0.3,0.78,0.95],[0.3,0.78,0.95],[-0.3,-0.82,0.92],[0.3,-0.82,0.92]];
+    plates.forEach(function(sp,idx){
+      P("cyl",sp[0]*s,sp[2]*s,sp[1]*s,0.46*s,0.1*s,0.46*s,idx%2?"#7a8a44":"#5c6e34");
+      P("cyl",sp[0]*s,(sp[2]+0.045)*s,sp[1]*s,0.3*s,0.06*s,0.3*s,"#a8b878");
     });
+    P("sph",0,0.34*s,0,1.3*s,0.4*s,1.6*s,spec.b);
   }
-  P("sph",0,0.55*s,1.12*s,0.55*s,0.5*s,0.6*s,spec.c);
-  eyes(0,0.68*s,1.36*s,0.18*s,0.11*s);
+  /* kaula + pää, raitoja */
+  pivotPart("cyl",0,0.5*s,0.85*s,1.15,0,Math.sin(anim.headYaw||0)*0.3,0,0.32*s,0,0.34*s,0.7*s,0.34*s,spec.c);
+  var hx=Math.sin(anim.headYaw||0)*0.3*s;
+  P("sph",hx,0.58*s,1.28*s,0.52*s,0.48*s,0.62*s,spec.c);
+  if(curDetail){
+    P("box",hx,0.78*s,1.3*s,0.4*s,0.08*s,0.44*s,"#d8e8b0");
+    PM(9,"sph",hx,0.5*s,1.58*s,0.2*s,0.14*s,0.12*s,"#3a5a2f");
+    P("cone",0,0.36*s,-1.05*s,0.22*s,0.55*s,0.22*s,spec.c,-1.9,0,0);
+  }
+  eyes(hx,0.7*s,1.5*s,0.19*s,0.105*s,"#2b1a08");
 }
 function buildOctopus(spec,anim){
   var s=spec.s;
   for(var i=0;i<8;i++){
     var a=i/8*Math.PI*2, wig=Math.sin(time*3.5+i*1.3+anim.seed)*0.35;
-    pivotPart("cyl",Math.cos(a)*0.45*s,0.75*s,Math.sin(a)*0.45*s,
-      Math.sin(a)*0.55+wig*0.4,0,-Math.cos(a)*0.55+wig*0.4,
-      0,-0.42*s,0,0.24*s,0.95*s,0.24*s,spec.c);
+    var bx=Math.cos(a)*0.45*s, bz=Math.sin(a)*0.45*s;
+    pivotPart("cyl",bx,0.78*s,bz,Math.sin(a)*0.55+wig*0.4,0,-Math.cos(a)*0.55+wig*0.4,
+      0,-0.4*s,0,0.27*s,0.85*s,0.27*s,spec.c);
+    pivotPart("cone",bx+Math.cos(a)*0.34*s,0.34*s,bz+Math.sin(a)*0.34*s,
+      Math.sin(a)*0.9+wig*0.5,0,-Math.cos(a)*0.9+wig*0.5,
+      0,-0.3*s,0,0.19*s,0.72*s,0.19*s,spec.c);
+    if(curDetail) for(var si=0;si<3;si++)
+      P("sph",bx+Math.cos(a)*(0.2+si*0.22)*s,(0.5-si*0.14)*s,bz+Math.sin(a)*(0.2+si*0.22)*s,
+        0.13*s,0.09*s,0.13*s,"#e5dbff");
   }
-  P("sph",0,1.25*s,0,1.25*s,1.35*s,1.25*s,spec.c);
-  if(curDetail) for(var oi=0;oi<6;oi++){
+  /* vaippa (pää) + silmät vaakapupillilla */
+  P("sph",0,1.3*s,0,1.22*s,1.42*s,1.22*s,spec.c);
+  P("sph",0,1.78*s,0,0.85*s,0.7*s,0.85*s,spec.c);
+  if(curDetail) for(var oi=0;oi<7;oi++){
     var oa=oi*1.35+anim.seed;
-    P("sph",Math.cos(oa)*0.5*s,1.55*s+(oi%3)*0.18*s,Math.sin(oa)*0.5*s,0.2*s,0.16*s,0.2*s,spec.b);
+    P("sph",Math.cos(oa)*0.52*s,1.6*s+(oi%3)*0.2*s,Math.sin(oa)*0.52*s,0.2*s,0.15*s,0.2*s,spec.b);
   }
-  P("sph",0,1.05*s,0.42*s,0.9*s,0.8*s,0.6*s,spec.b);
-  eyes(0,1.42*s,0.52*s,0.3*s,0.17*s);
+  P("sph",0,1.08*s,0.42*s,0.88*s,0.78*s,0.58*s,spec.b);
+  eyes(0,1.46*s,0.52*s,0.31*s,0.16*s,"#3a2a10");
+  if(curDetail){
+    P("box",-0.31*s,1.46*s,0.68*s,0.2*s,0.07*s,0.06*s,"#0d0d0d");
+    P("box",0.31*s,1.46*s,0.68*s,0.2*s,0.07*s,0.06*s,"#0d0d0d");
+    P("sph",0,1.12*s,0.78*s,0.22*s,0.16*s,0.1*s,"#7a4a8a");
+  }
 }
 function buildPenguin(spec,anim){
   var s=spec.s,waddle=anim.moving?Math.sin(anim.phase)*0.14:Math.sin(time*2+anim.seed)*0.03;
-  P("box",-0.24*s,0.08*s,0.14*s,0.34*s,0.14*s,0.62*s,spec.a);
-  P("box",0.24*s,0.08*s,0.14*s,0.34*s,0.14*s,0.62*s,spec.a);
-  P("sph",0,0.95*s,0,0.95*s,1.6*s,0.85*s,spec.c,0,0,waddle);
-  P("sph",0,0.88*s,0.3*s,0.72*s,1.3*s,0.5*s,spec.b,0,0,waddle);
+  var step=anim.moving?Math.sin(anim.phase)*0.18*s:0;
+  P("box",-0.24*s,0.08*s,0.14*s+step,0.34*s,0.14*s,0.64*s,"#3a3f44");
+  P("box",0.24*s,0.08*s,0.14*s-step,0.34*s,0.14*s,0.64*s,"#3a3f44");
+  if(curDetail) [-1,1].forEach(function(sd){
+    for(var ci=0;ci<3;ci++)
+      PM(9,"cone",sd*0.24*s+(ci-1)*0.11*s,0.06*s,0.5*s+(sd<0?step:-step),
+        0.07*s,0.22*s,0.07*s,"#22262a",1.85,0,0);
+  });
+  P("cone",0,0.3*s,-0.48*s,0.4*s,0.7*s,0.3*s,spec.c,2.6,0,0);
+  P("sph",0,0.98*s,0,0.95*s,1.62*s,0.85*s,spec.c,0,0,waddle);
+  P("sph",0,0.9*s,0.3*s,0.7*s,1.32*s,0.5*s,"#ffffff",0,0,waddle);
   var flap=anim.moving?Math.sin(anim.phase)*0.4:0.1;
-  pivotPart("box",-0.48*s,1.25*s,0,0,0,0.45+flap,-0.12*s,-0.4*s,0,0.2*s,0.95*s,0.5*s,spec.c);
-  pivotPart("box",0.48*s,1.25*s,0,0,0,-0.45-flap,0.12*s,-0.4*s,0,0.2*s,0.95*s,0.5*s,spec.c);
-  P("sph",0,1.92*s,0.05*s,0.66*s,0.62*s,0.62*s,spec.c);
-  P("cone",0,1.86*s,0.5*s,0.3*s,0.55*s,0.26*s,spec.a,Math.PI/2,0,0);
+  pivotPart("sph",-0.48*s,1.28*s,0,0,0,0.45+flap,-0.12*s,-0.42*s,0,0.22*s,1.0*s,0.52*s,spec.c);
+  pivotPart("sph",0.48*s,1.28*s,0,0,0,-0.45-flap,0.12*s,-0.42*s,0,0.22*s,1.0*s,0.52*s,spec.c);
+  P("sph",0,1.95*s,0.05*s,0.66*s,0.62*s,0.62*s,spec.c);
+  /* keisaripingviinin oranssit korvaläikät + nokka */
   if(curDetail){
-    P("sph",-0.3*s,1.9*s,0.3*s,0.2*s,0.16*s,0.14*s,"#ffb3c2");
-    P("sph",0.3*s,1.9*s,0.3*s,0.2*s,0.16*s,0.14*s,"#ffb3c2");
+    P("sph",-0.31*s,1.94*s,0.16*s,0.18*s,0.34*s,0.3*s,"#f5a623",0,0,0.3);
+    P("sph",0.31*s,1.94*s,0.16*s,0.18*s,0.34*s,0.3*s,"#f5a623",0,0,-0.3);
+    P("sph",0,1.72*s,0.3*s,0.5*s,0.3*s,0.34*s,"#f5d76e");
   }
-  eyes(0,2.02*s,0.3*s,0.2*s,0.11*s);
+  PM(9,"cone",0,1.9*s,0.5*s,0.26*s,0.6*s,0.22*s,"#2b2b2b",Math.PI/2,0,0);
+  if(curDetail) PM(9,"cone",0,1.82*s,0.44*s,0.2*s,0.45*s,0.16*s,"#e8590c",Math.PI/2+0.15,0,0);
+  eyes(0,2.06*s,0.3*s,0.2*s,0.105*s,"#161616");
 }
-
-/* ---------- FNaF-animatronikit ---------- */
 function buildAnimatronic(spec,anim){
   var s=spec.s,moving=anim.moving,ph=anim.phase;
   var slump=spec.slumped?0.34:0;
@@ -6297,7 +6763,15 @@ function buildToy(spec,anim){
   }
 }
 function buildAnimalModel(type,anim){
-  curMat=6;
+  /* materiaali lajin mukaan: turkki / suomut / höyhenet / iho / märkä iho */
+  curMat=(type==="kala"||type==="krokotiili"||type==="kilpikonna"||
+    type==="stegosaurus"||type==="triceratops"||type==="velociraptor"||
+    type==="brachiosaurus"||type==="trex"||type==="pterodactyl"||type==="rodan"||
+    type==="godzilla"||type==="babyGodzilla"||type==="kingGhidorah")?8:
+    (type==="papukaija"||type==="pingviini"||type==="mothra")?10:
+    (type==="norsu"||type==="possu"||type==="kong")?11:
+    (type==="delfiini"||type==="hai"||type==="valas"||type==="mustekala")?12:
+    type==="mechagodzilla"?2:6;
   var spec=MODELS[type]||{kind:"quad",c:"#b08968",b:"#e8d8c0",a:"#6f4e2e",s:1,ears:"point",tail:"long"};
   spec.type=type;
   anim.headYaw=anim.headYaw||0; anim.headPitch=anim.headPitch||0;
