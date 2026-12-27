@@ -14,7 +14,7 @@ button{font-family:inherit;cursor:pointer}
 .hidden{display:none!important}
 /* ---------- HUD ---------- */
 #hud{position:fixed;inset:0;pointer-events:none;z-index:5}
-.panel{background:rgba(8,14,24,.62);border:2px solid rgba(255,255,255,.28);border-radius:14px;backdrop-filter:blur(3px)}
+.panel{background:rgba(10,8,32,.62);border:2px solid rgba(255,110,199,.55);border-radius:14px;backdrop-filter:blur(3px);box-shadow:0 0 14px rgba(255,45,150,.25),inset 0 0 12px rgba(53,199,255,.12)}
 #stats{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:8px;padding:8px 12px;min-width:150px}
 #money{font-size:26px;font-weight:900;color:#7dff8a;text-shadow:2px 2px 0 #000;letter-spacing:.5px}
 #stars{font-size:22px;letter-spacing:3px;color:#ffd83d;text-shadow:2px 2px 0 #000;min-height:26px}
@@ -22,6 +22,9 @@ button{font-family:inherit;cursor:pointer}
 .bar{height:12px;background:rgba(0,0,0,.55);border:1px solid #fff;border-radius:7px;overflow:hidden;margin-top:4px}
 .bar>i{display:block;height:100%;background:linear-gradient(90deg,#ff4757,#ff6b81);width:100%}
 #level{font-size:14px;font-weight:700;margin-top:4px;text-shadow:1px 1px 0 #000}
+#clock{font-size:14px;font-weight:900;color:#8be9ff;text-shadow:1px 1px 0 #000;margin-top:3px}
+#loc{font-size:13px;font-weight:900;color:#ff9ed2;text-shadow:1px 1px 0 #000}
+#driftTag{position:absolute;top:34%;left:50%;transform:translateX(-50%) rotate(-3deg);font-size:30px;font-weight:900;font-style:italic;color:#35c7ff;text-shadow:2px 2px 0 #ff2d96,4px 4px 0 #000;opacity:0;transition:opacity .15s}
 #topright{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:8px;text-align:right}
 #fps{display:inline-block;padding:5px 10px;font-weight:900;font-size:15px}
 #ver{display:inline-block;padding:5px 10px;font-weight:900;font-size:13px;color:#ffd83d;margin-left:5px}
@@ -32,30 +35,50 @@ button{font-family:inherit;cursor:pointer}
 #arrow{font-size:34px;color:#ffd83d;display:inline-block;transition:transform .08s linear}
 #toast{position:absolute;bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:10px;max-width:min(58vw,340px);padding:9px 15px;font-size:17px;font-weight:900;text-align:center;text-shadow:1px 1px 0 #000;opacity:0;transition:opacity .25s}
 #bustedWrap{position:absolute;top:22%;left:50%;transform:translateX(-50%);width:min(320px,70vw);padding:8px 12px;text-align:center;font-weight:900;color:#ff8080}
-#speedo{position:absolute;right:12px;bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:6px 12px;font-size:24px;font-weight:900;text-align:center}
+#speedo{position:absolute;right:12px;bottom:calc(224px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:6px 12px;font-size:24px;font-weight:900;text-align:center}
 #speedo small{display:block;font-size:11px;color:#bfe3ff}
 /* joystick + buttons */
 #joy{position:absolute;left:18px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:132px;height:132px;border-radius:50%;background:rgba(10,18,30,.38);border:2px solid rgba(255,255,255,.45);pointer-events:auto}
 #joyKnob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(255,255,255,.75);border:2px solid #123;box-shadow:0 3px 10px rgba(0,0,0,.4)}
-#btns{position:absolute;right:12px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:grid;grid-template-columns:74px 74px;gap:9px;pointer-events:auto}
+#btns{position:absolute;right:10px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:grid;grid-template-columns:72px 72px 72px;gap:8px;pointer-events:auto}
 .abtn{min-height:62px;border-radius:16px;border:2px solid rgba(255,255,255,.65);background:rgba(10,20,36,.68);color:#fff;font-size:14px;font-weight:900;text-shadow:1px 1px 0 #000;padding:4px}
 .abtn:active{transform:scale(.94);background:rgba(255,180,0,.8)}
 .abtn.big{grid-column:span 2;min-height:56px;font-size:18px;background:rgba(0,120,60,.78)}
+.abtn.ctx{background:rgba(140,70,0,.82);font-size:15px}
+.abtn.atk{background:rgba(150,20,50,.78)}
+#bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bubble{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#14202e;font-size:15px;font-weight:900;padding:5px 10px;border-radius:12px;border:2px solid #14202e;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.bubble:after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:#14202e;border-bottom:0}
+#fade{position:fixed;inset:0;background:#05070f;opacity:0;pointer-events:none;transition:opacity .7s;z-index:40;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#cfe6ff;text-shadow:2px 2px 0 #000}
+#weaponLine{font-size:14px;font-weight:900;color:#ffd83d;text-shadow:1px 1px 0 #000;margin-top:3px}
+#surrenderBtn{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-height:64px;padding:10px 26px;border-radius:18px;border:3px solid #fff;background:linear-gradient(180deg,#ffb400,#e07b00);color:#1a1206;font-size:23px;font-weight:900;pointer-events:auto;box-shadow:0 0 22px rgba(255,180,0,.85);animation:surrPulse .7s infinite alternate;z-index:6}
+@keyframes surrPulse{from{scale:1}to{scale:1.06}}
+#hurtFlash{position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 42%,rgba(255,30,30,.55));opacity:0;pointer-events:none;transition:opacity .35s;z-index:8}
+#weaponWheel{position:fixed;inset:0;z-index:30;background:rgba(5,8,20,.45);display:flex;align-items:center;justify-content:center}
+#wheelCircle{position:relative;width:min(320px,86vw);height:min(320px,86vw);border-radius:50%;background:rgba(10,16,34,.82);border:3px solid rgba(255,110,199,.7);box-shadow:0 0 34px rgba(255,45,150,.45),inset 0 0 40px rgba(53,199,255,.18)}
+#wheelCenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44%;text-align:center;font-weight:900;font-size:17px;text-shadow:1px 1px 0 #000;pointer-events:none}
+#wheelCenter small{display:block;font-size:12px;color:#bfe3ff;margin-top:4px}
+.wheelBtn{position:absolute;width:82px;height:82px;margin:-41px;border-radius:50%;border:3px solid rgba(255,255,255,.55);background:rgba(24,34,58,.95);color:#fff;font-size:13px;font-weight:900;text-shadow:1px 1px 0 #000;padding:4px;line-height:1.15}
+.wheelBtn .wic{font-size:30px;display:block}
+.wheelBtn.sel{background:#ffb400;color:#14100a;border-color:#fff;box-shadow:0 0 18px rgba(255,180,0,.9)}
+.wheelBtn:active{transform:scale(.93)}
 #tiles{position:absolute;left:8px;top:178px;display:flex;flex-direction:column;gap:8px;pointer-events:auto}
 .tile{min-width:104px;min-height:48px;border-radius:13px;border:2px solid rgba(255,255,255,.5);background:rgba(10,20,36,.66);color:#fff;font-size:15px;font-weight:900;text-shadow:1px 1px 0 #000;padding:6px 8px}
 .tile:active{transform:scale(.95)}
 @media (max-width:640px){#stats{min-width:122px;padding:6px 9px}#money{font-size:22px}#level{font-size:12px}#fps,#ver{font-size:11px;padding:4px 6px}#minimap{width:92px;height:92px}#mission{top:calc(140px + env(safe-area-inset-top,0px));max-width:66vw;font-size:14px;padding:6px 10px}#arrowWrap{top:212px}#tiles{top:252px}.tile{min-width:96px;min-height:44px;font-size:14px}}
-@media (max-height:500px){#minimap{width:86px;height:86px}#tiles{top:150px}.tile{min-height:40px;min-width:92px;font-size:13px}#joy{width:108px;height:108px}#btns{grid-template-columns:64px 64px}.abtn{min-height:50px}#speedo{bottom:158px}#mission{font-size:14px}}
+@media (max-height:500px){#minimap{width:86px;height:86px}#tiles{top:150px}.tile{min-height:40px;min-width:92px;font-size:13px}#joy{width:108px;height:108px}#btns{grid-template-columns:62px 62px 62px;gap:6px}.abtn{min-height:48px;font-size:13px}#speedo{bottom:190px}#mission{font-size:14px}}
+@media (max-width:640px){#title{margin-top:1vh}#title .gta{font-size:clamp(32px,9vw,44px)}#menu{justify-content:flex-start;padding-top:10px}.menuCard{margin-top:10px;padding:11px}.how{font-size:13px;line-height:1.45}}
+@media (max-height:700px){#title{margin-top:0}#title .gta{font-size:clamp(30px,7vh,54px)}#playBtn{min-height:58px;font-size:28px}}
 /* ---------- Menu ---------- */
 #menu{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px 14px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,rgba(5,10,25,.12) 30%,rgba(5,10,25,.78));overflow-y:auto}
 #title{text-align:center;margin-top:4vh;animation:pop .7s ease}
 @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
-#title .gta{font-size:clamp(38px,10vw,84px);font-weight:900;font-style:italic;letter-spacing:1px;line-height:.95;color:#fff;text-shadow:4px 4px 0 #0b3d91,8px 8px 0 rgba(0,0,0,.55)}
-#title .sub{font-size:clamp(16px,4vw,26px);font-weight:900;color:#ffd83d;text-shadow:2px 2px 0 #000;letter-spacing:4px;margin-top:6px}
-#title .v{display:inline-block;margin-top:8px;background:#e63946;border:2px solid #fff;border-radius:999px;padding:3px 14px;font-weight:900}
+#title .gta{font-size:clamp(38px,10vw,84px);font-weight:900;font-style:italic;letter-spacing:1px;line-height:.95;color:#fff;background:linear-gradient(180deg,#fff 18%,#ffd7f2 42%,#ff2d96 68%,#35c7ff 105%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(3px 3px 0 #2b0a4a) drop-shadow(0 0 16px rgba(255,45,150,.65))}
+#title .sub{font-size:clamp(16px,4vw,26px);font-weight:900;color:#8be9ff;text-shadow:2px 2px 0 #000,0 0 14px rgba(53,199,255,.9);letter-spacing:4px;margin-top:6px}
+#title .v{display:inline-block;margin-top:8px;background:linear-gradient(90deg,#ff2d96,#ff7b2e);border:2px solid #fff;border-radius:999px;padding:3px 16px;font-weight:900;box-shadow:0 0 16px rgba(255,45,150,.8)}
 .menuCard{width:min(520px,94vw);margin-top:14px;padding:14px;background:rgba(7,13,26,.78);border:2px solid rgba(255,255,255,.35);border-radius:18px;text-align:center}
-#playBtn{width:100%;min-height:70px;font-size:34px;font-weight:900;font-style:italic;color:#fff;background:linear-gradient(180deg,#35c759,#128a3e);border:3px solid #fff;border-radius:16px;text-shadow:2px 2px 0 rgba(0,0,0,.45);box-shadow:0 6px 0 #075c27}
-#playBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #075c27}
+#playBtn{width:100%;min-height:70px;font-size:34px;font-weight:900;font-style:italic;color:#fff;background:linear-gradient(180deg,#ff5db1,#d8116f 55%,#8e0e63);border:3px solid #fff;border-radius:16px;text-shadow:2px 2px 0 rgba(0,0,0,.45);box-shadow:0 6px 0 #5c0840,0 0 22px rgba(255,45,150,.65)}
+#playBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #5c0840}
 .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 .mbtn{min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.13);color:#fff;font-size:15px;font-weight:800}
 .mbtn.sel{background:#ffb400;color:#111;border-color:#fff}
@@ -87,24 +110,34 @@ button{font-family:inherit;cursor:pointer}
     <div id="stars"></div>
     <div class="bar"><i id="hpFill"></i></div>
     <div id="level">Taso 1</div>
+    <div id="clock">🕐 16:00</div>
+    <div id="loc">🌴 Ocean Drive</div>
+    <div id="weaponLine">👊 Nyrkit</div>
   </div>
   <div id="mission" class="panel hidden"></div>
   <div id="arrowWrap" class="hidden"><span id="arrow">⬆</span><div id="distTxt"></div></div>
   <div id="topright">
-    <span id="fps" class="panel">FPS 60</span><span id="ver" class="panel">VERSIO 1</span>
+    <span id="fps" class="panel">FPS 60</span><span id="ver" class="panel">VERSIO 3</span>
     <canvas id="minimap" width="236" height="236"></canvas>
   </div>
   <div id="tiles">
     <button class="tile" id="missionBtn">🎯 TEHTÄVÄ</button>
     <button class="tile" id="shopBtn">🛒 KAUPPA</button>
+    <button class="tile" id="weaponBtn">🔫 ASE: 👊</button>
     <button class="tile" id="pauseBtn">⏸ VALIKKO</button>
   </div>
   <div id="bustedWrap" class="panel hidden">🚔 POLIISI NAPPAA SINUT!<div class="bar"><i id="bustedFill" style="background:#ff4757;width:0%"></i></div></div>
+  <div id="driftTag">🔥 DRIFTI!</div>
+  <button id="surrenderBtn" class="hidden">🙌 NOSTA KÄDET</button>
+  <div id="bubbles"></div>
   <div id="toast" class="panel"></div>
   <div id="speedo" class="panel hidden">0<small>km/h</small></div>
   <div id="joy"><div id="joyKnob"></div></div>
   <div id="btns">
     <button class="abtn big" id="enterBtn">🚗 AUTOON</button>
+    <button class="abtn ctx" id="contextBtn">🏠 KOTI</button>
+    <button class="abtn atk" id="punchBtn">👊 LYÖ</button>
+    <button class="abtn atk" id="shootBtn">🔫 AMMU</button>
     <button class="abtn" id="jumpBtn">⬆ HYPPY</button>
     <button class="abtn" id="runBtn">🏃 JUOKSE</button>
     <button class="abtn" id="hornBtn">📯 TORVI</button>
@@ -115,8 +148,8 @@ button{font-family:inherit;cursor:pointer}
 <div id="menu">
   <div id="title">
     <div class="gta">GRAND<br>THEFT AUTO</div>
-    <div class="sub">🌴 PALMUKAUPUNKI 🌴</div>
-    <div class="v">VERSIO 1</div>
+    <div class="sub">🌴 VICE CITY 🌴</div>
+    <div class="v">✨ VERSIO 3 ✨</div>
   </div>
   <div class="menuCard">
     <button id="playBtn">▶ PELAA</button>
@@ -132,9 +165,12 @@ button{font-family:inherit;cursor:pointer}
     </div>
     <div class="how">
       🕹 <b>Vasen joystick</b> liikkuu · <b>oikea sormi</b> kääntää kameraa yhtä aikaa.<br>
-      🚗 Mene auton viereen ja paina <b>AUTOON</b> — miehitetystä autosta kuski heitetään ulos!<br>
-      🎯 Tee tehtäviä, ansaitse rahaa ja osta kaupoista. Varo poliiseja ⭐<br>
-      ⌨ Näppäimet: WASD, Shift juokse, Välilyönti hyppää, E autoon/ulos.
+      🚗 <b>AUTOON</b> — miehitetystä autosta kuski heitetään ulos! Liikenne ajaa oikealla kaistalla.<br>
+      👊 <b>LYÖ</b> ja 🔫 <b>AMMU</b> — osta aseita asekaupasta, 🔫 <b>ASE</b>-nappi avaa asepyörän.<br>
+      🏠 <b>Oma koti</b> lännessä: nuku sängyssä, säilö autot autotalliin.<br>
+      🌉 Kaksi saarta + sillat: <b>Länsisaarella</b> lentokenttä, stadion ja lähiö · <b>Majakkasaari</b> idässä.<br>
+      🚗 Osta autoja <b>autokaupasta</b>, tuunaa pajalla: moottori, renkaat, nitro, panssari.<br>
+      🎯 Tehtävät ja kaupat · 😡 NPC lyö takaisin jos kiusaat · 🚔 poliisin käskiessä 🙌 nosta kädet tai pakene!<br>⌨ WASD, Shift, Välilyönti, E auto, F lyö, R ammu, Q asepyörä, N nitro.
     </div>
   </div>
 </div>
@@ -151,7 +187,7 @@ button{font-family:inherit;cursor:pointer}
 </div></div>
 
 <div id="pauseSheet" class="sheet hidden"><div class="card" style="text-align:center">
-  <h2>⏸ Tauko</h2><div class="sub2">Grand Theft Auto · VERSIO 1</div>
+  <h2>⏸ Tauko</h2><div class="sub2">Grand Theft Auto · VICE CITY · VERSIO 3</div>
   <div class="row" id="gfxRow2">
     <button class="mbtn" data-gfx="kevyt">⚡ Kevyt</button>
     <button class="mbtn" data-gfx="normaali">🎨 Normaali</button>
@@ -165,12 +201,16 @@ button{font-family:inherit;cursor:pointer}
   <button class="closeBtn" id="resumeBtn" style="background:#128a3e">▶ Jatka pelaamista</button>
 </div></div>
 
+<div id="hurtFlash"></div>
+<div id="weaponWheel" class="hidden"><div id="wheelCircle"><div id="wheelCenter"></div></div></div>
+<div id="fade">😴 NUKUT…</div>
 <div id="errBox" class="hidden"></div>
 <script>
 "use strict";
-/* ================= Grand Theft Auto VERSIO 1 =================
-   Aito 3D (WebGL) palmukaupunki. Ei ulkoisia palveluita/CDN:iä.
-   Tallennus: grandTheftAutoSave_v1 */
+/* ================= Grand Theft Auto VERSIO 3 — VICE CITY =================
+   Aito 3D (WebGL) neon-palmukaupunki: silta Majakkasaarelle, satama,
+   drifti, radio, päivä-yö neonvaloilla. Ei ulkoisia palveluita/CDN:iä.
+   Tallennus: grandTheftAutoSave_v1 (sama avain kuin Versio 1 — rahat säilyvät) */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
 const dist2=(x1,z1,x2,z2)=>{const dx=x2-x1,dz=z2-z1;return dx*dx+dz*dz};
@@ -181,11 +221,25 @@ function angDiff(a,b){let d=(b-a)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Ma
 
 /* ---------- Tallennus ---------- */
 const SAVE_KEY="grandTheftAutoSave_v1";
-let save={money:500,level:1,xp:0,outfit:0,engine:0,gfx:"kevyt",missionsDone:0};
+let save={money:500,level:1,xp:0,outfit:0,engine:0,gfx:"kevyt",missionsDone:0,cap:false,neon:false,radio:true,shades:true,
+ weapons:["nyrkki"],weapon:"nyrkki",ammo:{pistooli:0,haulikko:0,rk:0},home:true,garage:[],ownedCars:[],
+ tires:0,nitroLvl:0,armor:0,energy:100,carColor:null};
 try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(s&&typeof s==="object")save=Object.assign(save,s);}catch(e){}
+/* Versio 3 -migraatio: uudet kentät vanhaan tallennukseen, vanhat arvot säilyvät */
+if(!Array.isArray(save.weapons)||!save.weapons.length)save.weapons=["nyrkki"];
+if(!save.weapons.includes("nyrkki"))save.weapons.unshift("nyrkki");
+if(!save.weapons.includes(save.weapon))save.weapon="nyrkki";
+if(!save.ammo||typeof save.ammo!=="object")save.ammo={pistooli:0,haulikko:0,rk:0};
+for(const k of["pistooli","haulikko","rk"])save.ammo[k]=Math.max(0,save.ammo[k]|0);
+if(!Array.isArray(save.garage))save.garage=[];
+if(!Array.isArray(save.ownedCars))save.ownedCars=[];
+save.garage=save.garage.filter(c=>c&&isFinite(c.type)).slice(0,4);
+save.tires=clamp(save.tires|0,0,3);save.nitroLvl=clamp(save.nitroLvl|0,0,3);save.armor=clamp(save.armor|0,0,3);
+save.engine=clamp(save.engine|0,0,5);save.energy=clamp(isFinite(save.energy)?save.energy:100,0,100);
 function doSave(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){} updateSaveInfo();}
-function updateSaveInfo(){$("saveInfo").textContent="💰 "+save.money+" € · ⭐ Taso "+save.level+" · 🎯 Tehtäviä tehty: "+save.missionsDone;}
-const OUTFITS=[0x2470c8,0xe63946,0x2a9d4a,0xffb400,0x8e44ad,0x111418,0xff6b9d,0xffffff];
+function updateSaveInfo(){$("saveInfo").textContent="💰 "+save.money+" € · ⭐ Taso "+save.level+" · 🎯 "+save.missionsDone+" tehtävää · 🏠 autotallissa "+save.garage.length+" autoa · 🔫 "+save.weapons.length+" asetta";}
+const OUTFITS=[0x2470c8,0xe63946,0x2a9d4a,0xffb400,0x8e44ad,0x111418,0xff6b9d,0xffffff,0x12c2b8,0xff7b2e];
+const NEON=[0xff2d96,0x35c7ff,0xffd83d,0x7dff8a,0xb26bff,0xff7b2e];
 
 /* ================= WebGL ================= */
 const canvas=$("gl"); let gl=null;
@@ -285,7 +339,21 @@ const SHOPS=[
  {id:"ruoka",name:"🍔 Burger-paikka",x:-60,z:-38,color:0xe63946,sign:0xffd83d},
  {id:"vaate",name:"👕 Vaatekauppa",x:60,z:22,color:0x8e44ad,sign:0xff6b9d},
  {id:"tuunaus",name:"🔧 Tuunauspaja",x:-120,z:82,color:0x2470c8,sign:0x35c7ff},
+ {id:"ase",name:"🔫 Asekauppa",x:120,z:-98,color:0x3a3f47,sign:0xff4757},
+ {id:"auto",name:"🚗 Autokauppa",x:120,z:82,color:0x0e6b6b,sign:0x35c7ff},
 ];
+const HOME={x:-128,z:-128,doorX:-128,doorZ:-113,garage:{x1:-114,z1:-139,x2:-95,z2:-117,cx:-104.5,cz:-128}};
+const INSIDE={x:0,z:430,bedX:-9,bedZ:421,doorX:0,doorZ:442};
+const POLICE_STATION={x:0,z:-128,frontX:0,frontZ:-101,yardZ:-108};
+const WEAPONS={
+ nyrkki:{name:"Nyrkit",ic:"👊",melee:true,range:2.3,dmg:34,cd:.38},
+ maila:{name:"Pesäpallomaila",ic:"🏏",price:150,melee:true,range:2.9,dmg:58,cd:.5},
+ pistooli:{name:"Pistooli",ic:"🔫",price:500,range:55,dmg:52,cd:.34,ammoPrice:60,ammoAmt:24,startAmmo:36},
+ haulikko:{name:"Haulikko",ic:"💥",price:1200,range:26,dmg:105,cd:.95,ammoPrice:90,ammoAmt:12,startAmmo:16},
+ rk:{name:"Rynnäkkökivääri",ic:"🎯",price:2500,range:70,dmg:42,cd:.13,ammoPrice:140,ammoAmt:60,startAmmo:90},
+};
+const WEAPON_ORDER=["nyrkki","maila","pistooli","haulikko","rk"];
+const CAR_PRICES=[800,4000,1500,1000,1200,1600,2800,2000]; // CARTYPES-järjestys
 function palm(B,x,z,s){
  s=s||1;const lean=rr(-.12,.12),h=rr(5.5,7.5)*s;
  for(let i=0;i<4;i++){const t=i/4;
@@ -323,13 +391,226 @@ function building(B,x,z,w,d,h,col,shop){
  box(B,x,1.25,z+d/2+.12,1.7,2.5,.18,hex(0x22303f),0,0,0,.25);
  if(shop){box(B,x,3.6,z+d/2+.35,w*.92,1.5,.5,hex(shop.sign),0,0,0,1);
    box(B,x,2.85,z+d/2+1.1,w*.8,.18,2.2,hex(shop.color),0,.28,0,.2);}
+ // VICE CITY: neonvalot, parvekkeet ja koristeraitat
+ const neonC=hex(pick(NEON));
+ if(rnd()<.62){ // pystyneonkyltti kulmassa
+   const sx=x+w/2+.55,signH=Math.min(h-2,rr(6,15));
+   box(B,sx,signH/2+2.4,z+d/2-.4,.5,signH,1.5,neonC,0,0,0,1.7);
+   box(B,sx,signH+3,z+d/2-.4,.72,.72,1.8,hex(0xffffff),0,0,0,1.8);
+   flat(B,sx-2.6,z+d/2-2.6,sx+2.6,z+d/2+2.4,.16,neonC,.55,.16); // neonheijastus kadulla
+ }
+ if(rnd()<.7){ // vaakaneonraita katonrajassa + pohjakerroksessa
+   box(B,x,h-.55,z+d/2+.14,w+.24,.34,.2,neonC,0,0,0,1.5);
+   box(B,x,h-.55,z-d/2-.14,w+.24,.34,.2,neonC,0,0,0,1.2);
+   box(B,x-w/2-.14,h-.55,z,.2,.34,d+.24,neonC,0,0,0,1.2);
+   box(B,x+w/2+.14,h-.55,z,.2,.34,d+.24,neonC,0,0,0,1.2);
+   box(B,x,2.78,z+d/2+.14,w*.96,.26,.18,neonC,0,0,0,1.4);
+ }
+ if(h<30&&rnd()<.75)for(let f=1;f<floors;f++){const y=1.35+f*3.4;if(y>h-1.4)break;
+   // parvekkeet etujulkisivulla
+   for(let i=0;i<colsX;i++){const wx=x-w/2+(i+.5)*(w/colsX);
+     box(B,wx,y,z+d/2+.55,1.9,.16,1.1,shade(c,.8));
+     box(B,wx,y+.5,z+d/2+1.05,1.9,.72,.1,hex(0xe8eef2),0,0,0,.12);}}
  colliders.push({x1:x-w/2,z1:z-d/2,x2:x+w/2,z2:z+d/2});
 }
 let staticBuf=null,staticCount=0;
+function buildHome(B){
+ // OMA KOTI: talo + autotalli + piha (kortteli -120,-120)
+ flat(B,-141,-141,-99,-99,.1,hex(0x4da344));
+ flat(B,-114,-118,-95,-86,.11,hex(0x9aa1a9));                 // ajotie autotallille
+ flat(B,-131,-116,-125,-86,.115,hex(0xd8c9a3));              // kävelytie ovelle
+ for(let i=0;i<4;i++)flat(B,-113,-112+i*7,-96,-111.6+i*7,.13,hex(0xf5f5f5));
+ // talo
+ box(B,HOME.x,3.4,HOME.z,17,6.8,16,hex(0xf6c9d8));
+ box(B,HOME.x,7.6,HOME.z,18.6,1.1,17.6,hex(0x8e2a4a));
+ cone(B,HOME.x,8.1,HOME.z,11.5,3.6,hex(0xb03a5a),4);
+ box(B,HOME.x,2.1,HOME.z+8.15,2.4,4.2,.35,hex(0x5a3420),0,0,0,.3);   // etuovi
+ box(B,HOME.x,4.9,HOME.z+8.3,5.4,1,.5,hex(0xff2d96),0,0,0,1.6);      // neon-kyltti
+ for(const wx of[-5.5,5.5]){box(B,HOME.x+wx,3.6,HOME.z+8.12,3,2.6,.25,hex(0x9fd4ee),0,0,0,.85);
+   box(B,HOME.x+wx,3.6,HOME.z-8.12,3,2.6,.25,hex(0x9fd4ee),0,0,0,.7);}
+ for(const wz of[-4,4])box(B,HOME.x-8.62,3.6,HOME.z+wz,.25,2.6,3,hex(0x9fd4ee),0,0,0,.7);
+ box(B,HOME.x,1.1,HOME.z+9.3,6,.35,2.4,hex(0xe8dcc8));                // kuisti
+ for(const s of[-1,1])cyl(B,HOME.x+s*2.7,2.6,HOME.z+10.2,.16,5.2,hex(0xffffff),0,7);
+ box(B,HOME.x,5.35,HOME.z+9.6,6.4,.3,3.2,hex(0x8e2a4a));
+ colliders.push({x1:HOME.x-8.5,z1:HOME.z-8,x2:HOME.x+8.5,z2:HOME.z+8});
+ // autotalli (avoin eteläpuoli, mahtuu 4 autoa)
+ const g=HOME.garage;
+ flat(B,g.x1,g.z1,g.x2,g.z2,.12,hex(0x565d66));
+ for(let i=0;i<2;i++)for(let j=0;j<2;j++)
+   flat(B,g.cx-8.6+i*9.4,g.cz-8.6+j*9.4,g.cx-1.4+i*9.4,g.cz-1.4+j*9.4,.14,hex(0xffd83d),.25,.35);
+ box(B,g.x1+.4,3,g.cz,.8,6,g.z2-g.z1,hex(0xbfe3dd));                  // länsiseinä
+ box(B,g.x2-.4,3,g.cz,.8,6,g.z2-g.z1,hex(0xbfe3dd));                 // itäseinä
+ box(B,g.cx,3,g.z1+.4,g.x2-g.x1,6,.8,hex(0xbfe3dd));                 // takaseinä
+ box(B,g.cx,6.4,g.cz,g.x2-g.x1+1.6,.8,g.z2-g.z1+1.6,hex(0x2470c8));  // katto
+ box(B,g.cx,5.1,g.z2+.3,g.x2-g.x1,.9,.5,hex(0x35c7ff),0,0,0,1.5);    // neonreuna
+ box(B,g.x1+1.2,2.6,g.z2+.2,2.2,5.2,.4,hex(0x8b95a1));               // avoin ovi sivulla
+ box(B,g.x2-1.2,2.6,g.z2+.2,2.2,5.2,.4,hex(0x8b95a1));
+ colliders.push({x1:g.x1,z1:g.z1,x2:g.x1+.8,z2:g.z2});
+ colliders.push({x1:g.x2-.8,z1:g.z1,x2:g.x2,z2:g.z2});
+ colliders.push({x1:g.x1,z1:g.z1,x2:g.x2,z2:g.z1+.8});
+ palm(B,-138,-104);palm(B,-100,-104);tree(B,-138,-136);
+ for(let i=0;i<6;i++)box(B,-140+i*3.4,.8,-99.5,.24,1.6,.24,hex(0xffffff)); // aita
+ box(B,-131.5,1.25,-99.5,17.5,.18,.14,hex(0xffffff));
+}
+function buildPoliceStation(B){
+ // POLIISIASEMA (kortteli 0,-120)
+ const px=POLICE_STATION.x,pz=POLICE_STATION.z;
+ flat(B,px-21,pz-21,px+21,pz+29,.1,hex(0x565d66));            // piha/asfaltti
+ for(let i=0;i<5;i++)flat(B,px-18+i*8.4,pz+13,px-17.6+i*8.4,pz+24,.13,hex(0xf5f5f5));
+ flat(B,px-4,pz+10,px+4,pz+29,.12,hex(0xd8c9a3));             // kävelytie
+ box(B,px,7,pz,34,14,20,hex(0xe8eef2));                       // päärakennus
+ box(B,px,14.6,pz,35.4,1.2,21.4,hex(0x14418f));              // sininen kattoreuna
+ box(B,px,10.8,pz+10.3,26,2.2,.7,hex(0x14418f),0,0,0,.9);    // kylttipalkki
+ box(B,px,10.8,pz+10.75,20,1.1,.3,hex(0xffffff),0,0,0,1.5);  // kyltin tekstirivi
+ box(B,px-12.5,10.8,pz+10.75,2.6,1.7,.3,hex(0xff2233),0,0,0,1.6);
+ box(B,px+12.5,10.8,pz+10.75,2.6,1.7,.3,hex(0x2266ff),0,0,0,1.6);
+ for(let i=0;i<6;i++){const wx=px-13.5+i*5.4;                 // ikkunat kaltereilla
+   box(B,wx,6.4,pz+10.12,3.4,4.4,.25,hex(0x9fd4ee),0,0,0,.8);
+   for(let bIdx=-1;bIdx<=1;bIdx++)box(B,wx+bIdx*1.1,6.4,pz+10.3,.14,4.4,.1,hex(0x3c434c));
+   box(B,wx,11.9,pz+10.12,3.4,2.6,.25,hex(0xbfd9e8),0,0,0,.7);}
+ box(B,px,2.6,pz+10.2,5,5.2,.4,hex(0x1c2b3a),0,0,0,.4);      // pääovi
+ for(const s of[-1,1])cyl(B,px+s*4.6,3.4,pz+12.2,.42,6.8,hex(0xffffff),0,9); // pylväät
+ box(B,px,7.1,pz+11.6,12,.6,4.4,hex(0x14418f));              // katos
+ box(B,px,.35,pz+12.6,11,.7,3.4,hex(0xbfc7ce));              // portaat
+ cyl(B,px+14,17.5,pz-6,.14,7,hex(0x8b95a1),0,7);             // lipputanko
+ box(B,px+15.9,20.2,pz-6,3.6,2,.12,hex(0x14418f),0,0,.08,.5);
+ cyl(B,px-11,15.4,pz-4,4.6,.35,hex(0x333a44),0,16);          // helikopterikenttä katolla
+ box(B,px-11,15.65,pz-4,3.4,.12,.8,hex(0xffd83d),0,0,0,.8);
+ box(B,px-11,15.65,pz-4,.8,.12,3.4,hex(0xffd83d),0,0,0,.8);
+ for(const s of[-1,1]){box(B,px+s*19,3,pz+16,1,6,1,hex(0x14418f)); // porttipylväät
+   box(B,px+s*19,6.5,pz+16,1.5,1.5,1.5,hex(s<0?0xff2233:0x2266ff),0,0,0,1.7);}
+ colliders.push({x1:px-17,z1:pz-10,x2:px+17,z2:pz+10});
+ palm(B,px-19,pz+24);palm(B,px+19,pz+24);
+}
+function buildWestIsland(B){
+ // ===== LÄNSISAARI: lentokenttä, stadion, lähiö + länsisilta =====
+ flat(B,-384,-134,-220,154,-.02,hex(0xf2ddab));               // hiekkaranta
+ flat(B,-376,-126,-228,146,.03,hex(0x57a84e));                // nurmi
+ for(const c of[[-376,-126],[-228,-126],[-376,146],[-228,146]])
+   cyl(B,c[0],-.04,c[1],10,.14,hex(0xf2ddab),0,14);
+ const roadC=hex(0x2a2e35),yelC=hex(0xffd83d),lineC=hex(0xf5f5f5);
+ flat(B,-282,-126,-268,146,.09,roadC);                        // päätie pohjoinen-etelä
+ flat(B,-376,23,-228,37,.095,roadC);                          // päätie itä-länsi
+ flat(B,-284.4,-126,-282,146,.12,hex(0xa3aab2));flat(B,-268,-126,-265.6,146,.12,hex(0xa3aab2));
+ for(let t=-122;t<144;t+=8){if(Math.abs(t-30)<11)continue;
+   flat(B,-275.18,t,-274.82,t+3.6,.12,yelC);}
+ for(let t=-372;t<-232;t+=8){if(Math.abs(t+275)<11)continue;
+   flat(B,t,29.82,t+3.6,30.18,.125,yelC);}
+ // länsisilta pääsaarelle (z=30)
+ flat(B,-232,21.5,-158,38.5,.07,hex(0xcbb59a));
+ flat(B,-232,23.4,-158,36.6,.11,roadC);
+ for(let x=-228;x<-162;x+=8)flat(B,x,29.82,x+3.6,30.18,.14,yelC);
+ for(const sz of[22.2,37.8]){box(B,-195,1.05,sz,72,.16,.16,hex(0xe8eef2));
+   box(B,-195,1.3,sz,72,.1,.1,hex(0x35c7ff),0,0,0,1.6);
+   for(let x=-230;x<=-160;x+=7.8)box(B,x,.55,sz,.18,1.1,.18,hex(0x8b95a1));}
+ colliders.push({x1:-230,z1:21.7,x2:-176,z2:22.7});
+ colliders.push({x1:-230,z1:37.3,x2:-176,z2:38.3});
+ for(const px of[-218,-196,-174])cyl(B,px,-1.4,30,2.6,3.4,hex(0x7d8791),0,10);
+ for(const sz of[23.5,36.5])box(B,-184,4.4,sz,.7,8.8,.7,hex(0xbfe3dd));
+ box(B,-184,9.1,30,.8,1.3,14.4,hex(0x35c7ff),0,0,0,1.5);
+ box(B,-184,9.1,30,.95,.55,10.5,hex(0xff2d96),0,0,0,1.7);
+ for(let x=-224;x<-166;x+=21)for(const sz of[23.2,36.8]){
+   cyl(B,x,3,sz,.13,6,hex(0x3c434c),0,6);
+   box(B,x,5.95,sz+(sz<30?1.6:-1.6),.42,.28,.7,hex(0x8be9ff),0,0,0,1.7);}
+ /* lentokenttä */
+ flat(B,-370,-104,-234,-80,.08,hex(0x33383f));                // kiitotie
+ for(let x=-364;x<-240;x+=12)flat(B,x,-92.4,x+6,-91.6,.12,lineC);
+ for(let i=0;i<6;i++){flat(B,-368,-102+i*3.6,-362,-100.4+i*3.6,.12,lineC);
+   flat(B,-242,-102+i*3.6,-236,-100.4+i*3.6,.12,lineC);}
+ flat(B,-370,-78,-234,-74,.1,hex(0xffd83d),.3);
+ building(B,-314,-62,34,15,10,0xaed6e8);                       // terminaali (tien länsipuolella)
+ box(B,-314,11.6,-54.2,28,1.6,.6,hex(0x35c7ff),0,0,0,1.6);
+ cyl(B,-240,9,-62,2.2,18,hex(0xe8eef2),0,10);                 // lennonjohtotorni
+ box(B,-240,19.4,-62,6,3,6,hex(0x9fd4ee),0,0,0,.9);
+ cone(B,-240,20.9,-62,4.4,2.2,hex(0xe63946),8);
+ colliders.push({x1:-242.4,z1:-64.4,x2:-237.6,z2:-59.6});
+ // lentokone kiitotiellä
+ box(B,-322,3.2,-92,30,3.4,3.6,hex(0xf2f5f8));
+ box(B,-305.5,3.5,-92,4,2.6,3.2,hex(0x9fd4ee));
+ box(B,-324,3.4,-92,5,.5,19,hex(0xe63946));                    // siipi
+ box(B,-338,6.4,-92,3.4,5,.6,hex(0xe63946));                   // peräsin
+ box(B,-322,5.2,-92,26,.7,3.8,hex(0xff2d96),0,0,0,.5);
+ for(const wz of[-97,-87])cyl(B,-324,1.6,wz,1.1,3.2,hex(0x3c434c),0,9);
+ colliders.push({x1:-338,z1:-94.5,x2:-306,z2:-89.5});
+ /* stadion */
+ cyl(B,-324,.2,110,27,9.4,hex(0xd8dee6),0,24);
+ cyl(B,-324,9.1,110,24.5,.7,hex(0xff2d96),0,24,.9);
+ cyl(B,-324,9.35,110,19,.5,hex(0x35a852),0,24);
+ flat(B,-338,109.6,-310,110.4,9.65,hex(0xffffff));
+ cyl(B,-324,9.62,110,5,.12,hex(0xffffff),0,18);
+ for(const fx of[-346,-302])for(const fz of[88,132]){
+   cyl(B,fx,10,fz,.35,20,hex(0x3c434c),0,7);
+   box(B,fx,20.6,fz,4.4,2.2,.7,hex(0xfff6c8),Math.atan2(-324-fx,110-fz),0,0,1.9);}
+ colliders.push({x1:-350,z1:84,x2:-298,z2:136});
+ /* lähiö: omakotitalot */
+ const houseCols=[0xf6c9d8,0xf9e2c0,0xbfe3dd,0xfdf0b6,0xffd6e8,0xc9e4c5];
+ const spots=[[-345,-38],[-322,-38],[-245,-38],[-345,-12],[-322,-12],[-245,-12],
+   [-345,54],[-322,54],[-245,54],[-345,76],[-245,76],[-360,100],[-245,122],[-245,140]];
+ for(const sp of spots){const hx=sp[0],hz=sp[1],hc=hex(pick(houseCols));
+   box(B,hx,2.8,hz,14,5.6,12,hc);
+   cone(B,hx,5.6,hz,10.6,3.4,hex(pick([0x8e2a4a,0x2470c8,0x6b4a2a,0x2a7a6b])),4);
+   box(B,hx,1.9,hz+6.12,2,3.8,.3,hex(0x5a3420));
+   for(const wx of[-4,4])box(B,hx+wx,3.4,hz+6.12,2.6,2.2,.25,hex(0x9fd4ee),0,0,0,.8);
+   flat(B,hx-8,hz+6.4,hx+8,hz+11,.1,hex(0x9aa1a9));
+   colliders.push({x1:hx-7,z1:hz-6,x2:hx+7,z2:hz+6});
+   palm(B,hx+9.5,hz+3);tree(B,hx-9.5,hz-3);}
+ for(let z=-118;z<144;z+=17){palm(B,-262,z+rr(-2,2));if(z%34===0)palm(B,-288,z+6);}
+ building(B,-245,-118,17,14,16,0xf6b8a2);
+ building(B,-358,-58,16,14,12,0xb8d0ea);
+}
+function buildInterior(B){
+ // kodin sisätila (erillinen huone kaukana, teleportilla sisään)
+ const cx=INSIDE.x,cz=INSIDE.z;
+ flat(B,cx-15,cz-15,cx+15,cz+15,.05,hex(0xb07a4a));           // puulattia
+ for(let i=0;i<8;i++)flat(B,cx-15,cz-15+i*3.75,cx+15,cz-14.7+i*3.75,.07,hex(0x8a5f36));
+ flat(B,cx-6,cz-3,cx+6,cz+7,.1,hex(0x8e2a4a));                // matto
+ flat(B,cx-5.2,cz-2.2,cx+5.2,cz+6.2,.12,hex(0xff6b9d));
+ // seinät
+ box(B,cx,3,cz-14.4,30,6,1.2,hex(0xf6d9e2));
+ box(B,cx-8.5,3,cz+14.4,13,6,1.2,hex(0xf6d9e2));
+ box(B,cx+8.5,3,cz+14.4,13,6,1.2,hex(0xf6d9e2));
+ box(B,cx-14.4,3,cz,1.2,6,30,hex(0xe8c9d8));
+ box(B,cx+14.4,3,cz,1.2,6,30,hex(0xe8c9d8));
+ box(B,cx,6.3,cz,30,.6,30,hex(0xfff3e0));                     // katto
+ colliders.push({x1:cx-15,z1:cz-15,x2:cx+15,z2:cz-13.8});
+ colliders.push({x1:cx-15,z1:cz+13.8,x2:cx-2,z2:cz+15});
+ colliders.push({x1:cx+2,z1:cz+13.8,x2:cx+15,z2:cz+15});
+ colliders.push({x1:cx-15,z1:cz-15,x2:cx-13.8,z2:cz+15});
+ colliders.push({x1:cx+13.8,z1:cz-15,x2:cx+15,z2:cz+15});
+ // ikkunat + neon
+ for(const wx of[-8,8])box(B,cx+wx,3.6,cz-13.7,6,3,.3,hex(0x35c7ff),0,0,0,1.1);
+ box(B,cx,5.2,cz-13.7,9,.9,.3,hex(0xff2d96),0,0,0,1.8);
+ // sänky
+ box(B,INSIDE.bedX,.55,INSIDE.bedZ,4.6,1.1,7.4,hex(0x6b4a2a));
+ box(B,INSIDE.bedX,1.25,INSIDE.bedZ+.6,4.3,.5,6,hex(0x35c7ff));
+ box(B,INSIDE.bedX,1.35,INSIDE.bedZ-2.6,3.6,.55,1.7,hex(0xffffff));
+ box(B,INSIDE.bedX,2,INSIDE.bedZ-3.9,4.6,2.6,.5,hex(0x6b4a2a));
+ colliders.push({x1:INSIDE.bedX-2.3,z1:INSIDE.bedZ-3.7,x2:INSIDE.bedX+2.3,z2:INSIDE.bedZ+3.7});
+ // sohva + TV
+ box(B,cx+2,1,cz+3,7,1.4,2.6,hex(0x8e44ad));
+ box(B,cx+2,2,cz+4.1,7,2,.7,hex(0x7a3896));
+ box(B,cx+2,2.6,cz-12.9,8,4,.4,hex(0x111418));
+ box(B,cx+2,2.6,cz-12.65,7.4,3.5,.15,hex(0x35a8dd),0,0,0,1.2);
+ box(B,cx+2,.7,cz-12.4,8.6,1.4,1.2,hex(0x5a4632));
+ colliders.push({x1:cx-1.6,z1:cz+1.6,x2:cx+5.6,z2:cz+4.5});
+ // keittiö + pöytä
+ box(B,cx+11.5,1.4,cz-6,4.6,2.8,9,hex(0xe8eef2));
+ box(B,cx+11.5,2.95,cz-6,4.8,.3,9.2,hex(0x3c434c));
+ box(B,cx+12.6,3,cz+6,3.4,6,3.4,hex(0xbfc7ce));               // jääkaappi
+ cyl(B,cx-9,.15,cz+7,2.6,.3,hex(0x8a6844),0,14);
+ cyl(B,cx-9,1.1,cz+7,.3,2,hex(0x6b4a2a),0,8);
+ box(B,cx-9,2.3,cz+7,.7,.7,.7,hex(0xffd83d),0,0,0,1.2);
+ colliders.push({x1:cx+9.1,z1:cz-10.6,x2:cx+14,z2:cz-1.4});
+ // ulko-ovi
+ box(B,cx,2.2,cz+14.2,3.6,4.4,.5,hex(0x5a3420),0,0,0,.35);
+ box(B,cx,5,cz+13.9,5,.8,.4,hex(0x35c7ff),0,0,0,1.4);
+}
 function buildCity(){
  const B=[];
- // maa / ruoho / hiekka / meri
- flat(B,-330,-330,205,330,-.05,hex(0x57a84e));
+ // meri kaikkialla + pääsaari (Vice City) + Länsisaari
+ flat(B,-520,-420,520,420,-.32,hex(0x1b7fc4));
+ flat(B,-520,-420,520,420,-.6,hex(0x0f5f9e));
+ flat(B,-192,-196,205,196,-.05,hex(0x57a84e));
  flat(B,163,-330,207,330,.02,hex(0xf2ddab));                    // ranta
  flat(B,205,-330,420,330,-.25,hex(0x1b7fc4));                  // meri
  flat(B,205,-330,420,330,-.55,hex(0x0f5f9e));
@@ -359,10 +640,12 @@ function buildCity(){
      flat(B,rx-10.6,rz+i*2.4-.7,rx-7.6,rz+i*2.4+.7,.125,lineC);
      flat(B,rx+7.6,rz+i*2.4-.7,rx+10.6,rz+i*2.4+.7,.125,lineC);}
  }
- const palette=[0xe8dcc8,0xd9c8b4,0xc7d3dd,0xe5b8a2,0xb8c9b8,0xf0e0b6,0xd6b8d0,0xaec6cf,0xe8e8e8,0xcbb59a,0x9fb4c7,0xe3cfa8];
+ const palette=[0xf6c9d8,0xf9e2c0,0xbfe3dd,0xf6b8a2,0xc9e4c5,0xfdf0b6,0xe3c6f2,0xaed6e8,0xfff3e0,0xf2c4ce,0xb8d0ea,0xf9d9a8,0xd8f3dc,0xffd6e8];
  const shopAt={};SHOPS.forEach(s=>shopAt[s.x+","+s.z]=s);
  const mids=[-120,-60,0,60,120];
  for(const bx of mids)for(const bz of mids){
+   if(bx===-120&&bz===-120){buildHome(B);continue;}
+   if(bx===0&&bz===-120){buildPoliceStation(B);continue;}
    const shop=SHOPS.find(s=>Math.abs(s.x-bx)<31&&Math.abs(s.z-bz)<31);
    const roll=rnd();
    if(shop){building(B,shop.x,shop.z,24,20,11,shop.color,shop);
@@ -407,8 +690,8 @@ function buildCity(){
  box(B,214,1,40,22,.5,5,hex(0x9a7a52));
  for(let i=0;i<6;i++){cyl(B,205+i*4,-.2,37.8,.3,2.4,hex(0x6b4a2a),0,7);cyl(B,205+i*4,-.2,42.2,.3,2.4,hex(0x6b4a2a),0,7);}
  // vuoret lännessä + pilvet hoitaa dynaaminen
- for(let i=0;i<9;i++)cone(B,-265+rr(-20,20),-2,-260+i*62+rr(-14,14),rr(46,78),rr(38,66),hex(0x5d7a68),8);
- for(let i=0;i<7;i++)cone(B,rr(-240,240),-2,268+rr(-16,16),rr(50,84),rr(34,58),hex(0x64836e),8);
+ for(let i=0;i<7;i++)cone(B,rr(-240,240),-2,272+rr(-16,16),rr(50,84),rr(34,58),hex(0x64836e),8);
+ for(let i=0;i<5;i++)cone(B,-420+rr(-16,16),-2,-240+i*110+rr(-14,14),rr(42,70),rr(34,58),hex(0x5d7a68),8);
  // katuvalot
  for(const r of ROADS)for(let t=-160;t<170;t+=40){
    if(ROADS.some(o=>Math.abs(t-o)<12))continue;
@@ -429,12 +712,99 @@ function buildCity(){
    box(B,rx+8.4,5.3,rz+8.1,.34,.34,.1,hex(0xffcc00),0,0,0,.3);
    box(B,rx+8.4,4.78,rz+8.1,.34,.34,.1,hex(0x33dd66),0,0,0,.8);
  }
+ /* ===== VERSIO 2: silta Majakkasaarelle ===== */
+ flat(B,158,-67,256,-53,.07,hex(0xcbb59a));                 // sillan pohja
+ flat(B,158,-64.6,256,-55.4,.11,hex(0x2a2e35));             // ajorata
+ for(let x=162;x<254;x+=8)flat(B,x,-60.18,x+3.6,-59.82,.14,yelC);
+ flat(B,158,-67,256,-64.6,.13,hex(0xa3aab2));flat(B,158,-55.4,256,-53,.13,hex(0xa3aab2));
+ for(const sz of[-66.6,-53.4]){                              // kaiteet + neonkaide
+   box(B,207,1.05,sz,98,.16,.16,hex(0xe8eef2));
+   box(B,207,1.28,sz,98,.1,.1,hex(0xff2d96),0,0,0,1.6);
+   for(let x=160;x<=254;x+=7.8)box(B,x,.55,sz,.18,1.1,.18,hex(0x8b95a1));}
+ for(let x=168;x<252;x+=21)for(const sz of[-65.6,-54.4]){    // sillan lamput
+   cyl(B,x,3,sz,.13,6,hex(0x3c434c),0,6);
+   box(B,x,6.05,sz+(sz<-60?1:-1),.16,.16,2,hex(0x3c434c));
+   box(B,x,5.95,sz+(sz<-60?1.8:-1.8),.42,.28,.7,hex(0x8be9ff),0,0,0,1.7);}
+ for(const px of[182,207,232]){cyl(B,px,-1.4,-60,2.6,3.4,hex(0x7d8791),0,10);} // siltapilarit
+ // kaariportti sillan alussa
+ for(const sz of[-66,-54])box(B,163,4.4,sz,.7,8.8,.7,hex(0xf6c9d8));
+ box(B,163,9.1,-60,.8,1.3,13.4,hex(0xff2d96),0,0,0,1.5);
+ box(B,163,9.1,-60,.95,.55,10,hex(0x35c7ff),0,0,0,1.7);
+ /* Majakkasaari */
+ cyl(B,275,-.34,-60,44,.68,hex(0xf2ddab),0,26);             // hiekkaranta
+ cyl(B,275,-.2,-60,37,.44,hex(0x57a84e),0,26);              // nurmi
+ cyl(B,275,-.1,-60,15,.24,hex(0x42474e),0,20);              // aukio
+ cyl(B,275,.04,-60,6,.1,hex(0x35a8dd),0,16);               // suihkulähdeallas
+ cyl(B,275,1.1,-60,.35,2.2,hex(0xbfc7ce),0,8);cone(B,275,2,-60,1.6,1.5,hex(0x9fd4ee),10);
+ for(let i=0;i<12;i++){const a=i/12*Math.PI*2;
+   palm(B,275+Math.sin(a)*rr(26,35),-60+Math.cos(a)*rr(26,35),rr(.9,1.25));}
+ building(B,258,-36,19,15,13,0xf6c9d8);                      // saaren neonhotelli
+ building(B,294,-40,15,13,9,0xbfe3dd);
+ // majakka
+ cyl(B,296,2.5,-82,3.4,5,hex(0xe63946),0,14);
+ cyl(B,296,7.5,-82,3,5,hex(0xffffff),0,14);
+ cyl(B,296,12.5,-82,2.6,5,hex(0xe63946),0,14);
+ cyl(B,296,16.4,-82,2,2.4,hex(0x22303f),0,12);
+ box(B,296,16.4,-82,1.7,1.7,1.7,hex(0xfff2b0),0,0,0,2.2);
+ cone(B,296,17.6,-82,2.5,2.2,hex(0x22303f),12);
+ colliders.push({x1:292.4,z1:-85.6,x2:299.6,z2:-78.4});
+ /* ===== Satama: laiturit, kontit, nosturi ===== */
+ for(const pz of[104,128,152]){
+   box(B,196,.55,pz,34,.5,4.6,hex(0x9a7a52));
+   for(let i=0;i<7;i++){cyl(B,182+i*5,-.3,pz-2,.28,2.2,hex(0x6b4a2a),0,7);
+     cyl(B,182+i*5,-.3,pz+2,.28,2.2,hex(0x6b4a2a),0,7);}
+   for(let i=0;i<4;i++)box(B,184+i*7,1.25,pz+rr(-1,1),1.1,1.1,1.1,hex(pick([0xc98a4b,0x8a6844,0xb8c9b8])),rr(0,1));
+ }
+ for(let i=0;i<9;i++){const cx=124+(i%3)*7.4,cz=160+Math.floor(i/3)*3.4;
+   box(B,cx,1.35,cz,6.8,2.7,3,hex(pick([0xe63946,0x2470c8,0x2a9d4a,0xff7b2e,0x8e44ad])));}
+ colliders.push({x1:120,z1:158,x2:143,z2:169});
+ cyl(B,172,7,140,.5,14,hex(0xffb400),0,8);                  // satamanosturi
+ box(B,184,13.6,140,26,.7,.7,hex(0xffb400));
+ box(B,194,10.5,140,.14,6,.14,hex(0x333a44));
+ box(B,194,7.2,140,3.4,1.8,2.4,hex(0x2470c8));
+ /* ===== Mainoskyltit (3D) ===== */
+ const billSpots=[[-19,-74,-Math.PI/2],[101,44,-Math.PI/2],[-101,14,Math.PI/2],[44,-79,Math.PI],[-139,74,-Math.PI/2],[139,-44,Math.PI/2]];
+ for(const bs of billSpots){const bx=bs[0],bz=bs[1],ry=bs[2];
+   const S=Math.sin(ry),C=Math.cos(ry);
+   const L=(lx,ly,lz)=>[bx+lx*C+lz*S,ly,bz-lx*S+lz*C];
+   for(const s of[-3.4,3.4]){const p=L(s,3.4,0);cyl(B,p[0],p[1],p[2],.32,6.8,hex(0x5a626c),0,8);}
+   let p=L(0,9.4,0);box(B,p[0],p[1],p[2],11,5.4,.5,hex(pick([0x123a6b,0x5b1145,0x0e4a4a])),ry);
+   p=L(0,12.25,.1);box(B,p[0],p[1],p[2],11.3,.42,.6,hex(0xff2d96),ry,0,0,1.7);
+   p=L(0,6.55,.1);box(B,p[0],p[1],p[2],11.3,.42,.6,hex(0x35c7ff),ry,0,0,1.7);
+   p=L(-3.2,9.9,.42);box(B,p[0],p[1],p[2],2.5,2.5,.24,hex(0xffd83d),ry,0,0,1.1);   // aurinko
+   p=L(2.6,8.2,.42);box(B,p[0],p[1],p[2],.4,3,.24,hex(0x8a6844),ry,0,.18);          // palmun runko
+   for(let i=0;i<5;i++){const a=-1.1+i*.55;p=L(2.6+Math.sin(a)*1.5,10.1-Math.abs(a)*.5,.42);
+     box(B,p[0],p[1],p[2],.3,.24,2.9,hex(0x2a9d4a),ry+a,0,0,.25);}
+   p=L(.4,7.6,.42);box(B,p[0],p[1],p[2],5.6,.65,.24,hex(0xffffff),ry,0,0,.8);       // tekstirivi
+   p=L(.4,8.55,.42);box(B,p[0],p[1],p[2],4.2,.5,.24,hex(0xff9ed2),ry,0,0,.9);
+   colliders.push({x1:bx-1.6,z1:bz-1.6,x2:bx+1.6,z2:bz+1.6});
+ }
+ /* ===== Katukalusteet: penkit, roskikset, palopostit, kartiot, bussipysäkit ===== */
+ for(const r of ROADS)for(let t=-145;t<160;t+=37){
+   if(ROADS.some(o=>Math.abs(t-o)<13))continue;
+   box(B,r+8.4,.55,t,2.4,.18,.75,hex(0x8a6844));box(B,r+8.4,.95,t+.32,2.4,.6,.12,hex(0x8a6844));
+   cyl(B,r-8.4,.5,t+9,.42,1,hex(0x2e8b47),0,9);
+   cyl(B,r+8.4,.42,t+18,.3,.84,hex(0xe63946),0,8);box(B,r+8.4,.92,t+18,.5,.22,.5,hex(0xc0c6ce));
+   cone(B,r-8.2,0,t-14,.42,.95,hex(0xff7b2e),9);box(B,r-8.2,.45,t-14,.62,.22,.62,hex(0xffffff));
+ }
+ for(const bp of[[38.4,-14],[ -81.6,44],[98.4,104],[-38.4,-104]]){
+   box(B,bp[0],1.5,bp[1],.18,3,5.4,hex(0x9fd4ee),0,0,0,.3,.55);
+   box(B,bp[0],3.15,bp[1],2,0.18,6,hex(0xff2d96),0,0,0,.9);
+   box(B,bp[0],.6,bp[1],1.2,.16,4.6,hex(0x8a6844));
+   cyl(B,bp[0]+.8,1.6,bp[1]+3.4,.09,3.2,hex(0x3c434c),0,6);
+   box(B,bp[0]+.8,3.35,bp[1]+3.4,.7,.9,.12,hex(0x35c7ff),0,0,0,1.2);
+ }
+ buildWestIsland(B);
+ buildInterior(B);
+ // sillan kaiteet (itä) — ei voi pudota sillalta
+ colliders.push({x1:166,z1:-67.1,x2:252,z2:-66.1});
+ colliders.push({x1:166,z1:-53.9,x2:252,z2:-52.9});
  if(gl){staticBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,staticBuf);
    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(B),gl.STATIC_DRAW);staticCount=B.length/11;}
 }
 
 /* ================= Äänet (syntetisoidut) ================= */
-let AC=null,master=null,engineOsc=null,engineGain=null,sirenOsc=null,sirenGain=null;
+let AC=null,master=null,engineOsc=null,engineOsc2=null,engineGain=null,sirenOsc=null,sirenGain=null,windGain=null;
 function audio(){if(AC){if(AC.state==="suspended")AC.resume();return AC;}
  try{AC=new(window.AudioContext||window.webkitAudioContext)();
   master=AC.createGain();master.gain.value=.55;master.connect(AC.destination);
@@ -442,6 +812,16 @@ function audio(){if(AC){if(AC.state==="suspended")AC.resume();return AC;}
   const f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=420;
   engineGain=AC.createGain();engineGain.gain.value=0;
   engineOsc.connect(f);f.connect(engineGain);engineGain.connect(master);engineOsc.start();
+  engineOsc2=AC.createOscillator();engineOsc2.type="square";engineOsc2.frequency.value=28;
+  const eg2=AC.createGain();eg2.gain.value=.5;
+  engineOsc2.connect(eg2);eg2.connect(f);engineOsc2.start();
+  // tuulen kohina nopeudessa
+  const wbuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),wd=wbuf.getChannelData(0);
+  for(let i=0;i<wd.length;i++)wd[i]=Math.random()*2-1;
+  const ws=AC.createBufferSource();ws.buffer=wbuf;ws.loop=true;
+  const wf=AC.createBiquadFilter();wf.type="bandpass";wf.frequency.value=640;wf.Q.value=.6;
+  windGain=AC.createGain();windGain.gain.value=0;
+  ws.connect(wf);wf.connect(windGain);windGain.connect(master);ws.start();
   sirenOsc=AC.createOscillator();sirenOsc.type="triangle";sirenOsc.frequency.value=800;
   sirenGain=AC.createGain();sirenGain.gain.value=0;
   sirenOsc.connect(sirenGain);sirenGain.connect(master);sirenOsc.start();
@@ -469,8 +849,33 @@ const sfx={
  buy(){beep(784,.12,"triangle",.3);beep(1046,.2,"triangle",.3,.1);},
  fail(){beep(392,.25,"triangle",.3);beep(311,.25,"triangle",.3,.24);beep(233,.45,"triangle",.3,.48);},
  win(){[523,659,784,1046].forEach((f,i)=>beep(f,.22,"triangle",.3,i*.13));},
- test(){this.horn();setTimeout(()=>this.cash(),500);setTimeout(()=>this.whistle(),950);}
+ test(){this.horn();setTimeout(()=>this.cash(),500);setTimeout(()=>this.whistle(),950);},
+ screech(){if(!audio())return;const t=AC.currentTime;
+   const o=AC.createOscillator(),g=AC.createGain();o.type="sawtooth";
+   o.frequency.setValueAtTime(1150,t);o.frequency.exponentialRampToValueAtTime(720,t+.22);
+   const f=AC.createBiquadFilter();f.type="bandpass";f.frequency.value=1400;f.Q.value=6;
+   g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.24);
+   o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+.26);},
+ splash(){noiseHit(.22,.35);},
+ punch(){noiseHit(.5,.14);beep(90,.16,"sine",.45);},
+ bat(){noiseHit(.4,.1);beep(180,.12,"square",.25);},
+ gun(){noiseHit(.85,.16);beep(120,.14,"sawtooth",.3);},
+ shotgun(){noiseHit(1,.34);beep(70,.3,"sawtooth",.45);},
+ click(){beep(900,.05,"square",.12);},
+ sleepSnd(){[392,330,262].forEach((f,i)=>beep(f,.5,"sine",.2,i*.35));},
+ radioNote(fr,bass){beep(fr,.22,bass?"triangle":"square",bass?.16:.045);}
 };
+/* syntetisoitu synthwave-radio */
+const RADIO_BASS=[55,55,65.4,55,49,49,73.4,82.4];
+const RADIO_ARP=[220,261.6,329.6,440,329.6,261.6,392,523.3,440,329.6,261.6,220,196,246.9,293.7,392];
+function updateRadio(dt){
+ if(!G.player.inCar||!save.radio||G.mode!=="play")return;
+ G.radioT-=dt;
+ if(G.radioT<=0){G.radioT=.235;const s=G.radioStep++;
+   if(s%2===0)sfx.radioNote(RADIO_BASS[(s/2)%8|0],true);
+   sfx.radioNote(RADIO_ARP[s%16],false);
+   if(s%16===0)beep(880,.3,"sine",.03);}
+}
 
 /* ================= Pelitila ================= */
 const SKIN=[0xf2c49b,0xd9a066,0xa96b3f,0x7a4a28,0xffd9b3];
@@ -484,13 +889,18 @@ const CARTYPES=[
  {name:"Taksi",w:1.9,l:4.4,h:.62,cabin:.58,speed:31,accel:13,taxi:true},
  {name:"Pakettiauto",w:2.1,l:5.0,h:1.05,cabin:.8,speed:26,accel:10,van:true},
  {name:"Avolava",w:2.05,l:4.9,h:.72,cabin:.62,speed:30,accel:12,pickup:true},
+ {name:"Avoauto",w:1.95,l:4.5,h:.55,cabin:.5,speed:38,accel:17,convertible:true},
+ {name:"Lowrider",w:2.0,l:5.1,h:.52,cabin:.55,speed:29,accel:12,lowrider:true},
 ];
 const G={
- mode:"menu",time:0,dayT:.32, // 0=keskiyö .5=keskipäivä
- player:{x:38.2,z:54,y:0,vy:0,yaw:Math.PI,camYaw:Math.PI,camPitch:.34,hp:100,walkPh:0,speed:0,inCar:null,run:false},
- cars:[],peds:[],police:[],ejected:[],pickups:[],clouds:[],particles:[],
+ mode:"menu",time:0,dayT:.66, // 0=keskiyö .5=keskipäivä .66=kultainen iltapäivä
+ player:{x:38.2,z:54,y:0,vy:0,yaw:Math.PI,camYaw:Math.PI,camPitch:.34,hp:100,walkPh:0,speed:0,inCar:null,run:false,swim:false,cap:false},
+ cars:[],peds:[],police:[],officers:[],ejected:[],pickups:[],clouds:[],particles:[],boats:[],
  stars:0,starTimer:0,busted:0,mission:null,missionIdx:0,nearShop:null,nearCar:null,
  camMode:0,shake:0,toastT:0,heli:null,saveT:0,wastedT:0,
+ driftHeld:false,drifting:false,driftScore:0,driftBank:0,fov:1.08,radioT:0,radioStep:0,locName:"",shopHintId:"",screechT:0,
+ punchT:0,shootCd:0,tracers:[],insideHome:false,nitro:100,nitroHeld:false,context:"",commentT:6,garageCars:[],lastMVP:null,
+ handsUp:false,demandT:0,demandCd:0,
 };
 function makeCar(x,z,yaw,typeIdx,color,opts){
  opts=opts||{};
@@ -498,60 +908,146 @@ function makeCar(x,z,yaw,typeIdx,color,opts){
  return{x,z,yaw,type:t,color:color===undefined?(t.taxi?0xffc400:pick(CARCOLS)):color,
   speed:0,steer:0,wheelPh:0,driver:opts.driver||null,traffic:!!opts.traffic,
   axis:opts.axis||"z",dir:opts.dir||1,road:opts.road||0,police:!!opts.police,
-  hp:100,smoke:0,hornCd:0,stuckT:0};
+  hp:100,smoke:0,hornCd:0,stuckT:0,velYaw:yaw,slip:0,doorT:0,bounce:rr(0,6),turnCd:0,bubble:"",bubbleT:0,noTurn:!!opts.noTurn,minT:opts.minT,maxT:opts.maxT};
 }
 function spawnTraffic(){
  G.cars.length=0;
  for(let i=0;i<22;i++){
    const vertical=rnd()<.5,road=pick(ROADS),dir=rnd()<.5?1:-1;
-   const t=rr(-160,160),lane=dir*3.4;
-   const x=vertical?road+lane:t, z=vertical?t:road-lane;
+   const t=rr(-160,160);
+   // OIKEANPUOLEINEN liikenne: etelään (+z) länsikaista, pohjoiseen itäkaista,
+   // itään (+x) eteläkaista, länteen pohjoiskaista
+   const x=vertical?road-dir*3.4:t, z=vertical?t:road+dir*3.4;
    const yaw=vertical?(dir>0?0:Math.PI):(dir>0?Math.PI/2:-Math.PI/2);
    if(dist2(x,z,G.player.x,G.player.z)<500)continue;
    const c=makeCar(x,z,yaw,undefined,undefined,{traffic:true,axis:vertical?"z":"x",dir,road,
      driver:{skin:pick(SKIN),shirt:pick(SHIRTS),pants:pick(PANTS)}});
    c.speed=rr(7,12);G.cars.push(c);
  }
- G.cars.push(makeCar(35.8,50,0,1,0xe63946)); // aloitusauto pelaajan lähellä
+ G.cars.push(makeCar(35.8,50,Math.PI,1,0xe63946)); // aloitusauto, oikealla kaistalla pohjoiseen
  // pysäköidyt autot
  for(let i=0;i<14;i++){
    const vertical=rnd()<.5,road=pick(ROADS),side=rnd()<.5?1:-1,t=pick([-135,-105,-75,-45,-15,15,45,75,105,135])+rr(-6,6);
    const x=vertical?road+side*5.6:t,z=vertical?t:road+side*5.6;
-   const yaw=vertical?(side>0?0:Math.PI):(side>0?-Math.PI/2:Math.PI/2);
+   const yaw=vertical?(side>0?Math.PI:0):(side>0?Math.PI/2:-Math.PI/2); // pysäköity ajosuuntaan
    if(G.cars.some(c=>dist2(c.x,c.z,x,z)<36))continue;
    G.cars.push(makeCar(x,z,yaw));
  }
+ // autokaupan esittelyautot rivissä kaupan edessä
+ [1,6,7,2].forEach((ti,i)=>G.cars.push(makeCar(108+i*8,100,0,ti,[0xe63946,0x35c7ff,0xff2d96,0xf5f5f5][i])));
+ // poliisiaseman pihan poliisiautot
+ for(let i=0;i<3;i++){const pc=makeCar(-12+i*12,POLICE_STATION.yardZ,0,0,0xf2f5f8,{police:true});
+   G.cars.push(pc);}
+ // Länsisaaren liikenne päätien oikeilla kaistoilla
+ for(let i=0;i<5;i++){const dir=i%2?1:-1,z=-100+i*52;
+   const c=makeCar(-275-dir*3.4,z,dir>0?0:Math.PI,undefined,undefined,
+     {traffic:true,axis:"z",dir,road:-275,noTurn:true,minT:-112,maxT:132,
+      driver:{skin:pick(SKIN),shirt:pick(SHIRTS),pants:pick(PANTS)}});
+   c.speed=rr(7,11);G.cars.push(c);}
+ syncGarageCars();
+}
+function syncGarageCars(){
+ const slots=[[-109,-133],[-100,-133],[-109,-123],[-100,-123]];
+ G.garageCars=save.garage.slice(0,4).map((g,i)=>
+   makeCar(slots[i][0],slots[i][1],Math.PI,clamp(g.type|0,0,CARTYPES.length-1),g.color));
 }
 function makePed(x,z){
  const bx=pick([-120,-60,0,60,120]),bz=pick([-120,-60,0,60,120]);
  return{x:x===undefined?bx+rr(-19,19):x,z:z===undefined?bz+rr(-19,19):z,
   bx,bz,side:Math.floor(rr(0,4)),t:rr(0,1),dir:rnd()<.5?1:-1,speed:rr(1.1,1.9),
   yaw:rr(0,6.28),ph:rr(0,6),skin:pick(SKIN),shirt:pick(SHIRTS),pants:pick(PANTS),
-  hair:pick([0x2a1c10,0x111111,0x8a6844,0xd9b84a,0x777777]),state:"walk",stateT:0,fx:0,fz:0};
+  hair:pick([0x2a1c10,0x111111,0x8a6844,0xd9b84a,0x777777,0xff6b9d,0x35c7ff]),
+  style:pick(["normal","normal","dress","shades","longhair","bag","sport"]),
+  state:"walk",stateT:0,fx:0,fz:0,beach:false,tx:0,tz:0,hp:100,bubble:"",bubbleT:0,dodgeCd:0,brave:rnd()<.45,provoked:0,punchCd:0,punchT:0};
 }
 function spawnWorld(){
  spawnTraffic();
- G.peds=[];for(let i=0;i<34;i++)G.peds.push(makePed());
+ G.peds=[];for(let i=0;i<30;i++)G.peds.push(makePed());
+ for(let i=0;i<10;i++){const p=makePed(rr(168,196),rr(-160,165)); // rantaväkeä
+   p.beach=true;p.tx=rr(168,196);p.tz=rr(-160,165);
+   p.shirt=pick([0xff6b9d,0x35c7ff,0xffd83d,0xff7b2e,0x2a9d4a]);p.style=pick(["shades","dress","sport","normal"]);
+   G.peds.push(p);}
+ G.boats=[];
+ for(let i=0;i<7;i++){const south=i<4;
+   G.boats.push({x:rr(222,248),z:south?rr(66,165):rr(-168,-112),dir:rnd()<.5?1:-1,
+     speed:rr(2.2,5.2),sail:i%2===0,color:pick(CARCOLS),ph:rr(0,6),
+     minZ:south?-38:-168,maxZ:south?168:-86});}
+ // kiinnitetyt veneet satamassa
+ for(const pz of[100,124,148])G.boats.push({x:206,z:pz,dir:1,speed:0,sail:pz!==124,color:pick(CARCOLS),ph:rr(0,6),moored:true});
  G.pickups=[];for(let i=0;i<26;i++){
    const road=pick(ROADS),vert=rnd()<.5,t=rr(-160,160);
    G.pickups.push({x:vert?road+rr(-5,5):t,z:vert?t:road+rr(-5,5),taken:false,ph:rr(0,6)});
  }
  G.clouds=[];for(let i=0;i<26;i++)G.clouds.push({x:rr(-320,340),y:rr(72,105),z:rr(-320,320),s:rr(14,34),v:rr(.7,1.6)});
- G.police=[];G.ejected=[];G.heli=null;
+ G.police=[];G.officers=[];G.ejected=[];G.heli=null;
 }
 /* törmäys rakennuksiin: palauttaa työnnetty sijainti */
 function collide(x,z,r){
- for(const c of colliders){
+ let hit=false;
+ for(let iter=0;iter<3;iter++){ // liuku seinää pitkin, ei jumitu kulmaan
+  let any=false;
+  for(const c of colliders){
    if(x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r){
      const dl=x-(c.x1-r),dr=(c.x2+r)-x,dn=z-(c.z1-r),df=(c.z2+r)-z;
      const m=Math.min(dl,dr,dn,df);
      if(m===dl)x=c.x1-r;else if(m===dr)x=c.x2+r;else if(m===dn)z=c.z1-r;else z=c.z2+r;
-     return{x,z,hit:true};
+     hit=true;any=true;
    }
+  }
+  if(!any)break;
  }
- return{x,z,hit:false};
+ return{x,z,hit};
 }
 function inBuilding(x,z){return colliders.some(c=>x>c.x1&&x<c.x2&&z>c.z1&&z<c.z2);}
+/* maailman rajat: kaupunki + silta (z≈-60) + Majakkasaari + uintialue */
+function onBridge(x,z){return x>156&&x<258&&z>-67&&z<-53;}
+function onIsland(x,z){return dist2(x,z,275,-60)<44*44;}
+function onWestBridge(x,z){return x>-234&&x<-156&&z>20&&z<40;}
+function onWestIsland(x,z){return x>=-382&&x<=-220&&z>=-132&&z<=152;}
+function inWater(x,z){
+ if(G.insideHome)return false;
+ if(onBridge(x,z)||onIsland(x,z)||onWestBridge(x,z)||onWestIsland(x,z))return false;
+ if(x>206)return true;                                        // itämeri
+ if(x<-194)return true;                                       // länsisalmi
+ if(z>194||z<-194)return true;
+ return false;
+}
+function clampWorld(o,isCar){
+ if(G.insideHome)return;                                      // kodin seinät hoitavat
+ if(onWestBridge(o.x,o.z)||onBridge(o.x,o.z)){o.x=clamp(o.x,-382,262);o.z=clamp(o.z,-192,192);return;}
+ if(onWestIsland(o.x,o.z)){o.x=clamp(o.x,-380,-222);o.z=clamp(o.z,-130,150);return;}
+ if(onIsland(o.x,o.z)){const dx=o.x-275,dz=o.z+60,d=Math.hypot(dx,dz);
+   if(d>42&&isCar){o.x=275+dx/d*42;o.z=-60+dz/d*42;}return;}
+ o.z=clamp(o.z,-192,192);
+ if(o.x>196){
+   if(o.z>-67&&o.z<-53){o.x=Math.min(o.x,258);return;}      // itäsillalla
+   o.x=Math.min(o.x,isCar?214:246);
+ }
+ if(isCar&&o.x<-188)o.x=-188;                                 // auto ei aja salmeen sillan ulkopuolella
+ o.x=clamp(o.x,-386,246);
+}
+function districtName(x,z){
+ if(G.insideHome)return"🏠 Oma koti";
+ if(onIsland(x,z))return"🏝 Majakkasaari";
+ if(onBridge(x,z))return"🌉 Neon-siltaa";
+ if(onWestBridge(x,z))return"🌉 Länsisilta";
+ if(onWestIsland(x,z)){
+   if(z<-52)return"✈️ Lentokenttä";
+   if(z>82&&x<-292)return"🏟 Stadion";
+   if(z>40)return"🏡 Lähiö";
+   return"🌴 Länsisaari";}
+ if(inWater(x,z))return"🌊 Meri";
+ if(Math.abs(x-HOME.x)<26&&Math.abs(z-HOME.z)<26)return"🏠 Oma koti";
+ if(Math.abs(x-POLICE_STATION.x)<30&&Math.abs(z-POLICE_STATION.z)<32)return"🚔 Poliisiasema";
+ if(x>142)return z>85?"⚓ Satama-alue":"🌴 Ocean Drive";
+ if(z>140&&x>95)return"⚓ Satama-alue";
+ if(Math.abs(x)<45&&Math.abs(z)<45)return"🏙 Keskusta";
+ if(x<-95&&z>55)return"🏡 Lähiö";
+ if(x<-95)return"🌴 Länsi-Vice";
+ if(z<-95)return"🌆 Pohjois-Vice";
+ if(z>95)return"🌇 Etelä-Vice";
+ return"🌴 Vice City";
+}
 
 /* ================= 3D-mallit ================= */
 function drawPerson(B,x,y,z,yaw,ph,skin,shirt,pants,hair,opts){
@@ -568,11 +1064,45 @@ function drawPerson(B,x,y,z,yaw,ph,skin,shirt,pants,hair,opts){
  // vartalo
  p=L(0,1.28,0);box(B,p[0],p[1],p[2],.62*sc,.78*sc,.36*sc,hex(shirt),yaw,lean,0);
  p=L(0,.95,0);box(B,p[0],p[1],p[2],.56*sc,.16*sc,.34*sc,hex(pants),yaw,lean,0);
- // kädet
- for(const s of[-1,1]){const a=opts.armsUp?2.9:-sw*s;p=L(s*.44,1.3,opts.armsUp?0:Math.sin(a)*.26);
-   box(B,p[0],p[1],p[2],.2*sc,.78*sc,.22*sc,hex(opts.sleeves?shirt:skin),yaw,a*.8,opts.armsUp?s*.35:0);
-   p=L(s*.44,.9,opts.armsUp?.1:Math.sin(a)*.52);
-   box(B,p[0],p[1],p[2],.2*sc,.2*sc,.2*sc,hex(skin),yaw);}
+ p=L(0,1.0,.19);box(B,p[0],p[1],p[2],.2*sc,.1*sc,.04,hex(0xffd83d),yaw,lean,0); // vyönsolki
+ p=L(0,1.68,lean*.2);box(B,p[0],p[1],p[2],.2*sc,.18*sc,.2*sc,hex(skin),yaw);     // kaula
+ if(opts.chain){p=L(0,1.56,.2);box(B,p[0],p[1],p[2],.34*sc,.3*sc,.05,hex(0xffd83d),yaw,lean,0,.35);}
+ if(opts.style==="dress"){ // hellemekko
+   const dp=L(0,.98,0);cone(B,dp[0],dp[1]-.42*sc,dp[2],.52*sc,.85*sc,hex(shirt),10);}
+ if(opts.style==="bag"){p=L(.52,1.02,.05);box(B,p[0],p[1],p[2],.16*sc,.52*sc,.44*sc,hex(0xff2d96),yaw,0,0,.2);}
+ // kädet (oikea käsi lyö / pitää asetta)
+ for(const s of[-1,1]){
+   const punching=s===1&&opts.punch>0, holding=s===1&&opts.weapon&&opts.weapon!=="nyrkki";
+   const a=opts.armsUp?2.9:-sw*s;
+   if(punching){const ext=Math.sin(clamp(opts.punch,0,1)*Math.PI);
+     p=L(.44,1.42,.35+ext*.75);
+     box(B,p[0],p[1],p[2],.2*sc,.2*sc,.95*sc,hex(skin),yaw);
+     p=L(.44,1.42,.85+ext*.8);
+     box(B,p[0],p[1],p[2],.24*sc,.24*sc,.24*sc,hex(skin),yaw);
+   }else if(holding){
+     p=L(.46,1.34,.34);box(B,p[0],p[1],p[2],.2*sc,.2*sc,.72*sc,hex(skin),yaw);
+     p=L(.46,1.34,.72);box(B,p[0],p[1],p[2],.2*sc,.2*sc,.2*sc,hex(skin),yaw);
+   }else{
+     p=L(s*.44,1.3,opts.armsUp?0:Math.sin(a)*.26);
+     box(B,p[0],p[1],p[2],.2*sc,.78*sc,.22*sc,hex(opts.sleeves?shirt:skin),yaw,a*.8,opts.armsUp?s*.35:0);
+     p=L(s*.44,.9,opts.armsUp?.1:Math.sin(a)*.52);
+     box(B,p[0],p[1],p[2],.2*sc,.2*sc,.2*sc,hex(skin),yaw);
+   }
+ }
+ // ase kädessä
+ if(opts.weapon&&opts.weapon!=="nyrkki"){
+   const w=opts.weapon,ext=opts.punch>0?Math.sin(clamp(opts.punch,0,1)*Math.PI)*.7:0;
+   if(w==="maila"){p=L(.46,1.5,.85+ext);
+     box(B,p[0],p[1],p[2],.13*sc,.13*sc,1.25*sc,hex(0xc98a4b),yaw,-.5+ext*.9,0);}
+   else if(w==="pistooli"){p=L(.46,1.4,.92);
+     box(B,p[0],p[1],p[2],.11*sc,.2*sc,.5*sc,hex(0x22262e),yaw);}
+   else if(w==="haulikko"){p=L(.46,1.38,1.05);
+     box(B,p[0],p[1],p[2],.14*sc,.2*sc,1.25*sc,hex(0x3a2a20),yaw);
+     p=L(.46,1.46,1.45);box(B,p[0],p[1],p[2],.1*sc,.1*sc,.6*sc,hex(0x22262e),yaw);}
+   else if(w==="rk"){p=L(.46,1.4,1.1);
+     box(B,p[0],p[1],p[2],.12*sc,.22*sc,1.35*sc,hex(0x2e3a2e),yaw);
+     p=L(.46,1.18,1.0);box(B,p[0],p[1],p[2],.1*sc,.34*sc,.16*sc,hex(0x22262e),yaw,.3,0);}
+ }
  // pää + hiukset + kasvot
  p=L(0,1.88,lean*.3);box(B,p[0],p[1],p[2],.44*sc,.5*sc,.44*sc,hex(skin),yaw,lean,0);
  p=L(0,2.12,lean*.3-.03);box(B,p[0],p[1],p[2],.48*sc,.18*sc,.48*sc,hex(hair||0x2a1c10),yaw,lean,0);
@@ -580,6 +1110,10 @@ function drawPerson(B,x,y,z,yaw,ph,skin,shirt,pants,hair,opts){
  for(const s of[-1,1]){p=L(s*.11,1.92,lean*.3+.23);
    box(B,p[0],p[1],p[2],.08*sc,.1*sc,.03,hex(0x14181f),yaw);}
  p=L(0,1.74,lean*.3+.23);box(B,p[0],p[1],p[2],.16*sc,.05*sc,.03,hex(0x9a5548),yaw);
+ if(opts.style==="shades"||opts.shades){p=L(0,1.94,lean*.3+.24);
+   box(B,p[0],p[1],p[2],.46*sc,.13*sc,.05,hex(0x0a0d12),yaw,lean,0,.15);}
+ if(opts.style==="longhair"){p=L(0,1.72,lean*.3-.26);
+   box(B,p[0],p[1],p[2],.46*sc,.85*sc,.1*sc,hex(hair||0x2a1c10),yaw,lean,0);}
  if(opts.cap){p=L(0,2.18,lean*.3);box(B,p[0],p[1],p[2],.5*sc,.14*sc,.5*sc,hex(opts.cap),yaw,lean,0);
    p=L(0,2.1,lean*.3+.34);box(B,p[0],p[1],p[2],.46*sc,.06*sc,.3*sc,hex(opts.cap),yaw,lean,0);}
  // varjo
@@ -590,18 +1124,31 @@ function drawCar(B,c,night){
  const col=hex(c.police?0xf2f5f8:c.color);
  function L(lx,ly,lz){return[c.x+lx*C+lz*S,ly,c.z-lx*S+lz*C];}
  let p;
- const bodyY=.38+t.h/2;
+ const bob=(t.lowrider&&G.player.inCar===c&&Math.abs(c.speed)<7)?Math.abs(Math.sin(G.time*6.5+c.bounce))*.16
+   :Math.sin(G.time*9+c.bounce)*.012*clamp(Math.abs(c.speed)/14,0,1);
+ const bodyY=.38+t.h/2+bob;
  p=L(0,bodyY,0);box(B,p[0],p[1],p[2],t.w,t.h,t.l,col,yaw);
  p=L(0,.34,t.l/2-.28);box(B,p[0],p[1],p[2],t.w*.96,.3,.6,shade(col,.85),yaw,.18,0);   // keula
  p=L(0,.4,-t.l/2+.2);box(B,p[0],p[1],p[2],t.w*.97,.42,.45,shade(col,.9),yaw);
  // ohjaamo / lasit
  const cabZ=t.van?.55:(t.pickup?.75:.05),cabL=t.van?t.l*.62:(t.pickup?t.l*.34:t.l*.46);
- const cabY=.38+t.h+t.cabin/2-.04;
- p=L(0,cabY,cabZ);box(B,p[0],p[1],p[2],t.w*.88,t.cabin,cabL,hex(0x16222e),yaw,0,0,night*.12);
+ const cabY=.38+t.h+t.cabin/2-.04+bob;
+ if(t.convertible){ // avoauto: matala tuulilasi, näkyvät penkit
+   p=L(0,cabY-.12,cabZ+cabL*.52);box(B,p[0],p[1],p[2],t.w*.86,t.cabin*.95,.09,hex(0x9fd4ee),yaw,-.42,0,night*.2,.6);
+   p=L(0,.38+t.h+.06,cabZ);box(B,p[0],p[1],p[2],t.w*.84,.14,cabL,hex(0x3a2a20),yaw);
+   for(const s of[-1,1]){p=L(s*.44,cabY-.18,cabZ-.28);box(B,p[0],p[1],p[2],.62,.72,.18,hex(0x7a2e3a),yaw,-.18,0);
+     p=L(s*.44,cabY+.24,cabZ-.42);box(B,p[0],p[1],p[2],.4,.26,.14,hex(0x7a2e3a),yaw);}
+   p=L(0,cabY-.2,cabZ+cabL*.34);box(B,p[0],p[1],p[2],t.w*.8,.34,.4,hex(0x22262e),yaw); // kojelauta
+ }else{
+ p=L(0,cabY,cabZ);box(B,p[0],p[1],p[2],t.w*.88,t.cabin,cabL,hex(c.hp<40?0x5a6a76:0x16222e),yaw,0,0,night*.12,.88);
  p=L(0,cabY+t.cabin/2+.05,cabZ);box(B,p[0],p[1],p[2],t.w*.9,.1,cabL*.94,col,yaw);
+ // viisto tuulilasi + takalasi (pyöristetty ilme)
+ p=L(0,cabY,cabZ+cabL*.52);box(B,p[0],p[1],p[2],t.w*.84,t.cabin*1.06,.08,hex(0x9fd4ee),yaw,-.5,0,night*.18,.55);
+ p=L(0,cabY,cabZ-cabL*.52);box(B,p[0],p[1],p[2],t.w*.84,t.cabin*1.02,.08,hex(0x7fb6d4),yaw,.46,0,night*.12,.55);
  for(const s of[-1,1])for(const e of[-1,1]){
    p=L(s*t.w*.42,cabY,cabZ+e*cabL*.46);
    box(B,p[0],p[1],p[2],.12,t.cabin,.14,col,yaw);}
+ }
  if(t.pickup){p=L(0,.62,-t.l*.3);box(B,p[0],p[1],p[2],t.w*.84,.1,t.l*.36,hex(0x2a2f36),yaw);
    for(const s of[-1,1]){p=L(s*t.w*.46,.82,-t.l*.3);box(B,p[0],p[1],p[2],.1,.5,t.l*.36,col,yaw);}}
  if(t.spoiler){p=L(0,1.02,-t.l/2+.32);box(B,p[0],p[1],p[2],t.w*.94,.09,.5,hex(0x181c22),yaw,-.14,0);
@@ -648,14 +1195,49 @@ function drawCar(B,c,night){
      const q1=WP(a1,sx),q2=WP(a2,sx);
      quad(B,[p[0]+sx*.18*ca,p[1],p[2]-sx*.18*sa],q1,q2,q2,hex(0xb9c1ca));}
  }
- // kuljettaja näkyy lasin takana (pää + hartiat)
- if(c.driver){p=L(-.42,cabY+.02,cabZ+.25);
-   box(B,p[0],p[1],p[2],.52,.5,.34,hex(c.driver.shirt),yaw);
-   p=L(-.42,cabY+.48,cabZ+.25);box(B,p[0],p[1],p[2],.4,.44,.4,hex(c.driver.skin),yaw);
-   p=L(-.42,cabY+.7,cabZ+.22);box(B,p[0],p[1],p[2],.44,.14,.44,hex(0x2a1c10),yaw);}
+ // kuljettaja näkyy lasin takana (pää + hartiat) — myös pelaaja itse
+ const drv=c.driver||(G.player.inCar===c?{skin:0xf2c49b,shirt:OUTFITS[save.outfit%OUTFITS.length]}:null);
+ if(drv){p=L(-.42,cabY+.02,cabZ+.25);
+   box(B,p[0],p[1],p[2],.52,.5,.34,hex(drv.shirt),yaw);
+   p=L(-.42,cabY+.48,cabZ+.25);box(B,p[0],p[1],p[2],.4,.44,.4,hex(drv.skin),yaw);
+   p=L(-.42,cabY+.7,cabZ+.22);box(B,p[0],p[1],p[2],.44,.14,.44,hex(0x2a1c10),yaw);
+   p=L(-.42,cabY+.5,cabZ+.47);box(B,p[0],p[1],p[2],.42,.12,.05,hex(0x0a0d12),yaw);}
+ // oven raot, kahvat, helmat, pakoputki, antenni
+ for(const s of[-1,1]){
+   p=L(s*(t.w/2+.015),bodyY+.08,cabZ+cabL*.1);box(B,p[0],p[1],p[2],.04,t.h*.78,.07,shade(col,.45),yaw);
+   p=L(s*(t.w/2+.03),bodyY+.22,cabZ-.1);box(B,p[0],p[1],p[2],.05,.09,.42,hex(0xd8dee6),yaw);
+   p=L(s*(t.w/2+.02),.3+bob,0);box(B,p[0],p[1],p[2],.06,.2,t.l*.62,hex(t.lowrider?0xd8dee6:0x22262e),yaw);
+   for(const sz of[-1,1]){p=L(s*(t.w/2-.02),.62+bob,sz*(t.l/2-.85));
+     box(B,p[0],p[1],p[2],.14,.5,1.05,hex(0x14181f),yaw);} // pyöräkotelot
+ }
+ p=L(t.w*.3,.24,-t.l/2-.24);box(B,p[0],p[1],p[2],.18,.18,.3,hex(0xb9c1ca),yaw);
+ p=L(-t.w*.36,cabY+.62,cabZ-cabL*.4);box(B,p[0],p[1],p[2],.035,.75,.035,hex(0x333a44),yaw,0,.1);
+ // sisusta: penkit + ratti näkyvät lasin läpi / avoautossa
+ if(!t.convertible){for(const s of[-1,1]){p=L(s*.44,cabY-.14,cabZ-.3);
+   box(B,p[0],p[1],p[2],.6,.66,.16,hex(0x3a3f47),yaw,-.16,0);}}
+ p=L(-.44,cabY+.02,cabZ+cabL*.34);box(B,p[0],p[1],p[2],.52,.52,.09,hex(0x14181f),yaw,-.5,0);
+ // neonpohjavalo (urheiluauto / ostettu tuunaus)
+ if(t.spoiler||t.convertible||(G.player.inCar===c&&save.neon))
+   flat(B,c.x-t.w*.85,c.z-t.l*.62,c.x+t.w*.85,c.z+t.l*.62,.14,hex(t.convertible?0x35c7ff:0xff2d96),1.1,.3);
+ // vauriot näkyvät: rutistunut konepelti, roikkuva puskuri, lommo
+ if(c.hp<72){p=L(0,.86+bob,t.l/2-.75);box(B,p[0],p[1],p[2],t.w*.8,.16,1.1,shade(col,.62),yaw,-.34,.12);
+   p=L(t.w*.28,.18,-t.l/2-.3);box(B,p[0],p[1],p[2],t.w*.5,.3,.16,hex(0x22262e),yaw,0,.3);}
+ if(c.hp<45){p=L(t.w/2+.03,bodyY,-.4);box(B,p[0],p[1],p[2],.06,t.h*.7,1.5,shade(col,.5),yaw,0,.16);}
+ if(c.doorT>0){ // avoin ovi kuskin heiton / nousun jälkeen
+   const open=clamp(c.doorT,0,1)*1.15;
+   p=L(-t.w/2-.55*Math.sin(open),bodyY+.1,cabZ+.55-.55*Math.cos(open));
+   box(B,p[0],p[1],p[2],.09,.95,1.15,col,yaw-open);
+   p=L(-t.w/2-.55*Math.sin(open),bodyY+.62,cabZ+.55-.55*Math.cos(open));
+   box(B,p[0],p[1],p[2],.07,.5,1.05,hex(0x9fd4ee),yaw-open,0,0,.2,.6);}
  // savu jos vaurioitunut
  if(c.hp<45&&Math.random()<.5)G.particles.push({x:c.x+Math.sin(yaw)*t.l*.42,y:1.1,z:c.z+Math.cos(yaw)*t.l*.42,
    vx:rr(-.4,.4),vy:rr(1.4,2.4),vz:rr(-.4,.4),life:rr(.7,1.4),s:rr(.35,.7),col:c.hp<22?0x333333:0xbbbbbb});
+ if(G.player.inCar===c&&save.armor>0)for(const s of[-1,1]){ // panssarilevyt
+   p=L(s*(t.w/2+.07),bodyY,0);box(B,p[0],p[1],p[2],.09,t.h*.85,t.l*.7,hex(0x8b95a1),yaw);
+   p=L(0,.55,t.l/2+.16);box(B,p[0],p[1],p[2],t.w*.8,.5,.1,hex(0x8b95a1),yaw);}
+ if(G.player.inCar===c&&G.nitroHeld&&G.nitro>0&&save.nitroLvl>0)for(const s of[-1,1]){
+   p=L(s*t.w*.3,.28,-t.l/2-.75-Math.random()*.5);
+   box(B,p[0],p[1],p[2],.3,.3,1.3,hex(Math.random()<.5?0x35c7ff:0xff7b2e),yaw,0,0,1.8,.85);}
  flat(B,c.x-t.l*.55,c.z-t.l*.55,c.x+t.l*.55,c.z+t.l*.55,.15,hex(0x000000),0,.22);
 }
 function drawHeli(B,h,night){
@@ -676,6 +1258,29 @@ function drawHeli(B,h,night){
  flat(B,px-4.4,pz-4.4,px+4.4,pz+4.4,.18,hex(0xfff6c8),.5,.2);
 }
 
+function drawBoat(B,b,night){
+ const yaw=b.dir>0?0:Math.PI,S=Math.sin(yaw),C=Math.cos(yaw);
+ const bobY=Math.sin(G.time*1.6+b.ph)*.14,tilt=Math.sin(G.time*1.3+b.ph)*.05;
+ function L(lx,ly,lz){return[b.x+lx*C+lz*S,ly+bobY,b.z-lx*S+lz*C];}
+ let p=L(0,.32,0);box(B,p[0],p[1],p[2],2.1,.85,6.4,hex(b.color),yaw,tilt,tilt);
+ p=L(0,.5,3.6);box(B,p[0],p[1],p[2],1.3,.7,1.8,hex(b.color),yaw,tilt,tilt);      // keula
+ p=L(0,.82,-.2);box(B,p[0],p[1],p[2],1.8,.22,5.6,hex(0xf2e8d8),yaw,tilt,tilt); // kansi
+ if(b.sail){
+   p=L(0,3.6,.4);box(B,p[0],p[1],p[2],.14,6.4,.14,hex(0x8a6844),yaw,0,tilt);
+   const a=L(0,6.5,.35),c1=L(0,1.1,.35),c2=L(0,1.2,-2.9);
+   quad(B,a,c1,c2,c2,hex(0xffffff),night*.25,.96);                              // purje
+   quad(B,a,c2,c1,c1,hex(0xffe3f2),night*.25,.96);
+   p=L(0,1.25,-2.2);box(B,p[0],p[1],p[2],1.5,.75,1.7,hex(0xffffff),yaw);
+ }else{
+   p=L(0,1.35,.5);box(B,p[0],p[1],p[2],1.7,1,2.6,hex(0xf2f5f8),yaw,tilt,tilt);
+   p=L(0,1.75,1.55);box(B,p[0],p[1],p[2],1.6,.75,.12,hex(0x9fd4ee),yaw,-.45,0,night*.3,.65);
+   p=L(0,2.15,.2);box(B,p[0],p[1],p[2],1.9,.14,2.9,hex(0xff2d96),yaw,0,0,night*.9);
+ }
+ p=L(0,1.05,3.2);box(B,p[0],p[1],p[2],.34,.34,.34,hex(0xfff2b0),yaw,0,0,night>0.25?1.8:.4);
+ if(Math.abs(b.speed)>.2){ // vanavesi
+   flat(B,b.x-1.6,b.z-b.dir*4.2,b.x+1.6,b.z-b.dir*10.5,.02,hex(0xffffff),0,.32);
+   flat(B,b.x-.8,b.z-b.dir*3.4,b.x+.8,b.z-b.dir*6.5,.03,hex(0xffffff),0,.45);}
+}
 /* ================= Syöte ================= */
 const keys={};let joyVec={x:0,y:0},joyId=null,camId=null,camLast={x:0,y:0};
 addEventListener("keydown",e=>{keys[e.code]=true;
@@ -684,6 +1289,10 @@ addEventListener("keydown",e=>{keys[e.code]=true;
    if(e.code==="KeyE")enterExit();
    if(e.code==="Space")jump();
    if(e.code==="KeyH")sfx.horn();
+   if(e.code==="KeyF")punch();
+   if(e.code==="KeyR")shoot();
+   if(e.code==="KeyQ")toggleWeaponWheel();
+   if(e.code==="KeyT")contextAction();
  }});
 addEventListener("keyup",e=>keys[e.code]=false);
 const joyEl=$("joy"),knob=$("joyKnob");
@@ -708,11 +1317,29 @@ canvas.addEventListener("pointercancel",()=>camId=null);
 document.addEventListener("contextmenu",e=>e.preventDefault());
 function bindBtn(id,fn){const el=$(id);
  el.addEventListener("pointerdown",e=>{e.preventDefault();audio();fn();});}
-bindBtn("jumpBtn",()=>jump());
+bindBtn("jumpBtn",()=>{if(G.player.inCar)return;jump();});
+let driftPointer=null;
+$("jumpBtn").addEventListener("pointerdown",e=>{if(G.player.inCar){driftPointer=e.pointerId;G.driftHeld=true;}});
+function driftEnd(e){if(e.pointerId===driftPointer){driftPointer=null;G.driftHeld=false;}}
+addEventListener("pointerup",driftEnd);
+addEventListener("pointercancel",driftEnd);
 bindBtn("enterBtn",()=>enterExit());
+bindBtn("punchBtn",()=>punch());
+bindBtn("shootBtn",()=>shoot());
+bindBtn("contextBtn",()=>contextAction());
+bindBtn("surrenderBtn",()=>surrender());
+$("weaponBtn").addEventListener("click",()=>{audio();toggleWeaponWheel();});
 bindBtn("hornBtn",()=>{sfx.horn();if(G.player.inCar)scareNear(G.player.x,G.player.z,9);});
-bindBtn("runBtn",()=>{G.player.run=!G.player.run;$("runBtn").style.background=G.player.run?"rgba(255,180,0,.85)":"";
+let nitroPointer=null;
+$("runBtn").addEventListener("pointerdown",e=>{e.preventDefault();audio();
+ if(G.player.inCar&&save.nitroLvl>0){nitroPointer=e.pointerId;G.nitroHeld=true;return;}
+ if(G.player.inCar){save.radio=!save.radio;doSave();
+   toast(save.radio?"📻 Radio PÄÄLLÄ — Vice FM!":"📻 Radio pois");if(save.radio)sfx.pickup();return;}
+ G.player.run=!G.player.run;$("runBtn").style.background=G.player.run?"rgba(255,180,0,.85)":"";
  toast(G.player.run?"🏃 Juoksu PÄÄLLÄ":"🚶 Juoksu pois");});
+function nitroEnd(e){if(e.pointerId===nitroPointer){nitroPointer=null;G.nitroHeld=false;}}
+$("runBtn").addEventListener("pointerup",nitroEnd);
+$("runBtn").addEventListener("pointercancel",nitroEnd);
 bindBtn("camBtn",()=>{G.camMode=(G.camMode+1)%3;
  toast(["🎥 Kamera: normaali","🎥 Kamera: lähellä","🎥 Kamera: kaukana"][G.camMode]);});
 $("missionBtn").addEventListener("click",()=>{audio();startMission();});
@@ -742,18 +1369,37 @@ function fmtMoney(n){return n.toLocaleString("fi-FI")+" €";}
 function updateHUD(){
  $("money").textContent=fmtMoney(save.money);
  let st="";for(let i=0;i<5;i++)st+=i<G.stars?"⭐":'<span class="off">★</span>';
- $("stars").innerHTML=G.stars?st:"";
+ const seen=G.police.some(c=>dist2(c.x,c.z,G.player.x,G.player.z)<2600)||G.heli;
+ $("stars").innerHTML=G.stars?st+(seen?"":' <span style="font-size:12px;color:#8be9ff">piilossa…</span>'):"";
  $("hpFill").style.width=clamp(G.player.hp,0,100)+"%";
- $("level").textContent="⭐ Taso "+save.level+" · XP "+save.xp+"/"+(save.level*200);
+ $("level").textContent="⭐ Taso "+save.level+" · XP "+save.xp+"/"+(save.level*200)+" · ⚡ "+Math.round(save.energy);
+ const hrs=G.dayT*24,hh=Math.floor(hrs),mmn=Math.floor((hrs-hh)*60);
+ $("clock").textContent=(hh>=6&&hh<19?"☀️ ":"🌙 ")+String(hh).padStart(2,"0")+":"+String(mmn).padStart(2,"0");
+ const loc=districtName(G.player.x,G.player.z);
+ $("loc").textContent=loc;
+ if(loc!==G.locName){if(G.locName&&G.mode==="play")toast(loc,1800);G.locName=loc;}
+ $("jumpBtn").textContent=G.player.inCar?"🔥 DRIFT":"⬆ HYPPY";
+ $("runBtn").textContent=G.player.inCar?(save.nitroLvl>0?"🚀 NITRO "+Math.round(G.nitro)+"%":(save.radio?"📻 RADIO ✓":"📻 RADIO")):"🏃 JUOKSE";
+ const wpn=WEAPONS[save.weapon];
+ $("weaponLine").textContent=wpn.ic+" "+wpn.name+(wpn.melee?"":" · panoksia "+(save.ammo[save.weapon]||0));
+ $("weaponBtn").textContent="🔫 ASE: "+wpn.ic+(wpn.melee?"":" "+(save.ammo[save.weapon]||0));
+ $("shootBtn").textContent=save.weapon==="maila"?"🏏 MAILA":(wpn.melee?"👊 ISKU":"🔫 AMMU");
+ $("contextBtn").textContent=contextInfo().label;
+ const demand=G.stars>0&&!G.insideHome&&G.mode==="play"&&
+   G.officers.some(o=>o.downT<=0&&dist2(o.x,o.z,G.player.x,G.player.z)<484);
+ $("surrenderBtn").classList.toggle("hidden",!demand);
+ $("shopBtn").textContent=G.nearShop?G.nearShop.name:"🛒 KAUPPA";
+ $("driftTag").style.opacity=G.drifting?1:0;
+ if(G.drifting)$("driftTag").textContent="🔥 DRIFTI! +"+Math.floor(G.driftScore);
  const c=G.player.inCar;
  $("speedo").classList.toggle("hidden",!c);
- if(c)$("speedo").innerHTML=Math.abs(Math.round(c.speed*3.6))+"<small>km/h · "+c.type.name+"</small>";
+ if(c)$("speedo").innerHTML=Math.abs(Math.round(c.speed*3.6))+"<small>km/h · "+c.type.name+(save.nitroLvl>0?" · 🚀 "+Math.round(G.nitro)+"%":"")+"</small>";
  $("enterBtn").textContent=c?"🚪 ULOS AUTOSTA":(G.nearCar?(G.nearCar.driver?"😈 OTA AUTO!":"🚗 AUTOON"):"🚗 AUTOON");
  const m=G.mission;
  $("mission").classList.toggle("hidden",!m);
  $("arrowWrap").classList.toggle("hidden",!m);
  if(m){const d=Math.round(Math.hypot(m.x-G.player.x,m.z-G.player.z));
-   $("mission").innerHTML=m.icon+" "+m.title+"<small>"+m.desc+(m.timeLeft!==undefined?" · ⏱ "+Math.ceil(m.timeLeft)+" s":"")+"</small>";
+   $("mission").innerHTML=m.icon+" "+m.title+" · 💰 "+m.reward+" €<small>"+m.desc+(m.timeLeft!==undefined?" · ⏱ "+Math.ceil(m.timeLeft)+" s":"")+"</small>";
    $("distTxt").textContent=d+" m";
    const bearing=Math.atan2(m.x-G.player.x,m.z-G.player.z);
    const rel=bearing-G.player.camYaw;
@@ -766,10 +1412,25 @@ function addMoney(n){save.money=Math.max(0,save.money+n);doSave();}
 function addXP(n){save.xp+=n;while(save.xp>=save.level*200){save.xp-=save.level*200;save.level++;
  toast("🎉 TASO NOUSI! Olet nyt tasolla "+save.level,3400);sfx.win();}doSave();}
 function addStars(n){const old=G.stars;G.stars=clamp(G.stars+n,0,5);G.starTimer=0;
- if(G.stars>old){toast("⭐ Poliisi etsii sinua! ("+G.stars+" tähteä)");sfx.whistle();}
+ if(G.stars>old){toast("⭐ Poliisi etsii sinua! ("+G.stars+" tähteä) 🚔 Poliisit tulevat paikalle!",3400);sfx.whistle();}
  syncPolice();}
-function scareNear(x,z,r){for(const p of G.peds)if(dist2(p.x,p.z,x,z)<r*r){
- p.state="flee";p.stateT=rr(2,4);p.fx=p.x+(p.x-x);p.fz=p.z+(p.z-z);}}
+const SCARED_LINES=["Apua! 😱","Varo!","Älä lyö!","Poliisi! 🚔","Juokse!","Hän on hullu!","Auttakaa!"];
+const CALM_LINES=["Hei! 👋","Hieno päivä 🌴","Vice City on paras!","Näitkö auringonlaskun? 🌅","Moi moi!","Upea auto! 🚗","Rannalle uimaan? 🏖"];
+function setBubble(o,text,dur){o.bubble=text;o.bubbleT=dur||2.4;}
+function scareNear(x,z,r,line){let shouted=false;
+ for(const p of G.peds)if(p.state!=="down"&&dist2(p.x,p.z,x,z)<r*r){
+  p.state="flee";p.stateT=rr(2.5,4.5);
+  p.fx=p.x+(p.x-x)*2+rr(-6,6);p.fz=p.z+(p.z-z)*2+rr(-6,6);
+  if(!shouted||Math.random()<.3){setBubble(p,line||pick(SCARED_LINES));shouted=true;}}}
+function witnessStars(x,z,amount,what){
+ const policeNear=G.police.some(c=>dist2(c.x,c.z,x,z)<1600)||
+   G.officers.some(o=>o.downT<=0&&dist2(o.x,o.z,x,z)<1600);
+ const pedNear=G.peds.some(p=>p.state!=="down"&&dist2(p.x,p.z,x,z)<420);
+ if(policeNear){addStars(amount);toast("🚔 Poliisi näki: "+what+"!");}
+ else if(pedNear&&Math.random()<.55){addStars(amount);
+   const w=G.peds.find(p=>dist2(p.x,p.z,x,z)<420);
+   if(w)setBubble(w,"Soitan poliisille! 🚔",2.8);}
+}
 function burst(x,y,z,n,col,spd){for(let i=0;i<n;i++)G.particles.push({x,y,z,
  vx:rr(-spd,spd),vy:rr(1,spd),vz:rr(-spd,spd),life:rr(.35,.9),s:rr(.14,.34),col});}
 
@@ -779,10 +1440,12 @@ function nearestCar(){let best=null,bd=30;
   if(d<bd){bd=d;best=c;}}return best;}
 function enterExit(){
  const P=G.player;
- if(P.inCar){const c=P.inCar;P.inCar=null;c.speed*=.25;
+ if(P.inCar){const c=P.inCar;P.inCar=null;c.speed*=.25;c.doorT=1;
    P.x=c.x-Math.cos(c.yaw)*2.1;P.z=c.z+Math.sin(c.yaw)*2.1;
    const col=collide(P.x,P.z,.5);P.x=col.x;P.z=col.z;P.y=0;
-   if(engineGain)engineGain.gain.value=0;sfx.door();toast("🚶 Nousit autosta");return;}
+   if(engineGain)engineGain.gain.value=0;sfx.door();
+   P.camYaw=c.yaw;P.camPitch=.34; // kamera jää katsomaan ajosuuntaan
+   toast("🚶 Nousit autosta");return;}
  const c=nearestCar();if(!c){toast("🚗 Ei autoa lähellä — mene auton viereen!");return;}
  if(Math.abs(c.speed)>9){toast("💨 Auto liikkuu liian kovaa!");return;}
  if(c.driver){
@@ -793,17 +1456,271 @@ function enterExit(){
      skin:drv.skin,shirt:drv.shirt,pants:drv.pants,hair:0x2a1c10,state:"fall",t:0,
      fx:c.x+sideX*40+rr(-8,8),fz:c.z+sideZ*40+rr(-8,8)});
    sfx.shout();setTimeout(()=>sfx.shout(),650);
-   toast("😈 Heitit kuskin ulos! Hän juoksee karkuun!",3000);
+   toast(pick(["😈 Heitit kuskin ulos! ”Hei! Minun autoni!”","😈 Kuski ulos! ”Apua, poliisi!”","😈 Otit auton! Kuski juoksee karkuun!"]),3200);
    scareNear(c.x,c.z,16);
    const witness=G.peds.some(p=>dist2(p.x,p.z,c.x,c.z)<900)||G.police.length>0;
    if(witness)addStars(1);else toast("👀 Kukaan ei nähnyt… tällä kertaa.");
    burst(c.x+sideX*2,1.2,c.z+sideZ*2,8,0xffffff,2);
  }else sfx.door();
+ c.doorT=1;c.velYaw=c.yaw;
  P.inCar=c;P.x=c.x;P.z=c.z;
- toast("🚗 Aja! "+c.type.name+" · joystick kaasuttaa ja ohjaa");
+ P.yaw=c.yaw;P.camYaw=c.yaw;P.camPitch=.34; // kamera heti auton taakse, katsoo ajosuuntaan
+ if(c.police&&!c.driver)addStars(1);
+ toast("🚗 Aja! "+c.type.name+" · joystick kaasuttaa ja ohjaa · 🔥 DRIFT pohjassa = drifti");
 }
 function jump(){const P=G.player;if(P.inCar||P.y>0.01)return;
  P.vy=6.4;sfx.jump();}
+
+/* ================= Lyöminen ja aseet ================= */
+function selectWeapon(id){
+ if(!save.weapons.includes(id))return;
+ save.weapon=id;doSave();sfx.click();
+ const w=WEAPONS[id];
+ toast(w.ic+" Ase: "+w.name+(w.melee?"":" · panoksia "+(save.ammo[id]||0)));
+ closeWeaponWheel();
+}
+function openWeaponWheel(){
+ if(G.mode!=="play")return;
+ const circle=$("wheelCircle");
+ circle.querySelectorAll(".wheelBtn").forEach(b=>b.remove());
+ const owned=WEAPON_ORDER.filter(w=>save.weapons.includes(w));
+ const cur=WEAPONS[save.weapon];
+ $("wheelCenter").innerHTML=cur.ic+" "+cur.name+
+   (cur.melee?"":"<br>panoksia "+(save.ammo[save.weapon]||0))+
+   "<small>napauta asetta · paina ulkopuolelta sulkeaksesi</small>"+
+   (owned.length<2?"<small>🔫 Osta lisää asekaupasta!</small>":"");
+ owned.forEach((id,i)=>{
+   const w=WEAPONS[id];
+   const a=-Math.PI/2+i/owned.length*Math.PI*2;
+   const b=document.createElement("button");
+   b.className="wheelBtn"+(id===save.weapon?" sel":"");
+   b.innerHTML='<span class="wic">'+w.ic+"</span>"+w.name+
+     (w.melee?"":"<br>"+(save.ammo[id]||0)+" 🧰");
+   b.style.left=(50+Math.cos(a)*36)+"%";
+   b.style.top=(50+Math.sin(a)*36)+"%";
+   b.addEventListener("click",e=>{e.stopPropagation();audio();selectWeapon(id);});
+   circle.appendChild(b);
+ });
+ G.mode="wheel";
+ $("weaponWheel").classList.remove("hidden");
+}
+function closeWeaponWheel(){
+ $("weaponWheel").classList.add("hidden");
+ if(G.mode==="wheel")G.mode="play";
+}
+function toggleWeaponWheel(){
+ if(G.mode==="wheel")closeWeaponWheel();
+ else openWeaponWheel();
+}
+$("weaponWheel").addEventListener("click",()=>closeWeaponWheel());
+function cycleWeapon(){
+ const owned=WEAPON_ORDER.filter(w=>save.weapons.includes(w));
+ let i=owned.indexOf(save.weapon);i=(i+1)%owned.length;
+ save.weapon=owned[i];doSave();sfx.click();
+ const w=WEAPONS[save.weapon];
+ toast(w.ic+" Ase: "+w.name+(w.melee?"":" · panoksia "+(save.ammo[save.weapon]||0)));
+}
+const ANGRY_LINES=["Nyt riittää! 😡","Älä kiusaa!","Saat takaisin! 👊","Tule tänne!","Minua ei kiusata!"];
+function hurtPed(p,dmg,fromX,fromZ,knock){
+ p.hp-=dmg;p.provoked=(p.provoked||0)+1;
+ const dx=p.x-fromX,dz=p.z-fromZ,d=Math.hypot(dx,dz)||1;
+ p.x+=dx/d*(knock||1.2);p.z+=dz/d*(knock||1.2);
+ if(p.hp<=0){p.state="down";p.stateT=6;p.provoked=0;setBubble(p,"Auts… 😵",2.6);}
+ else if(p.brave&&(p.provoked>=2||Math.random()<.4)){
+   // osa NPC:istä suuttuu ja lyö takaisin
+   p.state="fight";p.stateT=14;p.punchCd=.6;
+   setBubble(p,pick(ANGRY_LINES),2.8);sfx.shout();
+ }else{p.state="flee";p.stateT=4;p.fx=p.x+dx/d*34;p.fz=p.z+dz/d*34;
+   setBubble(p,pick(SCARED_LINES));}
+}
+function hurtFlash(){const f=$("hurtFlash");f.style.opacity=1;
+ setTimeout(()=>f.style.opacity=0,130);}
+function punch(){
+ const P=G.player;
+ if(G.mode!=="play"||P.inCar||G.punchT>0)return;
+ G.punchT=.34;sfx.punch();
+ const fx=Math.sin(P.yaw),fz=Math.cos(P.yaw);
+ let best=null,bd=2.6;
+ for(const p of G.peds){if(p.state==="down")continue;
+   const dx=p.x-P.x,dz=p.z-P.z,d=Math.hypot(dx,dz);
+   if(d<bd&&(dx*fx+dz*fz)/(d||1)>.25){bd=d;best={o:p,kind:"ped"};}}
+ for(const o of G.officers){if(o.downT>0)continue;
+   const dx=o.x-P.x,dz=o.z-P.z,d=Math.hypot(dx,dz);
+   if(d<bd&&(dx*fx+dz*fz)/(d||1)>.25){bd=d;best={o,kind:"officer"};}}
+ if(!best){
+   const near=G.peds.find(p=>p.state!=="down"&&dist2(p.x,p.z,P.x,P.z)<16);
+   if(near){near.provoked=(near.provoked||0)+1;
+     if(near.brave&&near.provoked>=2){near.state="fight";near.stateT=14;
+       setBubble(near,pick(ANGRY_LINES),2.8);sfx.shout();}
+     else{near.state="flee";near.stateT=3;near.fx=near.x+(near.x-P.x)*3;near.fz=near.z+(near.z-P.z)*3;
+       setBubble(near,"Älä lyö! 😱",2);}}
+   toast("👊 Huitaisit ilmaa — mene lähemmäs ihmistä!",1400);return;}
+ P.yaw=Math.atan2(best.o.x-P.x,best.o.z-P.z);
+ sfx.shout();
+ if(best.kind==="ped"){hurtPed(best.o,34,P.x,P.z,1.7);
+   toast(best.o.state==="down"?"👊 Kaadoit ihmisen!":"👊 Löit ihmistä — hän pakenee!");
+   scareNear(P.x,P.z,13,"Älä lyö! 😱");
+   witnessStars(P.x,P.z,1,"lyöminen");}
+ else{best.o.hp-=34;setBubble(best.o,"Seis! 🚔",2.4);
+   if(best.o.hp<=0){best.o.downT=6;best.o.hp=60;toast("👊 Kaadoit poliisin!");}
+   addStars(1);scareNear(P.x,P.z,14);}
+ burst(best.o.x,1.5,best.o.z,8,0xffffff,2.4);
+}
+function shoot(){
+ const P=G.player,w=WEAPONS[save.weapon];
+ if(G.mode!=="play"||G.shootCd>0)return;
+ if(P.inCar){toast("🔫 Nouse ensin autosta ampuaksesi");return;}
+ if(w.melee){ // maila / nyrkit AMMU-napilla = voimakas isku
+   if(save.weapon==="nyrkki"){punch();return;}
+   if(G.punchT>0)return;
+   G.punchT=.42;G.shootCd=w.cd;sfx.bat();
+   let best=null,bd=w.range;
+   for(const p of G.peds){if(p.state==="down")continue;
+     const d=Math.hypot(p.x-P.x,p.z-P.z);if(d<bd){bd=d;best=p;}}
+   if(best){P.yaw=Math.atan2(best.x-P.x,best.z-P.z);
+     hurtPed(best,w.dmg,P.x,P.z,2.4);sfx.shout();
+     toast("🏏 Löit mailalla!");scareNear(P.x,P.z,15);
+     witnessStars(P.x,P.z,1,"mailalla lyöminen");}
+   else toast("🏏 Maila huitaisi ilmaa",1300);
+   return;
+ }
+ if((save.ammo[save.weapon]||0)<=0){sfx.click();
+   toast("🔫 Panokset loppu! Osta lisää asekaupasta 🔫");return;}
+ save.ammo[save.weapon]--;doSave();
+ G.shootCd=w.cd;G.punchT=.18;G.shake=Math.max(G.shake,save.weapon==="haulikko"?.45:.18);
+ if(save.weapon==="haulikko")sfx.shotgun();else sfx.gun();
+ // tähtäys lähimpään kohteeseen kameran suunnassa
+ const fx=Math.sin(P.camYaw),fz=Math.cos(P.camYaw);
+ let best=null,bestScore=1e9;
+ function consider(o,kind){const dx=o.x-P.x,dz=o.z-P.z,d=Math.hypot(dx,dz);
+   if(d>w.range||d<.5)return;
+   const dot=(dx*fx+dz*fz)/d;if(dot<.35)return;
+   const score=d+(1-dot)*46+(kind==="car"||kind==="police"?14:0); // tähtäys suosii ihmisiä
+   if(score<bestScore){bestScore=score;best={o,kind,d};}}
+ for(const p of G.peds)if(p.state!=="down")consider(p,"ped");
+ for(const o of G.officers)if(o.downT<=0)consider(o,"officer");
+ for(const c of G.cars)consider(c,"car");
+ for(const c of G.police)consider(c,"police");
+ const mx=P.x+Math.sin(P.yaw)*.8,mz=P.z+Math.cos(P.yaw)*.8;
+ let tx=P.x+fx*w.range*.8,tz=P.z+fz*w.range*.8;
+ if(best){tx=best.o.x;tz=best.o.z;
+   P.yaw=Math.atan2(tx-P.x,tz-P.z);
+   if(best.kind==="ped"){hurtPed(best.o,w.dmg,P.x,P.z,1.4);sfx.shout();
+     toast(best.o.state==="down"?"💥 Osui! Ihminen kaatui.":"💥 Osui!");}
+   else if(best.kind==="officer"){best.o.hp-=w.dmg;setBubble(best.o,"Auts! 🚔",2.2);
+     if(best.o.hp<=0){best.o.downT=7;best.o.hp=60;toast("💥 Poliisi kaatui!");}
+     addStars(1);}
+   else{best.o.hp-=w.dmg*.55;burst(tx,1,tz,12,0xffcc55,3.6);
+     toast("💥 Osuit autoon!");
+     if(best.o.driver){best.o.driver=null;best.o.traffic=false;
+       G.ejected.push({x:best.o.x+2.4,z:best.o.z,yaw:0,ph:0,skin:pick(SKIN),
+         shirt:pick(SHIRTS),pants:pick(PANTS),hair:0x2a1c10,state:"run",t:2,
+         fx:best.o.x+34,fz:best.o.z+rr(-12,12)});sfx.shout();}
+     if(best.kind==="police")addStars(1);}
+ }
+ G.tracers.push({x1:mx,z1:mz,x2:tx,z2:tz,t:.09});
+ burst(mx,1.45,mz,5,0xffd83d,2);
+ scareNear(P.x,P.z,26,"Ammuntaa! 😱");
+ witnessStars(P.x,P.z,1,"ampuminen");
+}
+
+function surrender(){
+ if(G.mode!=="play"||G.stars===0)return;
+ G.handsUp=true;G.mode="surrender";
+ $("surrenderBtn").classList.add("hidden");
+ toast("🙌 Nostit kädet ylös ja antauduit…",2600);
+ sfx.whistle();
+ setTimeout(()=>{G.handsUp=false;wasted("busted");if(G.mode==="surrender")G.mode="play";},1700);
+}
+/* ================= Oma koti, nukkuminen, autotalli ================= */
+function contextInfo(){
+ const P=G.player;
+ if(G.insideHome){
+   if(Math.hypot(P.x-INSIDE.bedX,P.z-INSIDE.bedZ)<5.2)return{id:"sleep",label:"😴 NUKU"};
+   if(Math.hypot(P.x-INSIDE.doorX,P.z-INSIDE.doorZ)<4.6)return{id:"exitHome",label:"🚪 ULOS"};
+   return{id:"exitHome",label:"🚪 ULOS"};
+ }
+ if(P.inCar){
+   const g=HOME.garage;
+   if(P.x>g.x1&&P.x<g.x2&&P.z>g.z1&&P.z<g.z2)return{id:"store",label:"🅿 SÄILÖ"};
+   return{id:"homeHint",label:"🏠 KOTI"};
+ }
+ if(Math.hypot(P.x-HOME.doorX,P.z-HOME.doorZ)<5)return{id:"enterHome",label:"🏠 SISÄÄN"};
+ const g=HOME.garage;
+ if(P.x>g.x1-4&&P.x<g.x2+4&&P.z>g.z1-3&&P.z<g.z2+9&&save.garage.length)
+   return{id:"garage",label:"🚗 HAE AUTO"};
+ return{id:"homeHint",label:"🏠 KOTI"};
+}
+function contextAction(){
+ if(G.mode!=="play")return;
+ const P=G.player,ctx=contextInfo();
+ if(ctx.id==="enterHome"){
+   G.insideHome=true;P.x=INSIDE.x;P.z=INSIDE.z+10;P.y=0;P.yaw=Math.PI;P.camYaw=Math.PI;
+   sfx.door();toast("🏠 Tervetuloa kotiin! Sänky on vasemmalla — paina 😴 NUKU",4200);return;}
+ if(ctx.id==="exitHome"){
+   G.insideHome=false;P.x=HOME.doorX;P.z=HOME.doorZ+2.5;P.y=0;P.yaw=0;P.camYaw=0;
+   sfx.door();toast("🌴 Ulos Vice Cityyn!");return;}
+ if(ctx.id==="sleep"){sleep();return;}
+ if(ctx.id==="store"){storeCar();return;}
+ if(ctx.id==="garage"){openGarage();return;}
+ const d=Math.round(Math.hypot(HOME.doorX-P.x,HOME.doorZ-P.z));
+ toast("🏠 Oma kotisi on lännessä ("+d+" m) — seuraa 🏠-merkkiä minikartalla",3600);
+}
+function sleep(){
+ const P=G.player;
+ G.mode="sleep";
+ const f=$("fade");f.textContent="😴 NUKUT…";f.style.opacity=1;
+ sfx.sleepSnd();
+ setTimeout(()=>{
+   G.dayT=7/24;                       // aamu klo 7
+   P.hp=100;save.energy=100;
+   G.stars=0;syncPolice();G.busted=0;
+   doSave();
+   f.textContent="☀️ AAMU! Energia täynnä ⚡";
+   setTimeout(()=>{f.style.opacity=0;if(G.mode==="sleep")G.mode="play";},900);
+   toast("☀️ Nukuit aamuun — terveys ja energia täynnä, poliisi unohti sinut!",4200);
+   sfx.win();
+ },1500);
+}
+function storeCar(){
+ const P=G.player,c=P.inCar;if(!c)return;
+ if(c.police){toast("🚔 Poliisiautoa ei voi säilöä!");return;}
+ if(save.garage.length>=4){toast("🅿 Autotalli on täynnä (4 autoa)! Hae yksi ulos ensin.");return;}
+ const idx=G.cars.indexOf(c);if(idx>=0)G.cars.splice(idx,1);
+ save.garage.push({type:CARTYPES.indexOf(c.type),color:c.color});
+ if(!save.ownedCars.some(o=>o.type===CARTYPES.indexOf(c.type)&&o.color===c.color))
+   save.ownedCars.push({type:CARTYPES.indexOf(c.type),color:c.color});
+ P.inCar=null;P.x=HOME.garage.cx;P.z=HOME.garage.z2+4;P.y=0;
+ if(engineGain)engineGain.gain.value=0;
+ syncGarageCars();doSave();sfx.door();
+ toast("🅿 "+c.type.name+" säilötty autotalliin! ("+save.garage.length+"/4) Säilyy tallennuksessa ✅",4200);
+}
+function retrieveCar(i){
+ const g=save.garage[i];if(!g)return;
+ const sx=HOME.garage.cx,sz=HOME.garage.z2+7;
+ if(G.cars.some(c=>dist2(c.x,c.z,sx,sz)<26)){
+   toast("🚗 Ajotiellä on auto edessä — siirrä se ensin!");return;}
+ save.garage.splice(i,1);
+ const c=makeCar(sx,sz,0,clamp(g.type|0,0,CARTYPES.length-1),g.color);
+ G.cars.push(c);syncGarageCars();doSave();
+ $("shopSheet").classList.add("hidden");if(G.mode==="shop")G.mode="play";
+ sfx.door();toast("🚗 "+c.type.name+" haettu autotallista ajotielle!");
+}
+function openGarage(){
+ currentShop={id:"garage",name:"🅿 Autotalli"};
+ $("shopTitle").textContent="🅿 Oma autotalli";
+ $("shopSub").textContent="Säilössä "+save.garage.length+"/4 autoa · aja auto talliin ja paina 🅿 SÄILÖ";
+ const box=$("shopItems");box.innerHTML="";
+ if(!save.garage.length)box.innerHTML='<div class="sub2">Autotalli on tyhjä. Osta auto autokaupasta tai aja löytämäsi auto talliin!</div>';
+ save.garage.forEach((g,i)=>{
+   const t=CARTYPES[clamp(g.type|0,0,CARTYPES.length-1)];
+   const b=document.createElement("button");b.className="item";
+   b.innerHTML='<span class="ic">🚗</span><span>'+t.name+'</span><span class="pr">Hae ulos ▶</span>';
+   b.addEventListener("click",()=>retrieveCar(i));
+   box.appendChild(b);
+ });
+ G.mode="shop";$("shopSheet").classList.remove("hidden");
+}
 
 /* ================= Tehtävät ================= */
 const MISSIONS=[
@@ -811,6 +1728,7 @@ const MISSIONS=[
  {id:"paketti",icon:"📦",title:"Pakettitoimitus"},
  {id:"ruoka",icon:"🍔",title:"Ruokatoimitus"},
  {id:"kisa",icon:"🏁",title:"Katukisa"},
+ {id:"saari",icon:"🏝",title:"Saarikeikka"},
 ];
 function roadPoint(minD){for(let i=0;i<40;i++){const road=pick(ROADS),vert=rnd()<.5,t=rr(-155,155);
  const x=vert?road+rr(-3,3):t,z=vert?t:road+rr(-3,3);
@@ -827,6 +1745,7 @@ function startMission(){
  if(def.id==="ruoka"){m.desc="Nouda ruokatilaus Burger-paikalta";m.x=SHOPS[0].x;m.z=SHOPS[0].z+15;m.reward=130;}
  if(def.id==="kisa"){m.desc="Aja kaikkien tarkistuspisteiden läpi!";m.checks=5;m.timeLeft=75;m.reward=320;
    if(!G.player.inCar)m.desc="Ota auto ja aja tarkistuspisteiden läpi!";}
+ if(def.id==="saari"){m.desc="Nouda paketti ja vie se siltaa pitkin Majakkasaarelle 🏝";m.reward=420;}
  G.mission=m;sfx.pickup();
  toast(def.icon+" Uusi tehtävä: "+def.title+" — seuraa keltaista nuolta!",3600);
 }
@@ -851,6 +1770,9 @@ function updateMission(dt){
    m.desc="Toimita paketti keltaiselle merkille";sfx.pickup();toast("📦 Paketti haettu! Toimita se perille.");return;}
  if(m.id==="ruoka"&&m.stage===0){m.stage=1;m.timeLeft=70;const p=roadPoint(80);m.x=p.x;m.z=p.z;
    m.desc="Toimita ruoka perille ennen kuin se jäähtyy!";sfx.pickup();toast("🍔 Ruoka kyydissä! Kiirehdi! ⏱");return;}
+ if(m.id==="saari"&&m.stage===0){m.stage=1;m.x=275;m.z=-60;
+   m.desc="Aja neon-siltaa pitkin Majakkasaaren aukiolle 🌉";sfx.pickup();
+   toast("🏝 Paketti haettu! Silta on rannalla, kaupungin itäpuolella.");return;}
  if(m.id==="kisa"){m.checks--;sfx.pickup();
    burst(m.x,2,m.z,18,0x35c7ff,4);
    if(m.checks<=0){m.reward+=Math.round(m.timeLeft)*3;completeMission();return;}
@@ -861,28 +1783,79 @@ function updateMission(dt){
 
 /* ================= Kaupat ================= */
 const SHOP_ITEMS={
- ruoka:[{ic:"🍔",name:"Burgeri (+40 ❤)",price:25,act:()=>{G.player.hp=clamp(G.player.hp+40,0,100);}},
-        {ic:"🍕",name:"Pizza (+80 ❤)",price:55,act:()=>{G.player.hp=clamp(G.player.hp+80,0,100);}},
-        {ic:"🥤",name:"Limu (+15 ❤)",price:10,act:()=>{G.player.hp=clamp(G.player.hp+15,0,100);}}],
+ ruoka:[{ic:"🍔",name:"Burgeri (+40 ❤)",price:25,act:()=>{G.player.hp=clamp(G.player.hp+40,0,100);save.energy=clamp(save.energy+25,0,100);}},
+        {ic:"🍕",name:"Pizza (+80 ❤)",price:55,act:()=>{G.player.hp=clamp(G.player.hp+80,0,100);save.energy=clamp(save.energy+45,0,100);}},
+        {ic:"🥤",name:"Limu (+15 ❤)",price:10,act:()=>{G.player.hp=clamp(G.player.hp+15,0,100);save.energy=clamp(save.energy+12,0,100);}}],
  vaate:[{ic:"👕",name:"Uusi asu (satunnainen väri)",price:120,act:()=>{save.outfit=(save.outfit+1)%OUTFITS.length;}},
-        {ic:"🧢",name:"Hieno asu + lippis",price:300,act:()=>{save.outfit=Math.floor(rr(0,OUTFITS.length));G.player.cap=true;}}],
- tuunaus:[{ic:"🏎",name:"Tehomoottori (nopeampi auto)",price:600,act:()=>{save.engine++;}},
-        {ic:"🎨",name:"Uusi maalipinta nykyiseen autoon",price:200,act:()=>{if(G.player.inCar)G.player.inCar.color=pick(CARCOLS);}},
-        {ic:"🔧",name:"Korjaa nykyinen auto",price:150,act:()=>{if(G.player.inCar)G.player.inCar.hp=100;}}],
+        {ic:"🧢",name:"Hieno asu + lippis",price:300,act:()=>{save.outfit=Math.floor(rr(0,OUTFITS.length));save.cap=true;G.player.cap=true;}},
+        {ic:"🕶",name:"Vice-aurinkolasit + kultaketju",price:180,act:()=>{save.shades=true;}}],
+ tuunaus:[],
 };
+function getShopItems(shop){
+ if(shop.id==="ase"){
+   const items=[];
+   for(const id of WEAPON_ORDER.slice(1)){
+     const w=WEAPONS[id],owned=save.weapons.includes(id);
+     if(!owned)items.push({ic:w.ic,name:w.name+(w.melee?"":" + "+w.startAmmo+" panosta"),price:w.price,
+       act:()=>{save.weapons.push(id);save.weapon=id;
+         if(!w.melee)save.ammo[id]=(save.ammo[id]||0)+w.startAmmo;}});
+     else if(!w.melee)items.push({ic:"🧰",name:w.name+": panoksia +"+w.ammoAmt+" (nyt "+(save.ammo[id]||0)+")",
+       price:w.ammoPrice,act:()=>{save.ammo[id]=(save.ammo[id]||0)+w.ammoAmt;}});
+     else items.push({ic:w.ic,name:w.name+" ✓ omistettu",price:0,owned:true,act:()=>{save.weapon=id;}});
+   }
+   return items;
+ }
+ if(shop.id==="auto"){
+   return CARTYPES.map((t,i)=>({ic:"🚗",name:t.name+" ("+Math.round(t.speed*3.6)+" km/h)",
+     price:CAR_PRICES[i],act:()=>{
+       const color=pick(CARCOLS);
+       save.ownedCars.push({type:i,color});
+       if(save.garage.length<4){save.garage.push({type:i,color});syncGarageCars();
+         setTimeout(()=>toast("🚗 "+t.name+" toimitettu omaan autotalliisi! 🏠",4200),600);}
+       else{const c=makeCar(104,104,0,i,color);G.cars.push(c);
+         setTimeout(()=>toast("🚗 "+t.name+" odottaa autokaupan edessä! (talli täynnä)",4200),600);}
+     }}));
+ }
+ if(shop.id==="tuunaus"){
+   const items=[];
+   items.push(save.engine>=5?{ic:"🏎",name:"Tehomoottori MAX (taso 5) ✓",price:0,owned:true,act:()=>{}}
+     :{ic:"🏎",name:"Tehomoottori taso "+(save.engine+1)+" (nopeampi)",price:600+save.engine*450,
+       act:()=>{save.engine++;}});
+   items.push(save.tires>=3?{ic:"🛞",name:"Kilparenkaat MAX ✓",price:0,owned:true,act:()=>{}}
+     :{ic:"🛞",name:"Kilparenkaat taso "+(save.tires+1)+" (parempi pito)",price:400+save.tires*350,
+       act:()=>{save.tires++;}});
+   items.push(save.nitroLvl>=3?{ic:"🚀",name:"Nitro MAX ✓",price:0,owned:true,act:()=>{}}
+     :{ic:"🚀",name:"Nitro taso "+(save.nitroLvl+1)+" (🚀-nappi autossa)",price:700+save.nitroLvl*500,
+       act:()=>{save.nitroLvl++;G.nitro=100;}});
+   items.push(save.armor>=3?{ic:"🛡",name:"Panssari MAX ✓",price:0,owned:true,act:()=>{}}
+     :{ic:"🛡",name:"Panssari taso "+(save.armor+1)+" (vähemmän vaurioita)",price:500+save.armor*400,
+       act:()=>{save.armor++;}});
+   items.push({ic:"🎨",name:"Uusi maalipinta nykyiseen autoon",price:200,
+     act:()=>{if(G.player.inCar){G.player.inCar.color=pick(CARCOLS);save.carColor=G.player.inCar.color;}}});
+   items.push({ic:"🌈",name:"Neonpohjavalo"+(save.neon?" ✓":""),price:save.neon?0:350,owned:save.neon,
+     act:()=>{save.neon=true;}});
+   items.push({ic:"🔧",name:"Korjaa nykyinen auto",price:150,
+     act:()=>{if(G.player.inCar)G.player.inCar.hp=100;}});
+   return items;
+ }
+ return SHOP_ITEMS[shop.id]||[];
+}
 let currentShop=null,pendingBuy=null;
 function openShop(){
  const s=G.nearShop;
  if(!s){toast("🛒 Mene kaupan keltaiselle merkille ensin! Kaupat näkyvät minikartalla.");return;}
  currentShop=s;$("shopTitle").textContent=s.name;
- $("shopSub").textContent="Rahasi: "+fmtMoney(save.money)+(s.id==="tuunaus"&&!G.player.inCar?" · Vinkki: aja autolla pajalle maalausta/korjausta varten":"");
+ $("shopSub").textContent="Rahasi: "+fmtMoney(save.money)+
+   (s.id==="tuunaus"&&!G.player.inCar?" · Vinkki: aja autolla pajalle maalausta/korjausta varten":"")+
+   (s.id==="auto"?" · Ostettu auto menee autotalliisi 🏠 ("+save.garage.length+"/4)":"")+
+   (s.id==="ase"?" · Vaihda asetta 🔫 ASE-napista":"");
  const box=$("shopItems");box.innerHTML="";
- for(const it of SHOP_ITEMS[s.id]){
+ for(const it of getShopItems(s)){
    const b=document.createElement("button");b.className="item";
-   b.innerHTML=`<span class="ic">${it.ic}</span><span>${it.name}</span><span class="pr">${it.price} €</span>`;
+   b.innerHTML=`<span class="ic">${it.ic}</span><span>${it.name}</span><span class="pr">${it.price?it.price+" €":"✓"}</span>`;
    b.disabled=save.money<it.price;
    b.addEventListener("click",()=>{pendingBuy=it;
-     $("confirmText").innerHTML=`Ostetaanko?<br>${it.ic} <b>${it.name}</b><br>Hinta: <b style="color:#7dff8a">${it.price} €</b>`;
+     $("confirmText").innerHTML=`Ostetaanko?<br>${it.ic} <b>${it.name}</b><br>Hinta: <b style="color:#7dff8a">${it.price?it.price+" €":"ilmainen"}</b>`;
      $("confirmSheet").classList.remove("hidden");});
    box.appendChild(b);
  }
@@ -897,13 +1870,13 @@ $("yesBtn").addEventListener("click",()=>{$("confirmSheet").classList.add("hidde
  toast("✅ Ostettu: "+it.name);
  $("shopSub").textContent="Rahasi: "+fmtMoney(save.money);
  openShopRefresh();});
-function openShopRefresh(){const s=currentShop;if(!s)return;
+function openShopRefresh(){const s=currentShop;if(!s||s.id==="garage")return;
  const box=$("shopItems");box.innerHTML="";
- for(const it of SHOP_ITEMS[s.id]){const b=document.createElement("button");b.className="item";
-  b.innerHTML=`<span class="ic">${it.ic}</span><span>${it.name}</span><span class="pr">${it.price} €</span>`;
+ for(const it of getShopItems(s)){const b=document.createElement("button");b.className="item";
+  b.innerHTML=`<span class="ic">${it.ic}</span><span>${it.name}</span><span class="pr">${it.price?it.price+" €":"✓"}</span>`;
   b.disabled=save.money<it.price;
   b.addEventListener("click",()=>{pendingBuy=it;
-    $("confirmText").innerHTML=`Ostetaanko?<br>${it.ic} <b>${it.name}</b><br>Hinta: <b style="color:#7dff8a">${it.price} €</b>`;
+    $("confirmText").innerHTML=`Ostetaanko?<br>${it.ic} <b>${it.name}</b><br>Hinta: <b style="color:#7dff8a">${it.price?it.price+" €":"ilmainen"}</b>`;
     $("confirmSheet").classList.remove("hidden");});
   box.appendChild(b);}}
 
@@ -911,23 +1884,44 @@ function openShopRefresh(){const s=currentShop;if(!s)return;
 function syncPolice(){
  const want=G.stars===0?0:Math.min(1+G.stars,5);
  while(G.police.length<want){
-   const a=rr(0,Math.PI*2),d=rr(55,80);
-   let x=clamp(G.player.x+Math.sin(a)*d,-165,160),z=clamp(G.player.z+Math.cos(a)*d,-165,165);
-   const road=ROADS.reduce((b,r)=>Math.abs(r-x)<Math.abs(b-x)?r:b,ROADS[0]);x=road+3.4;
-   const c=makeCar(x,z,0,0,0xf2f5f8,{police:true,
+   let x,z,yaw=0;
+   if(G.police.length===0&&!G.insideHome){
+     // ensimmäinen partio lähtee poliisiasemalta
+     x=POLICE_STATION.frontX+rr(-6,6);z=POLICE_STATION.frontZ;yaw=0;
+     if(dist2(x,z,G.player.x,G.player.z)<900){ // pelaaja aseman lähellä: tule kadulta
+       const a=rr(0,Math.PI*2);x=clamp(G.player.x+Math.sin(a)*62,-165,160);
+       z=clamp(G.player.z+Math.cos(a)*62,-165,165);}
+   }else{
+     const a=rr(0,Math.PI*2),d=rr(52,78);
+     x=clamp(G.player.x+Math.sin(a)*d,-165,160);z=clamp(G.player.z+Math.cos(a)*d,-165,165);
+     const road=ROADS.reduce((b,r)=>Math.abs(r-x)<Math.abs(b-x)?r:b,ROADS[0]);x=road-3.4;
+   }
+   const c=makeCar(x,z,yaw,0,0xf2f5f8,{police:true,
      driver:{skin:pick(SKIN),shirt:0x14418f,pants:0x1c2b3a}});
+   c.speed=12;
    G.police.push(c);
  }
- if(G.stars===0){G.police.length=0;G.busted=0;}
+ if(G.stars===0){G.police.length=0;G.officers.length=0;G.busted=0;}
+ // jalkapoliisit 2+ tähdellä jahtaavat myös jalan
+ const wantFoot=G.stars>=1?Math.min(G.stars+1,3):0;
+ while(G.officers.length<wantFoot){
+   const a=rr(0,Math.PI*2),d=rr(34,48);
+   G.officers.push({x:clamp(G.player.x+Math.sin(a)*d,-170,200),z:clamp(G.player.z+Math.cos(a)*d,-170,170),
+     yaw:0,ph:rr(0,6),skin:pick(SKIN),whistleCd:rr(2,5),hp:100,downT:0,bubble:"",bubbleT:0});
+ }
+ if(G.officers.length>wantFoot)G.officers.length=wantFoot;
  G.heli=G.stars>=3?(G.heli||{x:G.player.x+30,y:34,z:G.player.z+30,yaw:0,ang:0}):null;
 }
 function wasted(why){
  const fine=Math.min(save.money,why==="busted"?60+G.stars*70:100);
- addMoney(-fine);G.stars=0;syncPolice();G.busted=0;G.mission=null;
- G.player.hp=100;G.player.inCar=null;G.player.x=38.2;G.player.z=54;G.player.y=0;
+ addMoney(-fine);G.stars=0;syncPolice();G.busted=0;G.mission=null;G.drifting=false;G.driftScore=0;
+ G.player.hp=100;G.player.inCar=null;G.insideHome=false;G.player.y=0;
+ if(why==="busted"){G.player.x=POLICE_STATION.frontX;G.player.z=POLICE_STATION.frontZ+6;
+   G.player.yaw=0;G.player.camYaw=0;}
+ else{G.player.x=38.2;G.player.z=54;}
  if(engineGain)engineGain.gain.value=0;
  sfx.fail();
- toast(why==="busted"?`🚔 JÄIT KIINNI! Sakko ${fine} €`:`🏥 Heräsit sairaalasta. Lasku ${fine} €`,4200);
+ toast(why==="busted"?`🚔 JÄIT KIINNI! Sakko ${fine} € — heräsit poliisiaseman edessä`:`🏥 Heräsit sairaalasta. Lasku ${fine} €`,4600);
 }
 
 /* ================= Päivitys ================= */
@@ -940,27 +1934,60 @@ function inputVec(){
 }
 function updatePlayer(dt){
  const P=G.player,iv=inputVec();
+ G.punchT=Math.max(0,G.punchT-dt);G.shootCd=Math.max(0,G.shootCd-dt);
+ for(let i=G.tracers.length-1;i>=0;i--){G.tracers[i].t-=dt;if(G.tracers[i].t<=0)G.tracers.splice(i,1);}
+ save.energy=clamp(save.energy-dt*(P.run&&!P.inCar?.55:.14),0,100);
+ if(save.energy<15&&Math.random()<dt*.15)toast("🥱 Olet väsynyt — mene kotiin nukkumaan 🏠😴");
+ G.nitro=clamp(G.nitro+dt*(G.drifting?14:3.5),0,100);
  if(P.inCar){
    const c=P.inCar,t=c.type;
-   const maxF=t.speed+save.engine*3.2,maxR=-11;
+   const nitroOn=(G.nitroHeld||keys.KeyN)&&save.nitroLvl>0&&G.nitro>0&&c.speed>-1;
+   if(nitroOn)G.nitro=Math.max(0,G.nitro-dt*26);
+   const maxF=t.speed+save.engine*3.2+(nitroOn?7+save.nitroLvl*3.5:0),maxR=-11;
    const throttle=-iv.y; // joystick ylös = kaasu
+   const handbrake=G.driftHeld||keys.Space||keys.ShiftLeft||keys.ShiftRight;
    c.braking=throttle<-0.15&&c.speed>1;
-   if(throttle>0.05)c.speed+=t.accel*throttle*dt*(1-Math.max(0,c.speed)/(maxF*1.25));
+   if(throttle>0.05)c.speed+=(t.accel*(1+save.engine*.09)+(nitroOn?13+save.nitroLvl*4:0))*throttle*dt*(1-Math.max(0,c.speed)/(maxF*1.25));
+   if(nitroOn&&throttle<=0.05)c.speed+=(10+save.nitroLvl*4)*dt;
    else if(throttle<-0.05)c.speed+=(c.speed>0.5?26*throttle:11*throttle)*dt;
    else c.speed-=c.speed*.55*dt; // rullausvastus
-   if(keys.Space)c.speed-=c.speed*2.6*dt; // käsijarru
-   c.speed=clamp(c.speed,maxR,maxF);
    const steerT=clamp(-iv.x,-1,1);
    c.steer=lerp(c.steer,steerT,Math.min(1,dt*7));
-   const grip=clamp(Math.abs(c.speed)/7,0,1)*(1-clamp(Math.abs(c.speed)/70,0,.35));
-   c.yaw+=c.steer*1.55*grip*dt*Math.sign(c.speed||1);
+   const grip=clamp(Math.abs(c.speed)/7,0,1)*(1-clamp(Math.abs(c.speed)/70,0,.35))*(1+save.tires*.13);
+   const drifting=handbrake&&Math.abs(c.speed)>9&&Math.abs(steerT)>.25;
+   if(handbrake&&!drifting)c.speed-=c.speed*2.2*dt; // käsijarru suoraan
+   c.yaw+=c.steer*(drifting?2.5:1.55)*grip*dt*Math.sign(c.speed||1);
+   if(drifting){
+     c.speed-=c.speed*.32*dt;
+     G.driftScore+=Math.abs(c.speed)*Math.abs(steerT)*dt*2.2;
+     G.screechT-=dt;if(G.screechT<=0){G.screechT=.42;sfx.screech();}
+     for(const s of[-1,1])G.particles.push({x:c.x-Math.sin(c.yaw)*t.l*.38-Math.cos(c.yaw)*s*t.w*.42,
+       y:.35,z:c.z-Math.cos(c.yaw)*t.l*.38+Math.sin(c.yaw)*s*t.w*.42,
+       vx:rr(-1,1),vy:rr(.8,1.8),vz:rr(-1,1),life:rr(.5,1.1),s:rr(.4,.8),col:0xe8e8e8});
+     if(G.particles.length>240)G.particles.splice(0,G.particles.length-240);
+   }
+   if(G.drifting&&!drifting){ // driftin palkinto
+     if(G.driftScore>=40){const bonus=Math.min(160,Math.floor(G.driftScore/4));
+       addMoney(bonus);addXP(10);sfx.cash();toast("🔥 Hieno drifti! +"+bonus+" €");}
+     G.driftScore=0;
+   }
+   G.drifting=drifting;
+   // liukukulma: auto liikkuu hetken vanhaan suuntaan driftatessa
+   c.velYaw=angLerp(c.velYaw===undefined?c.yaw:c.velYaw,c.yaw,Math.min(1,dt*(drifting?2.1+save.tires*.8:9+save.tires*2)));
+   c.slip=angDiff(c.velYaw,c.yaw);
+   c.speed=clamp(c.speed,maxR,maxF);
+   // vesi hidastaa ja vahingoittaa autoa
+   if(inWater(c.x,c.z)){
+     c.speed-=c.speed*1.8*dt;if(Math.random()<dt*6)sfx.splash();
+     if(Math.random()<dt*1.2){c.hp-=2;toast("🌊 Auto on vedessä! Aja takaisin rannalle!");}
+   }
    const ox=c.x,oz=c.z;
-   c.x+=Math.sin(c.yaw)*c.speed*dt;c.z+=Math.cos(c.yaw)*c.speed*dt;
-   c.x=clamp(c.x,-178,196);c.z=clamp(c.z,-178,178);
+   c.x+=Math.sin(c.velYaw)*c.speed*dt;c.z+=Math.cos(c.velYaw)*c.speed*dt;
+   clampWorld(c,true);
    const col=collide(c.x,c.z,1.55);
    if(col.hit){const impact=Math.abs(c.speed);
      c.x=col.x;c.z=col.z;
-     if(impact>6){c.hp-=impact*1.1;P.hp-=impact*.35;G.shake=Math.min(1,impact/22);
+     if(impact>6){const arm=1-save.armor*.16;c.hp-=impact*1.1*arm;P.hp-=impact*.35*arm;G.shake=Math.min(1,impact/22);
        sfx.crash(impact/26);burst(c.x+Math.sin(c.yaw)*2,1,c.z+Math.cos(c.yaw)*2,16,0xffcc55,4);
        if(impact>15)addStars(1);}
      c.speed*=-.22;}
@@ -970,34 +1997,43 @@ function updatePlayer(dt){
      if(d2<15.5){const d=Math.sqrt(d2)||.1,nx=(c.x-o.x)/d,nz=(c.z-o.z)/d;
        const push=(3.95-d)/2;c.x+=nx*push;c.z+=nz*push;o.x-=nx*push;o.z-=nz*push;
        const impact=Math.abs(c.speed);
-       if(impact>5&&!o.hitCd){o.hitCd=1.2;c.hp-=impact*.8;o.hp-=impact*.9;
+       if(impact>5&&!o.hitCd){o.hitCd=1.2;c.hp-=impact*.8*(1-save.armor*.16);o.hp-=impact*.9;
          G.shake=Math.min(1,impact/24);sfx.crash(impact/28);
          burst((c.x+o.x)/2,1,(c.z+o.z)/2,14,0xffaa33,4);
          if(o.driver){o.speed+=c.speed*.35;addStars(1);scareNear(c.x,c.z,14);}
          if(o.police)addStars(1);
          c.speed*=.45;}
      }}
+   for(const o of G.garageCars){const d2=dist2(c.x,c.z,o.x,o.z);
+     if(d2<15.5){const d=Math.sqrt(d2)||.1;
+       c.x=o.x+(c.x-o.x)/d*3.95;c.z=o.z+(c.z-o.z)/d*3.95;c.speed*=.35;}}
    // jalankulkijat väistävät / osuma
    for(const p of G.peds){const d2=dist2(c.x,c.z,p.x,p.z);
      if(d2<64&&Math.abs(c.speed)>6){p.state="flee";p.stateT=2.2;
        p.fx=p.x+(p.x-c.x)*2;p.fz=p.z+(p.z-c.z)*2;}
      if(d2<3.2&&Math.abs(c.speed)>3&&p.state!=="down"){
        p.state="down";p.stateT=3.5;addStars(1);sfx.shout();G.shake=.5;
-       toast("😱 Ajoit ihmisen päälle! Poliisi tulee!");
+       toast("😱 Ajoit ihmisen päälle! Poliisi tulee!");setBubble(p,"Auts! 😵",2.6);
        c.speed*=.6;burst(p.x,1,p.z,10,0xffffff,3);}}
    c.wheelPh+=c.speed*dt/.4;
    P.x=c.x;P.z=c.z;P.yaw=c.yaw;
    if(c.hp<=0){c.hp=1;c.speed=0;toast("🔥 Auto on rikki! Korjaa se tuunauspajalla tai ota toinen.");
      if(Math.random()<dt*2)burst(c.x,1.4,c.z,6,0xff7722,2);}
-   if(engineOsc){engineOsc.frequency.value=52+Math.abs(c.speed)*4.6+(throttle>0?14:0);
+   if(engineOsc){const rpm=52+Math.abs(c.speed)*4.6+(throttle>0?14:0)+(G.drifting?26:0)+((G.nitroHeld&&save.nitroLvl>0)?34:0);
+     engineOsc.frequency.value=rpm;
+     if(engineOsc2)engineOsc2.frequency.value=rpm*.5+2;
      engineGain.gain.value=.045+Math.abs(throttle)*.05;}
-   // kamera seuraa auton taakse hitaasti
-   if(camId===null&&Math.abs(c.speed)>4)
-     P.camYaw=angLerp(P.camYaw,c.yaw+Math.PI,Math.min(1,dt*.9));
+   if(windGain)windGain.gain.value=clamp(Math.abs(c.speed)/42,0,1)*.055;
+   // kamera palautuu pehmeästi ajosuuntaan (sormella voi silti kääntää)
+   if(camId===null&&Math.abs(c.speed)>3)
+     P.camYaw=angLerp(P.camYaw,c.yaw,Math.min(1,dt*1.5));
  }else{
    if(engineGain)engineGain.gain.value=0;
+   if(windGain)windGain.gain.value=0;
+   G.drifting=false;
    const running=P.run||keys.ShiftLeft||keys.ShiftRight;
-   const spd=(running?9.2:5.4)*iv.m;
+   P.swim=inWater(P.x,P.z);
+   const spd=(P.swim?3.1:(running?9.2:5.4))*(save.energy<12?.72:1)*iv.m;
    P.speed=spd;
    if(iv.m>.08){
      // joystick ylös = kamerasta poispäin, oikealle = ruudun oikealle
@@ -1009,10 +2045,13 @@ function updatePlayer(dt){
      P.x+=Math.sin(target)*spd*dt;P.z+=Math.cos(target)*spd*dt;
      P.walkPh+=dt*(running?13:9)*iv.m;
    }
-   P.x=clamp(P.x,-178,200);P.z=clamp(P.z,-178,178);
+   clampWorld(P,false);
    const col=collide(P.x,P.z,.55);P.x=col.x;P.z=col.z;
-   // hyppy / painovoima
-   P.vy-=19*dt;P.y+=P.vy*dt;if(P.y<=0){P.y=0;P.vy=0;}
+   // hyppy / painovoima / uinti
+   if(P.swim){P.y=lerp(P.y,-.95+Math.sin(G.time*2.6)*.14,Math.min(1,dt*6));P.vy=0;
+     if(iv.m>.2&&Math.random()<dt*3)sfx.splash();
+     if(Math.random()<dt*2)burst(P.x,.15,P.z,3,0xbfe9ff,1.6);}
+   else{P.vy-=19*dt;P.y+=P.vy*dt;if(P.y<=0){P.y=0;P.vy=0;}}
    // autojen työntö
    for(const c of G.cars.concat(G.police)){
      const d2=dist2(P.x,P.z,c.x,c.z);
@@ -1025,6 +2064,10 @@ function updatePlayer(dt){
  if(P.hp<=0)wasted("hp");
  G.nearCar=P.inCar?null:nearestCar();
  G.nearShop=SHOPS.find(s=>dist2(P.x,P.z,s.x,s.z+15)<170)||null;
+ if(G.nearShop&&G.shopHintId!==G.nearShop.id){G.shopHintId=G.nearShop.id;
+   toast(G.nearShop.name+" — paina KAUPPA-nappia ostaaksesi 🛒",2600);}
+ if(!G.nearShop)G.shopHintId="";
+ for(const c of G.cars.concat(G.police))if(c.doorT>0)c.doorT=Math.max(0,c.doorT-dt*1.4);
  // rahapickupit
  for(const pk of G.pickups){if(pk.taken)continue;
    if(dist2(P.x,P.z,pk.x,pk.z)<4.4){pk.taken=true;addMoney(40);addXP(8);sfx.cash();
@@ -1034,7 +2077,11 @@ function updatePlayer(dt){
 function updateTraffic(dt){
  for(const c of G.cars){
    if(c.hitCd)c.hitCd-=dt;
+   if(c.bubbleT>0)c.bubbleT-=dt;
    if(!c.traffic||!c.driver)continue;
+   if(G.player.inCar&&Math.abs(G.player.inCar.speed)>15&&
+      dist2(c.x,c.z,G.player.x,G.player.z)<90&&c.hornCd<=0){
+     c.hornCd=5;sfx.horn();setBubble(c,pick(["Varo! 😱","Hullu kuski!","Älä törmää!"]),2.4);}
    if(G.player.inCar===c)continue;
    // pysähdy jos edessä on este
    const fx=Math.sin(c.yaw),fz=Math.cos(c.yaw);
@@ -1047,23 +2094,42 @@ function updateTraffic(dt){
    const pa=pdx*fx+pdz*fz,ps=Math.abs(pdx*fz-pdz*fx);
    if(pa>0&&pa<10&&ps<2.2){want=0;
      if(c.hornCd<=0&&pa<7){c.hornCd=4;if(dist2(c.x,c.z,G.player.x,G.player.z)<900)sfx.horn();}}
+   // liikennevalot: punaisella pysähdytään risteyksen eteen
+   const greenAxis=(Math.floor(G.time/7)%2===0)?"z":"x";
+   if(!c.noTurn&&c.axis!==greenAxis){
+     for(const r of ROADS){
+       const ahead=c.axis==="z"?c.dir*(r-c.z):c.dir*(r-c.x);
+       if(ahead>9&&ahead<17)want=Math.min(want,Math.max(0,(ahead-10.5)*1.5));
+     }
+   }
    c.hornCd-=dt;
    c.braking=want<c.speed-.5;
    c.speed=lerp(c.speed,want,Math.min(1,dt*(want<c.speed?2.6:.8)));
    // liiku kaistaa pitkin, käänny risteyksissä
-   if(c.axis==="z"){c.z+=c.dir*c.speed*dt;c.x=lerp(c.x,c.road+c.dir*3.4,dt*2);
+   c.turnCd-=dt;
+   if(c.axis==="z"){c.z+=c.dir*c.speed*dt;c.x=lerp(c.x,c.road-c.dir*3.4,dt*2.2);
      c.yaw=angLerp(c.yaw,c.dir>0?0:Math.PI,dt*4);
-     for(const r of ROADS)if(Math.abs(c.z-r)<1.2&&!c.turnedAt){c.turnedAt=r;
-       if(rnd()<.34){c.axis="x";c.road=r;c.dir=rnd()<.5?1:-1;}}
-     if(c.turnedAt!==undefined&&Math.abs(c.z-c.turnedAt)>8)c.turnedAt=undefined;
-     if(c.z>172){c.z=172;c.dir=-1;}if(c.z<-172){c.z=-172;c.dir=1;}
-   }else{c.x+=c.dir*c.speed*dt;c.z=lerp(c.z,c.road-c.dir*3.4,dt*2);
+     if(!c.noTurn&&c.turnCd<=0)for(const r of ROADS)
+       if(Math.abs(c.z-r)<1.4){c.turnCd=3;
+         if(rnd()<.36){c.axis="x";c.road=r;c.dir=rnd()<.5?1:-1;}break;}
+     const lo=c.minT===undefined?-172:c.minT,hi=c.maxT===undefined?172:c.maxT;
+     if(c.z>hi)c.z=lo;if(c.z<lo)c.z=hi; // jatkaa samalla kaistalla toisesta päästä
+   }else{c.x+=c.dir*c.speed*dt;c.z=lerp(c.z,c.road+c.dir*3.4,dt*2.2);
      c.yaw=angLerp(c.yaw,c.dir>0?Math.PI/2:-Math.PI/2,dt*4);
-     for(const r of ROADS)if(Math.abs(c.x-r)<1.2&&!c.turnedAt){c.turnedAt=r;
-       if(rnd()<.34){c.axis="z";c.road=r;c.dir=rnd()<.5?1:-1;}}
-     if(c.turnedAt!==undefined&&Math.abs(c.x-c.turnedAt)>8)c.turnedAt=undefined;
-     if(c.x>158){c.x=158;c.dir=-1;}if(c.x<-172){c.x=-172;c.dir=1;}
+     if(!c.noTurn&&c.turnCd<=0)for(const r of ROADS)
+       if(Math.abs(c.x-r)<1.4){c.turnCd=3;
+         if(rnd()<.36){c.axis="z";c.road=r;c.dir=rnd()<.5?1:-1;}break;}
+     if(c.x>158)c.x=-172;if(c.x<-172)c.x=158;
    }
+   // jumittunut liikenneauto respawnaa kauas (ei seinien läpi / nurin)
+   if(c.speed<.4&&want>3.5){c.stuckT+=dt;
+     if(c.stuckT>8){c.stuckT=0;
+       if(c.noTurn){c.z=c.dir>0?-108:128;c.x=c.road-c.dir*3.4;}
+       else{const road=pick(ROADS);c.axis=rnd()<.5?"z":"x";c.road=road;
+         c.dir=rnd()<.5?1:-1;const t=rr(-150,150);
+         c.x=c.axis==="z"?road-c.dir*3.4:t;c.z=c.axis==="z"?t:road+c.dir*3.4;
+         c.yaw=c.axis==="z"?(c.dir>0?0:Math.PI):(c.dir>0?Math.PI/2:-Math.PI/2);}}}
+   else c.stuckT=0;
    const col=collide(c.x,c.z,1.5);if(col.hit){c.x=col.x;c.z=col.z;c.speed*=.4;}
    c.wheelPh+=c.speed*dt/.4;c.steer=lerp(c.steer,0,dt*4);
  }
@@ -1074,13 +2140,54 @@ function pedWalkTarget(p){
  return corners[p.side%4];
 }
 function updatePeds(dt){
+ G.commentT-=dt;
+ if(G.commentT<=0){G.commentT=rr(6,11);
+   const near=G.peds.filter(p=>p.state==="walk"&&dist2(p.x,p.z,G.player.x,G.player.z)<220);
+   if(near.length&&G.mode==="play"&&!G.insideHome)
+     setBubble(pick(near),G.stars>0?pick(SCARED_LINES):pick(CALM_LINES),2.8);}
  for(const p of G.peds){
-   p.stateT-=dt;
+   p.stateT-=dt;if(p.bubbleT>0)p.bubbleT-=dt;p.dodgeCd-=dt;
+   if(p.state!=="down"&&p.hp<100)p.hp=Math.min(100,p.hp+dt*2.5);
+   // väistä lähestyvää autoa
+   if(p.state==="walk"&&p.dodgeCd<=0)for(const c of G.cars){
+     if(Math.abs(c.speed)<5)continue;
+     const dx=p.x-c.x,dz=p.z-c.z,d2=dx*dx+dz*dz;
+     if(d2<110){const fx=Math.sin(c.yaw),fz=Math.cos(c.yaw);
+       const ahead=dx*fx+dz*fz,side=dx*fz-dz*fx;
+       if(ahead>2&&ahead<13&&Math.abs(side)<3.4){
+         p.state="flee";p.stateT=1.6;p.dodgeCd=3;
+         p.fx=p.x+(side>=0?fz:-fz)*9;p.fz=p.z+(side>=0?-fx:fx)*9;
+         setBubble(p,"Varo! 😱",1.8);break;}}}
    if(p.state==="down"){if(p.stateT<=0){p.state="flee";p.stateT=3;
      p.fx=p.x+rr(-30,30);p.fz=p.z+rr(-30,30);}continue;}
    let tx,tz,spd=p.speed;
+   if(p.punchT>0)p.punchT-=dt;
+   if(p.state==="fight"){
+     const P=G.player,dxp=P.x-p.x,dzp=P.z-p.z,dp=Math.hypot(dxp,dzp);
+     if(p.stateT<=0||dp>44||P.hp<=0||G.insideHome||(P.inCar&&Math.abs(P.inCar.speed)>9)){
+       p.state="flee";p.stateT=3;p.provoked=0;
+       p.fx=p.x-dxp;p.fz=p.z-dzp;setBubble(p,"Älä enää kiusaa!",2.2);}
+     else{
+       tx=P.x;tz=P.z;spd=5.9;
+       p.punchCd-=dt;
+       if(dp<2.1&&p.punchCd<=0&&!P.inCar){
+         p.punchCd=rr(.85,1.25);p.punchT=.34;
+         P.hp-=7;G.shake=Math.max(G.shake,.45);sfx.punch();hurtFlash();
+         setBubble(p,pick(ANGRY_LINES),2);
+         toast("👊 NPC lyö takaisin! Terveys "+Math.max(0,Math.round(P.hp))+" ❤",1800);
+         if(P.hp<=0)wasted("hp");
+       }
+       const dx2=tx-p.x,dz2=tz-p.z;
+       p.yaw=angLerp(p.yaw,Math.atan2(dx2,dz2),Math.min(1,dt*8));
+       if(dp>1.55){p.x+=Math.sin(p.yaw)*spd*dt;p.z+=Math.cos(p.yaw)*spd*dt;p.ph+=dt*13;}
+       const colF=collide(p.x,p.z,.5);p.x=colF.x;p.z=colF.z;
+       continue;
+     }
+   }
    if(p.state==="flee"){tx=p.fx;tz=p.fz;spd=5.6;
-     if(p.stateT<=0)p.state="walk";}
+     if(p.stateT<=0){p.state="walk";p.provoked=0;}}
+   else if(p.beach){tx=p.tx;tz=p.tz;
+     if(Math.hypot(tx-p.x,tz-p.z)<2.4){p.tx=rr(168,197);p.tz=rr(-162,166);}}
    else{const t=pedWalkTarget(p);tx=t[0];tz=t[1];
      if(Math.hypot(tx-p.x,tz-p.z)<2.2){p.side=(p.side+p.dir+4)%4;
        if(rnd()<.12){p.bx=pick([-120,-60,0,60,120]);p.bz=pick([-120,-60,0,60,120]);}}}
@@ -1090,7 +2197,12 @@ function updatePeds(dt){
    p.x+=Math.sin(p.yaw)*spd*dt;p.z+=Math.cos(p.yaw)*spd*dt;
    p.ph+=dt*(spd>3?13:8.5);
    const col=collide(p.x,p.z,.5);p.x=col.x;p.z=col.z;
-   p.x=clamp(p.x,-176,196);p.z=clamp(p.z,-176,176);
+   p.x=clamp(p.x,-378,240);p.z=clamp(p.z,-190,190);
+ }
+ // veneet seilaavat merellä
+ for(const b of G.boats){if(b.moored)continue;
+   b.z+=b.dir*b.speed*dt;
+   if(b.z>b.maxZ){b.z=b.maxZ;b.dir=-1;}if(b.z<b.minZ){b.z=b.minZ;b.dir=1;}
  }
  // ulos heitetyt kuskit
  for(let i=G.ejected.length-1;i>=0;i--){const e=G.ejected[i];e.t+=dt;
@@ -1113,6 +2225,32 @@ function updatePolice(dt){
      toast(G.stars===0?"😎 Poliisi luovutti! Olet vapaa.":"⭐ Etsintä vähenee… "+G.stars+" tähteä");}}
  let closeSlow=false;
  for(const c of G.police){
+   if(G.insideHome){c.speed=lerp(c.speed,0,dt*2);continue;}
+   const distP=Math.hypot(P.x-c.x,P.z-c.z);
+   if(c.empty){ // poliisi on noussut autosta
+     c.speed=lerp(c.speed,0,dt*3);
+     c.x+=Math.sin(c.yaw)*c.speed*dt;c.z+=Math.cos(c.yaw)*c.speed*dt;
+     // palaa autoon jos pelaaja pakenee kauas
+     if(distP>42&&G.stars>0){
+       const oi=G.officers.findIndex(o=>o.fromCar===c);
+       if(oi>=0)G.officers.splice(oi,1);
+       c.empty=false;c.driver={skin:pick(SKIN),shirt:0x14418f,pants:0x1c2b3a};
+     }
+     continue;
+   }
+   if(distP<15&&G.stars>0&&(!P.inCar||Math.abs(P.inCar.speed)<4.5)&&Math.abs(c.speed)<13){
+     // POLIISI NOUSEE AUTOSTA ja käskee kädet ylös
+     c.empty=true;c.speed=0;
+     const drv=c.driver;c.driver=null;c.doorT=1;
+     const sideX=-Math.cos(c.yaw),sideZ=Math.sin(c.yaw);
+     const o={x:c.x+sideX*2.6,z:c.z+sideZ*2.6,yaw:c.yaw,ph:0,
+       skin:drv?drv.skin:pick(SKIN),whistleCd:2,hp:100,downT:0,
+       bubble:"",bubbleT:0,fromCar:c,demandCd:0};
+     G.officers.push(o);
+     setBubble(o,"KÄDET YLÖS! 🙌",3.2);sfx.whistle();sfx.door();
+     toast("🚔 Poliisi nousi autosta: ”KÄDET YLÖS!” — paina 🙌 NOSTA KÄDET tai pakene!",4200);
+     continue;
+   }
    if(c.hitCd)c.hitCd-=dt;
    const tx=P.x,tz=P.z;
    const targetYaw=Math.atan2(tx-c.x,tz-c.z);
@@ -1124,7 +2262,7 @@ function updatePolice(dt){
    c.speed=lerp(c.speed,want,Math.min(1,dt*(want<c.speed?2.2:.75)));
    c.yaw+=clamp(diff,-1,1)*1.5*clamp(Math.abs(c.speed)/8,0,1)*dt;
    c.x+=Math.sin(c.yaw)*c.speed*dt;c.z+=Math.cos(c.yaw)*c.speed*dt;
-   c.x=clamp(c.x,-178,196);c.z=clamp(c.z,-178,178);
+   clampWorld(c,true); // myös sillat ja saaret
    const col=collide(c.x,c.z,1.55);
    if(col.hit){c.x=col.x;c.z=col.z;c.speed*=.3;
      // peruuta ja yritä uudelleen jos jumissa
@@ -1139,6 +2277,31 @@ function updatePolice(dt){
  if(closeSlow&&G.stars>0){G.busted+=dt/3.2;
    if(G.busted>=1)wasted("busted");}
  else G.busted=Math.max(0,G.busted-dt*.5);
+ // jalkapoliisit
+ for(const o of G.officers){
+   if(o.bubbleT>0)o.bubbleT-=dt;
+   if(o.downT>0){o.downT-=dt;continue;}
+   if(G.insideHome)continue;
+   const dx=P.x-o.x,dz=P.z-o.z,d=Math.hypot(dx,dz)||1;
+   o.yaw=angLerp(o.yaw,Math.atan2(dx,dz),Math.min(1,dt*7));
+   const spd=P.inCar?5.6:6.9;
+   const stopAt=G.handsUp?2.4:1.9;
+   if(d>stopAt){o.x+=Math.sin(o.yaw)*spd*dt;o.z+=Math.cos(o.yaw)*spd*dt;o.ph+=dt*13;}
+   o.demandCd=(o.demandCd||0)-dt;
+   if(d<20&&G.stars>0&&o.demandCd<=0){o.demandCd=3.4;
+     setBubble(o,"KÄDET YLÖS! 🙌",2.8);if(d<30)sfx.whistle();}
+   const col=collide(o.x,o.z,.5);o.x=col.x;o.z=col.z;clampWorld(o,false);
+   o.whistleCd-=dt;if(o.whistleCd<=0){o.whistleCd=rr(4,8);if(d<42){sfx.whistle();setBubble(o,"Pysähdy! 🚔",2);}}
+   if(!P.inCar&&d<2.3&&P.speed<3.4&&G.stars>0){G.busted+=dt/2.6;
+     if(G.busted>=1)wasted("busted");}
+ }
+ // pakeneminen käskyn jälkeen nostaa tähtiä
+ {const demanded=G.stars>0&&G.officers.some(o=>o.downT<=0&&dist2(o.x,o.z,P.x,P.z)<900);
+  const fleeing=demanded&&((P.inCar&&Math.abs(P.inCar.speed)>10)||(!P.inCar&&P.speed>6.5));
+  if(fleeing){G.demandT+=dt;
+    if(G.demandT>7){G.demandT=0;addStars(1);
+      toast("⭐ Pakeneit poliisia — etsintä kasvaa!");}}
+  else G.demandT=Math.max(0,G.demandT-dt);}
  if(G.heli){const h=G.heli;h.ang+=dt*.32;
    h.x=lerp(h.x,P.x+Math.sin(h.ang)*34,dt*1.4);
    h.z=lerp(h.z,P.z+Math.cos(h.ang)*34,dt*1.4);
@@ -1169,11 +2332,11 @@ function skyColors(){
  const day=clamp(elev*2.2+.25,0,1);
  const dusk=clamp(1-Math.abs(elev)*3.2,0,1)*(elev>-.25?1:0);
  const night=1-day;
- const sky=[lerp(.05,.36,day)+dusk*.35,lerp(.07,.62,day)+dusk*.12,lerp(.18,.95,day)-dusk*.18];
- const fog=[lerp(.06,.62,day)+dusk*.3,lerp(.08,.76,day)+dusk*.08,lerp(.2,.92,day)-dusk*.1];
+ const sky=[lerp(.04,.36,day)+dusk*.48,lerp(.05,.62,day)+dusk*.10,lerp(.20,.95,day)-dusk*.22];
+ const fog=[lerp(.05,.62,day)+dusk*.42,lerp(.06,.76,day)+dusk*.06,lerp(.22,.92,day)-dusk*.12];
  const sun=[Math.cos(sunA)*.8,Math.max(elev,.06),.45];
  const sl=Math.hypot(sun[0],sun[1],sun[2]);sun[0]/=sl;sun[1]/=sl;sun[2]/=sl;
- return{sky,fog,sun,night:clamp(night,0,1),elev,sunA};
+ return{sky,fog,sun,night:clamp(night,0,1),elev,sunA,dusk};
 }
 function render(){
  if(!gl)return;
@@ -1185,12 +2348,12 @@ function render(){
  /* kamera */
  let camPos,look;
  if(G.mode==="menu"){
-   const a=G.time*.07;
-   camPos=[Math.sin(a)*86,34+Math.sin(G.time*.11)*7,Math.cos(a)*86];
-   look=[24,7,10];
+   const a=G.time*.06;
+   camPos=[86+Math.sin(a)*96,30+Math.sin(G.time*.1)*8,-6+Math.cos(a)*96];
+   look=[96,8,-18];
  }else{
    const dists=[10.5,6.2,16],heights=[1,1,1];
-   const dist=(P.inCar?dists[G.camMode]+3.4:dists[G.camMode]);
+   const dist=G.insideHome?6.4:(P.inCar?dists[G.camMode]+3.4:dists[G.camMode]);
    const pitch=P.camPitch;
    const fx=Math.sin(P.camYaw),fz=Math.cos(P.camYaw);
    const tx=P.x,ty=(P.inCar?1.5:1.75)+P.y,tz=P.z;
@@ -1201,7 +2364,10 @@ function render(){
    look=[tx+fx*3.2,ty+.4,tz+fz*3.2];
    if(G.shake>0){camPos[0]+=rr(-1,1)*G.shake*.35;camPos[1]+=rr(-1,1)*G.shake*.3;}
  }
- const mvp=mul(persp(1.08,viewW/Math.max(1,viewH),.1,640),lookAt(camPos,look,[0,1,0]));
+ const speedF=P.inCar?clamp(Math.abs(P.inCar.speed)/44,0,1):0;
+ G.fov=lerp(G.fov,1.08+speedF*.17+(G.drifting?.05:0),.06);
+ const mvp=mul(persp(G.fov,viewW/Math.max(1,viewH),.1,900),lookAt(camPos,look,[0,1,0]));
+ G.lastMVP=mvp;G.camPos=camPos;
  gl.uniformMatrix4fv(uMVP,false,mvp);
  gl.uniform3f(uSun,sc.sun[0],sc.sun[1],sc.sun[2]);
  gl.uniform3f(uFogC,sc.fog[0],sc.fog[1],sc.fog[2]);
@@ -1224,25 +2390,50 @@ function render(){
  /* dynaaminen */
  const B=[];const drawD2=g.draw*g.draw;
  const near=(x,z)=>dist2(x,z,camPos[0],camPos[2])<drawD2;
- // aurinko / kuu
+ // aurinko / kuu / tähdet
  if(sc.elev>-.12){const sx=camPos[0]+sc.sun[0]*420,sy=camPos[1]+Math.max(sc.sun[1],.02)*420,sz=camPos[2]+sc.sun[2]*420;
-   box(B,sx,sy,sz,34,34,34,hex(0xffdf6b),0,0,0,2.4);}
+   box(B,sx,sy,sz,52,52,52,hex(0xff9e5e),0,0,0,1.1,.35);
+   box(B,sx,sy,sz,34,34,34,hex(sc.dusk>.4?0xff7b4a:0xffdf6b),0,0,0,2.4);}
  if(sc.night>.45){const mx=camPos[0]-sc.sun[0]*420,my=camPos[1]+190,mz=camPos[2]-sc.sun[2]*420;
-   box(B,mx,my,mz,24,24,24,hex(0xe8eef7),0,0,0,1.1);}
+   box(B,mx,my,mz,24,24,24,hex(0xe8eef7),0,0,0,1.1);
+   for(let i=0;i<70;i++){const a=i*2.39996,e=.35+((i*37)%50)/70;
+     box(B,camPos[0]+Math.sin(a)*Math.cos(e)*430,camPos[1]+Math.sin(e)*430,
+       camPos[2]+Math.cos(a)*Math.cos(e)*430,2.2,2.2,2.2,hex(0xffffff),0,0,0,1.4,.9);}}
  // pilvet
  for(const cl of G.clouds){if(!near(cl.x,cl.z)&&Math.abs(cl.x-camPos[0])>340)continue;
-   const cc=hex(sc.night>.6?0x2a3448:0xffffff);
+   const cc=sc.night>.6?hex(0x2a3448):(sc.dusk>.35?hex(0xffb8d9):hex(0xffffff));
    box(B,cl.x,cl.y,cl.z,cl.s,cl.s*.24,cl.s*.55,cc,0,0,0,0,.92);
    box(B,cl.x+cl.s*.34,cl.y+cl.s*.1,cl.z+2,cl.s*.62,cl.s*.22,cl.s*.44,cc,0,0,0,0,.92);
    box(B,cl.x-cl.s*.36,cl.y+cl.s*.06,cl.z-2,cl.s*.55,cl.s*.2,cl.s*.4,cc,0,0,0,0,.92);}
  // autot + poliisit
  for(const c of G.cars)if(near(c.x,c.z))drawCar(B,c,sc.night);
+ for(const c of G.garageCars)if(near(c.x,c.z))drawCar(B,c,sc.night);
  for(const c of G.police)if(near(c.x,c.z))drawCar(B,c,sc.night);
  if(G.heli)drawHeli(B,G.heli,sc.night);
+ for(const b of G.boats)if(near(b.x,b.z))drawBoat(B,b,sc.night);
+ // majakan valokeila yöllä
+ if(sc.night>.35&&near(296,-82)){const a=G.time*.55;
+   const ex=296+Math.sin(a)*85,ez=-82+Math.cos(a)*85;
+   quad(B,[296,16.4,-82],[ex-7,.4,ez-7],[ex+7,.4,ez+7],[ex+7,.4,ez+7],hex(0xfff2b0),.7,.14);}
+ // liikennevalojen aktiivinen valo
+ {const greenAxis=(Math.floor(G.time/7)%2===0)?"z":"x";
+  const phase=G.time%7;
+  for(const rx of ROADS)for(const rz of ROADS){
+    if(dist2(rx,rz,camPos[0],camPos[2])>8100)continue;
+    const isGreen=greenAxis==="z";
+    const col=phase>6.2?0xffcc00:(isGreen?0x33dd66:0xff3333);
+    const y=phase>6.2?5.3:(isGreen?4.78:5.82);
+    box(B,rx+8.4,y,rz+8.05,.4,.4,.14,hex(col),0,0,0,2.3);
+  }}
  // jalankulkijat
  for(const p of G.peds){if(!near(p.x,p.z))continue;
-   if(p.state==="down")drawPerson(B,p.x,.25,p.z,p.yaw,0,p.skin,p.shirt,p.pants,p.hair,{lean:1.45,still:true,armsUp:true});
-   else drawPerson(B,p.x,0,p.z,p.yaw,p.ph,p.skin,p.shirt,p.pants,p.hair,{lean:p.state==="flee"?.22:.05,sleeves:true});}
+   if(p.state==="down")drawPerson(B,p.x,.25,p.z,p.yaw,0,p.skin,p.shirt,p.pants,p.hair,{lean:1.45,still:true,armsUp:true,style:p.style});
+   else drawPerson(B,p.x,0,p.z,p.yaw,p.ph,p.skin,p.shirt,p.pants,p.hair,{lean:p.state==="flee"||p.state==="fight"?.24:.05,sleeves:true,style:p.style,
+     armsUp:p.state==="flee"&&Math.sin(G.time*10+p.ph)>0,
+     punch:p.punchT>0?1-p.punchT/.34:0,weapon:p.punchT>0?"nyrkki":null});}
+ for(const o of G.officers){if(!near(o.x,o.z))continue;
+   if(o.downT>0)drawPerson(B,o.x,.25,o.z,o.yaw,0,o.skin,0x14418f,0x1c2b3a,0x111111,{lean:1.45,still:true,armsUp:true,cap:0x14418f});
+   else drawPerson(B,o.x,0,o.z,o.yaw,o.ph,o.skin,0x14418f,0x1c2b3a,0x111111,{lean:.24,cap:0x14418f,sleeves:true});}
  for(const e of G.ejected){
    if(e.state==="fall")drawPerson(B,e.x,.3,e.z,e.yaw,0,e.skin,e.shirt,e.pants,e.hair,{lean:1.4,still:true,armsUp:true});
    else if(e.state==="getup")drawPerson(B,e.x,0,e.z,e.yaw,0,e.skin,e.shirt,e.pants,e.hair,{lean:.8,still:true});
@@ -1254,7 +2445,9 @@ function render(){
  // pelaaja
  if(G.mode!=="menu"&&!P.inCar)
    drawPerson(B,P.x,P.y,P.z,P.yaw,P.walkPh,0xf2c49b,OUTFITS[save.outfit%OUTFITS.length],0x2c3e63,0x2a1c10,
-     {lean:P.speed>6?.24:P.speed>.5?.1:0,cap:P.cap?0xe63946:0,sleeves:true,still:P.speed<.4});
+     {lean:P.swim?.9:(P.speed>6?.24:P.speed>.5?.1:0),cap:(P.cap||save.cap)?0xe63946:0,sleeves:true,
+      still:P.speed<.4&&!P.swim&&G.punchT<=0,shades:save.shades,chain:save.shades,armsUp:G.handsUp,
+      weapon:save.weapon,punch:G.punchT>0?1-G.punchT/.42:0});
  // kauppojen merkit
  for(const s of SHOPS){const bob=Math.sin(G.time*2.6+s.x)*.5;
    cyl(B,s.x,2.6+bob,s.z+15,2.5,5.2,hex(s.sign),0,16,.9,.3);
@@ -1270,6 +2463,15 @@ function render(){
    const bob=.9+Math.sin(G.time*3+pk.ph)*.25;
    box(B,pk.x,bob,pk.z,.95,.55,.14,hex(0x2fae4e),G.time*2.4+pk.ph,0,0,.75);
    box(B,pk.x,bob,pk.z,.5,.3,.18,hex(0xd8ffd8),G.time*2.4+pk.ph,0,0,.9);}
+ // kodin merkki
+ {const bob=Math.sin(G.time*2.6)*.5;
+  cyl(B,HOME.doorX,2.6+bob,HOME.doorZ,2.5,5.2,hex(0xff6b9d),0,16,.9,.3);
+  box(B,HOME.doorX,6.6+bob,HOME.doorZ,1.6,1.2,1.6,hex(0xff2d96),G.time*1.6,0,0,1.3);
+  cone(B,HOME.doorX,7.2+bob,HOME.doorZ,1.5,1.1,hex(0x8e2a4a),4);
+  flat(B,HOME.doorX-2.6,HOME.doorZ-2.6,HOME.doorX+2.6,HOME.doorZ+2.6,.17,hex(0xff6b9d),.7,.4);}
+ // luotien jäljet
+ for(const tr of G.tracers){const dx=tr.x2-tr.x1,dz=tr.z2-tr.z1,len=Math.hypot(dx,dz);
+   box(B,(tr.x1+tr.x2)/2,1.42,(tr.z1+tr.z2)/2,.07,.07,len,hex(0xffe27a),Math.atan2(dx,dz),0,0,2,.9);}
  // partikkelit
  for(const pt of G.particles)box(B,pt.x,pt.y,pt.z,pt.s,pt.s,pt.s,hex(pt.col),pt.life*4,0,0,.25,.85);
  // meren aallot rantaan
@@ -1282,32 +2484,100 @@ function render(){
  gl.drawArrays(gl.TRIANGLES,0,B.length/11);
 }
 
+/* ================= Puhekuplat ================= */
+const bubblePool=[];
+function updateBubbles(){
+ const wrap=$("bubbles");
+ if(!bubblePool.length)for(let i=0;i<8;i++){const d=document.createElement("div");
+   d.className="bubble";d.style.display="none";wrap.appendChild(d);bubblePool.push(d);}
+ const speakers=[];
+ for(const p of G.peds)if(p.bubbleT>0&&p.bubble)speakers.push({x:p.x,y:2.75,z:p.z,text:p.bubble});
+ for(const o of G.officers)if(o.bubbleT>0&&o.bubble)speakers.push({x:o.x,y:2.75,z:o.z,text:o.bubble});
+ for(const c of G.cars)if(c.bubbleT>0&&c.bubble)speakers.push({x:c.x,y:2.6,z:c.z,text:c.bubble});
+ speakers.sort((a,b)=>dist2(a.x,a.z,G.player.x,G.player.z)-dist2(b.x,b.z,G.player.x,G.player.z));
+ const m=G.lastMVP;
+ bubblePool.forEach((el,i)=>{
+   const sp=speakers[i];
+   if(!sp||!m||G.mode!=="play"){el.style.display="none";return;}
+   const x=sp.x,y=sp.y,z=sp.z;
+   const cx=m[0]*x+m[4]*y+m[8]*z+m[12],cy=m[1]*x+m[5]*y+m[9]*z+m[13],
+         cw=m[3]*x+m[7]*y+m[11]*z+m[15];
+   if(cw<=.1){el.style.display="none";return;}
+   const sx=(cx/cw*.5+.5)*innerWidth,sy=(.5-cy/cw*.5)*innerHeight;
+   if(sx<-80||sx>innerWidth+80||sy<-40||sy>innerHeight){el.style.display="none";return;}
+   el.style.display="block";el.style.left=sx+"px";el.style.top=sy+"px";
+   if(el.textContent!==sp.text)el.textContent=sp.text;
+ });
+}
 /* ================= Minikartta ================= */
 const mm=$("minimap").getContext("2d");
 function drawMinimap(){
- const S=236,C=S/2,scale=S/430;
+ const S=236,C=S/2,scale=S/270,P=G.player;
+ if(G.insideHome){mm.clearRect(0,0,S,S);mm.save();
+   mm.beginPath();mm.arc(C,C,C-2,0,7);mm.clip();
+   mm.fillStyle="#f6d9e2";mm.fillRect(0,0,S,S);
+   mm.fillStyle="#b07a4a";mm.fillRect(C-92,C-92,184,184);
+   mm.font="bold 22px Arial";mm.textAlign="center";
+   mm.fillText("🛏",C-55,C-55);mm.fillText("📺",C+12,C-78);
+   mm.fillText("🚪",C,C+86);mm.fillText("🏠",C,C-96);
+   const px=C+(P.x-INSIDE.x)*5.6,py=C+(P.z-INSIDE.z)*5.6;
+   mm.fillStyle="#fff";mm.strokeStyle="#ff2d96";mm.lineWidth=2.5;
+   mm.beginPath();mm.arc(px,py,8,0,7);mm.fill();mm.stroke();
+   mm.restore();return;}
+ const X=wx=>C+(wx-P.x)*scale, Y=wz=>C+(wz-P.z)*scale;
  mm.clearRect(0,0,S,S);
- mm.fillStyle="#3d7a44";mm.fillRect(0,0,S,S);
- mm.fillStyle="#f2ddab";mm.fillRect(C+163*scale,0,S, S);
- mm.fillStyle="#1b7fc4";mm.fillRect(C+205*scale,0,S,S);
+ mm.save();mm.beginPath();mm.arc(C,C,C-2,0,7);mm.clip();
+ mm.fillStyle="#1b7fc4";mm.fillRect(0,0,S,S);                 // meri pohjana
+ mm.fillStyle="#3d7a44";mm.fillRect(X(-192),Y(-196),(205+192)*scale,(196+196)*scale); // pääsaari
+ mm.fillStyle="#f2ddab";mm.fillRect(X(-384),Y(-134),(384-220)*scale,(154+134)*scale); // Länsisaari
+ mm.fillStyle="#57a84e";mm.fillRect(X(-376),Y(-126),(376-228)*scale,(146+126)*scale);
+ mm.fillStyle="#2a2e35";
+ mm.fillRect(X(-282),Y(-126),14*scale,(146+126)*scale);       // Länsisaaren päätie
+ mm.fillRect(X(-376),Y(23),(376-228)*scale,14*scale);
+ mm.fillRect(X(-232),Y(23.4),(232-158)*scale,13.2*scale);     // länsisilta
+ mm.fillStyle="#33383f";mm.fillRect(X(-370),Y(-104),(370-234)*scale,24*scale); // kiitotie
+ mm.fillStyle="#d8dee6";mm.beginPath();mm.arc(X(-324),Y(110),27*scale,0,7);mm.fill(); // stadion
+ mm.fillStyle="#35a852";mm.beginPath();mm.arc(X(-324),Y(110),19*scale,0,7);mm.fill();
+ mm.fillStyle="#f2ddab";mm.fillRect(X(163),0,S,S);                 // ranta
+ mm.fillStyle="#1b7fc4";mm.fillRect(X(205),0,S,S);                 // meri
+ mm.fillStyle="#f2ddab";mm.beginPath();mm.arc(X(275),Y(-60),44*scale,0,7);mm.fill(); // saari
+ mm.fillStyle="#57a84e";mm.beginPath();mm.arc(X(275),Y(-60),36*scale,0,7);mm.fill();
+ mm.fillStyle="#2a2e35";mm.fillRect(X(158),Y(-64.6),(256-158)*scale,9.2*scale);      // silta
  mm.fillStyle="#565d66";
- for(const r of ROADS){mm.fillRect(C+(r-7)*scale,0,14*scale,S);
-   mm.fillRect(0,C+(r-7)*scale,S,14*scale);}
- mm.fillStyle="#ffd83d";
- for(const s of SHOPS){mm.beginPath();mm.arc(C+s.x*scale,C+(s.z+15)*scale,6,0,7);mm.fill();}
- if(G.mission){mm.fillStyle="#ff4757";mm.beginPath();
-   mm.arc(C+G.mission.x*scale,C+G.mission.z*scale,8+Math.sin(G.time*6)*2,0,7);mm.fill();
-   mm.strokeStyle="#fff";mm.lineWidth=2.5;mm.stroke();}
- mm.fillStyle="#2266ff";
- for(const c of G.police){mm.beginPath();mm.arc(C+c.x*scale,C+c.z*scale,5.5,0,7);mm.fill();}
- // pelaaja nuolena
- const P=G.player,px=C+P.x*scale,py=C+P.z*scale;
- const a=Math.atan2(Math.sin(P.yaw),-Math.cos(P.yaw));
- mm.save();mm.translate(px,py);mm.rotate(Math.atan2(Math.sin(P.yaw),Math.cos(P.yaw))+Math.PI);
- mm.fillStyle="#fff";mm.strokeStyle="#0b3d91";mm.lineWidth=2;
- mm.beginPath();mm.moveTo(0,-11);mm.lineTo(7,8);mm.lineTo(0,4);mm.lineTo(-7,8);mm.closePath();
+ for(const r of ROADS){mm.fillRect(X(r-7),0,14*scale,S);
+   mm.fillRect(0,Y(r-7),S,14*scale);}
+ mm.font="bold 15px Arial";mm.textAlign="center";
+ const shopIcons={ruoka:"🍔",vaate:"👕",tuunaus:"🔧",ase:"🔫",auto:"🚗"};
+ for(const s of SHOPS){mm.fillStyle="#ffd83d";mm.beginPath();
+   mm.arc(X(s.x),Y(s.z+15),10,0,7);mm.fill();
+   mm.fillText(shopIcons[s.id],X(s.x),Y(s.z+15)+5);}
+ // oma koti
+ mm.fillStyle="#ff2d96";mm.beginPath();mm.arc(X(HOME.doorX),Y(HOME.doorZ),10,0,7);mm.fill();
+ mm.strokeStyle="#fff";mm.lineWidth=2;mm.stroke();
+ mm.fillText("🏠",X(HOME.doorX),Y(HOME.doorZ)+5);
+ mm.fillText("✈️",X(-302),Y(-92)+5);mm.fillText("🏟",X(-324),Y(110)+5);
+ mm.fillStyle="#14418f";mm.beginPath();mm.arc(X(POLICE_STATION.x),Y(POLICE_STATION.z+14),10,0,7);mm.fill();
+ mm.strokeStyle="#fff";mm.lineWidth=2;mm.stroke();
+ mm.fillText("🚔",X(POLICE_STATION.x),Y(POLICE_STATION.z+14)+5);
+ if(G.mission){let mx=X(G.mission.x),my=Y(G.mission.z);
+   const dx=mx-C,dy=my-C,d=Math.hypot(dx,dy);
+   if(d>C-16){mx=C+dx/d*(C-16);my=C+dy/d*(C-16);}
+   mm.fillStyle="#ff4757";mm.beginPath();
+   mm.arc(mx,my,9+Math.sin(G.time*6)*2,0,7);mm.fill();
+   mm.strokeStyle="#fff";mm.lineWidth=2.5;mm.stroke();
+   mm.fillStyle="#fff";mm.fillText("🎯",mx,my+5);}
+ for(const c of G.police){mm.fillStyle=Math.sin(G.time*10)>0?"#2266ff":"#ff2233";
+   mm.beginPath();mm.arc(X(c.x),Y(c.z),6,0,7);mm.fill();}
+ for(const o of G.officers){mm.fillStyle="#2266ff";
+   mm.beginPath();mm.arc(X(o.x),Y(o.z),4.5,0,7);mm.fill();}
+ mm.restore();
+ // pelaaja keskellä nuolena
+ mm.save();mm.translate(C,C);mm.rotate(Math.atan2(Math.sin(P.yaw),Math.cos(P.yaw))+Math.PI);
+ mm.fillStyle="#fff";mm.strokeStyle="#ff2d96";mm.lineWidth=2.5;
+ mm.beginPath();mm.moveTo(0,-12);mm.lineTo(8,9);mm.lineTo(0,4);mm.lineTo(-8,9);mm.closePath();
  mm.fill();mm.stroke();mm.restore();
- mm.fillStyle="rgba(255,255,255,.9)";mm.font="bold 15px Arial";mm.fillText("P",C-5,18);
+ mm.fillStyle="rgba(255,255,255,.95)";mm.font="bold 15px Arial";mm.textAlign="center";
+ mm.fillText("P",C,18);
 }
 
 /* ================= Pääsilmukka ================= */
@@ -1323,13 +2593,15 @@ function frame(now){
    else if(fpsShown>55&&dynScale<1){dynScale=Math.min(1,dynScale+.1);resize(true);}}
  G.time+=dt;
  if(G.mode==="menu"){
-   G.dayT=(G.dayT+dt/420)%1;
+   G.dayT=(G.dayT+dt/900)%1;
    for(const cl of G.clouds){cl.x+=cl.v*dt;if(cl.x>360)cl.x=-340;}
    updateTraffic(dt*.6);updatePeds(dt*.6);
    render();return;
  }
+ if(G.mode==="surrender"){G.time+=0;updatePolice(dt);render();updateBubbles();drawMinimap();return;}
  if(G.mode!=="play"){render();return;}
- G.dayT=(G.dayT+dt/300)%1; // päivä-yö ~5 min
+ G.dayT=(G.dayT+dt/480)%1; // päivä-yö ~8 min
+ updateRadio(dt);
  G.shake=Math.max(0,G.shake-dt*2.4);
  for(const cl of G.clouds){cl.x+=cl.v*dt;if(cl.x>360)cl.x=-340;}
  for(let i=G.particles.length-1;i>=0;i--){const p=G.particles[i];
@@ -1342,6 +2614,7 @@ function frame(now){
  updateMission(dt);
  G.saveT+=dt;if(G.saveT>6){G.saveT=0;doSave();}
  render();
+ updateBubbles();
  drawMinimap();
  updateHUD();
 }
@@ -1351,7 +2624,7 @@ function toMenu(){G.mode="menu";$("hud").classList.add("hidden");
 $("playBtn").addEventListener("click",()=>{
  audio();G.mode="play";
  $("menu").classList.add("hidden");$("hud").classList.remove("hidden");
- toast("🌴 Tervetuloa Palmukaupunkiin! Paina 🎯 TEHTÄVÄ tai ota auto 🚗",4200);
+ toast("🌴 VERSIO 3 — Kaksi saarta, aseet, oma koti ja autotalli! Liikenne ajaa oikealla kaistalla 🚗",5200);
  sfx.pickup();
 });
 /* käynnistys */
@@ -1361,7 +2634,10 @@ applyGfx();
 updateSaveInfo();
 resize(true);
 requestAnimationFrame(frame);
-window.__gta={G,save,startMission,enterExit,addStars,openShop};
+window.__gta={G,save,startMission,enterExit,addStars,openShop,version:3,districtName,onBridge,onIsland,
+ onWestIsland,onWestBridge,inWater,punch,shoot,cycleWeapon,contextAction,contextInfo,sleep,
+ storeCar,retrieveCar,openGarage,getShopItems,SHOPS,HOME,INSIDE,WEAPONS,doSave,syncGarageCars,
+ openWeaponWheel,closeWeaponWheel,toggleWeaponWheel,selectWeapon,POLICE_STATION,wasted,syncPolice,surrender,hurtPed};
 </script>
 </body>
 </html>
