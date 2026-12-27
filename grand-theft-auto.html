@@ -24,7 +24,7 @@ button{font-family:inherit;cursor:pointer}
 #level{font-size:14px;font-weight:700;margin-top:4px;text-shadow:1px 1px 0 #000}
 #clock{font-size:14px;font-weight:900;color:#8be9ff;text-shadow:1px 1px 0 #000;margin-top:3px}
 #loc{font-size:13px;font-weight:900;color:#ff9ed2;text-shadow:1px 1px 0 #000}
-#driftTag{position:absolute;top:34%;left:50%;transform:translateX(-50%) rotate(-3deg);font-size:30px;font-weight:900;font-style:italic;color:#35c7ff;text-shadow:2px 2px 0 #ff2d96,4px 4px 0 #000;opacity:0;transition:opacity .15s}
+#driftTag{position:absolute;left:14px;bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:rotate(-3deg);font-size:27px;font-weight:900;font-style:italic;color:#35c7ff;text-shadow:2px 2px 0 #ff2d96,4px 4px 0 #000;opacity:0;transition:opacity .15s}
 #topright{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:8px;text-align:right}
 #fps{display:inline-block;padding:5px 10px;font-weight:900;font-size:15px}
 #ver{display:inline-block;padding:5px 10px;font-weight:900;font-size:13px;color:#ffd83d;margin-left:5px}
@@ -34,57 +34,74 @@ button{font-family:inherit;cursor:pointer}
 #arrowWrap{position:absolute;top:118px;left:50%;transform:translateX(-50%);text-align:center;font-weight:900;text-shadow:2px 2px 0 #000}
 #arrow{font-size:34px;color:#ffd83d;display:inline-block;transition:transform .08s linear}
 #toast{position:absolute;bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:10px;max-width:min(58vw,340px);padding:9px 15px;font-size:17px;font-weight:900;text-align:center;text-shadow:1px 1px 0 #000;opacity:0;transition:opacity .25s}
-#bustedWrap{position:absolute;top:22%;left:50%;transform:translateX(-50%);width:min(320px,70vw);padding:8px 12px;text-align:center;font-weight:900;color:#ff8080}
-#speedo{position:absolute;right:12px;bottom:calc(224px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:6px 12px;font-size:24px;font-weight:900;text-align:center}
+#bustedWrap{position:absolute;left:10px;bottom:calc(264px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(280px,62vw);padding:8px 12px;text-align:center;font-weight:900;color:#ff8080}
+#speedo{position:absolute;right:12px;bottom:calc(316px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:6px 12px;font-size:24px;font-weight:900;text-align:center}
 #speedo small{display:block;font-size:11px;color:#bfe3ff}
 /* joystick + buttons */
 #joy{position:absolute;left:18px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:132px;height:132px;border-radius:50%;background:rgba(10,18,30,.38);border:2px solid rgba(255,255,255,.45);pointer-events:auto}
 #joyKnob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(255,255,255,.75);border:2px solid #123;box-shadow:0 3px 10px rgba(0,0,0,.4)}
-#btns{position:absolute;right:10px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:grid;grid-template-columns:72px 72px 72px;gap:8px;pointer-events:auto}
-.abtn{min-height:62px;border-radius:16px;border:2px solid rgba(255,255,255,.65);background:rgba(10,20,36,.68);color:#fff;font-size:14px;font-weight:900;text-shadow:1px 1px 0 #000;padding:4px}
+#btns{position:absolute;right:12px;bottom:calc(136px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:grid;grid-template-columns:66px 66px;gap:7px;pointer-events:auto}
+.abtn{min-height:52px;border-radius:15px;border:2px solid rgba(255,255,255,.65);background:rgba(10,20,36,.68);color:#fff;font-size:13px;font-weight:900;text-shadow:1px 1px 0 #000;padding:4px}
 .abtn:active{transform:scale(.94);background:rgba(255,180,0,.8)}
-.abtn.big{grid-column:span 2;min-height:56px;font-size:18px;background:rgba(0,120,60,.78)}
-.abtn.ctx{background:rgba(140,70,0,.82);font-size:15px}
-.abtn.atk{background:rgba(150,20,50,.78)}
+.abtn.big{grid-column:span 2;min-height:54px;font-size:17px;background:rgba(0,120,60,.82)}
+.abtn.ctx{background:rgba(140,70,0,.85);font-size:14px}
+#camBtn{font-size:11px;line-height:1.25}
+/* YKSI ISO TOIMINTANAPPI: napauta = LYÖ, pidä pohjassa = kaikki */
+#actionBtn{position:absolute;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:110px;height:110px;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle at 35% 30%,#ff7eb6,#e0115f 55%,#8e0e63);color:#fff;pointer-events:auto;box-shadow:0 6px 0 rgba(60,0,40,.55),0 0 24px rgba(255,45,150,.65);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;touch-action:none;z-index:6}
+#actionBtn:active,#actionBtn.holding{transform:scale(1.08);background:radial-gradient(circle at 35% 30%,#ffd83d,#ff7b2e 60%,#d8116f)}
+#actionPlus{position:absolute;top:-5px;left:-5px;width:34px;height:34px;border-radius:50%;background:#ffb400;color:#14100a;border:3px solid #fff;font-size:22px;font-weight:900;line-height:27px;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+#actionIcon{font-size:40px;line-height:1;text-shadow:2px 2px 0 rgba(0,0,0,.4)}
+#actionLabel{font-size:21px;font-weight:900;letter-spacing:.5px;line-height:1.08;text-shadow:2px 2px 0 rgba(0,0,0,.45)}
+#actionSub{font-size:10px;font-weight:800;color:#ffe9f6;text-shadow:1px 1px 0 #000}
 #bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .bubble{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#14202e;font-size:15px;font-weight:900;padding:5px 10px;border-radius:12px;border:2px solid #14202e;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.35)}
 .bubble:after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:#14202e;border-bottom:0}
 #fade{position:fixed;inset:0;background:#05070f;opacity:0;pointer-events:none;transition:opacity .7s;z-index:40;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:#cfe6ff;text-shadow:2px 2px 0 #000}
 #weaponLine{font-size:14px;font-weight:900;color:#ffd83d;text-shadow:1px 1px 0 #000;margin-top:3px}
-#surrenderBtn{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-height:64px;padding:10px 26px;border-radius:18px;border:3px solid #fff;background:linear-gradient(180deg,#ffb400,#e07b00);color:#1a1206;font-size:23px;font-weight:900;pointer-events:auto;box-shadow:0 0 22px rgba(255,180,0,.85);animation:surrPulse .7s infinite alternate;z-index:6}
+#surrenderBtn{position:absolute;right:12px;bottom:calc(316px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:142px;min-height:68px;padding:8px 6px;border-radius:18px;border:3px solid #fff;background:linear-gradient(180deg,#ffb400,#e07b00);color:#1a1206;font-size:20px;font-weight:900;pointer-events:auto;box-shadow:0 0 22px rgba(255,180,0,.85);animation:surrPulse .7s infinite alternate;z-index:7}
 @keyframes surrPulse{from{scale:1}to{scale:1.06}}
 #hurtFlash{position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 42%,rgba(255,30,30,.55));opacity:0;pointer-events:none;transition:opacity .35s;z-index:8}
-#weaponWheel{position:fixed;inset:0;z-index:30;background:rgba(5,8,20,.45);display:flex;align-items:center;justify-content:center}
-#wheelCircle{position:relative;width:min(320px,86vw);height:min(320px,86vw);border-radius:50%;background:rgba(10,16,34,.82);border:3px solid rgba(255,110,199,.7);box-shadow:0 0 34px rgba(255,45,150,.45),inset 0 0 40px rgba(53,199,255,.18)}
-#wheelCenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44%;text-align:center;font-weight:900;font-size:17px;text-shadow:1px 1px 0 #000;pointer-events:none}
-#wheelCenter small{display:block;font-size:12px;color:#bfe3ff;margin-top:4px}
-.wheelBtn{position:absolute;width:82px;height:82px;margin:-41px;border-radius:50%;border:3px solid rgba(255,255,255,.55);background:rgba(24,34,58,.95);color:#fff;font-size:13px;font-weight:900;text-shadow:1px 1px 0 #000;padding:4px;line-height:1.15}
-.wheelBtn .wic{font-size:30px;display:block}
-.wheelBtn.sel{background:#ffb400;color:#14100a;border-color:#fff;box-shadow:0 0 18px rgba(255,180,0,.9)}
+#actionWheel{position:fixed;inset:0;z-index:30;background:rgba(5,8,20,.52);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#wheelCircle{position:relative;width:min(96vw,80vh,560px);aspect-ratio:1;border-radius:50%;background:rgba(10,16,34,.85);border:3px solid rgba(255,110,199,.7);box-shadow:0 0 34px rgba(255,45,150,.45),inset 0 0 40px rgba(53,199,255,.18)}
+#wheelHint{font-size:14px;font-weight:900;color:#fff;text-shadow:1px 1px 0 #000;background:rgba(10,16,34,.75);border:2px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 16px}
+#wheelCenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:31%;aspect-ratio:1;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle at 35% 30%,#ff7eb6,#e0115f 55%,#8e0e63);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;box-shadow:0 0 24px rgba(255,45,150,.7)}
+#wheelCenter:active{transform:translate(-50%,-50%) scale(.94)}
+#wheelCenter .wic{font-size:clamp(30px,9vmin,46px);line-height:1;text-shadow:2px 2px 0 rgba(0,0,0,.4)}
+#wheelCenter .wlab{font-size:clamp(17px,5vmin,24px);font-weight:900;text-shadow:2px 2px 0 rgba(0,0,0,.45);line-height:1.1}
+#wheelCenter small{font-size:11px;color:#ffe9f6;font-weight:800;text-shadow:1px 1px 0 #000}
+.wheelBtn{position:absolute;width:clamp(56px,17.5vmin,82px);height:clamp(56px,17.5vmin,82px);margin:calc(clamp(56px,17.5vmin,82px)/-2);border-radius:50%;border:3px solid rgba(255,255,255,.55);background:rgba(24,34,58,.96);color:#fff;font-size:clamp(10px,2.7vmin,13px);font-weight:900;text-shadow:1px 1px 0 #000;padding:3px;line-height:1.12}
+.wheelBtn .wic{font-size:clamp(20px,6vmin,30px);display:block;line-height:1.1}
+.wheelBtn .wsub{display:block;font-size:10px;color:#ffe27a}
+.wheelBtn.act{background:rgba(14,54,44,.96)}
+.wheelBtn.hands{background:linear-gradient(180deg,#ffb400,#e07b00);color:#1a1206;text-shadow:none;border-color:#fff}
+.wheelBtn.hands .wsub{color:#5c3a00}
+.wheelBtn.locked{opacity:.48;filter:grayscale(.75)}
+.wheelBtn.sel{background:#ffb400;color:#14100a;border-color:#fff;box-shadow:0 0 18px rgba(255,180,0,.9);text-shadow:none}
+.wheelBtn.sel .wsub{color:#5c3a00}
 .wheelBtn:active{transform:scale(.93)}
 #tiles{position:absolute;left:8px;top:178px;display:flex;flex-direction:column;gap:8px;pointer-events:auto}
 .tile{min-width:104px;min-height:48px;border-radius:13px;border:2px solid rgba(255,255,255,.5);background:rgba(10,20,36,.66);color:#fff;font-size:15px;font-weight:900;text-shadow:1px 1px 0 #000;padding:6px 8px}
 .tile:active{transform:scale(.95)}
 @media (max-width:640px){#stats{min-width:122px;padding:6px 9px}#money{font-size:22px}#level{font-size:12px}#fps,#ver{font-size:11px;padding:4px 6px}#minimap{width:92px;height:92px}#mission{top:calc(140px + env(safe-area-inset-top,0px));max-width:66vw;font-size:14px;padding:6px 10px}#arrowWrap{top:212px}#tiles{top:252px}.tile{min-width:96px;min-height:44px;font-size:14px}}
-@media (max-height:500px){#minimap{width:86px;height:86px}#tiles{top:150px}.tile{min-height:40px;min-width:92px;font-size:13px}#joy{width:108px;height:108px}#btns{grid-template-columns:62px 62px 62px;gap:6px}.abtn{min-height:48px;font-size:13px}#speedo{bottom:190px}#mission{font-size:14px}}
+@media (max-height:500px){#minimap{width:86px;height:86px}#tiles{top:150px}.tile{min-height:40px;min-width:92px;font-size:13px}#joy{width:108px;height:108px}#btns{grid-template-columns:58px 58px;gap:6px;bottom:calc(106px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}.abtn{min-height:42px;font-size:12px}.abtn.big{min-height:44px;font-size:15px}#actionBtn{width:86px;height:86px;right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}#actionIcon{font-size:30px}#actionLabel{font-size:17px}#surrenderBtn{right:145px;bottom:calc(106px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:154px;min-height:56px;font-size:18px}#speedo{right:150px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}#bustedWrap{left:140px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:260px}#mission{font-size:14px}}
 @media (max-width:640px){#title{margin-top:1vh}#title .gta{font-size:clamp(32px,9vw,44px)}#menu{justify-content:flex-start;padding-top:10px}.menuCard{margin-top:10px;padding:11px}.how{font-size:13px;line-height:1.45}}
 @media (max-height:700px){#title{margin-top:0}#title .gta{font-size:clamp(30px,7vh,54px)}#playBtn{min-height:58px;font-size:28px}}
 /* ---------- Menu ---------- */
-#menu{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:18px 14px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,rgba(5,10,25,.12) 30%,rgba(5,10,25,.78));overflow-y:auto}
-#title{text-align:center;margin-top:4vh;animation:pop .7s ease}
+#menu{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,rgba(5,10,25,.18) 0%,rgba(5,10,25,0) 34%,rgba(5,10,25,.55) 100%);overflow:hidden}
+#title{text-align:center;margin-top:0;animation:pop .7s ease}
 @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
-#title .gta{font-size:clamp(38px,10vw,84px);font-weight:900;font-style:italic;letter-spacing:1px;line-height:.95;color:#fff;background:linear-gradient(180deg,#fff 18%,#ffd7f2 42%,#ff2d96 68%,#35c7ff 105%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(3px 3px 0 #2b0a4a) drop-shadow(0 0 16px rgba(255,45,150,.65))}
-#title .sub{font-size:clamp(16px,4vw,26px);font-weight:900;color:#8be9ff;text-shadow:2px 2px 0 #000,0 0 14px rgba(53,199,255,.9);letter-spacing:4px;margin-top:6px}
-#title .v{display:inline-block;margin-top:8px;background:linear-gradient(90deg,#ff2d96,#ff7b2e);border:2px solid #fff;border-radius:999px;padding:3px 16px;font-weight:900;box-shadow:0 0 16px rgba(255,45,150,.8)}
-.menuCard{width:min(520px,94vw);margin-top:14px;padding:14px;background:rgba(7,13,26,.78);border:2px solid rgba(255,255,255,.35);border-radius:18px;text-align:center}
-#playBtn{width:100%;min-height:70px;font-size:34px;font-weight:900;font-style:italic;color:#fff;background:linear-gradient(180deg,#ff5db1,#d8116f 55%,#8e0e63);border:3px solid #fff;border-radius:16px;text-shadow:2px 2px 0 rgba(0,0,0,.45);box-shadow:0 6px 0 #5c0840,0 0 22px rgba(255,45,150,.65)}
+#title .gta{font-size:clamp(36px,11vw,76px);font-weight:900;font-style:italic;letter-spacing:1px;line-height:.95;color:#fff;background:linear-gradient(180deg,#fff 18%,#ffd7f2 42%,#ff2d96 68%,#35c7ff 105%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(3px 3px 0 #2b0a4a) drop-shadow(0 0 16px rgba(255,45,150,.65))}
+#title .sub{font-size:clamp(15px,4vw,24px);font-weight:900;color:#8be9ff;text-shadow:2px 2px 0 #000,0 0 14px rgba(53,199,255,.9);letter-spacing:4px;margin-top:4px}
+#title .v{display:inline-block;margin-top:7px;background:linear-gradient(90deg,#ff2d96,#ff7b2e);border:2px solid #fff;border-radius:999px;padding:3px 16px;font-weight:900;box-shadow:0 0 16px rgba(255,45,150,.8)}
+.menuCard{width:min(520px,94vw);margin-top:0;padding:12px;background:rgba(7,13,26,.78);border:2px solid rgba(255,255,255,.35);border-radius:18px;text-align:center}
+#playBtn{width:100%;min-height:64px;font-size:33px;font-weight:900;font-style:italic;color:#fff;background:linear-gradient(180deg,#ff5db1,#d8116f 55%,#8e0e63);border:3px solid #fff;border-radius:16px;text-shadow:2px 2px 0 rgba(0,0,0,.45);box-shadow:0 6px 0 #5c0840,0 0 22px rgba(255,45,150,.65)}
 #playBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #5c0840}
 .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-.mbtn{min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.13);color:#fff;font-size:15px;font-weight:800}
+.mbtn{min-height:44px;padding:7px 13px;border-radius:12px;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.13);color:#fff;font-size:15px;font-weight:800}
 .mbtn.sel{background:#ffb400;color:#111;border-color:#fff}
-.how{font-size:14px;line-height:1.55;color:#e8f2ff;margin-top:10px;text-align:left}
+.how{font-size:13px;line-height:1.45;color:#e8f2ff;margin-top:9px;text-align:left}
 .how b{color:#ffd83d}
-#saveInfo{font-size:15px;font-weight:800;color:#7dff8a;margin-top:8px}
+#saveInfo{font-size:14px;font-weight:800;color:#7dff8a;margin-top:7px;line-height:1.35}
 /* ---------- Panels ---------- */
 .sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:14px}
 .card{width:min(480px,95vw);max-height:88vh;overflow-y:auto;background:#101b2e;border:2px solid rgba(255,255,255,.4);border-radius:18px;padding:18px}
@@ -99,6 +116,24 @@ button{font-family:inherit;cursor:pointer}
 .yesNo{display:flex;gap:10px}.yesNo button{flex:1;min-height:56px;border-radius:13px;border:2px solid #fff;font-size:19px;font-weight:900;color:#fff}
 #yesBtn{background:#128a3e}#noBtn{background:#666}
 #errBox{position:fixed;inset:auto 12px 12px 12px;z-index:50;background:#7a1010;border:2px solid #fff;border-radius:14px;padding:14px;font-weight:800}
+@media (max-height:500px) and (min-width:600px){
+ #menu{flex-direction:row;align-items:center;justify-content:space-between;gap:20px;padding:12px 24px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #title{flex:1;min-width:0}
+ #title .gta{font-size:clamp(36px,7vw,62px)}
+ #title .sub{font-size:clamp(14px,2.4vw,20px)}
+ .menuCard{width:min(470px,55vw);padding:11px}
+ #playBtn{min-height:54px;font-size:27px}
+ #saveInfo{font-size:13px;margin-top:5px}
+ .row{margin-top:7px}
+ .mbtn{min-height:39px;font-size:14px;padding:5px 10px}
+ .how{font-size:12px;line-height:1.4;margin-top:7px}
+}
+@media (max-height:640px) and (max-width:599px){
+ #title .gta{font-size:clamp(30px,9vw,40px)}
+ #playBtn{min-height:54px;font-size:27px}
+ .mbtn{min-height:39px;font-size:14px}
+ .how{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -117,13 +152,10 @@ button{font-family:inherit;cursor:pointer}
   <div id="mission" class="panel hidden"></div>
   <div id="arrowWrap" class="hidden"><span id="arrow">⬆</span><div id="distTxt"></div></div>
   <div id="topright">
-    <span id="fps" class="panel">FPS 60</span><span id="ver" class="panel">VERSIO 3</span>
+    <span id="fps" class="panel">FPS 60</span><span id="ver" class="panel">VERSIO 4</span>
     <canvas id="minimap" width="236" height="236"></canvas>
   </div>
   <div id="tiles">
-    <button class="tile" id="missionBtn">🎯 TEHTÄVÄ</button>
-    <button class="tile" id="shopBtn">🛒 KAUPPA</button>
-    <button class="tile" id="weaponBtn">🔫 ASE: 👊</button>
     <button class="tile" id="pauseBtn">⏸ VALIKKO</button>
   </div>
   <div id="bustedWrap" class="panel hidden">🚔 POLIISI NAPPAA SINUT!<div class="bar"><i id="bustedFill" style="background:#ff4757;width:0%"></i></div></div>
@@ -136,20 +168,18 @@ button{font-family:inherit;cursor:pointer}
   <div id="btns">
     <button class="abtn big" id="enterBtn">🚗 AUTOON</button>
     <button class="abtn ctx" id="contextBtn">🏠 KOTI</button>
-    <button class="abtn atk" id="punchBtn">👊 LYÖ</button>
-    <button class="abtn atk" id="shootBtn">🔫 AMMU</button>
+    <button class="abtn" id="camBtn">🎥<br>KAMERA</button>
     <button class="abtn" id="jumpBtn">⬆ HYPPY</button>
     <button class="abtn" id="runBtn">🏃 JUOKSE</button>
-    <button class="abtn" id="hornBtn">📯 TORVI</button>
-    <button class="abtn" id="camBtn">🎥 KAMERA</button>
   </div>
+  <button id="actionBtn" aria-label="Lyö. Pidä pohjassa avataksesi kaikki toiminnot"><span id="actionPlus">＋</span><span id="actionIcon">👊</span><span id="actionLabel">LYÖ</span><span id="actionSub">pidä = kaikki</span></button>
 </div>
 
 <div id="menu">
   <div id="title">
     <div class="gta">GRAND<br>THEFT AUTO</div>
     <div class="sub">🌴 VICE CITY 🌴</div>
-    <div class="v">✨ VERSIO 3 ✨</div>
+    <div class="v">✨ VERSIO 4 ✨</div>
   </div>
   <div class="menuCard">
     <button id="playBtn">▶ PELAA</button>
@@ -164,13 +194,10 @@ button{font-family:inherit;cursor:pointer}
       <button class="mbtn" id="fsBtn">📱 Koko näyttö</button>
     </div>
     <div class="how">
-      🕹 <b>Vasen joystick</b> liikkuu · <b>oikea sormi</b> kääntää kameraa yhtä aikaa.<br>
-      🚗 <b>AUTOON</b> — miehitetystä autosta kuski heitetään ulos! Liikenne ajaa oikealla kaistalla.<br>
-      👊 <b>LYÖ</b> ja 🔫 <b>AMMU</b> — osta aseita asekaupasta, 🔫 <b>ASE</b>-nappi avaa asepyörän.<br>
-      🏠 <b>Oma koti</b> lännessä: nuku sängyssä, säilö autot autotalliin.<br>
-      🌉 Kaksi saarta + sillat: <b>Länsisaarella</b> lentokenttä, stadion ja lähiö · <b>Majakkasaari</b> idässä.<br>
-      🚗 Osta autoja <b>autokaupasta</b>, tuunaa pajalla: moottori, renkaat, nitro, panssari.<br>
-      🎯 Tehtävät ja kaupat · 😡 NPC lyö takaisin jos kiusaat · 🚔 poliisin käskiessä 🙌 nosta kädet tai pakene!<br>⌨ WASD, Shift, Välilyönti, E auto, F lyö, R ammu, Q asepyörä, N nitro.
+      🕹 <b>Vasen joystick</b> liikkuu · <b>oikea sormi</b> kääntää kameraa.<br>
+      👊 <b>Iso nappi oikealla:</b> napauta = <b>LYÖ</b> · <b>pidä pohjassa</b> = kaikki toiminnot: aseet, autoon, kädet ylös, tehtävä, koti ja kaupat.<br>
+      🚗 <b>AUTOON</b> heittää kuskin ulos · 🏠 oma koti + autotalli lännessä · 🌉 kaksi saarta.<br>
+      🚔 Poliisin käskiessä 🙌 <b>nosta kädet</b> tai pakene! ⌨ WASD · E auto · F lyö · Q pyörä.
     </div>
   </div>
 </div>
@@ -187,7 +214,7 @@ button{font-family:inherit;cursor:pointer}
 </div></div>
 
 <div id="pauseSheet" class="sheet hidden"><div class="card" style="text-align:center">
-  <h2>⏸ Tauko</h2><div class="sub2">Grand Theft Auto · VICE CITY · VERSIO 3</div>
+  <h2>⏸ Tauko</h2><div class="sub2">Grand Theft Auto · VICE CITY · VERSIO 4</div>
   <div class="row" id="gfxRow2">
     <button class="mbtn" data-gfx="kevyt">⚡ Kevyt</button>
     <button class="mbtn" data-gfx="normaali">🎨 Normaali</button>
@@ -202,14 +229,15 @@ button{font-family:inherit;cursor:pointer}
 </div></div>
 
 <div id="hurtFlash"></div>
-<div id="weaponWheel" class="hidden"><div id="wheelCircle"><div id="wheelCenter"></div></div></div>
+<div id="actionWheel" class="hidden"><div id="wheelCircle"><button id="wheelCenter"></button></div><div id="wheelHint">👊 Napauta valitaksesi · napauta ulkopuolelta sulkeaksesi</div></div>
 <div id="fade">😴 NUKUT…</div>
 <div id="errBox" class="hidden"></div>
 <script>
 "use strict";
-/* ================= Grand Theft Auto VERSIO 3 — VICE CITY =================
-   Aito 3D (WebGL) neon-palmukaupunki: silta Majakkasaarelle, satama,
-   drifti, radio, päivä-yö neonvaloilla. Ei ulkoisia palveluita/CDN:iä.
+/* ================= Grand Theft Auto VERSIO 4 — VICE CITY =================
+   Aito 3D (WebGL) neon-palmukaupunki. VERSIO 4: yksi iso 👊-nappi —
+   napauta = LYÖ, pidä pohjassa = toimintapyörä (kaikki toiminnot).
+   Ei ulkoisia palveluita/CDN:iä.
    Tallennus: grandTheftAutoSave_v1 (sama avain kuin Versio 1 — rahat säilyvät) */
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
@@ -223,7 +251,7 @@ function angDiff(a,b){let d=(b-a)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Ma
 const SAVE_KEY="grandTheftAutoSave_v1";
 let save={money:500,level:1,xp:0,outfit:0,engine:0,gfx:"kevyt",missionsDone:0,cap:false,neon:false,radio:true,shades:true,
  weapons:["nyrkki"],weapon:"nyrkki",ammo:{pistooli:0,haulikko:0,rk:0},home:true,garage:[],ownedCars:[],
- tires:0,nitroLvl:0,armor:0,energy:100,carColor:null};
+ tires:0,nitroLvl:0,armor:0,energy:100,carColor:null,actionHintSeen:false};
 try{const s=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");if(s&&typeof s==="object")save=Object.assign(save,s);}catch(e){}
 /* Versio 3 -migraatio: uudet kentät vanhaan tallennukseen, vanhat arvot säilyvät */
 if(!Array.isArray(save.weapons)||!save.weapons.length)save.weapons=["nyrkki"];
@@ -898,7 +926,7 @@ const G={
  cars:[],peds:[],police:[],officers:[],ejected:[],pickups:[],clouds:[],particles:[],boats:[],
  stars:0,starTimer:0,busted:0,mission:null,missionIdx:0,nearShop:null,nearCar:null,
  camMode:0,shake:0,toastT:0,heli:null,saveT:0,wastedT:0,
- driftHeld:false,drifting:false,driftScore:0,driftBank:0,fov:1.08,radioT:0,radioStep:0,locName:"",shopHintId:"",screechT:0,
+ driftHeld:false,driftLatch:false,drifting:false,driftScore:0,driftBank:0,fov:1.08,radioT:0,radioStep:0,locName:"",shopHintId:"",screechT:0,
  punchT:0,shootCd:0,tracers:[],insideHome:false,nitro:100,nitroHeld:false,context:"",commentT:6,garageCars:[],lastMVP:null,
  handsUp:false,demandT:0,demandCd:0,
 };
@@ -1285,13 +1313,14 @@ function drawBoat(B,b,night){
 const keys={};let joyVec={x:0,y:0},joyId=null,camId=null,camLast={x:0,y:0};
 addEventListener("keydown",e=>{keys[e.code]=true;
  if(e.code==="Space")e.preventDefault();
+ if(G.mode==="wheel"&&(e.code==="KeyQ"||e.code==="Escape")){closeActionWheel();return;}
  if(G.mode==="play"){
    if(e.code==="KeyE")enterExit();
    if(e.code==="Space")jump();
    if(e.code==="KeyH")sfx.horn();
-   if(e.code==="KeyF")punch();
+   if(e.code==="KeyF")useAction();
    if(e.code==="KeyR")shoot();
-   if(e.code==="KeyQ")toggleWeaponWheel();
+   if(e.code==="KeyQ")toggleActionWheel();
    if(e.code==="KeyT")contextAction();
  }});
 addEventListener("keyup",e=>keys[e.code]=false);
@@ -1324,26 +1353,42 @@ function driftEnd(e){if(e.pointerId===driftPointer){driftPointer=null;G.driftHel
 addEventListener("pointerup",driftEnd);
 addEventListener("pointercancel",driftEnd);
 bindBtn("enterBtn",()=>enterExit());
-bindBtn("punchBtn",()=>punch());
-bindBtn("shootBtn",()=>shoot());
 bindBtn("contextBtn",()=>contextAction());
 bindBtn("surrenderBtn",()=>surrender());
-$("weaponBtn").addEventListener("click",()=>{audio();toggleWeaponWheel();});
-bindBtn("hornBtn",()=>{sfx.horn();if(G.player.inCar)scareNear(G.player.x,G.player.z,9);});
+/* ISO TOIMINTANAPPI: lyhyt napautus = LYÖ/käytä asetta, pitkä painallus = toimintapyörä */
+let actionDownT=0,actionLong=false,actionTimer=null,actionPointer=null;
+const actionBtnEl=$("actionBtn");
+actionBtnEl.addEventListener("pointerdown",e=>{
+ e.preventDefault();audio();
+ if(G.mode!=="play")return;
+ actionPointer=e.pointerId;actionDownT=Date.now();actionLong=false;
+ actionBtnEl.classList.add("holding");
+ clearTimeout(actionTimer);
+ actionTimer=setTimeout(()=>{actionLong=true;actionBtnEl.classList.remove("holding");
+   if(navigator.vibrate)navigator.vibrate(35);
+   openActionWheel();},380);
+});
+function actionRelease(e){
+ if(e.pointerId!==actionPointer)return;
+ actionPointer=null;clearTimeout(actionTimer);
+ actionBtnEl.classList.remove("holding");
+ if(actionLong){actionLong=false;return;}       // pyörä jo auki, ei lyödä
+ if(G.mode==="play")useAction();
+}
+actionBtnEl.addEventListener("pointerup",actionRelease);
+actionBtnEl.addEventListener("pointercancel",e=>{
+ if(e.pointerId===actionPointer){actionPointer=null;clearTimeout(actionTimer);
+  actionBtnEl.classList.remove("holding");actionLong=false;}});
 let nitroPointer=null;
 $("runBtn").addEventListener("pointerdown",e=>{e.preventDefault();audio();
  if(G.player.inCar&&save.nitroLvl>0){nitroPointer=e.pointerId;G.nitroHeld=true;return;}
- if(G.player.inCar){save.radio=!save.radio;doSave();
-   toast(save.radio?"📻 Radio PÄÄLLÄ — Vice FM!":"📻 Radio pois");if(save.radio)sfx.pickup();return;}
- G.player.run=!G.player.run;$("runBtn").style.background=G.player.run?"rgba(255,180,0,.85)":"";
- toast(G.player.run?"🏃 Juoksu PÄÄLLÄ":"🚶 Juoksu pois");});
+ if(G.player.inCar){toggleRadio();return;}
+ toggleRun();});
 function nitroEnd(e){if(e.pointerId===nitroPointer){nitroPointer=null;G.nitroHeld=false;}}
 $("runBtn").addEventListener("pointerup",nitroEnd);
 $("runBtn").addEventListener("pointercancel",nitroEnd);
 bindBtn("camBtn",()=>{G.camMode=(G.camMode+1)%3;
  toast(["🎥 Kamera: normaali","🎥 Kamera: lähellä","🎥 Kamera: kaukana"][G.camMode]);});
-$("missionBtn").addEventListener("click",()=>{audio();startMission();});
-$("shopBtn").addEventListener("click",()=>{audio();openShop();});
 $("pauseBtn").addEventListener("click",()=>{if(G.mode==="play"){G.mode="pause";$("pauseSheet").classList.remove("hidden");}});
 $("resumeBtn").addEventListener("click",()=>{$("pauseSheet").classList.add("hidden");G.mode="play";});
 $("menuBtn").addEventListener("click",()=>{$("pauseSheet").classList.add("hidden");toMenu();});
@@ -1382,13 +1427,14 @@ function updateHUD(){
  $("runBtn").textContent=G.player.inCar?(save.nitroLvl>0?"🚀 NITRO "+Math.round(G.nitro)+"%":(save.radio?"📻 RADIO ✓":"📻 RADIO")):"🏃 JUOKSE";
  const wpn=WEAPONS[save.weapon];
  $("weaponLine").textContent=wpn.ic+" "+wpn.name+(wpn.melee?"":" · panoksia "+(save.ammo[save.weapon]||0));
- $("weaponBtn").textContent="🔫 ASE: "+wpn.ic+(wpn.melee?"":" "+(save.ammo[save.weapon]||0));
- $("shootBtn").textContent=save.weapon==="maila"?"🏏 MAILA":(wpn.melee?"👊 ISKU":"🔫 AMMU");
+ const ai=actionInfo();
+ $("actionIcon").textContent=ai.ic;
+ $("actionLabel").textContent=ai.label;
+ $("actionSub").textContent=ai.sub;
  $("contextBtn").textContent=contextInfo().label;
  const demand=G.stars>0&&!G.insideHome&&G.mode==="play"&&
    G.officers.some(o=>o.downT<=0&&dist2(o.x,o.z,G.player.x,G.player.z)<484);
  $("surrenderBtn").classList.toggle("hidden",!demand);
- $("shopBtn").textContent=G.nearShop?G.nearShop.name:"🛒 KAUPPA";
  $("driftTag").style.opacity=G.drifting?1:0;
  if(G.drifting)$("driftTag").textContent="🔥 DRIFTI! +"+Math.floor(G.driftScore);
  const c=G.player.inCar;
@@ -1477,42 +1523,116 @@ function selectWeapon(id){
  save.weapon=id;doSave();sfx.click();
  const w=WEAPONS[id];
  toast(w.ic+" Ase: "+w.name+(w.melee?"":" · panoksia "+(save.ammo[id]||0)));
- closeWeaponWheel();
+ closeActionWheel();
 }
-function openWeaponWheel(){
+/* Mitä iso nappi tekee juuri nyt (ikoni + teksti napissa ja pyörän keskellä) */
+function actionInfo(){
+ if(G.player.inCar)return{ic:"📯",label:"TORVI",sub:"pidä = kaikki"};
+ const w=WEAPONS[save.weapon];
+ if(save.weapon==="nyrkki")return{ic:"👊",label:"LYÖ",sub:"pidä = kaikki"};
+ if(save.weapon==="maila")return{ic:"🏏",label:"MAILA",sub:"pidä = kaikki"};
+ return{ic:w.ic,label:"AMMU",sub:(save.ammo[save.weapon]||0)+" panosta · pidä"};
+}
+/* Napautus: lyö / käytä valittua asetta / autossa torvi */
+function useAction(){
  if(G.mode!=="play")return;
- const circle=$("wheelCircle");
+ if(G.player.inCar){sfx.horn();scareNear(G.player.x,G.player.z,9);return;}
+ if(save.weapon==="nyrkki")punch();else shoot();
+}
+function toggleRun(){
+ G.player.run=!G.player.run;
+ $("runBtn").style.background=G.player.run?"rgba(255,180,0,.85)":"";
+ toast(G.player.run?"🏃 Juoksu PÄÄLLÄ":"🚶 Juoksu pois");
+}
+function toggleRadio(){
+ save.radio=!save.radio;doSave();
+ toast(save.radio?"📻 Radio PÄÄLLÄ — Vice FM!":"📻 Radio pois");
+ if(save.radio)sfx.pickup();
+}
+function shopsAction(){
+ if(G.nearShop){openShop();return;}
+ let best=null,bd=1e18;
+ for(const sh of SHOPS){const d=dist2(sh.x,sh.z+15,G.player.x,G.player.z);
+   if(d<bd){bd=d;best=sh;}}
+ toast("🛒 Lähin kauppa: "+best.name+" ("+Math.round(Math.sqrt(bd))+" m) — kaupat näkyvät minikartalla 🗺",4200);
+}
+let wheelOpenedAt=0;
+function openActionWheel(){
+ if(G.mode!=="play")return;
+ const circle=$("wheelCircle"),P=G.player,inCar=!!P.inCar;
  circle.querySelectorAll(".wheelBtn").forEach(b=>b.remove());
- const owned=WEAPON_ORDER.filter(w=>save.weapons.includes(w));
- const cur=WEAPONS[save.weapon];
- $("wheelCenter").innerHTML=cur.ic+" "+cur.name+
-   (cur.melee?"":"<br>panoksia "+(save.ammo[save.weapon]||0))+
-   "<small>napauta asetta · paina ulkopuolelta sulkeaksesi</small>"+
-   (owned.length<2?"<small>🔫 Osta lisää asekaupasta!</small>":"");
- owned.forEach((id,i)=>{
-   const w=WEAPONS[id];
-   const a=-Math.PI/2+i/owned.length*Math.PI*2;
+ const ai=actionInfo();
+ const center=$("wheelCenter");
+ center.innerHTML='<span class="wic">'+ai.ic+'</span><span class="wlab">'+ai.label+'</span>'+
+   "<small>"+(inCar?"torvi":WEAPONS[save.weapon].name)+"</small>";
+ center.onclick=e=>{e.stopPropagation();audio();closeActionWheel();useAction();};
+ const items=[];
+ /* aseet: kaikki viisi, omistetut valittavissa, muut lukossa hinnalla */
+ for(const id of WEAPON_ORDER){
+   const w=WEAPONS[id],owned=save.weapons.includes(id);
+   items.push({ic:w.ic,label:w.name.replace("Rynnäkkökivääri","RK").replace("Pesäpallomaila","Maila"),
+     sub:owned?(w.melee?"":(save.ammo[id]||0)+" 🧰"):("🔒 "+w.price+" €"),
+     cls:(id===save.weapon?"sel":"")+(owned?"":" locked"),
+     fn:owned?()=>selectWeapon(id)
+       :()=>{sfx.click();toast("🔒 "+w.ic+" "+w.name+" maksaa "+w.price+" € — osta asekaupasta 🔫 (näkyy minikartalla)",4200);},
+     keepOpen:!owned});
+ }
+ /* kaikki toiminnot */
+ const ctx=contextInfo();
+ items.push({ic:inCar?"🚪":"🚗",
+   label:inCar?"ULOS AUTOSTA":(G.nearCar&&G.nearCar.driver?"OTA AUTO!":"AUTOON"),
+   sub:"",cls:"act",fn:()=>enterExit()});
+ items.push({ic:"🙌",label:"NOSTA KÄDET",sub:G.stars>0?"antautu":"",cls:"hands",
+   fn:()=>{if(G.stars>0)surrender();
+     else toast("🙌 Ei poliiseja perässä — käsiä ei tarvitse nostaa");}});
+ items.push({ic:"🎯",label:"TEHTÄVÄ",sub:G.mission?"käynnissä":"",cls:"act",
+   fn:()=>startMission()});
+ if(inCar){
+   items.push({ic:"📻",label:"RADIO",sub:save.radio?"päällä ✓":"pois",cls:"act",
+     fn:()=>toggleRadio()});
+   items.push({ic:"🔥",label:"DRIFT",sub:G.driftLatch?"päällä ✓":"",cls:"act",
+     fn:()=>{G.driftLatch=!G.driftLatch;
+       toast(G.driftLatch?"🔥 Drift PÄÄLLÄ — ohjaa kovaa!":"🔥 Drift pois");}});
+ }else{
+   items.push({ic:"🏃",label:"JUOKSE",sub:P.run?"päällä ✓":"",cls:"act",
+     fn:()=>toggleRun()});
+   items.push({ic:"🦘",label:"HYPPÄÄ",sub:"",cls:"act",fn:()=>jump()});
+ }
+ items.push({ic:ctx.label.split(" ")[0],label:ctx.label.replace(/^\S+\s/,""),sub:"",cls:"act",
+   fn:()=>contextAction()});
+ items.push({ic:"🛒",label:"KAUPAT",sub:G.nearShop?G.nearShop.name.replace(/^\S+\s/,""):"",
+   cls:"act",fn:()=>shopsAction()});
+ items.forEach((it,i)=>{
+   const a=-Math.PI/2+i/items.length*Math.PI*2;
    const b=document.createElement("button");
-   b.className="wheelBtn"+(id===save.weapon?" sel":"");
-   b.innerHTML='<span class="wic">'+w.ic+"</span>"+w.name+
-     (w.melee?"":"<br>"+(save.ammo[id]||0)+" 🧰");
-   b.style.left=(50+Math.cos(a)*36)+"%";
-   b.style.top=(50+Math.sin(a)*36)+"%";
-   b.addEventListener("click",e=>{e.stopPropagation();audio();selectWeapon(id);});
+   b.className="wheelBtn "+(it.cls||"");
+   b.innerHTML='<span class="wic">'+it.ic+"</span>"+it.label+
+     (it.sub?'<span class="wsub">'+it.sub+"</span>":"");
+   b.style.left=(50+Math.cos(a)*39)+"%";
+   b.style.top=(50+Math.sin(a)*39)+"%";
+   b.addEventListener("click",e=>{e.stopPropagation();audio();
+     if(it.keepOpen){it.fn();return;}
+     closeActionWheel();it.fn();});
    circle.appendChild(b);
  });
- G.mode="wheel";
- $("weaponWheel").classList.remove("hidden");
+ G.mode="wheel";wheelOpenedAt=Date.now();
+ $("actionWheel").classList.remove("hidden");
 }
-function closeWeaponWheel(){
- $("weaponWheel").classList.add("hidden");
+function closeActionWheel(){
+ $("actionWheel").classList.add("hidden");
  if(G.mode==="wheel")G.mode="play";
 }
-function toggleWeaponWheel(){
- if(G.mode==="wheel")closeWeaponWheel();
- else openWeaponWheel();
+function toggleActionWheel(){
+ if(G.mode==="wheel")closeActionWheel();
+ else openActionWheel();
 }
-$("weaponWheel").addEventListener("click",()=>closeWeaponWheel());
+/* napautus pyörän ulkopuolelle sulkee — mutta ei pitkä painalluksen irrotus */
+$("actionWheel").addEventListener("click",()=>{
+ if(Date.now()-wheelOpenedAt<500)return;
+ closeActionWheel();});
+/* vanhat nimet säilyvät (testit/yhteensopivuus) */
+const openWeaponWheel=openActionWheel,closeWeaponWheel=closeActionWheel,
+      toggleWeaponWheel=toggleActionWheel;
 function cycleWeapon(){
  const owned=WEAPON_ORDER.filter(w=>save.weapons.includes(w));
  let i=owned.indexOf(save.weapon);i=(i+1)%owned.length;
@@ -1848,7 +1968,7 @@ function openShop(){
  $("shopSub").textContent="Rahasi: "+fmtMoney(save.money)+
    (s.id==="tuunaus"&&!G.player.inCar?" · Vinkki: aja autolla pajalle maalausta/korjausta varten":"")+
    (s.id==="auto"?" · Ostettu auto menee autotalliisi 🏠 ("+save.garage.length+"/4)":"")+
-   (s.id==="ase"?" · Vaihda asetta 🔫 ASE-napista":"");
+   (s.id==="ase"?" · Vaihda asetta pitämällä 👊-nappia pohjassa":"");
  const box=$("shopItems");box.innerHTML="";
  for(const it of getShopItems(s)){
    const b=document.createElement("button");b.className="item";
@@ -1945,7 +2065,7 @@ function updatePlayer(dt){
    if(nitroOn)G.nitro=Math.max(0,G.nitro-dt*26);
    const maxF=t.speed+save.engine*3.2+(nitroOn?7+save.nitroLvl*3.5:0),maxR=-11;
    const throttle=-iv.y; // joystick ylös = kaasu
-   const handbrake=G.driftHeld||keys.Space||keys.ShiftLeft||keys.ShiftRight;
+   const handbrake=G.driftHeld||G.driftLatch||keys.Space||keys.ShiftLeft||keys.ShiftRight;
    c.braking=throttle<-0.15&&c.speed>1;
    if(throttle>0.05)c.speed+=(t.accel*(1+save.engine*.09)+(nitroOn?13+save.nitroLvl*4:0))*throttle*dt*(1-Math.max(0,c.speed)/(maxF*1.25));
    if(nitroOn&&throttle<=0.05)c.speed+=(10+save.nitroLvl*4)*dt;
@@ -2065,7 +2185,7 @@ function updatePlayer(dt){
  G.nearCar=P.inCar?null:nearestCar();
  G.nearShop=SHOPS.find(s=>dist2(P.x,P.z,s.x,s.z+15)<170)||null;
  if(G.nearShop&&G.shopHintId!==G.nearShop.id){G.shopHintId=G.nearShop.id;
-   toast(G.nearShop.name+" — paina KAUPPA-nappia ostaaksesi 🛒",2600);}
+   toast(G.nearShop.name+" — pidä 👊-nappia pohjassa ja valitse 🛒 KAUPAT",3200);}
  if(!G.nearShop)G.shopHintId="";
  for(const c of G.cars.concat(G.police))if(c.doorT>0)c.doorT=Math.max(0,c.doorT-dt*1.4);
  // rahapickupit
@@ -2624,7 +2744,9 @@ function toMenu(){G.mode="menu";$("hud").classList.add("hidden");
 $("playBtn").addEventListener("click",()=>{
  audio();G.mode="play";
  $("menu").classList.add("hidden");$("hud").classList.remove("hidden");
- toast("🌴 VERSIO 3 — Kaksi saarta, aseet, oma koti ja autotalli! Liikenne ajaa oikealla kaistalla 🚗",5200);
+ if(!save.actionHintSeen){save.actionHintSeen=true;doSave();
+   toast("🌴 VERSIO 4! 👊 Napauta = LYÖ · Pidä pohjassa = kaikki toiminnot",6000);}
+ else toast("🌴 VERSIO 4 — yksi iso 👊-nappi: napauta = LYÖ, pidä pohjassa = kaikki!",4600);
  sfx.pickup();
 });
 /* käynnistys */
@@ -2634,10 +2756,10 @@ applyGfx();
 updateSaveInfo();
 resize(true);
 requestAnimationFrame(frame);
-window.__gta={G,save,startMission,enterExit,addStars,openShop,version:3,districtName,onBridge,onIsland,
+window.__gta={G,save,startMission,enterExit,addStars,openShop,version:4,districtName,onBridge,onIsland,
  onWestIsland,onWestBridge,inWater,punch,shoot,cycleWeapon,contextAction,contextInfo,sleep,
  storeCar,retrieveCar,openGarage,getShopItems,SHOPS,HOME,INSIDE,WEAPONS,doSave,syncGarageCars,
- openWeaponWheel,closeWeaponWheel,toggleWeaponWheel,selectWeapon,POLICE_STATION,wasted,syncPolice,surrender,hurtPed};
+ openWeaponWheel,closeWeaponWheel,toggleWeaponWheel,selectWeapon,openActionWheel,closeActionWheel,toggleActionWheel,useAction,actionInfo,shopsAction,toggleRun,toggleRadio,POLICE_STATION,wasted,syncPolice,surrender,hurtPed};
 </script>
 </body>
 </html>
