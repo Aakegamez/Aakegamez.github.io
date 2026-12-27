@@ -73,15 +73,34 @@ body.rotated #app{inset:auto;left:0;top:0;width:100dvh;height:100dvw;transform-o
 .menuRow{display:flex;gap:8px;margin-top:10px}
 .menuRow button{flex:1;padding:13px;border-radius:14px;font-size:16px;font-weight:900;background:#f59e0b;color:#201400;min-height:52px}
 .menuRow button.blue{background:#3b82f6;color:#fff}
-.bikeCard{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px;margin:10px 0;box-shadow:0 3px 10px rgba(0,0,0,.12);border:3px solid transparent}
+.bikeCard{display:flex;gap:9px;align-items:center;background:#fff;border-radius:16px;padding:12px;margin:10px 0;box-shadow:0 3px 10px rgba(0,0,0,.12);border:3px solid transparent}
 .bikeCard.selected{border-color:#22c55e}
-.bikeSwatch{width:58px;height:58px;border-radius:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:inset 0 -8px 14px rgba(0,0,0,.25)}
+.bikeSwatch{width:50px;height:50px;border-radius:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:inset 0 -8px 14px rgba(0,0,0,.25)}
 .bikeInfo{flex:1;min-width:0}
 .bikeInfo b{font-size:18px}
 .bikeInfo div{font-size:13.5px;color:#47657a;line-height:1.4}
-.bikeBtn{border-radius:13px;padding:12px 14px;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(#22c55e,#15803d);min-height:50px;white-space:nowrap}
+.bikeBtn{border-radius:13px;padding:11px 10px;font-size:14.5px;font-weight:900;color:#fff;background:linear-gradient(#22c55e,#15803d);min-height:50px;white-space:nowrap}
 .bikeBtn.select{background:linear-gradient(#3b82f6,#1d4ed8)}
 .bikeBtn:disabled{background:#94a3b8}
+.panelClose{position:sticky;top:0;float:right;z-index:5;background:linear-gradient(#ef4444,#b91c1c);color:#fff;font-weight:900;font-size:16px;border-radius:999px;padding:11px 18px;min-height:48px;box-shadow:0 4px 14px rgba(0,0,0,.4);border:3px solid #fff;margin:-6px -6px 4px 8px}
+.ownBadge{display:inline-block;background:#16a34a;color:#fff;font-weight:900;border-radius:999px;padding:2px 10px;font-size:12.5px}
+.priceTag{display:inline-block;background:#fef3c7;color:#92400e;font-weight:900;border-radius:999px;padding:2px 10px;font-size:14px;border:2px dashed #f59e0b}
+.speedBar{height:8px;background:#e2e8f0;border-radius:5px;overflow:hidden;margin:3px 0}
+.speedBar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#f59e0b,#ef4444)}
+.chip{display:inline-block;background:#dbeafe;color:#0b4f8a;font-weight:700;border-radius:999px;padding:1px 8px;font-size:12px;margin:1px 2px 1px 0}
+.shopHead{position:sticky;top:0;z-index:4;background:linear-gradient(#ffffff,#e8f4ff);padding-bottom:6px}
+body.hud-moving [data-hud]{outline:3px dashed #ffd94d;outline-offset:2px;cursor:move;touch-action:none}
+body.hud-moving #pedals,body.hud-moving #steerBtns{display:flex!important}
+body.hud-moving #speedo{display:flex!important}
+body.hud-moving #boostWrap{display:block!important}
+body.hud-moving .hidden[data-hud]{display:block!important}
+body.hud-moving #joyBase.hidden{display:block!important}
+body.hud-moving #actionBar{flex-wrap:wrap;width:min(98%,560px)}
+body.hud-moving #joyBase{margin-bottom:118px}
+#hudMoveBar{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:46;background:rgba(10,30,45,.94);color:#fff;border-radius:18px;padding:10px 14px;text-align:center;font-weight:800;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.5);width:min(94%,520px)}
+#hudMoveBar .row{display:flex;gap:9px;margin-top:9px}
+#hudMoveDone{flex:1.4;padding:15px;border-radius:14px;font-size:20px;font-weight:900;color:#fff;background:linear-gradient(#22c55e,#15803d);min-height:56px}
+#hudMoveReset{flex:1;padding:15px;border-radius:14px;font-size:16px;font-weight:900;color:#201400;background:#f59e0b;min-height:56px}
 .closeBtn{display:block;width:100%;padding:14px;border-radius:14px;font-size:17px;font-weight:900;background:#0b4f8a;color:#fff;margin-top:12px}
 #confirmCard{text-align:center}
 #confirmText{font-size:19px;font-weight:700;line-height:1.5}
@@ -104,13 +123,18 @@ body.rotated #app{inset:auto;left:0;top:0;width:100dvh;height:100dvw;transform-o
 @media (max-width:560px){
   .pill{font-size:15px;padding:6px 9px}.hbtn{font-size:13.5px;padding:7px 8px}
   #objective{font-size:13px;padding:4px 10px}
-  #toast{top:315px}
-  #actionBar{bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:97%}
-  .abtn{padding:10px 11px;font-size:15px;min-height:48px}
-  #extraBtns{bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:218px}
+  #toast{top:248px}
+  #topBtns{max-width:56%}
+  .hbtn{font-size:12px;padding:7px 6px;min-height:38px}
+  .pill{font-size:12.5px;padding:5px 7px}
+  .pill small{font-size:9.5px}
+  #fpsPill{font-size:12px;padding:5px 7px}
+  #actionBar{bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(98%,440px);flex-wrap:nowrap}
+  .abtn{padding:10px 9px;font-size:14.5px;min-height:48px;white-space:nowrap}
+  #extraBtns{bottom:calc(262px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:218px}
   .ebtn{padding:8px 4px;font-size:13.5px;min-height:44px}
   #speedo{bottom:182px;width:80px;height:80px}#speedo b{font-size:25px}#boostWrap{bottom:270px}
-  #objective{top:calc(148px + env(safe-area-inset-top,0px))}
+  #objective{top:calc(140px + env(safe-area-inset-top,0px))}
   .card h1{font-size:36px}
 }
 </style>
@@ -130,6 +154,7 @@ body.rotated #app{inset:auto;left:0;top:0;width:100dvh;height:100dvw;transform-o
         <button class="hbtn" id="worldBtn">🌍 Maailmat</button>
         <button class="hbtn" id="camBtn">🎥 KAMERA 1st</button>
         <button class="hbtn" id="fsBtn">📱 Sivuttain</button>
+        <button class="hbtn" id="hudMoveBtn" title="Siirrä HUD">✋</button>
         <button class="hbtn" id="settingsBtn">⚙️</button>
       </div>
     </div>
@@ -147,6 +172,7 @@ body.rotated #app{inset:auto;left:0;top:0;width:100dvh;height:100dvw;transform-o
     <div id="extraBtns"></div>
     <div id="actionBar">
       <button class="abtn orange" id="spawnBtn">🏍️ SPAWN</button>
+      <button class="abtn green hidden" id="enterShopBtn">🏪 ASTU KAUPPAAN</button>
       <button class="abtn green hidden" id="sitBtn">🦵 ISTU</button>
       <button class="abtn green hidden" id="startBtn">🔑 START</button>
       <button class="abtn dark hidden" id="lightBtn">💡 VALO</button>
@@ -159,6 +185,13 @@ body.rotated #app{inset:auto;left:0;top:0;width:100dvh;height:100dvw;transform-o
   </div>
 
   <div id="toast"></div>
+  <div id="hudMoveBar" class="hidden">
+    ✋ SIIRRÄ HUD — raahaa napit omiin paikkoihisi sormella!
+    <div class="row">
+      <button id="hudMoveReset">↩️ PALAUTA HUD</button>
+      <button id="hudMoveDone">✅ VALMIS</button>
+    </div>
+  </div>
 
   <div class="panelWrap" id="menu">
     <div class="card">
@@ -197,15 +230,20 @@ body.rotated #app{inset:auto;left:0;top:0;width:100dvh;height:100dvw;transform-o
 
   <div class="panelWrap hidden" id="shopPanel">
     <div class="card">
+      <button class="panelClose" data-close="shopPanel">✕ SULJE</button>
+      <div class="shopHead">
       <h2>🏪 MOPOKAUPPA</h2>
+      <p class="sub">Valitse mopo, katso tehot ja osta. Rahasi näkyvät tässä:</p>
       <div class="center"><span class="pill" id="shopMoney" style="color:#ffd94d">💰 0 €</span></div>
+      </div>
       <div id="bikeList"></div>
-      <button class="closeBtn" id="shopClose">✔️ Sulje kauppa</button>
+      <button class="closeBtn" id="shopClose">✔️ Valmis, kiitos!</button>
     </div>
   </div>
 
   <div class="panelWrap hidden" id="spawnPanel">
     <div class="card">
+      <button class="panelClose" data-close="spawnPanel">✕ SULJE</button>
       <h2>🏍️ VALITSE MOPO</h2>
       <p class="sub">Nämä mopot omistat. Valittu ilmestyy eteesi.</p>
       <div id="spawnList"></div>
@@ -215,15 +253,17 @@ body.rotated #app{inset:auto;left:0;top:0;width:100dvh;height:100dvw;transform-o
 
   <div class="panelWrap hidden" id="worldPanel">
     <div class="card">
+      <button class="panelClose" data-close="worldPanel">✕ SULJE</button>
       <h2>🌍 MAAILMAT</h2>
       <p class="sub">Rahat ja moposi säilyvät maailmasta toiseen.</p>
       <div id="worldList"></div>
-      <button class="closeBtn" id="worldClose">✖️ Sulje</button>
+      <button class="closeBtn" id="worldClose">✔️ Valmis</button>
     </div>
   </div>
 
   <div class="panelWrap hidden" id="settingsPanel">
     <div class="card">
+      <button class="panelClose" data-close="settingsPanel">✕ SULJE</button>
       <h2>⚙️ Asetukset</h2>
       <div class="label">🎥 Kamera</div>
       <div class="seg" id="setCamSeg">
@@ -240,16 +280,22 @@ body.rotated #app{inset:auto;left:0;top:0;width:100dvh;height:100dvw;transform-o
         <button data-sound="on">🔊 Päällä</button>
         <button data-sound="off">🔇 Pois</button>
       </div>
+      <div class="label">✋ HUD-nappien paikat</div>
+      <div class="menuRow">
+        <button id="setHudMoveBtn">✋ SIIRRÄ HUD</button>
+        <button class="blue" id="setHudResetBtn">↩️ PALAUTA HUD</button>
+      </div>
       <div class="menuRow">
         <button id="testSoundBtn">🔊 Testaa ääni</button>
         <button class="blue" id="setFsBtn">📱 Koko näyttö sivuttain</button>
       </div>
-      <button class="closeBtn" id="settingsClose">✔️ Sulje</button>
+      <button class="closeBtn" id="settingsClose">✔️ Valmis</button>
     </div>
   </div>
 
   <div class="panelWrap hidden" id="confirmPanel" style="z-index:40">
     <div class="card" id="confirmCard" style="max-width:420px">
+      <button class="panelClose" id="confirmClose">✕ SULJE</button>
       <div id="confirmText">Oletko varma?</div>
       <div class="confirmRow">
         <button id="confirmYes">✔️ Kyllä</button>
@@ -292,10 +338,11 @@ var BIKES=[
 function bikeById(id){for(var i=0;i<BIKES.length;i++)if(BIKES[i].id===id)return BIKES[i];return BIKES[0]}
 
 /* ---------- Tallennus ---------- */
-var save={money:1000,owned:["helmi"],selected:"helmi",camera:"first",gfx:"kevyt",sound:true,laps:0,world:"kauppa"};
+var save={money:1000,owned:["helmi"],selected:"helmi",camera:"first",gfx:"kevyt",sound:true,laps:0,world:"kauppa",hud:{}};
 try{var raw=localStorage.getItem(SAVE_KEY);if(raw){var p=JSON.parse(raw);for(var k in save)if(p[k]!==undefined)save[k]=p[k];}}catch(e){}
 if(!save.owned||!save.owned.length)save.owned=["helmi"];
 if(save.owned.indexOf("helmi")<0)save.owned.push("helmi");
+if(!save.hud||typeof save.hud!=="object")save.hud={};
 function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
 persist();
 
@@ -923,7 +970,7 @@ function buildShopWorld(){
  B=staticBuilder;
  var i,j;
  // nurmi
- addBox(0,-0.06,30,260,0.1,260,"#4caf50");
+ wGround("#4caf50",30);
  for(i=0;i<26;i++){var gx=(Math.sin(i*37.7)*95),gz=30+Math.cos(i*23.3)*95;
   addDisc(gx,0.005,gz,6+((i*7)%9),5+((i*5)%8),i%2?"#43a047":"#57b75c",i,0.55);}
  // kaupan piha (asfaltti) + tie radalle
@@ -948,6 +995,46 @@ function buildShopWorld(){
  addBox(0.8,2.2,shopZ+6.72,1.3,3.6,0.06,"#93c5fd");
  makeSign("🏍️ MOPOKAUPPA","Mopot · Crossit · Supermotot",0,8.05,shopZ+5.4,24,2.7,0,"#0b4f8a","#ffd94d");
  makeSign("AVOINNA","Tervetuloa!",10.5,3.2,shopZ+6.85,4.6,1.7,0,"#16a34a","#ffffff");
+ makeSign("⭐ UUTTA!","",-13.5,5.9,shopZ+6.8,5.2,1.5,0,"#dc2626","#ffffff");
+ makeSign("💰 HALVAT HINNAT","",13.5,5.9,shopZ+6.8,6.4,1.5,0,"#f59e0b","#201400");
+ // raidallinen markiisi näyteikkunoiden päällä + pilarit
+ for(var aw=0;aw<20;aw++)addBox(-19+aw*2,5.85,shopZ+8.1,2.0,0.16,3.4,aw%2?"#dc2626":"#f8fafc",0,-0.32);
+ [-18,-9,9,18].forEach(function(px){addCyl([px,0,shopZ+9.4],[px,5.6,shopZ+9.4],0.17,"#0b4f8a",10);
+  addSphere([px,5.75,shopZ+9.4],0.26,0.26,0.26,"#ffd94d",10);
+  COLLIDERS.push({x:px,z:shopZ+9.4,r:0.45});});
+ // ikkunoiden kehykset ja pystypuitteet
+ for(i=-3;i<=3;i++){if(i===0)continue;
+  addBox(i*5.4-2.25,3.9,shopZ+6.66,0.16,3.6,0.1,"#0b4f8a");
+  addBox(i*5.4+2.25,3.9,shopZ+6.66,0.16,3.6,0.1,"#0b4f8a");
+  addBox(i*5.4,5.68,shopZ+6.66,4.7,0.18,0.1,"#0b4f8a");
+  addBox(i*5.4,2.12,shopZ+6.66,4.7,0.18,0.1,"#0b4f8a");}
+ // punainen matto ovelle + kukkalaatikot + penkit
+ addBox(0,0.07,-19.5,3.6,0.05,8.5,"#b91c1c");
+ addBox(0,0.085,-19.5,2.8,0.03,8.5,"#dc2626");
+ [-6.5,6.5].forEach(function(px){
+  addBox(px,0.42,-20.6,3.4,0.85,1.1,"#92400e");
+  addSphere([px-1,1.05,-20.6],0.75,0.55,0.55,"#16a34a",9);
+  addSphere([px+0.2,1.2,-20.6],0.85,0.62,0.58,"#22c55e",9);
+  addSphere([px+1.2,1.05,-20.6],0.7,0.52,0.52,"#15803d",9);
+  for(var fl=0;fl<6;fl++)ball2(px-1.3+fl*0.52,1.45,-20.25,["#ec4899","#f59e0b","#ef4444"][fl%3]);
+  COLLIDERS.push({x:px,z:-20.6,r:1.5});});
+ function ball2(x,y,z,c){addSphere([x,y,z],0.14,0.14,0.14,c,7);}
+ [-13,13].forEach(function(px){ // penkit
+  addBox(px,0.55,-19.8,3.0,0.14,0.8,"#b45309");
+  addBox(px,1.05,-20.25,3.0,0.7,0.12,"#92400e");
+  addBox(px-1.2,0.27,-19.8,0.16,0.55,0.7,"#475569");
+  addBox(px+1.2,0.27,-19.8,0.16,0.55,0.7,"#475569");});
+ // viirinauha lipputankojen väliin
+ for(var bn=0;bn<=24;bn++){var bx2=-17+bn*(34/24);
+  var by2=8.3-Math.sin(bn/24*Math.PI)*1.5;
+  addBox(bx2,by2,-19,0.85,1.05,0.05,["#dc2626","#f59e0b","#2563eb","#16a34a","#ec4899"][bn%5],0,0,(bn%2?0.14:-0.14));}
+ // esittelymopot korokkeilla oven molemmin puolin
+ [-10.8,10.8].forEach(function(px,idx){
+  addCyl([px,0,-20.8],[px,0.42,-20.8],1.85,"#0b4f8a",20);
+  addCyl([px,0.42,-20.8],[px,0.55,-20.8],1.65,"#ffd94d",20);
+  buildBike(BIKES[idx?6:4],px,0.55,-20.8,Math.PI,0,0.04,0,idx*2.1,{parked:true,noShadow:true,detail:0});
+  addDisc(px,0.06,-20.8,2.5,2.5,"#fef9c3",0,0.22);
+  COLLIDERS.push({x:px,z:-20.8,r:2.0});});
  COLLIDERS.push({x1:-20.5,x2:20.5,z1:shopZ-7,z2:shopZ+7});
  // lipputangot + liput
  [-17,17].forEach(function(fx){
@@ -958,8 +1045,12 @@ function buildShopWorld(){
  // myynnissä olevat mopot rivissä pihalla + hintakyltit
  for(i=0;i<BIKES.length;i++){
   var m=BIKES[i],bx=-19.25+i*5.5,bz=-15.5;
-  addDisc(bx,0.06,bz,1.5,1.9,"#64748b",0,0.9);
-  buildBike(m,bx,0.05,bz,Math.PI,0,0.05,0,i*1.3,{parked:true,noShadow:true});
+  addBox(bx,0.09,bz,3.4,0.18,4.4,i%2?"#1e40af":"#0b4f8a");
+  addBox(bx,0.20,bz,3.1,0.05,4.1,"#f8fafc");
+  buildBike(m,bx,0.23,bz,Math.PI,0,0.05,0,i*1.3,{parked:true,noShadow:true,detail:0});
+  addCyl([bx-2.2,0,bz+2.6],[bx-2.2,0.85,bz+2.6],0.06,"#cbd5e1",8);
+  addSphere([bx-2.2,0.92,bz+2.6],0.11,0.11,0.11,"#ffd94d",8);
+  if(i>0)addCyl([bx-7.7,0.78,bz+2.6],[bx-2.2,0.78,bz+2.6],0.035,"#dc2626",6);
   addCyl([bx-0.9,0,bz+1.7],[bx-0.9,1.15,bz+1.7],0.04,"#475569",6);
   addCyl([bx+0.9,0,bz+1.7],[bx+0.9,1.15,bz+1.7],0.04,"#475569",6);
   makeSign(m.name,m.price===0?"ILMAINEN 🎁":fmt(m.price)+" €",bx,1.75,bz+1.7,3.1,1.15,0,"#ffffff","#0b4f8a");
@@ -967,7 +1058,7 @@ function buildShopWorld(){
  // myyjä hahmo oven edessä
  var seller=walkPose({x:3.4,z:-21.5,y:0,yaw:Math.PI},0,false);
  buildCharacter(seller);
- makeSign("👋 Tervetuloa!","Paina 🏪 Kauppa",3.4,2.55,-21.5,3.4,1.1,0,"#ffffff","#14532d");
+ makeSign("👋 Tervetuloa!","Tule sisään ovesta!",3.4,2.55,-21.5,4.2,1.1,0,"#ffffff","#14532d");
  // --- MOTOCROSS-RATA ---
  var N=110,pts=[];
  for(i=0;i<N;i++)pts.push(trackPoint(i/N));
@@ -990,8 +1081,8 @@ function buildShopWorld(){
  addCyl([-5.5,0,23],[-5.5,5.6,23],0.22,"#dc2626",10);
  addCyl([5.5,0,23],[5.5,5.6,23],0.22,"#dc2626",10);
  addBox(0,5.8,23,12.4,0.5,0.5,"#991b1b");
- makeSign("🏁 MOTOCROSS-RATA","Kierros = +200 €",0,4.6,23.4,10.5,1.9,Math.PI,"#111827","#ffd94d");
- makeSign("🏁 MOTOCROSS-RATA","Kierros = +200 €",0,4.6,22.6,10.5,1.9,0,"#111827","#ffd94d");
+ makeSign("🏁 MOTOCROSS-RATA","Kierros = +200 €",0,4.6,23.4,10.5,1.9,0,"#111827","#ffd94d");
+ makeSign("🏁 MOTOCROSS-RATA","Kierros = +200 €",0,4.6,22.6,10.5,1.9,Math.PI,"#111827","#ffd94d");
  for(i=0;i<9;i++)addBox(-4.8+i*1.2,0.06,23,1.15,0.03,1.4,i%2?"#111827":"#f8fafc");
  // rengaspinot, heinäpaalit, kartiot
  function tireStack(x,z){for(var t=0;t<3;t++)addCyl([x,0.22+t*0.44,z],[x,0.64+t*0.44,z],0.55,t%2?"#dc2626":"#1f2937",14);
@@ -1044,6 +1135,10 @@ function buildShopWorld(){
 }
 
 /* ---------- Muut maailmat ---------- */
+function wGround(color,cz){
+ for(var gx=-6;gx<6;gx++)for(var gz=-6;gz<6;gz++)
+  addBox(gx*22+11,-0.06,cz+gz*22+11,22.2,0.1,22.2,color);
+}
 function wTree(x,z,sc,pine){
  addCyl([x,0,z],[x,1.8*sc,z],0.22*sc,"#6d4c41",8);
  if(pine){addCyl([x,1.4*sc,z],[x,4.6*sc,z],1.5*sc,"#14532d",10,1,0.12);
@@ -1063,8 +1158,8 @@ function wGateSign(w){
  addCyl([-5.5,0,w.gates[0][1]],[-5.5,5.6,w.gates[0][1]],0.22,"#dc2626",10);
  addCyl([5.5,0,w.gates[0][1]],[5.5,5.6,w.gates[0][1]],0.22,"#dc2626",10);
  addBox(0,5.8,w.gates[0][1],12.4,0.5,0.5,"#991b1b");
- makeSign(w.name,"Kierros = +"+w.lap+" €",0,4.6,w.gates[0][1]+0.4,11,1.9,Math.PI,"#111827","#ffd94d");
- makeSign(w.name,"Kierros = +"+w.lap+" €",0,4.6,w.gates[0][1]-0.4,11,1.9,0,"#111827","#ffd94d");
+ makeSign(w.name,"Kierros = +"+w.lap+" €",0,4.6,w.gates[0][1]+0.4,11,1.9,0,"#111827","#ffd94d");
+ makeSign(w.name,"Kierros = +"+w.lap+" €",0,4.6,w.gates[0][1]-0.4,11,1.9,Math.PI,"#111827","#ffd94d");
  for(var i=0;i<9;i++)addBox(-4.8+i*1.2,0.06,w.gates[0][1],1.15,0.03,1.4,i%2?"#111827":"#f8fafc");
 }
 function wTrackLoop(dirt,edge){
@@ -1099,7 +1194,7 @@ function buildAltWorld(w){
  B=staticBuilder;
  var i,j;
  if(w.id==="rata"){
-  addBox(0,-0.06,35,260,0.1,260,"#6d4c41");
+  wGround("#6d4c41",35);
   for(i=0;i<24;i++)addDisc(Math.sin(i*41.3)*95,0.005,35+Math.cos(i*27.7)*95,7+((i*7)%9),6+((i*5)%8),i%2?"#795548":"#5d4037",i,0.6);
   wTrackLoop("#a1887f","#8d6e63");
   addDisc(0,0.015,55,42,24,"#8d6e63",0,0.85);
@@ -1115,7 +1210,7 @@ function buildAltWorld(w){
      ["#f59e0b","#ec4899","#22c55e","#38bdf8","#f8fafc"][k%5],7);}
    COLLIDERS.push({x1:side>0?63:-70,x2:side>0?70:-63,z1:32,z2:78});
   });
-  makeSign("🏁 KILPARATA","Yleisö hurraa!",0,3.2,-26,10,2.2,Math.PI,"#dc2626","#ffffff");
+  makeSign("🏁 KILPARATA","Yleisö hurraa!",0,3.2,-26,10,2.2,0,"#dc2626","#ffffff");
   wTires(-8,14);wTires(8,14);wTires(58,30);wTires(58,80);wTires(-58,30);wTires(-58,80);
   [[20,10],[-20,10],[46,55],[-46,55],[0,38]].forEach(function(h){
    addCyl([h[0]-0.7,0.65,h[1]],[h[0]+0.7,0.65,h[1]],0.65,"#eab308",12);
@@ -1126,7 +1221,7 @@ function buildAltWorld(w){
   wSkyProps(false);
  }
  else if(w.id==="metsa"){
-  addBox(0,-0.06,35,280,0.1,280,"#2e7d32");
+  wGround("#2e7d32",35);
   for(i=0;i<30;i++)addDisc(Math.sin(i*33.1)*105,0.005,35+Math.cos(i*21.9)*105,8+((i*7)%10),6+((i*5)%8),i%2?"#1b5e20":"#388e3c",i,0.55);
   // mutkitteleva polku porttien kautta
   var path=[[0,-26],[14,-6],[34,14],[40,34],[30,58],[12,76],[0,86],[-16,76],[-34,58],[-40,34],[-30,12],[-14,-8],[0,-26]];
@@ -1153,7 +1248,7 @@ function buildAltWorld(w){
   addBox(-58,1.5,90.1,2.2,3.0,0.2,"#4e342e");
   addBox(-61,2.1,90.1,1.8,1.4,0.15,"#fde68a");addBox(-55,2.1,90.1,1.8,1.4,0.15,"#fde68a");
   COLLIDERS.push({x1:-64,x2:-52,z1:81.5,z2:90.5});
-  makeSign("🏕️ METSÄMÖKKI","",-58,5.2,90.6,6.5,1.5,Math.PI,"#5d4037","#fde68a");
+  makeSign("🏕️ METSÄMÖKKI","",-58,5.2,90.6,6.5,1.5,0,"#5d4037","#fde68a");
   for(i=0;i<8;i++)addSphere([-46+Math.sin(i*39)*3,0.25,80+Math.cos(i*39)*3],0.4,0.3,0.4,"#78716c",8);
   addCyl([-46,0.1,80],[-46,1.1,80],0.35,"#f97316",8,0.9,0.05);
   addSphere([-46,1.25,80],0.30,0.45,0.30,"#fbbf24",8,0.9);
@@ -1165,7 +1260,7 @@ function buildAltWorld(w){
   wSkyProps(false);
  }
  else if(w.id==="hiekka"){
-  addBox(0,-0.06,35,280,0.1,280,"#e7c07a");
+  wGround("#e7c07a",35);
   for(i=0;i<28;i++)addDisc(Math.sin(i*39.7)*105,0.005,35+Math.cos(i*25.3)*105,9+((i*7)%11),7+((i*5)%9),i%2?"#dcb26a":"#f0cd8d",i,0.6);
   var path2=[[0,-26],[20,-8],[40,18],[46,42],[34,70],[14,88],[0,94],[-16,86],[-36,68],[-46,42],[-36,16],[-18,-8],[0,-26]];
   for(i=0;i<path2.length-1;i++){var a2=path2[i],b2=path2[i+1];
@@ -1196,7 +1291,7 @@ function buildAltWorld(w){
   wSkyProps(false);
  }
  else if(w.id==="kaupunki"){
-  addBox(0,-0.06,35,280,0.1,280,"#1e293b");
+  wGround("#1e293b",35);
   // katuverkko
   [-48,0,48].forEach(function(rx){addBox(rx,0.015,35,11,0.05,190,"#334155");
    for(var d=-6;d<14;d++)addBox(rx,0.05,-40+d*11,0.28,0.02,4.5,"#facc15");});
@@ -1234,11 +1329,11 @@ function buildAltWorld(w){
   [[-7,-20],[7,-20],[-7,30],[7,30],[-7,66],[7,66],[41,10],[55,10],[-41,86],[-55,86]].forEach(function(l){
    wLamp(l[0],l[1],"#fde68a");});
   wCone(-4,-2);wCone(4,-2);wCone(-4,48);wCone(4,48);
-  makeSign("🌆 ILTAKAUPUNKI","Ajovalo päälle! 💡",0,3.4,-32,12,2.4,Math.PI,"#312e81","#f0abfc");
+  makeSign("🌆 ILTAKAUPUNKI","Ajovalo päälle! 💡",0,3.4,-32,12,2.4,0,"#312e81","#f0abfc");
   wSkyProps(true);
  }
  // lähtöpaikka
- addDisc(w.spawn[0],0.055,w.spawn[1],3.2,3.2,"#22c55e",0,0.35);
+ addDisc(w.spawn[0],0.055,w.spawn[1],2.1,2.1,"#22c55e",0,0.16);
  B=null;
 }
 function buildWorld(){
@@ -1397,17 +1492,23 @@ function askConfirm(text,cb){
 }
 $("confirmYes").onclick=function(){$("confirmPanel").classList.add("hidden");sndClick();if(confirmCb)confirmCb();};
 $("confirmNo").onclick=function(){$("confirmPanel").classList.add("hidden");sndClick();confirmCb=null;};
+$("confirmClose").onclick=function(){$("confirmPanel").classList.add("hidden");sndClick();confirmCb=null;};
+document.querySelectorAll("[data-close]").forEach(function(b){
+ b.onclick=function(){sndClick();closePanel(b.dataset.close);};});
 
 function renderShop(){
  var list=$("bikeList");list.innerHTML="";
  BIKES.forEach(function(m){
   var owned=save.owned.indexOf(m.id)>=0,selected=save.selected===m.id;
   var card=document.createElement("div");card.className="bikeCard"+(selected?" selected":"");
-  var feats=m.features.join(" · ");
+  var typeName=m.type==="supermoto"?"🔥 Supermoto":m.type==="cross"?"🏁 Crossi":"🛵 Mopo";
+  var chips=m.features.map(function(f){return '<span class="chip">'+f+'</span>'}).join("");
   card.innerHTML='<div class="bikeSwatch" style="background:'+m.color+'">🏍️</div>'+
-   '<div class="bikeInfo"><b>'+m.name+'</b> '+(m.type==="supermoto"?"🔥":m.type==="cross"?"🏁":"🛵")+
-   '<div>'+m.desc+'</div><div>🚀 Huippu '+m.top+' km/h · '+feats+'</div>'+
-   '<div><b>'+(owned?"✅ Omistettu":(m.price===0?"🎁 ILMAINEN":"💰 "+fmt(m.price)+" €"))+'</b></div></div>';
+   '<div class="bikeInfo"><b>'+m.name+'</b> <span class="chip">'+typeName+'</span> '+
+   (owned?'<span class="ownBadge">✅ OMISTAT</span>':'<span class="priceTag">'+(m.price===0?"🎁 ILMAINEN":"💰 "+fmt(m.price)+" €")+'</span>')+
+   '<div>'+m.desc+'</div>'+
+   '<div>🚀 Huippu <b>'+m.top+' km/h</b></div><div class="speedBar"><i style="width:'+Math.round(m.top/165*100)+'%"></i></div>'+
+   '<div>'+chips+'</div></div>';
   var btn=document.createElement("button");btn.className="bikeBtn";
   if(selected){btn.textContent="✔️ Valittu";btn.disabled=true;}
   else if(owned){btn.textContent="Valitse";btn.className+=" select";
@@ -1440,6 +1541,8 @@ function closePanel(id){$(id).classList.add("hidden");
  G.panelOpen=["menu","shopPanel","settingsPanel","spawnPanel","worldPanel"].some(function(x){
   return !$(x).classList.contains("hidden");});}
 $("shopBtn").onclick=function(){initAudio();sndClick();renderShop();openPanel("shopPanel");};
+$("enterShopBtn").onclick=function(){initAudio();sndClick();renderShop();openPanel("shopPanel");
+ toast("🏪 Tervetuloa mopokauppaan!");};
 $("menuShopBtn").onclick=function(){initAudio();sndClick();renderShop();openPanel("shopPanel");};
 $("shopClose").onclick=function(){sndClick();closePanel("shopPanel");};
 $("settingsBtn").onclick=function(){initAudio();sndClick();syncSegs();openPanel("settingsPanel");};
@@ -1535,7 +1638,10 @@ function renderSpawnMenu(){
   card.className="bikeCard"+(save.selected===m.id?" selected":"");
   card.innerHTML='<div class="bikeSwatch" style="background:'+m.color+'">🏍️</div>'+
    '<div class="bikeInfo"><b>'+m.name+'</b> '+(m.type==="supermoto"?"🔥":m.type==="cross"?"🏁":"🛵")+
-   '<div>'+m.desc+'</div><div>🚀 Huippu '+m.top+' km/h · '+m.features.join(" · ")+'</div></div>';
+   '<div>'+m.desc+'</div><div>🚀 Huippu <b>'+m.top+' km/h</b></div>'+
+   '<div class="speedBar"><i style="width:'+Math.round(m.top/165*100)+'%"></i></div>'+
+   '<div>'+m.features.map(function(f){return '<span class="chip">'+f+'</span>'}).join("")+
+   ' <span class="ownBadge">✅ OMISTAT</span></div></div>';
   var btn=document.createElement("button");btn.className="bikeBtn";
   btn.textContent="🏍️ SPAWNAA";
   btn.onclick=function(){
@@ -1621,6 +1727,9 @@ function refreshControls(){
  $("spawnBtn").classList.toggle("hidden",!walk);
  var near=G.bike.spawned&&dist2d(G.player.x,G.player.z,G.bike.x,G.bike.z)<=4.5;
  $("sitBtn").classList.toggle("hidden",!(walk&&near));
+ var atShopDoor=walk&&save.world==="kauppa"&&dist2d(G.player.x,G.player.z,0,-20.5)<=5;
+ $("enterShopBtn").classList.toggle("hidden",!atShopDoor);
+ G._atShopDoor=atShopDoor;
  $("startBtn").classList.toggle("hidden",!seated);
  $("startBtn").textContent=G.engineOn?"⏹️ SAMMUTA":"🔑 START";
  $("startBtn").classList.toggle("on",G.engineOn);
@@ -1633,9 +1742,9 @@ function refreshControls(){
  $("boostWrap").classList.toggle("hidden",!(seated&&(m.turbo||m.nitro)));
  // lisäpainikkeet mallin mukaan
  var ex=$("extraBtns");ex.innerHTML="";
- if(seated){
+ if(seated||hudMoving){
   function addBtn(label,id,hold,onClick){
-   var b=document.createElement("button");b.className="ebtn";b.id=id;b.textContent=label;
+   var b=document.createElement("button");b.className="ebtn";b.id=id;b.textContent=label;b.dataset.hud=id;
    if(hold){holdButton(b,function(v){onClick(v);});}
    else b.onclick=function(){initAudio();onClick();};
    ex.appendChild(b);return b;
@@ -1654,9 +1763,11 @@ function refreshControls(){
   var br=addBtn("VILKKU ▶","indRBtn",false,function(){G.indicator=G.indicator===1?0:1;sndClick();refreshControls();});
   bl.classList.toggle("on",G.indicator===-1);br.classList.toggle("on",G.indicator===1);
  }
+ applyHudPositions();
  // tavoiteteksti
  var obj=$("objective");
- if(walk&&!G.bike.spawned)obj.textContent="🏍️ SPAWN: valitse omistamasi mopo";
+ if(walk&&G._atShopDoor)obj.textContent="🏪 Olet kaupan ovella — paina ASTU KAUPPAAN!";
+ else if(walk&&!G.bike.spawned)obj.textContent="🏍️ SPAWN: valitse omistamasi mopo";
  else if(walk&&near)obj.textContent="🦵 Paina ISTU — jalka nousee mopon yli!";
  else if(walk)obj.textContent="🚶 Mene moposi viereen ja paina ISTU";
  else if(seated&&!G.engineOn)obj.textContent="🔑 Paina START käynnistääksesi moottorin";
@@ -1664,6 +1775,78 @@ function refreshControls(){
  else obj.textContent="🦵 Istumassa...";
 }
 setInterval(function(){if(G.started&&G.mode==="walk")refreshControls();},700);
+
+/* ================= HUDin siirto ================= */
+var hudMoving=false,hudDrag=null;
+["moneyPill","fpsPill","shopBtn","worldBtn","camBtn","fsBtn","hudMoveBtn","settingsBtn",
+ "joyBase","steerL","steerR","gasBtn","brakeBtn","spawnBtn","enterShopBtn","sitBtn",
+ "startBtn","lightBtn","dismountBtn","speedo","boostWrap"].forEach(function(id){
+ var el=$(id);if(el)el.dataset.hud=id;});
+function applyHudPositions(){
+ document.querySelectorAll("[data-hud]").forEach(function(el){
+  var pos=save.hud[el.dataset.hud];
+  el.style.transform=pos?("translate("+pos.x+"vw,"+pos.y+"vh)"):"";
+ });
+}
+function enterHudMove(){
+ initAudio();sndClick();
+ ["menu","shopPanel","settingsPanel","spawnPanel","worldPanel"].forEach(function(id){
+  if(id!=="menu"||G.started)$(id).classList.add("hidden");});
+ G.panelOpen=!$("menu").classList.contains("hidden");
+ hudMoving=true;document.body.classList.add("hud-moving");
+ $("hudMoveBar").classList.remove("hidden");
+ if(!G.started){$("hud").classList.remove("hidden");$("controls").classList.remove("hidden");}
+ refreshControls();applyHudPositions();
+ toast("✋ Raahaa napit omiin paikkoihisi!",2600);
+}
+function exitHudMove(){
+ hudMoving=false;hudDrag=null;document.body.classList.remove("hud-moving");
+ $("hudMoveBar").classList.add("hidden");
+ persist();sndClick();
+ if(!G.started){$("hud").classList.add("hidden");$("controls").classList.add("hidden");}
+ refreshControls();applyHudPositions();
+ toast("✅ HUD tallennettu! Napit toimivat taas.");
+}
+function resetHud(){
+ save.hud={};persist();applyHudPositions();sndClick();
+ toast("↩️ HUD palautettu oletuspaikkoihin.");
+}
+$("hudMoveBtn").onclick=function(){if(!hudMoving)enterHudMove();};
+$("setHudMoveBtn").onclick=function(){closePanel("settingsPanel");enterHudMove();};
+$("setHudResetBtn").onclick=function(){resetHud();};
+$("hudMoveDone").onclick=function(){exitHudMove();};
+$("hudMoveReset").onclick=function(){resetHud();};
+document.addEventListener("pointerdown",function(e){
+ if(!hudMoving)return;
+ var el=e.target.closest?e.target.closest("[data-hud]"):null;
+ if(!el)return;
+ e.preventDefault();e.stopPropagation();
+ var key=el.dataset.hud,pos=save.hud[key]||{x:0,y:0};
+ hudDrag={el:el,key:key,sx:e.clientX,sy:e.clientY,ox:pos.x,oy:pos.y,id:e.pointerId};
+ try{el.setPointerCapture(e.pointerId);}catch(err){}
+},true);
+document.addEventListener("pointermove",function(e){
+ if(!hudMoving||!hudDrag||e.pointerId!==hudDrag.id)return;
+ e.preventDefault();e.stopPropagation();
+ var dx=e.clientX-hudDrag.sx,dy=e.clientY-hudDrag.sy;
+ if(document.body.classList.contains("rotated")){var t=dx;dx=-dy;dy=t;}
+ var app=$("app"),aw=app.clientWidth||window.innerWidth,ah=app.clientHeight||window.innerHeight;
+ var nx=clamp(hudDrag.ox+dx/aw*100,-48,48);
+ var ny=clamp(hudDrag.oy+dy/ah*100,-48,48);
+ save.hud[hudDrag.key]={x:Math.round(nx*10)/10,y:Math.round(ny*10)/10};
+ hudDrag.el.style.transform="translate("+nx+"vw,"+ny+"vh)";
+},true);
+function hudDragEnd(e){
+ if(!hudMoving||!hudDrag||e.pointerId!==hudDrag.id)return;
+ e.preventDefault();e.stopPropagation();
+ hudDrag=null;persist();applyHudPositions();
+}
+document.addEventListener("pointerup",hudDragEnd,true);
+document.addEventListener("pointercancel",hudDragEnd,true);
+document.addEventListener("click",function(e){
+ if(!hudMoving)return;
+ if(e.target.closest&&e.target.closest("[data-hud]")){e.preventDefault();e.stopPropagation();}
+},true);
 
 /* ================= Ohjaus: kosketus + näppäimistö ================= */
 function holdButton(el,set){
@@ -2159,7 +2342,7 @@ function loop(now){
 (function(){var w=curWorld();
  G.player.x=w.spawn[0];G.player.z=w.spawn[1];G.player.y=terrainH(w.spawn[0],w.spawn[1]);
  G.player.yaw=w.spawn[2];G.camYaw=w.spawn[2];applySky();})();
-syncSegs();updateMoneyUI();resize();
+syncSegs();updateMoneyUI();applyHudPositions();resize();
 requestAnimationFrame(loop);
 </script>
 </body>
