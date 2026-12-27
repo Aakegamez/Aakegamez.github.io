@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>BeamNG-peli — Versio 6</title>
+<title>BeamNG-peli — Versio 7</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overflow:hidden;background:#0b0f14;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f2f5f8;user-select:none;-webkit-user-select:none}
@@ -173,8 +173,6 @@
   #stopHint{background:rgba(10,15,21,.72);border:1px solid rgba(255,177,102,.45);color:#ffe1c2;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px;text-align:center;max-width:94vw}
   .stopBtns{display:flex;gap:9px;pointer-events:auto}
   .stopBtns button{min-height:58px;padding:10px 20px;border-radius:16px;font-size:18px;font-weight:900;letter-spacing:.4px;touch-action:none;box-shadow:0 10px 26px rgba(0,0,0,.45)}
-  #orbitBtn{border:2px solid rgba(255,255,255,.35);background:linear-gradient(180deg,rgba(28,42,60,.92),rgba(12,18,26,.88));color:#fff}
-  #orbitBtn.on{background:rgba(240,160,0,.92);border-color:#ffd166}
   #exitBtn{border:2px solid #ffb066;background:linear-gradient(180deg,#ff8c2e,#f06400);color:#fff}
   #exitBtn.far{background:linear-gradient(180deg,rgba(70,84,100,.92),rgba(40,52,66,.9));border-color:rgba(255,255,255,.3)}
   .stopBtns button:active{transform:translateY(2px)}
@@ -522,6 +520,27 @@
     #menu h1{animation:none}
     .plateStats label i{transition:none}
   }
+  /* Versio 7: pysähtyneen auton ULOS AUTOSTA -nappi oikeassa reunassa
+     poljinten yläpuolella — ei keskellä eikä muiden nappien päällä.
+     Kameran kääntöön ei ole erillistä nappia: vedä sormella ruutua. */
+  #stopRow{left:auto;right:calc(10px + env(safe-area-inset-right,0px));transform:none;
+    align-items:flex-end;bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #stopHint{max-width:52vw}
+  body.on-foot #stopRow{left:auto;right:calc(12px + env(safe-area-inset-right,0px));transform:none;
+    align-items:flex-end;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  @media (max-width:640px){
+    #stopRow{bottom:calc(206px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    body.on-foot #stopRow{bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #stopHint{max-width:56vw}
+    body.on-foot #stopHint{margin-left:0}
+  }
+  @media (orientation:landscape) and (max-height:600px){
+    #stopRow{left:auto;right:calc(8px + env(safe-area-inset-right,0px));
+      bottom:calc(172px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #stopHint{display:none}
+    body.on-foot #stopRow{bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    body.on-foot #stopHint{display:block}
+  }
 </style>
 </head>
 <body>
@@ -536,7 +555,7 @@
       <div class="bar">Moottori<div class="track"><div class="fill" id="barEngine"></div></div></div>
       <div class="bar">Renkaat &amp; ohjaus<div class="track"><div class="fill" id="barTires"></div></div></div>
       <div id="score">★ 0 pistettä</div>
-      <div id="verTag">VERSIO 6</div>
+      <div id="verTag">VERSIO 7</div>
     </div>
     <div id="topBtns">
       <button id="insideBtn" title="Sisäkuva ohjaamosta (V)">👀 SISÄ</button>
@@ -564,7 +583,6 @@
     <div id="stopRow" class="hidden">
       <div id="stopHint">Vedä ruutua = 🔄 käännä kameraa auton ympäri</div>
       <div class="stopBtns">
-        <button id="orbitBtn" aria-label="Vapaa kamera auton ympäri">🔄 KAMERA</button>
         <button id="exitBtn" aria-label="Tule ulos autosta tai mene sisään">🚶 ULOS AUTOSTA</button>
       </div>
     </div>
@@ -623,9 +641,9 @@
       <header class="heroTop">
         <div class="titleWrap">
           <h1>BEAM<span class="o">NG</span>-PELI</h1>
-          <span class="verBadge"><i aria-hidden="true"></i>VERSIO 6 · UUSI ALOITUS-HUD ✨</span>
+          <span class="verBadge"><i aria-hidden="true"></i>VERSIO 7 · SISÄKULMA + AIDOMMAT AUTOT 👀</span>
         </div>
-        <div class="heroChips" aria-hidden="true"><span>🚗 18 autoa</span><span>🏙️ Kaupunki &amp; 🚂 juna</span><span>💥 Aito romutus</span></div>
+        <div class="heroChips" aria-hidden="true"><span>🚗 18 autoa</span><span>👀 Sisäkulma joka autossa</span><span>💥 Aito romutus</span></div>
       </header>
 
       <div class="heroBottom">
@@ -659,8 +677,8 @@
     </section>
 
     <div class="sheet">
-    <p class="sub"><b>VERSIO 6 — UUSI ALOITUS-HUD! ✨</b> Valittu auto pyörii taustalla, iso <b>PELAA</b> ja pikavalinnat ovat heti kädessä ja autot ovat hienoina kortteina alla. Mukana edelleen Versio 5:n <b>200x aidompi</b> peli: heijastava maali, aidot valot ja kilvet, hienompi sisusta, moottori-, tuuli- ja rengasäänet, kallistuva kori ja jousitus, kaupunki liikennevaloineen, kipinät ja savu törmäyksessä. <b>Kevyt-grafiikka oletuksena</b> — ei lagia! 🚗 18 autoa, ⛶ KOKONÄYTTÖ + sivuttain, 🛞 kosketusratti, 🚶 ULOS AUTOSTA, 🏙️ kaupunki, 🚂 juna, 👀 sisäkulma ja 🔧 CUSTOM MOD.</p>
-    <div class="featRow"><span>✨ Heijastava maali</span><span>💡 Aidot valot</span><span>🔊 Tuuli &amp; renkaat</span><span>🏙️ Aidompi kaupunki</span><span>💥 Kipinät &amp; savu</span><span>🛞 Jousitus</span></div>
+    <p class="sub"><b>VERSIO 7 — SISÄKULMA KORJATTU + AIDOMMAT AUTOT! 👀🚗</b> Nyt <b>👀 SISÄ</b>-nappi toimii <b>jokaisella 18 autolla</b> — myös isoilla: 🚌 bussi, 🚚 kuorma-auto, 🚒 paloauto, 🚑 ambulanssi, 🚐 pakettiauto, 🎩 limusiini, 👹 monsteriauto, 🚙 SUV ja 🛻 lava-auto. Kuljettaja istuu oikealla paikalla, ratti, kojelauta ja penkki näkyvät eikä näkymä ole enää seinän sisällä. Autot ovat myös aidompia: oikeammat korimuodot ja ikkunat, takaovet kahvoineen, puskurien heijastimet, askelmat isoihin autoihin, bussin ja kuorma-auton yksityiskohdat ja hienommat vanteet. Sisältä jättipalikat on poistettu — tilalla on oikea sisusta: muotoillut penkit, kojelauta, keskikonsoli, ovipaneelit ja kattoverhoilu, bussissa penkkirivit. Pysähtyneenä <b>🚶 ULOS AUTOSTA</b> on oikeassa reunassa eikä peitä näkymää, ja kamera kääntyy suoraan sormella vetämällä. Mukana edelleen Versio 6:n hieno aloitus-HUD ja Versio 5:n <b>200x aidompi</b> peli. <b>Kevyt-grafiikka oletuksena</b> — ei lagia! ⛶ KOKONÄYTTÖ + sivuttain, 🛞 kosketusratti, 🚶 ULOS AUTOSTA, 🏙️ kaupunki, 🚂 juna ja 🔧 CUSTOM MOD.</p>
+    <div class="featRow"><span>👀 Sisäkulma joka autossa</span><span>🚗 Aidommat autot</span><span>✨ Heijastava maali</span><span>💡 Aidot valot</span><span>🏙️ Aidompi kaupunki</span><span>💥 Kipinät &amp; savu</span></div>
 
     <div class="lbl" id="carLbl">VALITSE AUTO · 18 AUTOA 🚗</div>
     <div class="rowbtns" id="carFilterRow" style="margin:0 0 8px"></div>
@@ -691,6 +709,7 @@
       <button id="helpBtn">❓ Ohjeet</button>
     </div>
     <div id="helpBox" class="hidden">
+      <b>👀 VERSIO 7:</b> sisäkulma korjattu kaikille autoille — isoillakin autoilla (bussi, kuorma-auto, paloauto, ambulanssi, pakettiauto, limusiini, monsteriauto, SUV, lava-auto) kuljettaja istuu oikein ratin takana. Autot aidompia: korimuodot, ikkunat, takaovet, askelmat, heijastimet ja vanteet. Sisältä jättipalikat pois — oikea sisusta penkkeineen, kojelautoineen, ovipaneeleineen ja kattoineen näkyy sisäkulmassa, ikkunoiden läpi ja ovien ollessa auki.<br>
       <b>✨ VERSIO 6:</b> uusi aloitus-HUD — valittu auto pyörii taustalla, PELAA + KOKONÄYTTÖ + CUSTOM MOD + grafiikka heti aloitusruudussa, autot kortteina nopeuksineen. Vieritä alas valitaksesi auton, värin, modit ja aloituspaikan.<br>
       <b>✨ VERSIO 5 AIDOMPI:</b> maali heijastaa, jarruvalot syttyvät jarruttaessa, peruutusvalo pakittaessa, kori kallistuu mutkissa, nurmikolla pölyää ja tärisee, tuuli humisee vauhdissa. <b>Grafiikka</b>-napista: Kevyt ⚡ (nopein, oletus) → Normaali (varjot) → Aidompi ✨ (isot varjot + heijastukset).<br>
       <b>KOKONÄYTTÖ ja sivuttain:</b> paina isoa KOKONÄYTTÖ-nappia valikossa tai pelissä ja käännä puhelin vaakaan — ruutu täyttyy kokonaan ja kaikki napit mahtuvat. Sama nappi poistuu kokonäytöstä. Pystysuuntakin toimii.<br>
@@ -712,7 +731,7 @@
       <b>Vilkut itse:</b> ◀ ▶ vilkkunapit tai <b>Q/E</b>, ⚠️ hätävilkut (<b>X</b>) — näkyvät ulkoa ja kojelaudassa.<br>
       <b>🚪 Ovet (O), 🔩 Konepelti (K), 🧳 Takakontti (U)</b> aukeavat napeilla. Konepellin alla moottori tärisee käydessään!<br>
       <b>🖐️ Ratti:</b> sisäkuvassa pyöritä rattia sormella ympyrää vetämällä. <b>🗺️ Minimap</b> näyttää sinut, AI-auton ja junan. <b>↺ RESET</b> palauttaa aloitukseen, <b>🎥 kamera</b> kiertää myös konepeltikameran ja vapaan kameran.<br>
-      <b>🔄 Pysähdyksissä:</b> vedä sormea ruudulla — kamera kiertää vapaasti auton ympäri joka puolelta. Tai paina <b>🔄 KAMERA</b>-nappia.<br>
+      <b>🔄 Pysähdyksissä:</b> vedä sormea ruudulla — kamera kiertää vapaasti auton ympäri joka puolelta (ei erillistä kameranappia). <b>🚶 ULOS AUTOSTA</b> -nappi on oikeassa reunassa poljinten yläpuolella.<br>
       <b>🚗 18 erilaista autoa:</b> yksi jokaisesta mallista, suodata kategorioilla (henkilö, urheilu, SUV &amp; lava, paketti &amp; bussi, erikois). Jokaisella on oma koko, teho, paino ja huippunopeus — värit vaihdat itse.<br>
       <b>👀 Sisäkulma (V):</b> ratti kääntyy synkassa kosketusratin ja eturenkaiden kanssa, mittarien neulat liikkuvat, 📻 radio ja vilkut näkyvät kojelaudassa, peilit näyttävät sivuille.<br>
       <b>🚶 ULOS AUTOSTA:</b> kun auto on pysähtynyt, iso nappi tuo sinut ulos hahmona. Kävele joystickillä, käännä kameraa toisella sormella vetämällä, avaa ovet/konepelti/takakontti ulkoa napeilla ja mene takaisin <b>🚗 SISÄÄN AUTOON</b> -napilla auton vieressä. Näppäin <b>B</b> tai <b>Enter</b> tekee saman, WASD kävelee ja Shift juoksee.<br>
@@ -1625,27 +1644,62 @@ function surfaceAt(x,z){
 /* ================= Car builder (deformable) ================= */
 function shapeBody(geo,spec,isCabin){
   var p=geo.attributes.position;
+  var SB=spec.body||spec.id;
+  // Versio 7: lasipinta auton tyypin mukaan — paketti/kuorma/bussi-tyyliset
+  // pystymmät, farmari/hatchback jyrkkä perä, limusiini/sport loiva ja pitkä
+  var upright=["van","truck","fire","ambulance","pickup","monster"].indexOf(SB)>=0;
+  var frontSlope=upright?0.60:(SB==="suv"?0.78:(SB==="wagon"||SB==="hatch")?0.92:(SB==="micro"?1.18:1.05));
+  var rearSlope=(upright||SB==="wagon"||SB==="hatch"||SB==="suv")?0.38:(SB==="micro"?1.05:(SB==="limo"?0.80:0.95));
+  var topTaper=upright?0.15:0.26;
+  var noseDrop=(SB==="van"||SB==="truck"||SB==="fire"||SB==="ambulance")?0.12:
+    ((SB==="pickup"||SB==="suv"||SB==="monster")?0.22:0.34);
   for(var i=0;i<p.count;i++){
     var x=p.getX(i),y=p.getY(i),z=p.getZ(i);
     var tz=z/(isCabin?spec.cabinLen:spec.len)+0.5; // 0 rear .. 1 front
     if(isCabin){
       var topT=clamp(y/(spec.cabinH)+0.5,0,1);
-      x*=1-0.26*Math.pow(topT,1.4);                          // katto kapenee pehmeästi
-      if(tz>0.62)z-=Math.pow(tz-0.62,1.35)*spec.cabinLen*1.05*topT;  // tuulilasin kaari
-      if(tz<0.38)z+=Math.pow(0.38-tz,1.35)*spec.cabinLen*0.95*topT;  // takalasin kaari
+      x*=1-topTaper*Math.pow(topT,1.4);                      // katto kapenee pehmeästi
+      if(tz>0.62)z-=Math.pow(tz-0.62,1.35)*spec.cabinLen*frontSlope*topT;  // tuulilasin kaari
+      if(tz<0.38)z+=Math.pow(0.38-tz,1.35)*spec.cabinLen*rearSlope*topT;   // takalasin kaari
       if(topT>0.86)y-=(topT-0.86)*(Math.abs(x)/(spec.wid*0.43))*spec.cabinH*0.16; // katon reunat pyöristyvät
     }else if((spec.body||spec.id)!=="bus"){
       var yT=clamp(y/(spec.bodyH)+0.5,0,1);
       x*=1-0.07*Math.pow(yT,2);                              // kyljet kapenevat ylöspäin (tumblehome)
+      var crease=(yT-0.58)/0.07;                             // kyljen muotoviiva (shoulder crease)
+      x*=1-0.020*Math.exp(-crease*crease);
       if(tz>0.72){var nf=(tz-0.72)/0.28;
         x*=1-nf*nf*0.20;                                     // keula kapenee
-        if(y>0)y-=nf*nf*spec.bodyH*0.34;}                    // konepellin etureuna laskee
+        if(y>0)y-=nf*nf*spec.bodyH*noseDrop;}                // konepellin etureuna laskee
       if(tz<0.14){var rf=(0.14-tz)/0.14;x*=1-rf*rf*0.13;}    // perä kapenee
       if(yT<0.16)x*=1-(0.16-yT)*0.55;                        // alahelma sisään
     }
     p.setXYZ(i,x,y,z);
   }
   geo.computeVertexNormals();return geo;
+}
+/* Versio 7: kuljettajan paikka lasketaan auton koosta YHDELLÄ kaavalla,
+   jota sekä ohjaamon rakentaja että sisäkulma-kamera käyttävät. Ennen
+   kamera oli kiinteässä kohdassa: pitkissä ohjaamoissa (limusiini,
+   farmari, SUV) se jäi penkin selkänojan taakse ja bussissa sen sisään,
+   joten isoilla autoilla sisäkulma ei toiminut. Nyt penkki on aina
+   kojelaudan takana samalla etäisyydellä ja silmät penkin etupuolella. */
+function driverLayout(spec){
+  var BODY=spec.body||spec.id;
+  var bodyY=spec.wheelR+spec.bodyH/2-0.06;
+  if(BODY==="bus"){
+    var bFloor=bodyY-spec.bodyH*0.20;
+    var bSeatZ=spec.len/2-1.65;
+    return {bus:true,x:0.55,seatZ:bSeatZ,eyeZ:bSeatZ-0.16,eyeY:bFloor+0.80,
+            floorY:bFloor,dashZ:spec.len/2-0.55};
+  }
+  var floorY=bodyY+spec.bodyH/2;                             // ohjaamon lattia = korin yläpinta
+  var cabFront=spec.cabinZ+spec.cabinLen/2;
+  var dashZ=cabFront-clamp(spec.cabinLen*0.16,0.26,0.42);
+  var seatX=Math.min(0.42,spec.wid*0.24);
+  var seatZ=dashZ-0.88;                                      // penkki aina ratin takana
+  return {bus:false,x:seatX,seatZ:seatZ,eyeZ:seatZ-0.14,
+          eyeY:floorY+clamp(spec.cabinH*0.74,0.34,0.72),     // silmät katon alla, selkänojan yläpuolella
+          floorY:floorY,dashZ:dashZ};
 }
 function buildCarVisual(spec,color,detail){
   var DETAIL=!!detail;
@@ -1668,12 +1722,20 @@ function buildCarVisual(spec,color,detail){
   var bodyY=spec.wheelR+spec.bodyH/2-0.06;
   var isBusBody=(spec.body||spec.id)==="bus";
   if(isBusBody){
-    // bus: lower body + glass band + roof band (seats visible through windows)
+    // bus: ONTO alaosa (sivut + etu/taka + lattia) + glass band + roof band.
+    // Ennen alaosa oli umpinainen jättipalikka, joka täytti sisustan
+    // istuinkorkeuteen asti — nyt penkit, käytävä ja kojelauta näkyvät.
     var lowerH=spec.bodyH*0.62, lowerY=bodyY-spec.bodyH/2+lowerH/2;
-    var lowerGeo=new THREE.BoxGeometry(spec.wid,lowerH,spec.len,8,2,20);
-    var body=new THREE.Mesh(lowerGeo,paint);body.position.y=lowerY;
-    body.castShadow=true;body.receiveShadow=true;g.add(body);
-    panels.push({mesh:body,orig:lowerGeo.attributes.position.array.slice(),off:new THREE.Vector3(0,lowerY,0)});
+    [1,-1].forEach(function(sd){
+      panelBox(g,sd*(spec.wid/2-0.045),lowerY,0,0.09,lowerH,spec.len,paint,
+        new THREE.Vector3(sd*(spec.wid/2-0.045),lowerY,0),[1,2,20]);
+    });
+    panelBox(g,0,lowerY,spec.len/2-0.045,spec.wid,lowerH,0.09,paint,
+      new THREE.Vector3(0,lowerY,spec.len/2-0.045),[8,2,1]);
+    panelBox(g,0,lowerY,-spec.len/2+0.045,spec.wid,lowerH,0.09,paint,
+      new THREE.Vector3(0,lowerY,-spec.len/2+0.045),[8,2,1]);
+    var busFloorY=bodyY-spec.bodyH*0.20;
+    box(g,0,busFloorY-0.04,0,spec.wid*0.94,0.08,spec.len*0.97,dark,false); // lattia
     var roofBandY=bodyY+spec.bodyH/2-spec.bodyH*0.07;
     panelBox(g,0,roofBandY,0,spec.wid,spec.bodyH*0.14,spec.len*0.99,paint,
       new THREE.Vector3(0,roofBandY,0),[8,1,20]);
@@ -1684,7 +1746,7 @@ function buildCarVisual(spec,color,detail){
   }
   // chassis shadow block
   box(g,0,spec.wheelR*0.75,0,spec.wid*0.86,spec.wheelR*0.9,spec.len*0.9,dark);
-  var cabin=null,roof=null;
+  var cabin=null,roof=null,busGlass=[];
   var BODY=spec.body||spec.id;
   if(BODY==="bus"){
     var band=box(g,0,bodyY+spec.bodyH*0.24,0,spec.wid+0.02,spec.bodyH*0.24,spec.len*0.94,glass);band.renderOrder=4;
@@ -1703,6 +1765,7 @@ function buildCarVisual(spec,color,detail){
     });
     var busDoor=box(g,spec.wid/2+0.02,bodyY-0.04,spec.len*0.32,0.06,spec.bodyH*0.75,1.1,glass);
     busDoor.renderOrder=4; // door
+    busGlass=[band,shield,rearGlass,busDoor]; // sisäkuvassa lasit piiloon, näkymä auki
     // bus interior: driver place + seat rows, sized to the glass band so
     // the seats show through the windows; no stray blocks or posts
     if(DETAIL){
@@ -1710,9 +1773,14 @@ function buildCarVisual(spec,color,detail){
     var bFloor=bodyY-spec.bodyH*0.20, bDashTop=bodyY+spec.bodyH*0.16;
     var bDashZ=spec.len/2-0.55;
     box(g,0,bFloor+0.012,0,spec.wid*0.84,0.024,spec.len*0.92,mat(0x22262c,1),false); // floor
-    box(g,0,(bFloor+bDashTop)/2,bDashZ,spec.wid*0.86,bDashTop-bFloor,0.5,bTrim);      // dash
-    box(g,0,bDashTop+0.02,bDashZ-0.02,spec.wid*0.86,0.045,0.54,mat(0x2e343d,0.95),false);
-    var bScreen=box(g,-0.35,bDashTop-0.20,bDashZ-0.27,0.6,0.36,0.04,
+    box(g,0,bFloor+0.028,-0.4,0.52,0.012,spec.len*0.78,mat(0x5a1f24,1),false);       // käytävän matto
+    var bDashH=bDashTop-bFloor;
+    box(g,0,bDashTop-bDashH*0.26,bDashZ,spec.wid*0.86,bDashH*0.52,0.5,bTrim);         // kojelaudan yläosa
+    var bDashLow=box(g,0,bFloor+bDashH*0.20,bDashZ+0.13,spec.wid*0.82,bDashH*0.44,0.30,mat(0x2e343d,0.95),false);
+    bDashLow.rotation.x=0.30;                                                          // alaosa viistona (jalkatila)
+    box(g,0.98,bFloor+0.30,bDashZ-0.55,0.36,0.58,0.55,bTrim,false);                    // kuljettajan sivukonsoli
+    box(g,0,bDashTop+0.02,bDashZ+0.20,spec.wid*0.88,0.045,0.98,mat(0x2e343d,0.95),false); // kansi tuulilasiin asti
+    var bScreen=box(g,-0.32,bDashTop-0.18,bDashZ-0.27,0.44,0.28,0.04,
       new THREE.MeshStandardMaterial({color:0x0d2b3d,emissive:0x1b6f9e,emissiveIntensity:0.9,roughness:0.3}),false);
     box(g,0.55,bDashTop-0.18,bDashZ-0.26,0.56,0.30,0.04,dark,false);                  // cluster
     var bGauge=new THREE.Mesh(new THREE.CircleGeometry(0.11,24),
@@ -1721,22 +1789,39 @@ function buildCarVisual(spec,color,detail){
     var bNeedle=new THREE.Group();bNeedle.position.set(0.55,bDashTop-0.18,bDashZ-0.31);g.add(bNeedle);
     box(bNeedle,0,0.045,0,0.018,0.09,0.012,mat(0xd81f26,0.5),false);
     g.userData.needle=bNeedle;
-    var bTilt=new THREE.Group();bTilt.position.set(0.55,bDashTop-0.04,bDashZ-0.52);bTilt.rotation.x=-0.7;g.add(bTilt);
+    var bTilt=new THREE.Group();bTilt.position.set(0.55,bDashTop-0.10,bDashZ-0.44);bTilt.rotation.x=-0.7;g.add(bTilt);
     var bSw=new THREE.Group();bTilt.add(bSw);
-    bSw.add(new THREE.Mesh(new THREE.TorusGeometry(0.26,0.035,10,28),bTrim));
-    box(bSw,0,0,0,0.50,0.06,0.04,bTrim,false);
+    bSw.add(new THREE.Mesh(new THREE.TorusGeometry(0.23,0.032,10,28),bTrim));
+    box(bSw,0,0,0,0.44,0.055,0.04,bTrim,false);
     var bHub=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,0.06,16),dark);
     bHub.rotation.x=Math.PI/2;bSw.add(bHub);
     g.userData.steerWheel=bSw;
     function busSeat(sx,sz){
-      box(g,sx,bFloor+0.30,sz,0.62,0.17,0.56,bSeat);                                  // cushion
-      var bk=box(g,sx,bFloor+0.62,sz-0.32,0.62,0.72,0.16,bSeat);bk.rotation.x=0.12;    // back
-      box(g,sx,bFloor+1.02,sz-0.40,0.36,0.20,0.13,bSeat);                             // headrest
+      box(g,sx,bFloor+0.28,sz,0.62,0.15,0.52,bSeat);                                  // cushion
+      var bRoll=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,0.56,12),bSeat);  // etureunan rulla
+      bRoll.rotation.z=Math.PI/2;bRoll.position.set(sx,bFloor+0.30,sz+0.27);g.add(bRoll);
+      box(g,sx,bFloor+0.36,sz,0.44,0.03,0.38,mat(0x4a5058,0.95),false);               // istuimen keskiosa
+      var bk=box(g,sx,bFloor+0.58,sz-0.31,0.62,0.62,0.15,bSeat);bk.rotation.x=0.12;    // back
+      var bkIn=box(g,sx,bFloor+0.60,sz-0.225,0.42,0.42,0.03,mat(0x4a5058,0.95),false);
+      bkIn.rotation.x=0.12;                                                            // selkänojan sisäpaneeli
+      box(g,sx,bFloor+0.92,sz-0.38,0.36,0.16,0.13,bSeat);                             // headrest
+      box(g,sx,bFloor+0.08,sz-0.05,0.40,0.16,0.36,bTrim,false);                       // penkin jalusta
     }
-    busSeat(0.55,spec.len/2-1.65);                                                    // driver
+    var bLay=driverLayout(spec);
+    busSeat(bLay.x,bLay.seatZ);                                                       // driver
+    box(g,bLay.x+0.38,bFloor+0.48,bLay.seatZ,0.07,0.06,0.44,bTrim,false);             // kuljettajan kyynärnoja
     [0.9,-0.4,-1.7,-3.0].forEach(function(rz){busSeat(0.58,rz);busSeat(-0.58,rz);});  // passenger rows
-    box(g,0,bodyY+spec.bodyH*0.33,spec.len/2-0.42,0.7,0.18,0.04,dark,false);          // rear-view mirror
-    box(g,0,bodyY+spec.bodyH*0.33,spec.len/2-0.45,0.64,0.13,0.012,
+    [-0.58,0,0.58].forEach(function(rx){busSeat(rx,-3.42);});                         // takapenkki koko leveydeltä
+    // sisäseinät ikkunoiden alla + kattoverhoilu + pyöräkotelot
+    box(g,-(spec.wid/2-0.11),bFloor+0.34,0,0.05,0.68,spec.len*0.92,mat(0x6b7683,0.9),false);
+    box(g,spec.wid/2-0.11,bFloor+0.34,-1.15,0.05,0.68,spec.len*0.62,mat(0x6b7683,0.9),false); // oven kohta auki
+    box(g,0,bodyY+spec.bodyH*0.345,0,spec.wid*0.86,0.04,spec.len*0.92,new THREE.MeshStandardMaterial({color:0xaab2ba,emissive:0x565e66,emissiveIntensity:0.55,roughness:0.95}),false); // kattoverhoilu
+    [1,-1].forEach(function(sd){
+      box(g,sd*0.95,bFloor+0.17,-spec.len*0.33,0.48,0.34,1.15,bTrim,false);           // takapyörän kotelo
+      box(g,sd*0.95,bFloor+0.17,spec.len*0.33,0.48,0.34,1.15,bTrim,false);            // etupyörän kotelo
+    });
+    box(g,0,bodyY+spec.bodyH*0.325,spec.len/2-0.42,0.62,0.14,0.04,dark,false);        // rear-view mirror
+    box(g,0,bodyY+spec.bodyH*0.325,spec.len/2-0.45,0.56,0.10,0.012,
       new THREE.MeshStandardMaterial({color:0xbfe0f2,emissive:0x5f96b8,emissiveIntensity:0.28,roughness:0.15,metalness:0.1}),false);
     g.userData.wipers=[1,-1].map(function(side){
       var pivot=new THREE.Group();
@@ -1748,6 +1833,24 @@ function buildCarVisual(spec,color,detail){
       arm.userData.side=side;
       return arm;
     });
+    // Versio 7 bussin sisusta: lipunmyyntikone, tangot, kattovalot, näyttö
+    box(g,0.95,bFloor+0.40,bDashZ-0.75,0.34,0.78,0.42,bTrim);                       // lipunmyyntikone
+    box(g,0.95,bFloor+0.62,bDashZ-0.97,0.26,0.30,0.03,
+      new THREE.MeshStandardMaterial({color:0x0d2b3d,emissive:0x35b6e0,emissiveIntensity:0.9,roughness:0.3}),false);
+    box(g,0,bodyY+spec.bodyH*0.325,spec.len/2-0.30,1.0,0.15,0.05,
+      new THREE.MeshStandardMaterial({map:busSignTex,emissive:0xffb020,emissiveMap:busSignTex,emissiveIntensity:0.8,roughness:0.5}),false); // sisänäyttö
+    [1.6,0.2,-1.2,-2.6].forEach(function(pz){                                       // pystytangot + STOP-napit
+      [0.92,-0.92].forEach(function(px){
+        var pole=new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.028,0.92,8),mat(0xf7c948,0.45,0.5));
+        pole.position.set(px,bFloor+0.47,pz);g.add(pole);
+        box(g,px,bFloor+0.64,pz+0.05,0.07,0.11,0.04,mat(0xd81f26,0.5),false);
+      });
+    });
+    var railTop=new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.028,5.6,8),mat(0xf7c948,0.45,0.5));
+    railTop.rotation.x=Math.PI/2;railTop.position.set(0,bFloor+0.90,-0.5);g.add(railTop); // kattotanko
+    for(var cl7=0;cl7<4;cl7++)                                                     // kattovalot
+      box(g,0,bodyY+spec.bodyH*0.325,2.2-cl7*1.5,0.55,0.035,0.85,
+        new THREE.MeshStandardMaterial({color:0xfff6cf,emissive:0xffedb5,emissiveIntensity:0.9,roughness:0.4}),false);
     } // end DETAIL bus interior
   }else{
     var cabGeo=shapeBody(new THREE.BoxGeometry(spec.wid*0.86,spec.cabinH,spec.cabinLen,8,5,16),spec,true);
@@ -1778,34 +1881,166 @@ function buildCarVisual(spec,color,detail){
     if(DETAIL){
     var seatM=mat(0x3a3f47,0.95), trimM=mat(0x232830,0.9), accentM=mat((spec.id==="gtr"||BODY==="sport"||BODY==="race")?0xd81f26:0xf06400,0.6);
     var chromeM=mat(0xc7ced6,0.25,0.9), softM=mat(0x2e343d,0.95);
-    var floorY=bodyY+spec.bodyH/2;                                   // cabin floor = body top
+    var lay=driverLayout(spec);                                      // Versio 7: sama paikka kuin kameralla
+    var floorY=lay.floorY;                                           // cabin floor = body top
     var cabFront=spec.cabinZ+spec.cabinLen/2, cabRear=spec.cabinZ-spec.cabinLen/2;
-    var seatX=Math.min(0.42,spec.wid*0.24), seatW=Math.min(0.56,spec.wid*0.30);
-    var seatZ=spec.cabinZ-clamp(spec.cabinLen*0.13,0.20,0.34);
-    var dashZ=cabFront-clamp(spec.cabinLen*0.16,0.26,0.42);
+    var seatX=lay.x, seatW=Math.min(0.56,spec.wid*0.30);
+    var seatZ=lay.seatZ;
+    var dashZ=lay.dashZ;
     var dashTop=floorY+spec.cabinH*0.40;
     var roofInY=floorY+spec.cabinH-0.06;
     box(g,0,floorY+0.012,spec.cabinZ,spec.wid*0.80,0.024,spec.cabinLen*0.94,mat(0x22262c,1),false); // floor carpet
-    // front seats: cushion, back, headrest — all inside the cabin
-    [seatX,-seatX].forEach(function(sx){
-      box(g,sx,floorY+0.10,seatZ,seatW,0.17,0.54,seatM);
-      var back=box(g,sx,floorY+spec.cabinH*0.40,seatZ-0.30,seatW,spec.cabinH*0.68,0.16,seatM);back.rotation.x=0.14;
-      box(g,sx,floorY+spec.cabinH*0.80,seatZ-0.38,seatW*0.62,spec.cabinH*0.15,0.13,seatM);
-      box(g,sx,floorY+0.02,seatZ-0.02,seatW*0.7,0.05,0.40,trimM,false);   // seat base
+    // Versio 7 sisusta: kattoverhoilu + kattovalo, kynnykset, tunneli,
+    // takasivupaneelit — ei jättipalikoita, vaan oikea ohjaamo
+    var headM=new THREE.MeshStandardMaterial({color:0xaab2ba,emissive:0x565e66,emissiveIntensity:0.55,roughness:0.95}), insertM=mat(0x4a5058,0.95);
+    box(g,0,roofInY+0.015,spec.cabinZ-0.03,spec.wid*0.72,0.035,spec.cabinLen*0.74,headM,false); // kattoverhoilu
+    box(g,0,roofInY-0.012,seatZ-0.12,0.34,0.03,0.22,trimM,false);                              // kattovalon runko
+    box(g,0,roofInY-0.03,seatZ-0.12,0.26,0.015,0.15,
+      new THREE.MeshStandardMaterial({color:0xfff6cf,emissive:0xffedb5,emissiveIntensity:0.85,roughness:0.4}),false);
+    [1,-1].forEach(function(sd){
+      box(g,sd*spec.wid*0.40,floorY+0.035,spec.cabinZ,0.07,0.045,spec.cabinLen*0.90,chromeM,false); // kynnyslista
+      box(g,sd*spec.wid*0.395,floorY+spec.cabinH*0.30,cabRear+spec.cabinLen*0.17,
+        0.05,spec.cabinH*0.58,spec.cabinLen*0.30,softM,false);                                       // takasivupaneeli
+      var cTrim=box(g,sd*spec.wid*0.385,floorY+spec.cabinH*0.55,cabRear+spec.cabinLen*0.10,
+        0.05,spec.cabinH*0.85,0.10,headM,false);cTrim.rotation.x=0.30;                                // C-pilarin verhoilu
     });
-    // rear bench (passenger cars; cargo/pickup/monster/race have no rear seat)
-    if(["sedan","sport","police","hatch","wagon","suv","taxi","limo","micro"].indexOf(BODY)>=0){
-      var benchZ=Math.max(cabRear+0.34,seatZ-0.92);
-      box(g,0,floorY+0.10,benchZ,spec.wid*0.72,0.17,0.46,seatM);
-      var benchBack=box(g,0,floorY+spec.cabinH*0.40,benchZ-0.26,spec.wid*0.72,spec.cabinH*0.68,0.15,seatM);
+    box(g,0,floorY+0.05,seatZ+0.05,0.30,0.10,spec.cabinLen*0.52,trimM,false);                   // keskitunneli
+    if(["van","truck","fire","ambulance","pickup"].indexOf(BODY)>=0){
+      // väliseinä ikkunalla ohjaamon ja kuormatilan/lavan väliin,
+      // ettei kuormakoppi näy ohjaamoon jättipalikkana
+      var partZ=cabRear+0.03;
+      box(g,0,floorY+spec.cabinH*0.27,partZ,spec.wid*0.80,spec.cabinH*0.54,0.05,softM,false);
+      box(g,0,roofInY-0.03,partZ,spec.wid*0.80,0.07,0.05,softM,false);
+      [1,-1].forEach(function(sd){
+        box(g,sd*spec.wid*0.33,floorY+spec.cabinH*0.74,partZ,spec.wid*0.14,spec.cabinH*0.42,0.05,softM,false);
+      });
+      var partWin=box(g,0,floorY+spec.cabinH*0.74,partZ,spec.wid*0.52,spec.cabinH*0.40,0.03,glass,false);
+      partWin.renderOrder=4;
+    }
+    // front seats: muotoiltu istuinosa, selkänoja sisäpaneelilla,
+    // niskatuki tangoilla, kiskot — ei palikoita
+    [seatX,-seatX].forEach(function(sx){
+      box(g,sx,floorY+0.11,seatZ,seatW,0.15,0.50,seatM);                                     // istuinosa
+      var roll=new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.075,seatW*0.92,12),seatM);  // etureunan rulla
+      roll.rotation.z=Math.PI/2;roll.position.set(sx,floorY+0.13,seatZ+0.26);g.add(roll);
+      box(g,sx,floorY+0.19,seatZ+0.02,seatW*0.70,0.035,0.38,insertM,false);                  // istuimen keskiosa
+      box(g,sx,floorY+0.205,seatZ+0.02,seatW*0.70,0.012,0.03,accentM,false);                 // tikkaus
+      var back=box(g,sx,floorY+spec.cabinH*0.40,seatZ-0.30,seatW,spec.cabinH*0.68,0.16,seatM);back.rotation.x=0.14;
+      var backIn=box(g,sx,floorY+spec.cabinH*0.42,seatZ-0.205,seatW*0.68,spec.cabinH*0.46,0.03,insertM,false);
+      backIn.rotation.x=0.14;                                                                 // selkänojan sisäpaneeli
+      [1,-1].forEach(function(sd){                                                            // selkänojan sivutuet
+        var bBol=box(g,sx+sd*seatW*0.44,floorY+spec.cabinH*0.40,seatZ-0.24,0.09,spec.cabinH*0.52,0.14,seatM,false);
+        bBol.rotation.x=0.14;bBol.rotation.z=-sd*0.18;
+        var railS=box(g,sx+sd*seatW*0.30,floorY+0.025,seatZ-0.02,0.05,0.05,0.46,dark,false); // istuinkiskot
+      });
+      [0.09,-0.09].forEach(function(px){                                                      // niskatuen tangot
+        var post=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.014,0.14,6),chromeM);
+        post.position.set(sx+px,floorY+spec.cabinH*0.72,seatZ-0.37);post.rotation.x=0.14;g.add(post);
+      });
+      var head=box(g,sx,floorY+spec.cabinH*0.80,seatZ-0.39,seatW*0.60,spec.cabinH*0.15,0.13,seatM);
+      head.rotation.x=0.14;
+      box(g,sx+(sx>0?seatW*0.52:-seatW*0.52),floorY+0.16,seatZ-0.24,0.04,0.05,0.20,dark,false); // säätövipu
+    });
+    // rear bench: takapenkki kaikkiin henkilöautoihin (sport/micro pieni),
+    // muotoiltu istuinosa + selkänoja + keskikyynärnoja + hattuhylly
+    if(["sedan","police","hatch","wagon","suv","taxi","limo","sport","micro"].indexOf(BODY)>=0){
+      var smallBench=(BODY==="sport"||BODY==="micro");
+      var benchZ=smallBench?cabRear+0.28:Math.max(cabRear+0.34,seatZ-0.92);
+      var benchD=smallBench?0.34:0.46;
+      box(g,0,floorY+0.11,benchZ,spec.wid*0.72,0.15,benchD,seatM);
+      var benchRoll=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,spec.wid*0.66,12),seatM);
+      benchRoll.rotation.z=Math.PI/2;benchRoll.position.set(0,floorY+0.13,benchZ+benchD/2);g.add(benchRoll);
+      box(g,0,floorY+0.19,benchZ,spec.wid*0.62,0.035,benchD*0.72,insertM,false);
+      var benchBack=box(g,0,floorY+spec.cabinH*0.40,benchZ-benchD/2-0.06,spec.wid*0.72,spec.cabinH*0.68,0.15,seatM);
       benchBack.rotation.x=0.12;
       [seatX,-seatX].forEach(function(sx){
-        box(g,sx,floorY+spec.cabinH*0.80,benchZ-0.34,seatW*0.6,spec.cabinH*0.15,0.12,seatM);
+        var bIn=box(g,sx,floorY+spec.cabinH*0.42,benchZ-benchD/2+0.035,seatW*0.78,spec.cabinH*0.44,0.03,insertM,false);
+        bIn.rotation.x=0.12;
+        box(g,sx,floorY+spec.cabinH*0.80,benchZ-benchD/2-0.14,seatW*0.58,spec.cabinH*0.14,0.12,seatM);
+      });
+      box(g,0,floorY+0.24,benchZ-benchD/2+0.10,0.30,0.09,0.34,seatM,false);                   // keskikyynärnoja
+      if(["sedan","police","taxi","sport"].indexOf(BODY)>=0){                                // hattuhylly + kaiuttimet
+        box(g,0,floorY+spec.cabinH*0.62,benchZ-benchD/2-0.24,spec.wid*0.74,0.04,0.30,trimM,false);
+        [seatX,-seatX].forEach(function(sx){
+          var shelfSpk=new THREE.Mesh(new THREE.CylinderGeometry(0.085,0.085,0.025,16),dark);
+          shelfSpk.position.set(sx,floorY+spec.cabinH*0.62+0.03,benchZ-benchD/2-0.24);g.add(shelfSpk);
+        });
+      }
+    }
+    // Versio 7 sisusta: limusiinin takapenkit+baari, isojen autojen
+    // kattokonsoli ja kahvat, turvakaari monsteriin/kilpaan, poliisin/taksin varusteet
+    if(BODY==="limo"){
+      var limoBenchZ=seatZ-1.85;
+      box(g,0,floorY+0.10,limoBenchZ,spec.wid*0.72,0.17,0.46,seatM);
+      var limoBack=box(g,0,floorY+spec.cabinH*0.40,limoBenchZ-0.26,spec.wid*0.72,spec.cabinH*0.68,0.15,seatM);
+      limoBack.rotation.x=0.12;
+      box(g,-spec.wid*0.30,floorY+0.15,seatZ-1.15,0.34,0.30,0.95,trimM);            // baarikaappi
+      [0xd81f26,0xf7c948,0x35b6e0].forEach(function(bc,bi){                          // pullot
+        var bottle=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,0.16,8),mat(bc,0.3,0.2));
+        bottle.position.set(-spec.wid*0.30,floorY+0.38,seatZ-1.38+bi*0.24);g.add(bottle);
+      });
+      for(var star7=0;star7<7;star7++)                                               // kattovalot
+        box(g,-0.45+star7*0.15,roofInY-0.015,spec.cabinZ-0.4,0.05,0.02,0.05,
+          new THREE.MeshStandardMaterial({color:0xfff6cf,emissive:0xffedb5,emissiveIntensity:1.2,roughness:0.4}),false);
+    }
+    if(["truck","fire","ambulance","van","suv","pickup","monster"].indexOf(BODY)>=0){
+      box(g,0,roofInY-0.035,cabFront-0.48,0.40,0.07,0.55,trimM,false);              // kattokonsoli
+      [-0.11,0.11].forEach(function(lx){
+        box(g,lx,roofInY-0.075,cabFront-0.48,0.09,0.02,0.16,
+          new THREE.MeshStandardMaterial({color:0xfff6cf,emissive:0xffedb5,emissiveIntensity:0.8,roughness:0.4}),false);
+      });
+      [1,-1].forEach(function(sd){                                                   // nousukahvat
+        var grab=new THREE.Mesh(new THREE.TorusGeometry(0.11,0.022,6,14,Math.PI),trimM);
+        grab.position.set(sd*spec.wid*0.37,roofInY-0.03,seatZ+0.25);
+        grab.rotation.y=Math.PI/2;grab.rotation.z=Math.PI;g.add(grab);
       });
     }
+    if(BODY==="monster"||BODY==="race"){                                             // turvakaari
+      var cageM=mat(BODY==="race"?0xf4f6f8:0x2b3138,0.45,0.6);
+      [1,-1].forEach(function(sd){
+        var aBar=new THREE.Mesh(new THREE.CylinderGeometry(0.032,0.032,spec.cabinH*1.25,8),cageM);
+        aBar.position.set(sd*spec.wid*0.37,floorY+spec.cabinH*0.5,cabFront-spec.cabinLen*0.16);
+        aBar.rotation.x=-0.42;g.add(aBar);
+        var bBar=new THREE.Mesh(new THREE.CylinderGeometry(0.032,0.032,spec.cabinH*1.05,8),cageM);
+        bBar.position.set(sd*spec.wid*0.37,floorY+spec.cabinH*0.5,seatZ-0.48);g.add(bBar);
+        var doorBar=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,spec.cabinLen*0.52,8),cageM);
+        doorBar.rotation.x=Math.PI/2;
+        doorBar.position.set(sd*spec.wid*0.38,floorY+spec.cabinH*0.42,seatZ+0.12);g.add(doorBar);
+      });
+      var roofBar=new THREE.Mesh(new THREE.CylinderGeometry(0.032,0.032,spec.wid*0.74,8),cageM);
+      roofBar.rotation.z=Math.PI/2;roofBar.position.set(0,roofInY-0.04,seatZ-0.48);g.add(roofBar);
+      var ext7=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.055,0.30,10),mat(0xd81f26,0.5)); // sammutin
+      ext7.position.set(-seatX+0.38,floorY+0.16,seatZ+0.42);g.add(ext7);
+    }
+    if(BODY==="police"||BODY==="taxi"){
+      var part7=box(g,0,floorY+spec.cabinH*0.48,seatZ-0.58,spec.wid*0.80,spec.cabinH*0.92,0.035,
+        new THREE.MeshPhysicalMaterial({color:0x9fc6d8,roughness:0.15,metalness:0.1,transparent:true,opacity:0.30,depthWrite:false}),false);
+      part7.renderOrder=3;                                                           // väliseinä
+      box(g,0,floorY+spec.cabinH*0.48,seatZ-0.58,spec.wid*0.82,0.05,0.05,trimM,false);
+      if(BODY==="police"){                                                           // tietokone pelkääjän puolella
+        box(g,-seatX+0.10,floorY+0.18,seatZ+0.42,0.07,0.36,0.07,trimM,false);
+        var lap7=box(g,-seatX+0.10,floorY+0.42,seatZ+0.42,0.38,0.25,0.03,
+          new THREE.MeshStandardMaterial({color:0x0d2b3d,emissive:0x1b6f9e,emissiveIntensity:0.9,roughness:0.3}),false);
+        lap7.rotation.y=0.35;lap7.rotation.x=-0.15;
+      }else{                                                                         // taksamittari
+        box(g,seatX-0.42,dashTop+0.09,dashZ-0.10,0.30,0.13,0.16,dark,false);
+        box(g,seatX-0.42,dashTop+0.09,dashZ-0.19,0.24,0.08,0.02,
+          new THREE.MeshStandardMaterial({color:0x12351c,emissive:0x35e065,emissiveIntensity:0.9,roughness:0.3}),false);
+      }
+    }
     // dashboard: solid block floor->dashTop, everything flush on its rear face
-    var dash=box(g,0,(floorY+dashTop)/2,dashZ,spec.wid*0.84,dashTop-floorY,0.36,trimM);
-    box(g,0,dashTop+0.02,dashZ-0.02,spec.wid*0.84,0.045,0.40,softM,false);          // dash top pad
+    var dashH=dashTop-floorY;
+    var dash=box(g,0,dashTop-dashH*0.27,dashZ,spec.wid*0.84,dashH*0.54,0.36,trimM);  // kojelaudan yläosa
+    var dashLow=box(g,0,floorY+dashH*0.19,dashZ+0.11,spec.wid*0.80,dashH*0.44,0.24,softM,false);
+    dashLow.rotation.x=0.30;                                                          // alaosa viistona taakse (jalkatila)
+    box(g,seatX-0.42,(floorY+dashTop)/2,dashZ-0.09,0.44,dashH*0.94,0.18,trimM,false); // keskikonsolin torni
+    var clHood=box(g,seatX,dashTop+0.015,dashZ-0.14,0.58,0.07,0.32,trimM,false);      // mittariston lippa
+    clHood.rotation.x=-0.14;
+    [seatX,-seatX].forEach(function(fx){                                              // jalkatilan tumma syvennys
+      box(g,fx,floorY+0.06,dashZ-0.02,seatW+0.10,0.12,0.30,mat(0x191d23,1),false);
+    });
+    var dashPad=box(g,0,dashTop+0.02,dashZ-0.02,spec.wid*0.84,0.045,0.42,softM,false); // dash top pad
+    dashPad.rotation.x=0.08;
     box(g,0,dashTop-0.07,dashZ-0.185,spec.wid*0.78,0.035,0.02,accentM,false);       // trim line
     var screenX=seatX-0.42, screenH=Math.min(0.24,spec.cabinH*0.42);
     var screen=box(g,screenX,dashTop-screenH/2-0.06,dashZ-0.19,0.32,screenH,0.04,
@@ -1881,7 +2116,13 @@ function buildCarVisual(spec,color,detail){
     });
     // centre console between the front seats: gear lever, handbrake, cup holders
     var consW=Math.min(0.32,spec.wid*0.18), consTop=floorY+0.26;
-    box(g,0,floorY+0.13,seatZ+0.30,consW,0.26,0.85,trimM);
+    box(g,0,floorY+0.10,seatZ+0.30,consW*0.92,0.20,0.82,trimM);                      // konsolin alaosa
+    box(g,0,floorY+0.225,seatZ+0.26,consW,0.09,0.74,softM,false);                    // yläosa / kyynärnoja
+    var consSlope=box(g,0,floorY+0.17,seatZ+0.64,consW*0.90,0.24,0.30,trimM,false);  // viisto etuosa kojelautaan
+    consSlope.rotation.x=-0.48;
+    [1,-1].forEach(function(sd){
+      box(g,sd*consW*0.51,floorY+0.20,seatZ+0.26,0.018,0.035,0.66,accentM,false);    // konsolin koristelista
+    });
     box(g,0,consTop+0.012,seatZ-0.24,consW*0.92,0.03,0.40,softM,false);             // storage lid
     [seatZ+0.10,seatZ-0.06].forEach(function(cz){
       var cup=new THREE.Mesh(new THREE.TorusGeometry(0.052,0.013,8,18),dark);
@@ -2027,16 +2268,27 @@ function buildCarVisual(spec,color,detail){
     }
     // doors on front hinges
     [1,-1].forEach(function(side){
-      var doorLen=spec.cabinLen*0.78;
+      // Versio 7: etuovi on oikean kokoinen ja edessä; 4-ovisissa takaovi
+      // on oma paneelinsa (lisätään alla), ei yksi jättiovi koko kyljessä
+      var fourDoor=["sedan","police","taxi","hatch","wagon","suv","limo"].indexOf(BODY)>=0;
+      var doorLen=fourDoor?clamp(spec.cabinLen*0.44,0.85,1.15)
+        :Math.min(spec.cabinLen*0.78,(BODY==="truck"||BODY==="fire")?1.15:1.5);
+      var doorCZ=spec.cabinZ+spec.cabinLen/2-doorLen/2-0.03;
       var doorPivot=new THREE.Group();
-      doorPivot.position.set(side*(spec.wid/2+0.015),bodyY+0.05,spec.cabinZ+doorLen/2);
+      doorPivot.position.set(side*(spec.wid/2+0.015),bodyY+0.05,doorCZ+doorLen/2);
       g.add(doorPivot);
       var door=panelBox(doorPivot,0,0,-doorLen/2,0.06,spec.bodyH*0.92,doorLen,paint,
         doorPivot.position.clone().add(new THREE.Vector3(0,0,-doorLen/2)),[1,4,8]);
       if(DETAIL){ // inner door panel + armrest ride WITH the door when it opens
         box(door,-side*0.05,0,0,0.035,spec.bodyH*0.80,doorLen*0.92,mat(0x232830,0.9),false);
-        box(door,-side*0.085,spec.bodyH*0.16,-doorLen*0.05,0.04,0.07,doorLen*0.55,mat(0x2e343d,0.95),false);
-        box(door,-side*0.085,spec.bodyH*0.30,doorLen*0.28,0.04,0.05,0.22,dark,false);
+        box(door,-side*0.072,spec.bodyH*0.10,0,0.02,spec.bodyH*0.34,doorLen*0.80,mat(0x4a5058,0.95),false); // paneelin sisäosa
+        box(door,-side*0.085,spec.bodyH*0.16,-doorLen*0.05,0.04,0.07,doorLen*0.55,mat(0x2e343d,0.95),false); // kyynärnoja
+        box(door,-side*0.085,spec.bodyH*0.30,doorLen*0.28,0.04,0.05,0.22,dark,false);   // ovenkahva
+        var pull=box(door,-side*0.09,spec.bodyH*0.24,doorLen*0.10,0.035,0.045,0.34,mat(0xc7ced6,0.3,0.85),false);
+        pull.rotation.x=0.18;                                                            // vetokahva
+        box(door,-side*0.075,-spec.bodyH*0.28,-doorLen*0.04,0.035,0.17,doorLen*0.58,mat(0x191d23,0.95),false); // säilytystasku
+        box(door,-side*0.095,spec.bodyH*0.205,doorLen*0.16,0.03,0.025,0.20,dark,false);  // ikkunanapit
+        box(door,-side*0.068,spec.bodyH*0.38,0,0.018,0.03,doorLen*0.84,mat(0xf06400,0.6),false); // koristelista
       }
       box(door,side*0.05,spec.bodyH*0.22,-doorLen*0.22,0.05,0.06,0.3,dark,false);      // handle
       box(door,side*0.036,0,doorLen/2-0.025,0.014,spec.bodyH*0.9,0.028,dark,false);   // oven etusauma
@@ -2246,6 +2498,230 @@ function buildCarVisual(spec,color,detail){
       dl.rotation.z=-sd*0.16;
     });
   }
+  /* ===== Versio 7: aidommat autot =====
+     Kaikille autoille kevyet perusasiat (takaovet, ilmanotto, heijastimet,
+     merkit). Tarkemmat yksityiskohdat vain pelaajan autoon (DETAIL),
+     jotta Kevyt-grafiikka ei ala lagata pysäköityjen autojen takia. */
+  var chrome7=mat(0xc7ced6,0.28,0.9), seam7=mat(0x14171b,0.85);
+  // etupuskurin ilmanotto + säleet, takapuskurin heijastimet, merkit
+  box(g,0,bodyY-0.20,spec.len/2+0.035,spec.wid*0.52,0.20,0.05,seam7,false);
+  for(var sl7=0;sl7<3;sl7++)box(g,0,bodyY-0.26+sl7*0.065,spec.len/2+0.065,spec.wid*0.48,0.022,0.02,chrome7,false);
+  [1,-1].forEach(function(sd){
+    box(g,sd*spec.wid*0.38,spec.wheelR+0.12,-spec.len/2-0.20,0.30,0.07,0.03,
+      new THREE.MeshStandardMaterial({color:0x8f1016,emissive:0xd81f26,emissiveIntensity:0.7,roughness:0.35}),false);
+    if(BODY!=="bus") // peilin vilkkuraita
+      box(g,sd*(spec.wid/2+0.14),bodyY+spec.bodyH/2+0.28,spec.cabinZ+spec.cabinLen*0.36+0.055,0.18,0.035,0.02,
+        indMats[sd>0?"left":"right"],false);
+  });
+  var badgeF=new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.075,0.03,18),chrome7);
+  badgeF.rotation.x=Math.PI/2;badgeF.position.set(0,bodyY+0.02,spec.len/2+0.07);g.add(badgeF);
+  var badgeR=badgeF.clone();badgeR.position.set(0,bodyY+0.16,-spec.len/2-0.05);g.add(badgeR);
+  // takaovet kahvoineen ja saumoineen 4-ovisiin
+  if(["sedan","police","taxi","hatch","wagon","suv","limo"].indexOf(BODY)>=0){
+    var rearLen=spec.cabinLen*(BODY==="limo"?0.52:0.40);
+    var rearCZ=spec.cabinZ-spec.cabinLen*(BODY==="limo"?0.20:0.22);
+    [1,-1].forEach(function(sd){
+      box(g,sd*(spec.wid/2+0.015),bodyY+0.05,rearCZ,0.05,spec.bodyH*0.92,rearLen,paint,false);
+      box(g,sd*(spec.wid/2+0.05),bodyY+spec.bodyH*0.22,rearCZ-rearLen*0.30,0.05,0.06,0.28,dark,false); // kahva
+      box(g,sd*(spec.wid/2+0.042),bodyY+0.05,rearCZ+rearLen/2-0.02,0.014,spec.bodyH*0.9,0.028,seam7,false);
+      box(g,sd*(spec.wid/2+0.042),bodyY+0.05,rearCZ-rearLen/2+0.02,0.014,spec.bodyH*0.9,0.028,seam7,false);
+      box(g,sd*(spec.wid/2+0.042),bodyY-spec.bodyH*0.40,rearCZ,0.014,0.028,rearLen*0.96,seam7,false);
+    });
+  }
+  if(DETAIL){
+    var cabTopY=bodyY+spec.bodyH/2+spec.cabinH;              // katon yläpinta
+    var cabFront7=spec.cabinZ+spec.cabinLen/2;
+    // ikkunalistan kromi lasipinnan alareunaan (henkilöautot)
+    if(["sedan","police","taxi","hatch","wagon","suv","limo"].indexOf(BODY)>=0){
+      [1,-1].forEach(function(sd){
+        box(g,sd*spec.wid*0.425,bodyY+spec.bodyH/2+0.03,spec.cabinZ,0.03,0.045,spec.cabinLen*0.92,chrome7,false);
+        box(g,sd*spec.wid*0.405,cabTopY-0.10,spec.cabinZ-0.05,0.025,0.04,spec.cabinLen*0.78,chrome7,false);
+      });
+    }
+    // askelmat isoihin autoihin + roiskeläpät
+    if(["pickup","suv","van","truck","fire","ambulance","monster"].indexOf(BODY)>=0){
+      [1,-1].forEach(function(sd){
+        var stepY=BODY==="monster"?0.48:spec.wheelR*0.62;
+        box(g,sd*(spec.wid/2+0.10),stepY,spec.cabinZ+spec.cabinLen*0.16,0.24,0.07,1.05,dark,false);
+        box(g,sd*(spec.wid/2+0.10),stepY+0.045,spec.cabinZ+spec.cabinLen*0.16,0.24,0.02,1.05,chrome7,false);
+        [0.33,-0.33].forEach(function(wz){
+          box(g,sd*(spec.wid/2-0.04),spec.wheelR*0.52,wz*spec.len-spec.wheelR-0.10,0.44,spec.wheelR*0.95,0.05,dark,false);
+        });
+      });
+    }
+    // isot peilit kuorma/palo/ambulanssi/paketti/bussi
+    if(["truck","fire","ambulance","van","bus"].indexOf(BODY)>=0){
+      [1,-1].forEach(function(sd){
+        var mirY=BODY==="bus"?bodyY+spec.bodyH*0.30:bodyY+spec.bodyH/2+0.42;
+        var mirZ=BODY==="bus"?spec.len/2-0.25:cabFront7-0.10;
+        var arm7=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.42,8),dark);
+        arm7.rotation.z=Math.PI/2;arm7.position.set(sd*(spec.wid/2+0.16),mirY+0.22,mirZ);g.add(arm7);
+        box(g,sd*(spec.wid/2+0.34),mirY,mirZ,0.09,0.52,0.24,dark,false);
+        box(g,sd*(spec.wid/2+0.34),mirY,mirZ-0.13,0.07,0.44,0.02,
+          new THREE.MeshStandardMaterial({color:0xbfe0f2,emissive:0x5f96b8,emissiveIntensity:0.28,roughness:0.15,metalness:0.1}),false);
+      });
+    }
+    if(BODY==="bus"){
+      [1,-1].forEach(function(sd){
+        box(g,sd*(spec.wid/2+0.02),bodyY-spec.bodyH*0.18,0,0.04,0.20,spec.len*0.96,mat(0xf4f6f8,0.5),false); // kylkiraita
+        box(g,sd*(spec.wid/2+0.02),bodyY+spec.bodyH*0.10,0,0.04,0.07,spec.len*0.96,chrome7,false);
+        for(var lug=0;lug<3;lug++){ // tavaratilan luukut
+          var lugZ=-2.4+lug*1.9;
+          box(g,sd*(spec.wid/2+0.015),bodyY-spec.bodyH*0.38,lugZ,0.03,0.52,1.55,paint,false);
+          box(g,sd*(spec.wid/2+0.035),bodyY-spec.bodyH*0.38,lugZ+0.79,0.014,0.52,0.028,seam7,false);
+          box(g,sd*(spec.wid/2+0.04),bodyY-spec.bodyH*0.24,lugZ+0.55,0.03,0.05,0.22,dark,false);
+        }
+        box(g,sd*spec.wid*0.41,bodyY+0.02,-spec.len/2-0.04,0.26,0.58,0.07,tailM,false); // takavalot
+        box(g,sd*spec.wid*0.41,bodyY+0.20,-spec.len/2-0.085,0.20,0.14,0.03,revM,false);
+        box(g,sd*(spec.wid/2-0.04),spec.wheelR*0.52,-spec.len*0.33-spec.wheelR-0.10,0.5,spec.wheelR*0.95,0.05,dark,false);
+      });
+      box(g,spec.wid/2+0.10,0.42,spec.len*0.32,0.34,0.08,1.15,dark,false);   // oven askelmat
+      box(g,spec.wid/2+0.06,0.78,spec.len*0.32,0.26,0.08,1.15,dark,false);
+      var dest7=box(g,spec.wid/2+0.03,bodyY+spec.bodyH*0.30,spec.len/2-1.15,0.04,0.30,1.25,
+        new THREE.MeshStandardMaterial({map:busSignTex,emissive:0xffb020,emissiveMap:busSignTex,emissiveIntensity:0.7,roughness:0.5}),false);
+      var logo7=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.17,0.04,20),chrome7);
+      logo7.rotation.x=Math.PI/2;logo7.position.set(0,bodyY-0.28,spec.len/2+0.05);g.add(logo7);
+    }
+    if(BODY==="truck"||BODY==="fire"||BODY==="ambulance"||BODY==="van"){
+      var cargoFront7=spec.cabinZ-spec.cabinLen/2-0.04;
+      var cargoLen7=cargoFront7-(-spec.len/2+0.05), cargoCZ7=-spec.len/2+0.05+cargoLen7/2;
+      var cargoH7=spec.bodyH+0.62, cargoCY7=bodyY+0.42;
+      [1,-1].forEach(function(sd){ // kuormakopin paneelisaumat
+        for(var rib7=0;rib7<5;rib7++)
+          box(g,sd*(spec.wid*0.49+0.02),cargoCY7,-spec.len/2+0.45+rib7*(cargoLen7-0.8)/4,0.035,cargoH7*0.9,0.07,seam7,false);
+        box(g,sd*(spec.wid*0.49+0.02),cargoCY7+cargoH7*0.46,cargoCZ7,0.035,0.07,cargoLen7*0.98,chrome7,false);
+      });
+      for(var roll7=0;roll7<5;roll7++) // takaoven vaakasaumat (rullaovi)
+        box(g,0,cargoCY7-cargoH7*0.36+roll7*cargoH7*0.18,-spec.len/2-0.015,spec.wid*0.86,0.035,0.03,seam7,false);
+    }
+    if(BODY==="truck"){
+      var visor7=box(g,0,cabTopY-0.06,cabFront7+0.14,spec.wid*0.92,0.06,0.36,paint,false); // aurinkolippa
+      visor7.rotation.x=0.16;
+      for(var mk7=0;mk7<5;mk7++) // katon merkkivalot
+        box(g,-0.56+mk7*0.28,cabTopY+0.03,cabFront7-0.22,0.13,0.07,0.09,
+          new THREE.MeshStandardMaterial({color:0x7a4a00,emissive:0xff9500,emissiveIntensity:1.4,roughness:0.4}),false);
+      [1,-1].forEach(function(sd){ // polttoainetankit
+        var tank7=new THREE.Mesh(new THREE.CylinderGeometry(0.30,0.30,1.35,14),chrome7);
+        tank7.rotation.x=Math.PI/2;tank7.position.set(sd*(spec.wid/2-0.08),0.56,0.15);tank7.castShadow=true;g.add(tank7);
+      });
+      box(g,0,bodyY+0.30,spec.len/2+0.04,spec.wid*0.66,0.55,0.07,seam7,false); // iso etusäleikkö
+      for(var gr7=0;gr7<4;gr7++)box(g,0,bodyY+0.12+gr7*0.13,spec.len/2+0.085,spec.wid*0.62,0.04,0.02,chrome7,false);
+    }
+    if(BODY==="fire"){
+      [1,-1].forEach(function(sd){
+        for(var sh7=0;sh7<5;sh7++) // rullaluukkujen vaakaviivat kyljessä
+          box(g,sd*(spec.wid*0.49+0.025),bodyY-0.05+sh7*0.24,-1.2,0.035,0.045,3.2,chrome7,false);
+        var reel7=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,0.10,18),mat(0xf7c948,0.5,0.4)); // letkukela
+        reel7.rotation.z=Math.PI/2;reel7.position.set(sd*(spec.wid/2+0.03),bodyY+0.95,0.35);g.add(reel7);
+      });
+      for(var ch7=0;ch7<6;ch7++){ // perän varoitusraidat
+        var chev7=box(g,-spec.wid*0.40+ch7*spec.wid*0.16,bodyY+0.05,-spec.len/2-0.06,0.20,0.85,0.04,
+          mat(ch7%2?0xd81f26:0xf7c948,0.55),false);
+        chev7.rotation.z=0.65;
+      }
+    }
+    if(BODY==="ambulance"){
+      [1,-1].forEach(function(sd){
+        box(g,sd*(spec.wid/2+0.02),bodyY+0.02,-1.05,0.04,0.16,3.0,mat(0x14418c,0.5),false); // sininen raita
+        var ambWin=box(g,sd*(spec.wid/2+0.02),bodyY+0.95,-0.55,0.04,0.44,0.95,glass,false);ambWin.renderOrder=4;
+      });
+      [0.42,-0.42].forEach(function(rx){ // takaikkunat + risti perässä
+        var rw7=box(g,rx,bodyY+0.95,-spec.len/2-0.03,0.72,0.55,0.05,glass,false);rw7.renderOrder=4;
+      });
+      box(g,0,bodyY+0.25,-spec.len/2-0.05,0.16,0.62,0.04,mat(0xd81f26,0.5),false);
+      box(g,0,bodyY+0.25,-spec.len/2-0.05,0.62,0.16,0.04,mat(0xd81f26,0.5),false);
+    }
+    if(BODY==="van"){
+      box(g,spec.wid/2+0.025,bodyY+0.35,0.15,0.035,spec.bodyH*0.95,1.15,seam7,false); // liukuoven sauma
+      box(g,spec.wid/2+0.04,bodyY+0.35,0.15,0.03,spec.bodyH*0.88,1.05,paint,false);
+      box(g,spec.wid/2+0.07,bodyY+0.55,-0.28,0.04,0.06,0.26,dark,false);
+      [0.42,-0.42].forEach(function(rx){
+        var vw7=box(g,rx,bodyY+0.95,-spec.len/2-0.03,0.72,0.55,0.05,glass,false);vw7.renderOrder=4;
+      });
+    }
+    if(BODY==="limo"){
+      if(roof)box(roof,0,0.065,-spec.cabinLen*0.16,spec.wid*0.60,0.035,spec.cabinLen*0.44,mat(0x191d23,0.95),false); // vinyylikatto
+      [1,-1].forEach(function(sd){
+        var opera=box(g,sd*spec.wid*0.415,bodyY+spec.bodyH/2+spec.cabinH*0.55,spec.cabinZ-spec.cabinLen*0.40,0.04,0.30,0.42,glass,false);
+        opera.renderOrder=4; // oopperaikkuna
+        box(g,sd*(spec.wid/2+0.02),bodyY-spec.bodyH*0.05,0,0.035,0.09,spec.len*0.86,chrome7,false); // pitkä kromilista
+      });
+    }
+    if(BODY==="monster"){
+      var ledBar=box(g,0,cabTopY+0.10,cabFront7-0.18,spec.wid*0.66,0.11,0.14,dark,false); // LED-valopalkki
+      for(var led7=0;led7<6;led7++)
+        box(g,-spec.wid*0.27+led7*spec.wid*0.108,cabTopY+0.10,cabFront7-0.10,0.13,0.07,0.03,
+          new THREE.MeshStandardMaterial({color:0xeaf6ff,emissive:0xbfe6ff,emissiveIntensity:1.8,roughness:0.3}),false);
+      [1,-1].forEach(function(sd){[0.33,-0.33].forEach(function(wz){ // iskunvaimentimet runkoon
+        var shock=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.055,0.95,8),mat(0xd81f26,0.5,0.5));
+        shock.position.set(sd*(spec.wid/2-0.28),spec.wheelR+0.28,wz*spec.len);
+        shock.rotation.z=sd*0.55;g.add(shock);
+      });});
+      box(g,0,spec.wheelR*0.72,0,0.22,0.22,spec.len*0.62,dark,false); // kardaani
+    }
+    if(BODY==="pickup"){
+      box(g,0,bodyY+spec.bodyH/2+0.03,spec.cabinZ-spec.cabinLen/2-0.95,spec.wid*0.80,0.06,1.75,mat(0x191d23,0.95),false); // lavan pohja
+      [1,-1].forEach(function(sd){ // turvakaari lavalle
+        var hoop=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.85,8),dark);
+        hoop.position.set(sd*(spec.wid/2-0.16),bodyY+spec.bodyH/2+0.62,spec.cabinZ-spec.cabinLen/2-0.28);
+        hoop.rotation.x=0.35;g.add(hoop);
+      });
+      var hoopTop=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,spec.wid-0.32,8),dark);
+      hoopTop.rotation.z=Math.PI/2;
+      hoopTop.position.set(0,bodyY+spec.bodyH/2+1.02,spec.cabinZ-spec.cabinLen/2-0.43);g.add(hoopTop);
+      box(g,0,spec.wheelR*0.55,-spec.len/2-0.30,0.16,0.16,0.42,dark,false); // vetokoukku
+      box(g,0,bodyY+spec.bodyH*0.28,-spec.len/2-0.06,0.42,0.09,0.05,dark,false); // takaluukun kahva
+    }
+    if(BODY==="suv"){
+      var skid=box(g,0,spec.wheelR*0.52,spec.len/2+0.10,spec.wid*0.62,0.30,0.06,chrome7,false); // pohjapanssari
+      skid.rotation.x=0.5;
+    }
+    if(BODY==="suv"||BODY==="wagon"||BODY==="hatch"){ // takaspoileri katon reunaan
+      var lip7=box(g,0,cabTopY+0.02,spec.cabinZ-spec.cabinLen*0.46,spec.wid*0.72,0.06,0.34,paint,false);
+      lip7.rotation.x=0.18;
+    }
+    if(BODY==="police"){
+      [0.34,-0.34].forEach(function(px){ // työntötanko keulaan
+        box(g,px,spec.wheelR+0.38,spec.len/2+0.34,0.09,0.72,0.09,dark,false);
+      });
+      box(g,0,spec.wheelR+0.62,spec.len/2+0.34,spec.wid*0.52,0.10,0.08,dark,false);
+      box(g,0,spec.wheelR+0.20,spec.len/2+0.34,spec.wid*0.52,0.10,0.08,dark,false);
+      var spot7=new THREE.Mesh(new THREE.CylinderGeometry(0.085,0.10,0.16,12),dark); // etsintävalo
+      spot7.rotation.x=Math.PI/2.4;
+      spot7.position.set(spec.wid/2+0.10,bodyY+spec.bodyH/2+0.34,spec.cabinZ+spec.cabinLen*0.34);g.add(spot7);
+      [0.30,-0.30].forEach(function(ax){ // antennit takakannella
+        var pa=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.62,6),dark);
+        pa.position.set(ax,bodyY+spec.bodyH/2+0.30,-spec.len/2+0.55);g.add(pa);
+      });
+    }
+    if(BODY==="taxi"){ // ruutunauha kylkiin
+      [1,-1].forEach(function(sd){
+        for(var chk=0;chk<12;chk++)
+          box(g,sd*(spec.wid/2+0.03),bodyY-spec.bodyH*0.05,-spec.len*0.40+chk*spec.len*0.07,0.03,0.15,0.16,
+            mat(chk%2?0x15181c:0xf4f6f8,0.6),false);
+      });
+    }
+    if(BODY==="sport"||BODY==="race"||spec.id==="gtr"){
+      [1,-1].forEach(function(sd){ // etukulman siivekkeet + toinen pakoputki
+        var can7=box(g,sd*(spec.wid/2+0.06),spec.wheelR+0.16,spec.len/2-0.12,0.22,0.035,0.42,dark,false);
+        can7.rotation.z=-sd*0.22;
+        if(spec.id!=="gtr"){
+          var exh2=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.055,0.34,10),mat(0x9aa2ac,0.35,0.85));
+          exh2.rotation.x=Math.PI/2;exh2.position.set(sd*spec.wid*0.30,spec.wheelR*0.55,-spec.len/2-0.12);g.add(exh2);
+        }
+      });
+      box(g,spec.wid*0.28,spec.wheelR*0.62,spec.len/2+0.22,0.07,0.20,0.03,mat(0xd81f26,0.7),false); // hinauslenkki
+    }
+    if(BODY==="micro"){
+      if(roof)box(roof,0,0.06,0,spec.wid*0.62,0.04,spec.cabinLen*0.52,mat(0xf4f6f8,0.5),false); // valkoinen katto
+      [1,-1].forEach(function(sd){ // pyöreät ajovalot kromirenkaalla
+        var ring7=new THREE.Mesh(new THREE.TorusGeometry(0.14,0.035,8,20),chrome7);
+        ring7.position.set(sd*spec.wid*0.34,bodyY+0.10,spec.len/2+0.07);g.add(ring7);
+      });
+      box(g,0,spec.wheelR+0.12,spec.len/2+0.20,spec.wid*0.9,0.10,0.04,chrome7,false); // kromipuskurit
+      box(g,0,spec.wheelR+0.12,-spec.len/2-0.20,spec.wid*0.9,0.10,0.04,chrome7,false);
+    }
+  }
   // headlight beams + road glow (shown when lights are on)
   var lightFx=new THREE.Group();lightFx.visible=false;g.add(lightFx);
   var beamM=new THREE.MeshBasicMaterial({color:0xffe9a8,transparent:true,opacity:0.07,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
@@ -2300,10 +2776,36 @@ function buildCarVisual(spec,color,detail){
     }
     var capDot=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.32,10),mat(0xf06400,0.5));
     capDot.rotation.z=Math.PI/2;spin.add(capDot);
+    if(DETAIL){ // Versio 7: vanteet auton tyypin mukaan
+      if(["truck","bus","fire","van","ambulance"].indexOf(BODY)>=0){ // teräsvanne + pyöränmutterit
+        var steel=new THREE.Mesh(new THREE.CylinderGeometry(spec.wheelR*0.62,spec.wheelR*0.62,0.06,20),mat(0x9aa2ac,0.45,0.7));
+        steel.rotation.z=Math.PI/2;steel.position.x=wp[0]*0.15;spin.add(steel);
+        for(var lug7=0;lug7<6;lug7++){
+          var nut=new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.028,0.05,6),mat(0x39424d,0.4,0.8));
+          nut.rotation.z=Math.PI/2;
+          nut.position.set(wp[0]*0.19,Math.cos(lug7*Math.PI/3)*spec.wheelR*0.34,Math.sin(lug7*Math.PI/3)*spec.wheelR*0.34);
+          spin.add(nut);
+        }
+      }
+      if(BODY==="monster"){ // beadlock-rengas
+        var bead=new THREE.Mesh(new THREE.TorusGeometry(spec.wheelR*0.60,0.04,8,26),mat(0xf06400,0.5,0.4));
+        bead.rotation.y=Math.PI/2;bead.position.x=wp[0]*0.17;spin.add(bead);
+      }
+      if(BODY==="limo"||BODY==="micro"){ // valkosivurengas
+        var white=new THREE.Mesh(new THREE.TorusGeometry(spec.wheelR*0.74,0.045,8,26),mat(0xf4f6f8,0.8));
+        white.rotation.y=Math.PI/2;white.position.x=wp[0]*(tireW/2-0.01);spin.add(white);
+      }
+      if(spec.wheelR<0.52){ // pyöräkotelon tumma sisäpinta, ei läpinäkyvää koria
+        var archIn=new THREE.Mesh(new THREE.CircleGeometry(spec.wheelR*1.07,22),mat(0x14171b,0.95));
+        archIn.rotation.y=wp[0]>0?Math.PI/2:-Math.PI/2;
+        archIn.position.set(wp[0]*(spec.wid/2-0.15),spec.wheelR,wp[1]*spec.len*0.33);
+        g.add(archIn);
+      }
+    }
     g.add(wg);
     wheels.push({group:wg,spin:spin,tire:tire,baseScale:1,front:wp[1]>0,side:wp[0],attached:true,bent:0,home:wg.position.clone(),vel:new THREE.Vector3(),angVel:new THREE.Vector3()});
   });
-  return {group:g,panels:panels,parts:parts,wheels:wheels,openables:openables,fold:{hood:0,trunk:0,doorL:0,doorR:0},rebound:null,paint:paint,cabin:cabin,roof:roof,bodyY:bodyY,glassMat:glass,cracked:false,headMat:headM,tailMat:tailM,revMat:revM,lightFx:lightFx,rimMat:hubM,indMats:indMats,screenMat:(typeof screen!=="undefined"&&screen?screen.material:(typeof bScreen!=="undefined"&&bScreen?bScreen.material:null))};
+  return {group:g,panels:panels,parts:parts,wheels:wheels,openables:openables,busGlass:busGlass,layout:driverLayout(spec),fold:{hood:0,trunk:0,doorL:0,doorR:0},rebound:null,paint:paint,cabin:cabin,roof:roof,bodyY:bodyY,glassMat:glass,cracked:false,headMat:headM,tailMat:tailM,revMat:revM,lightFx:lightFx,rimMat:hubM,indMats:indMats,screenMat:(typeof screen!=="undefined"&&screen?screen.material:(typeof bScreen!=="undefined"&&bScreen?bScreen.material:null))};
 }
 function deformPanels(visual,localPoint,localNormal,strength){
   // TAITTUMINEN: vertices near the hit fold inward along the impact direction
@@ -3749,6 +4251,14 @@ function stepPhysics(dt){
 
 /* ================= Camera ================= */
 var camPos=new THREE.Vector3(8,4,-62),camLook=new THREE.Vector3();
+/* Versio 7: sisäkuvassa lasipinta, katto ja bussin ikkunat piiloon,
+   muuten näkymä on tumman lasin/katon sisällä. Muissa kameroissa takaisin. */
+function setCabinVisible(inside){
+  if(!player)return;
+  if(player.cabin)player.cabin.visible=!inside;
+  if(player.roof)player.roof.visible=!inside&&player.parts.some(function(p){return p.mesh===player.roof&&p.attached;});
+  if(player.busGlass)player.busGlass.forEach(function(m){m.visible=!inside;});
+}
 function updateCamera(dt,t){
   var f=forwardVec(),r=rightVec();
   // vauhti tuntuu: näkökenttä levenee kovassa vauhdissa ja nitrolla
@@ -3773,8 +4283,7 @@ function updateCamera(dt,t){
     var shiftX=(land&&window.innerWidth>=900)?-2.1:0;
     var shiftY=land?0.35:0.15;
     camera.lookAt(P.pos.x+right.x*shiftX,P.pos.y+shiftY,P.pos.z+right.z*shiftX);
-    if(player.cabin)player.cabin.visible=true;
-    if(player.roof)player.roof.visible=player.parts.some(function(p){return p.mesh===player.roof&&p.attached;});
+    setCabinVisible(false);
     return;
   }
   var shakeX=0,shakeY=0;
@@ -3794,8 +4303,7 @@ function updateCamera(dt,t){
   }
   if(onFoot&&walker){
     // kävelykamera: hahmon takana, sormella vedettävä
-    if(player.cabin)player.cabin.visible=true;
-    if(player.roof)player.roof.visible=player.parts.some(function(p){return p.mesh===player.roof&&p.attached;});
+    setCabinVisible(false);
     var wcp=Math.cos(walkCamPitch);
     var wcx=walker.pos.x+Math.sin(walkCamYaw)*wcp*walkCamDist;
     var wcz=walker.pos.z+Math.cos(walkCamYaw)*wcp*walkCamDist;
@@ -3806,8 +4314,7 @@ function updateCamera(dt,t){
     camPos.copy(camera.position);camLook.set(walker.pos.x,walker.pos.y+1.3,walker.pos.z);
   }else if(camMode===4||orbitActive){
     // 🔄 vapaa orbit-kamera auton ympäri
-    if(player.cabin)player.cabin.visible=true;
-    if(player.roof)player.roof.visible=player.parts.some(function(p){return p.mesh===player.roof&&p.attached;});
+    setCabinVisible(false);
     var ocp=Math.cos(orbitPitch);
     var ocx=P.pos.x+Math.sin(orbitYaw)*ocp*orbitDist;
     var ocz=P.pos.z+Math.cos(orbitYaw)*ocp*orbitDist;
@@ -3817,8 +4324,7 @@ function updateCamera(dt,t){
     camera.lookAt(P.pos.x,P.pos.y+0.85,P.pos.z);
     camPos.copy(camera.position);camLook.set(P.pos.x,P.pos.y+0.9,P.pos.z);
   }else if(camMode===3){
-    if(player.cabin)player.cabin.visible=true;
-    if(player.roof)player.roof.visible=player.parts.some(function(p){return p.mesh===player.roof&&p.attached;});
+    setCabinVisible(false);
     var hoodEye=new THREE.Vector3().copy(P.pos).addScaledVector(f,spec.len*0.30);
     hoodEye.y=P.pos.y+spec.wheelR+spec.bodyH+0.42+P.susp;
     camera.position.set(hoodEye.x+shakeX,hoodEye.y+shakeY,hoodEye.z);
@@ -3829,22 +4335,20 @@ function updateCamera(dt,t){
   }else if(camMode===1){
     // sisäkuva: driver's eyes — dash, wheel and pillars frame the view,
     // head turns a little into the steering so corners are easy to read
-    if(player.cabin)player.cabin.visible=false;
-    if(player.roof)player.roof.visible=false;
-    var isBus=(spec.body||spec.id)==="bus";
+    setCabinVisible(true);
+    var lay=driverLayout(spec); // Versio 7: silmät kuljettajan penkillä joka autossa
     var eye=new THREE.Vector3()
       .copy(P.pos)
-      .addScaledVector(r,isBus?0.55:0.42)
-      .addScaledVector(f,isBus?spec.len/2-1.95:spec.cabinZ-spec.cabinLen*0.24);
-    eye.y=P.pos.y+(isBus?spec.wheelR+spec.bodyH*0.72:spec.wheelR+spec.bodyH+spec.cabinH*0.72)+P.susp;
+      .addScaledVector(r,lay.x)
+      .addScaledVector(f,lay.eyeZ);
+    eye.y=P.pos.y+lay.eyeY+P.susp+modLift;
     camera.position.set(eye.x+shakeX,eye.y+shakeY,eye.z);
     var look=eye.clone().addScaledVector(f,14).addScaledVector(r,P.steer*2.6);
     look.y=eye.y-0.9-P.pitch*6;
     camera.lookAt(look);
     camera.rotation.z+=P.roll*0.75;
   }else{
-    if(player.cabin)player.cabin.visible=true;
-    if(player.roof)player.roof.visible=player.parts.some(function(p){return p.mesh===player.roof&&p.attached;});
+    setCabinVisible(false);
     var dist=camMode===2?spec.len*2.6+7:spec.len*1.7+4.6;
     var height=camMode===2?15:3.1;
     var desired=new THREE.Vector3(P.pos.x-f.x*dist,P.pos.y+height,P.pos.z-f.z*dist);
@@ -4400,8 +4904,6 @@ function updateStopUI(){
   var show=playing&&(onFoot||stoppedUI||camMode===4);
   row.classList.toggle("hidden",!show);
   if(!show)return;
-  $("orbitBtn").classList.toggle("hidden",onFoot);
-  $("orbitBtn").classList.toggle("on",camMode===4||orbitActive);
   var eb=$("exitBtn"),hint=$("stopHint");
   if(onFoot){
     var d=walkerCarDist(),near=d<=enterRange();
@@ -4411,12 +4913,11 @@ function updateStopUI(){
   }else{
     eb.textContent="🚶 ULOS AUTOSTA";
     eb.classList.remove("far");
-    hint.textContent=(camMode===1||camMode===3)
-      ?"Pysähdyit! 🚶 ulos tai 🔄 käännä kameraa"
+    hint.textContent=camMode===1
+      ?"Pysähdyit! 🚶 ULOS AUTOSTA oikealla"
       :"Vedä ruutua = 🔄 kamera auton ympäri";
   }
 }
-$("orbitBtn").onclick=function(){initAudio();setCam(camMode===4?0:4);};
 $("exitBtn").onclick=function(){if(onFoot)enterCar();else exitCar();};
 function updateWalker(dt){
   if(!onFoot||!walker||dt<=0)return;
@@ -4569,7 +5070,7 @@ bindHold("nitroBtn","nitro");
       mode="walkcam";
     }else if(camMode===1){
       mode="wheel";lastAng=wheelAngle(e);if(dragSteer===null)dragSteer=P.steer;
-    }else if(camMode===4||(stoppedUI&&(camMode===0||camMode===2))){
+    }else if(camMode===4||(stoppedUI&&(camMode===0||camMode===2||camMode===3))){
       mode="orbit";
       if(!orbitActive&&camMode!==4)initOrbitFromCamera();
       orbitActive=true;updateStopUI();
@@ -4729,7 +5230,11 @@ requestAnimationFrame(frame);
 window.BEAM={P:P,inputs:inputs,start:startPlay,setCam:setCam,getCam:function(){return camMode;},getDmg:function(){return dmg;},getScore:function(){return score;},toggleOpen:toggleOpen,setIndicator:setIndicator,getOpen:function(){return openState;},getTrain:function(){return train;},getPlayer:function(){return player;},
   exitCar:exitCar,enterCar:enterCar,getOnFoot:function(){return onFoot;},getWalker:function(){return walker;},
   getOrbit:function(){return {active:orbitActive,yaw:orbitYaw,pitch:orbitPitch,dist:orbitDist,stopped:stoppedUI};},
-  getSteer:function(){return P.steer;}};
+  getSteer:function(){return P.steer;},
+  cars:CARS,camera:camera,
+  getSpec:function(){return spec;},
+  getLayout:function(){return driverLayout(spec);},
+  selectCar:function(id){for(var i=0;i<CARS.length;i++)if(CARS[i].id===id){spec=CARS[i];carColor=CARS[i].color;makePlayer();return spec.name;}return null;}};
 </script>
 </body>
 </html>
