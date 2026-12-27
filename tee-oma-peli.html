@@ -1,0 +1,3394 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Tee Oma Peli</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Trebuchet MS","Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(180deg,#1b2a6b 0%,#274b9f 45%,#3d7bd6 100%);
+    color:#fff;min-height:100dvh;overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  body.locked{overflow:hidden}
+  button{font-family:inherit;cursor:pointer;border:none;min-height:44px}
+  button:active{transform:scale(.96)}
+  .screen{display:none;min-height:100dvh;flex-direction:column}
+  .screen.active{display:flex}
+
+  /* ---------- MENU ---------- */
+  #menu{align-items:center;padding:18px 16px 28px;position:relative;overflow:hidden}
+  #menu .stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
+  .logo{text-align:center;margin-top:4vh;position:relative;z-index:1}
+  .logo .big-emoji{font-size:64px;line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));animation:bob 2.2s ease-in-out infinite;display:inline-block}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+  @media (prefers-reduced-motion:reduce){.logo .big-emoji{animation:none}}
+  .logo h1{font-size:clamp(38px,11vw,64px);margin:6px 0 2px;letter-spacing:.5px;
+    text-shadow:0 3px 0 #d97706,0 6px 0 rgba(0,0,0,.25),0 10px 22px rgba(0,0,0,.4)}
+  .logo p{margin:0;font-size:clamp(15px,4.4vw,19px);color:#dbeafe;font-weight:700}
+  .menu-btns{display:flex;flex-direction:column;gap:14px;width:min(430px,100%);margin-top:30px;position:relative;z-index:1}
+  .menu-btn{display:flex;align-items:center;gap:14px;text-align:left;font-size:clamp(19px,5.4vw,23px);font-weight:900;
+    color:#fff;padding:16px 20px;border-radius:20px;box-shadow:0 6px 0 rgba(0,0,0,.28),0 12px 24px rgba(0,0,0,.25);
+    border:3px solid rgba(255,255,255,.35)}
+  .menu-btn small{display:block;font-size:13px;font-weight:700;opacity:.9}
+  .menu-btn .ic{font-size:32px}
+  .mb-play{background:linear-gradient(135deg,#22c55e,#15803d)}
+  .mb-edit{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+  .mb-games{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+  .mb-help{background:linear-gradient(135deg,#06b6d4,#0369a1)}
+  .mb-ai{background:linear-gradient(135deg,#ec4899,#7c3aed)}
+  .menu-foot{margin-top:22px;display:flex;gap:10px;position:relative;z-index:1;flex-wrap:wrap;justify-content:center}
+  .chip-btn{background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:15px;padding:10px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.35)}
+
+  /* ---------- COMMON ---------- */
+  .topbar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(10,18,55,.55);backdrop-filter:blur(6px)}
+  .topbar h2{margin:0;font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .icon-btn{background:rgba(255,255,255,.18);color:#fff;font-size:19px;font-weight:900;border-radius:14px;padding:8px 10px;border:2px solid rgba(255,255,255,.3);min-width:44px}
+  .primary{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;font-weight:900;border-radius:16px;padding:12px 20px;font-size:17px;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+  .danger{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;font-weight:900;border-radius:16px;padding:12px 20px;font-size:17px;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+  .ghost{background:rgba(255,255,255,.16);color:#fff;font-weight:800;border-radius:16px;padding:12px 18px;font-size:16px;border:2px solid rgba(255,255,255,.3)}
+
+  /* ---------- EDITOR ---------- */
+  #editor{background:linear-gradient(180deg,#172554,#1e3a8a)}
+  .editor-wrap{display:flex;flex-direction:column;gap:8px;padding:8px 10px 20px;max-width:980px;width:100%;margin:0 auto}
+  #editCanvas{width:100%;height:min(46dvh,430px);border-radius:16px;border:3px solid rgba(255,255,255,.45);
+    touch-action:none;display:block;background:#87ceeb;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  .edit-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .edit-tools .spacer{flex:1}
+  .tool-btn{background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:14px;padding:9px 13px;border-radius:13px;border:2px solid rgba(255,255,255,.28)}
+  #panRange{flex:1;min-width:90px;height:36px;accent-color:#f59e0b}
+  .selected-label{font-weight:900;font-size:16px;background:rgba(0,0,0,.3);padding:8px 14px;border-radius:999px}
+  .palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+  .pal-btn{background:rgba(255,255,255,.13);color:#fff;border:3px solid rgba(255,255,255,.22);border-radius:16px;
+    padding:7px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:64px}
+  .pal-btn .pi{font-size:26px;line-height:1.15}
+  .pal-btn .pl{font-size:11px;font-weight:800;line-height:1.1;text-align:center}
+  .pal-btn.sel{background:#f59e0b;border-color:#fff;box-shadow:0 0 0 3px rgba(245,158,11,.5),0 6px 14px rgba(0,0,0,.3);color:#1c1005}
+  .panel{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.22);border-radius:20px;padding:14px}
+  .panel h3{margin:0 0 12px;font-size:18px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:800;font-size:14px;margin-bottom:6px;color:#dbeafe}
+  .field input[type=text]{width:100%;font-size:18px;font-weight:800;padding:12px 14px;border-radius:14px;border:3px solid rgba(255,255,255,.35);
+    background:rgba(0,0,0,.3);color:#fff;font-family:inherit}
+  .field input[type=range]{width:100%;height:40px;accent-color:#22c55e}
+  .pick-row{display:flex;gap:8px;flex-wrap:wrap}
+  .pick{background:rgba(255,255,255,.14);color:#fff;border:3px solid rgba(255,255,255,.25);border-radius:14px;
+    padding:9px 13px;font-size:16px;font-weight:800;min-height:48px}
+  .pick.sel{background:#22c55e;border-color:#fff}
+  .pick.hero-pick{font-size:28px;padding:6px 12px}
+  .slider-val{float:right;color:#fde68a}
+  .editor-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .editor-actions button{flex:1;min-width:130px}
+
+  /* ---------- GAMES LIST / HELP ---------- */
+  .list-wrap{padding:14px;display:flex;flex-direction:column;gap:12px;max-width:760px;width:100%;margin:0 auto}
+  .game-card{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.25);border-radius:20px;padding:14px;
+    display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .game-card .gc-hero{font-size:44px}
+  .game-card .gc-info{flex:1;min-width:0}
+  .game-card .gc-name{font-size:19px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .game-card .gc-sub{font-size:13px;color:#bfdbfe;font-weight:700}
+  .gc-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;flex:1 1 100%}
+  .gc-btns button{border-radius:12px;font-weight:900;font-size:14px;padding:9px 12px;color:#fff;min-height:44px}
+  .gc-play{background:#16a34a}.gc-edit{background:#ea580c}.gc-copy{background:#6d28d9}.gc-del{background:#b91c1c}
+  .help-card{background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.22);border-radius:20px;padding:16px 18px;line-height:1.55;font-size:16px}
+  .help-card h3{margin:14px 0 6px}
+  .help-card h3:first-child{margin-top:0}
+  .help-card ul{margin:6px 0;padding-left:22px}
+
+  /* ---------- AI ---------- */
+  #ai{background:linear-gradient(180deg,#2e1065,#4c1d95 55%,#6d28d9)}
+  .ai-wrap{padding:16px 14px 34px;display:flex;flex-direction:column;gap:14px;max-width:760px;width:100%;margin:0 auto}
+  .ai-head{text-align:center}
+  .ai-head .ai-robot{font-size:64px;line-height:1.1;display:inline-block;animation:bob 2.2s ease-in-out infinite}
+  @media (prefers-reduced-motion:reduce){.ai-head .ai-robot{animation:none}}
+  .ai-head h2{margin:4px 0 4px;font-size:clamp(24px,6.4vw,34px);text-shadow:0 3px 0 rgba(0,0,0,.3)}
+  .ai-head p{margin:0;color:#e9d5ff;font-weight:700;font-size:16px;line-height:1.45}
+  #aiIdea{width:100%;font-size:19px;font-weight:700;line-height:1.45;padding:16px;border-radius:20px;
+    border:3px solid rgba(255,255,255,.55);background:rgba(0,0,0,.35);color:#fff;font-family:inherit;resize:vertical;min-height:96px}
+  #aiIdea::placeholder{color:#c4b5fd}
+  .ai-chips{display:flex;flex-wrap:wrap;gap:9px}
+  .idea-chip{background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:15px;line-height:1.3;
+    padding:11px 15px;border-radius:999px;border:2px solid rgba(255,255,255,.4);text-align:left}
+  .idea-chip:active{background:#ec4899}
+  .ai-row{display:flex;gap:10px;flex-wrap:wrap}
+  .ai-row button{flex:1;min-width:150px}
+  .ai-generate{background:linear-gradient(135deg,#ec4899,#f59e0b);color:#fff;font-weight:900;
+    font-size:clamp(21px,5.8vw,26px);padding:18px 20px;border-radius:22px;width:100%;
+    box-shadow:0 7px 0 rgba(0,0,0,.32),0 14px 28px rgba(0,0,0,.3);border:3px solid rgba(255,255,255,.5)}
+  .ai-generate:disabled{opacity:.55}
+  .ai-note{margin:0;text-align:center;color:#ddd6fe;font-weight:700;font-size:14px;line-height:1.45}
+  #aiThinking{display:none;text-align:center;background:rgba(255,255,255,.13);
+    border:2px solid rgba(255,255,255,.3);border-radius:20px;padding:20px 16px}
+  #aiThinking.active{display:block}
+  #aiThinking .think-blocks{font-size:38px;letter-spacing:6px}
+  #aiThinking .think-blocks span{display:inline-block;animation:thinkBounce .7s ease-in-out infinite}
+  #aiThinking .think-blocks span:nth-child(2){animation-delay:.12s}
+  #aiThinking .think-blocks span:nth-child(3){animation-delay:.24s}
+  #aiThinking .think-blocks span:nth-child(4){animation-delay:.36s}
+  #aiThinking .think-blocks span:nth-child(5){animation-delay:.48s}
+  @keyframes thinkBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  @media (prefers-reduced-motion:reduce){#aiThinking .think-blocks span{animation:none}}
+  #aiThinking p{margin:8px 0 0;font-weight:900;font-size:17px;color:#fde68a}
+  #aiSummary{display:none;background:linear-gradient(160deg,rgba(22,163,74,.4),rgba(255,255,255,.14));
+    border:3px solid rgba(255,255,255,.45);border-radius:22px;padding:18px}
+  #aiSummary.active{display:block}
+  #aiSummary h3{margin:0 0 8px;font-size:21px}
+  #aiSummaryText{margin:0 0 6px;font-size:17px;font-weight:700;line-height:1.55;color:#ecfdf5}
+  #aiSummary .ai-edit-hint{margin:0 0 14px;font-size:15px;font-weight:700;line-height:1.5;color:#d1fae5}
+  #aiSummary .d-btns{display:flex;flex-direction:column;gap:10px}
+  #aiSummary .d-btns button{width:100%;font-size:18px;padding:15px 18px}
+
+  /* ---------- PLAY ---------- */
+  #play{background:#000;position:relative}
+  #gameCanvas{flex:1;width:100%;display:block;touch-action:none;min-height:0}
+  #hud{position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;gap:6px;padding:8px 8px;pointer-events:none;z-index:5}
+  #hud .hud-box{background:rgba(0,0,0,.45);border-radius:999px;padding:7px 10px;font-weight:900;font-size:13px;display:flex;gap:7px;align-items:center;white-space:nowrap;flex:none}
+  #hud .spacer{flex:1}
+  #hud button{pointer-events:auto;background:rgba(0,0,0,.5);color:#fff;border:2px solid rgba(255,255,255,.4);
+    border-radius:12px;font-size:16px;padding:5px 6px;min-width:38px;min-height:40px;font-weight:900}
+  #msg{position:absolute;top:64px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fde68a;
+    font-weight:900;font-size:17px;padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:5;white-space:nowrap;max-width:94vw}
+  #controls{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;
+    padding:10px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));pointer-events:none;z-index:5}
+  .ctl-group{display:flex;gap:14px;pointer-events:auto}
+  .ctl{width:78px;height:78px;border-radius:50%;font-size:34px;font-weight:900;color:#fff;
+    background:rgba(15,23,42,.55);border:3px solid rgba(255,255,255,.55);touch-action:none;user-select:none;-webkit-user-select:none}
+  .ctl.jump{width:92px;height:92px;background:rgba(22,163,74,.65);font-size:40px}
+  .ctl.pressed{background:rgba(245,158,11,.8)}
+
+  /* ---------- OVERLAYS ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(5,10,35,.72);display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
+  .overlay.active{display:flex}
+  .dialog{background:linear-gradient(160deg,#1e3a8a,#312e81);border:3px solid rgba(255,255,255,.4);border-radius:26px;
+    padding:26px 24px;width:min(420px,100%);text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .dialog .d-emoji{font-size:60px;line-height:1.1}
+  .dialog h2{margin:8px 0 6px;font-size:30px}
+  .dialog p{margin:6px 0;color:#dbeafe;font-weight:700;line-height:1.5}
+  .dialog .stats{display:flex;justify-content:center;gap:18px;margin:16px 0;font-size:17px;font-weight:900;flex-wrap:wrap}
+  .dialog .d-btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  #toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translateX(-50%) translateY(20px);background:#14532d;color:#fff;font-weight:900;font-size:16px;
+    padding:12px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:80;border:2px solid rgba(255,255,255,.5);
+    box-shadow:0 12px 30px rgba(0,0,0,.4);max-width:94vw;text-align:center;line-height:1.35}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .update-badge{display:inline-block;background:linear-gradient(135deg,#ec4899,#f59e0b);color:#fff;font-weight:900;
+    padding:6px 16px;border-radius:999px;font-size:15px;margin-top:10px;border:2px solid rgba(255,255,255,.6);
+    box-shadow:0 5px 14px rgba(0,0,0,.3)}
+  .level-bar{display:flex;gap:8px;overflow-x:auto;padding:4px 2px;scrollbar-width:none}
+  .level-bar::-webkit-scrollbar{display:none}
+  .level-tab{flex:none;background:rgba(255,255,255,.15);color:#fff;font-weight:900;font-size:15px;
+    padding:10px 16px;border-radius:14px;border:3px solid rgba(255,255,255,.28);white-space:nowrap}
+  .level-tab.sel{background:#22c55e;border-color:#fff}
+  .pal-tabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px}
+  .pal-tabs::-webkit-scrollbar{display:none}
+  .pal-tab{flex:none;background:rgba(255,255,255,.14);color:#fff;font-weight:900;font-size:14px;
+    padding:9px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.3)}
+  .pal-tab.sel{background:#f59e0b;color:#1c1005;border-color:#fff}
+  .tool-btn.sel{background:#22c55e;border-color:#fff}
+  .brush-btn{min-width:46px}
+  .check-box{display:none;background:rgba(0,0,0,.32);border:2px solid rgba(253,224,71,.6);border-radius:16px;padding:12px 14px;font-weight:700;line-height:1.55;font-size:15px}
+  .check-box.active{display:block}
+  .check-box.ok{border-color:rgba(74,222,128,.7)}
+  .template-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .template-btn{background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.4);border-radius:18px;
+    padding:14px 10px;font-weight:900;font-size:16px;line-height:1.35}
+  .template-btn small{display:block;font-size:12px;font-weight:700;opacity:.9;margin-top:3px}
+  .share-code{width:100%;min-height:110px;font-size:13px;font-weight:700;padding:12px;border-radius:14px;
+    border:3px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);color:#fff;font-family:monospace;resize:vertical;word-break:break-all}
+  .level-name-input{width:100%;font-size:16px;font-weight:800;padding:10px 12px;border-radius:12px;
+    border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.3);color:#fff;font-family:inherit}
+  #hudPowers{color:#fde68a;position:absolute;top:54px;left:8px;background:rgba(0,0,0,.45);border-radius:999px;padding:5px 11px;font-size:14px;font-weight:900}
+  #hudPowers:empty{display:none}
+  .gc-btns{grid-template-columns:repeat(3,1fr)}
+  @media (max-height:500px){
+    .ctl{width:62px;height:62px;font-size:27px}.ctl.jump{width:74px;height:74px}
+    #editCanvas{height:52dvh}
+    .logo .big-emoji{font-size:40px}.logo{margin-top:0}
+    .menu-btns{gap:9px;margin-top:16px}.menu-btn{padding:11px 16px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ MENU ============ -->
+<section id="menu" class="screen active">
+  <canvas class="stars" id="menuStars"></canvas>
+  <div class="logo">
+    <span class="big-emoji">🎮</span>
+    <h1>Tee Oma Peli</h1>
+    <p>Rakenna oma tasohyppelysi ja pelaa sitä!</p>
+    <span class="update-badge">✨ Päivitys 2 – Tee paremmaksi!</span>
+  </div>
+  <div class="menu-btns">
+    <button class="menu-btn mb-play" id="btnPlay"><span class="ic">▶️</span><span>Pelaa omaa peliä<small id="menuCurrentName">Esimerkkipeli</small></span></button>
+    <button class="menu-btn mb-ai" id="btnAiMenu"><span class="ic">🤖</span><span>AI tekee pelin<small>Kerro idea — AI lataa palikat, sinä muokkaat</small></span></button>
+    <button class="menu-btn mb-edit" id="btnEdit"><span class="ic">🛠️</span><span>Tee / muokkaa peliä<small>Maalaa kenttä sormella</small></span></button>
+    <button class="menu-btn mb-games" id="btnGames"><span class="ic">📂</span><span>Omat pelit<small id="menuGamesCount">1 peli tallennettu</small></span></button>
+    <button class="menu-btn mb-help" id="btnHelp"><span class="ic">❓</span><span>Ohjeet<small>Näin pelaat ja rakennat</small></span></button>
+  </div>
+  <div class="menu-foot">
+    <button class="chip-btn" id="btnFullscreen">⛶ Koko näyttö</button>
+    <button class="chip-btn" id="btnSoundMenu">🔊 Äänet: päällä</button>
+    <button class="chip-btn" id="btnGraphicsMenu">🎨 Grafiikka: HIGH</button>
+    <button class="chip-btn" id="btnWhatsNew">🆕 Mitä uutta?</button>
+  </div>
+</section>
+
+<!-- ============ EDITOR ============ -->
+<section id="editor" class="screen">
+  <div class="topbar">
+    <button class="icon-btn" data-go="menu" aria-label="Takaisin valikkoon">⬅️</button>
+    <h2>🛠️ Editori</h2>
+    <button class="icon-btn" id="btnSaveTop" aria-label="Tallenna peli">💾</button>
+    <button class="icon-btn" id="btnTestPlay">▶️ Testaa heti</button>
+  </div>
+  <div class="editor-wrap">
+    <div class="level-bar" id="levelBar"></div>
+    <div class="edit-tools">
+      <button class="tool-btn" id="btnLevelAdd">➕ Taso</button>
+      <button class="tool-btn" id="btnLevelCopy">📋 Kopioi taso</button>
+      <button class="tool-btn" id="btnLevelLeft" aria-label="Siirrä tasoa aikaisemmaksi">◀ Siirrä</button>
+      <button class="tool-btn" id="btnLevelRight" aria-label="Siirrä tasoa myöhemmäksi">Siirrä ▶</button>
+      <button class="tool-btn" id="btnLevelDel" style="background:rgba(185,28,28,.55)">🗑️ Poista taso</button>
+    </div>
+    <input type="text" class="level-name-input" id="levelName" maxlength="30" placeholder="Tason nimi" aria-label="Tason nimi">
+    <canvas id="editCanvas"></canvas>
+    <div class="edit-tools">
+      <span class="selected-label" id="selectedLabel">Valittu: 🟫 Maa</span>
+      <span class="spacer"></span>
+      <button class="tool-btn" id="btnZoomOut" aria-label="Pienennä näkymää">🔍−</button>
+      <button class="tool-btn" id="btnZoomIn" aria-label="Suurenna näkymää">🔍+</button>
+    </div>
+    <div class="edit-tools">
+      <span style="font-weight:900">⬅️</span>
+      <input type="range" id="panRange" min="0" max="100" value="0" aria-label="Siirrä kenttänäkymää sivulle">
+      <span style="font-weight:900">➡️</span>
+    </div>
+    <div class="edit-tools" id="toolModeRow">
+      <button class="tool-btn sel" data-mode="paint">🖌️ Maalaa</button>
+      <button class="tool-btn" data-mode="fill">🪣 Täyttö</button>
+      <button class="tool-btn" data-mode="pipette">💧 Pipetti</button>
+      <button class="tool-btn" data-mode="move">✋ Siirrä pala</button>
+      <span class="spacer"></span>
+      <span style="font-weight:900">Sivellin:</span>
+      <button class="tool-btn brush-btn sel" data-brush="1">1</button>
+      <button class="tool-btn brush-btn" data-brush="2">2</button>
+      <button class="tool-btn brush-btn" data-brush="3">3</button>
+    </div>
+    <div class="pal-tabs" id="palTabs"></div>
+    <div class="palette" id="palette"></div>
+    <div class="edit-tools">
+      <button class="tool-btn" id="btnCheck">🔎 Tarkista kenttä</button>
+      <button class="tool-btn" id="btnAutoFix" style="background:rgba(22,163,74,.6)">🩹 Korjaa automaattisesti</button>
+      <button class="tool-btn" id="btnShowAll">🗺️ Näytä koko kenttä</button>
+    </div>
+    <div class="check-box" id="checkBox" aria-live="polite"></div>
+    <div class="edit-tools">
+      <button class="tool-btn" id="btnAiEditor" style="background:linear-gradient(135deg,#ec4899,#7c3aed);border-color:rgba(255,255,255,.55)">🤖 AI-apuri</button>
+      <button class="tool-btn" id="btnUndo">↩️ Kumoa</button>
+      <button class="tool-btn" id="btnRedo">↪️ Tee uudelleen</button>
+      <button class="tool-btn" id="btnRandom">🎲 Satunnainen kenttä</button>
+      <button class="tool-btn" id="btnExample">⭐ Esimerkkikenttä</button>
+      <button class="tool-btn" id="btnClear" style="background:rgba(185,28,28,.55)">🗑️ Tyhjennä</button>
+    </div>
+
+    <div class="panel">
+      <h3>⚙️ Pelin asetukset</h3>
+      <div class="field">
+        <label for="gameName">Pelin nimi</label>
+        <input type="text" id="gameName" maxlength="30" placeholder="Minun pelini">
+      </div>
+      <div class="field">
+        <label>Taustateema</label>
+        <div class="pick-row" id="themeRow"></div>
+      </div>
+      <div class="field">
+        <label>Pelaajahahmo</label>
+        <div class="pick-row" id="heroRow"></div>
+      </div>
+      <div class="field">
+        <label for="gravityRange">Painovoima <span class="slider-val" id="gravityVal"></span></label>
+        <input type="range" id="gravityRange" min="40" max="160" step="5">
+      </div>
+      <div class="field">
+        <label for="jumpRange">Hyppykorkeus <span class="slider-val" id="jumpVal"></span></label>
+        <input type="range" id="jumpRange" min="60" max="150" step="5">
+      </div>
+      <div class="field">
+        <label for="speedRange">Pelaajan nopeus <span class="slider-val" id="speedVal"></span></label>
+        <input type="range" id="speedRange" min="50" max="160" step="5">
+      </div>
+      <div class="field">
+        <label>Elämät</label>
+        <div class="pick-row" id="livesRow"></div>
+      </div>
+      <div class="field">
+        <label>Grafiikka</label>
+        <div class="pick-row" id="graphicsRow"></div>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>Äänet</label>
+        <div class="pick-row">
+          <button class="pick" id="musicToggle">🎵 Musiikki: päällä</button>
+          <button class="pick" id="sfxToggle">🔊 Ääniefektit: päällä</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="editor-actions">
+      <button class="primary" id="btnSaveBottom">💾 Tallenna peli</button>
+      <button class="ghost" id="btnNewGame">➕ Uusi peli</button>
+    </div>
+    <p style="text-align:center;color:#bfdbfe;font-weight:700;margin:2px 0">Peli tallentuu myös automaattisesti, kun muokkaat sitä. 💾</p>
+  </div>
+</section>
+
+<!-- ============ MY GAMES ============ -->
+<section id="games" class="screen">
+  <div class="topbar">
+    <button class="icon-btn" data-go="menu" aria-label="Takaisin valikkoon">⬅️</button>
+    <h2>📂 Omat pelit</h2>
+    <button class="icon-btn" id="btnNewGame2">➕ Uusi</button>
+  </div>
+  <div class="list-wrap">
+    <div class="help-card">
+      <h3>📥 Tuo koodilla</h3>
+      <p style="margin:4px 0 10px">Liitä kaverin jakokoodi (alkaa TOP1:) tähän. Peli lisätään uutena kopiona omiin peleihisi.</p>
+      <textarea class="share-code" id="importCode" placeholder="TOP1:..." aria-label="Liitä jakokoodi"></textarea>
+      <button class="primary" id="btnImport" style="width:100%;margin-top:10px">📥 Tuo peli koodilla</button>
+      <p id="importError" style="display:none;color:#fecaca;font-weight:900;margin:10px 0 0"></p>
+    </div>
+    <div id="gamesList" style="display:flex;flex-direction:column;gap:12px"></div>
+  </div>
+</section>
+
+<!-- ============ HELP ============ -->
+<section id="help" class="screen">
+  <div class="topbar">
+    <button class="icon-btn" data-go="menu" aria-label="Takaisin valikkoon">⬅️</button>
+    <h2>❓ Ohjeet</h2>
+  </div>
+  <div class="list-wrap">
+    <div class="help-card" id="whatsNewCard">
+      <h3>🆕 Päivitys 2 – Mitä uutta?</h3>
+      <ul>
+        <li>🎚️ Yhdessä pelissä voi nyt olla <b>monta tasoa</b> (vähintään 10) — editorissa on tasovälilehdet.</li>
+        <li>🧊 Uusia palikoita: jää, laava, hajoava palikka, liukuhihna, kytkin ja portti.</li>
+        <li>⭐ Voimia: tähti, kilpi, nopeus, magneetti ja kaksoishyppy. Kerää kolikkocomboja ja 1–3 tähteä tasosta!</li>
+        <li>🛠️ Editorissa sivellinkoot, täyttö, pipetti, palikan siirto, kumoa/tee uudelleen, kentän tarkistus ja automaattikorjaus.</li>
+        <li>🤖 AI ymmärtää linnan, viidakon, tulivuoren, meren, sillat, tornit, luolat, sokkelot, saaret ja esimerkiksi ”3 tasoa, ei vihollisia, 20 kolikkoa”. Kokeile myös ”tee helpommaksi”.</li>
+        <li>🔗 Jaa pelisi koodina kaverille ja tuo kaverin peli koodilla Omat pelit -sivulla.</li>
+        <li>🎨 Grafiikka-asetus LOW / MEDIUM / HIGH / BEST PERFORMANCE valikossa ja editorissa.</li>
+      </ul>
+    </div>
+    <div class="help-card">
+      <h3>▶️ Pelaaminen</h3>
+      <ul>
+        <li>Liiku isoilla <b>◀ ▶</b>-napeilla ja hyppää <b>⬆</b>-napilla. Tietokoneella toimivat myös nuolet / WASD + välilyönti.</li>
+        <li>Kerää 🪙 kolikoita, vältä piikkejä ja vihollisia — tai hyppää vihollisen päälle!</li>
+        <li>🔑 Avain avaa lukitun oven. ❤️ Sydän antaa lisäelämän.</li>
+        <li>🌀 Portaali siirtää toiseen portaaliin, 🚩 checkpoint tallentaa paluupaikan ja 🏁 lippu on maali.</li>
+      </ul>
+      <h3>🛠️ Pelin tekeminen</h3>
+      <ul>
+        <li>Valitse pala työkalupalkista ja maalaa kenttää sormella napauttamalla tai vetämällä.</li>
+        <li>Kentällä on yksi 🚩 aloituspaikka ja yksi 🏁 maali — uuden asettaminen siirtää vanhan.</li>
+        <li>🔍-napeilla zoomaa ja liukusäätimellä siirrät näkymää kentän reunasta toiseen.</li>
+        <li>Vaihda teemaa, hahmoa, painovoimaa, nopeutta ja elämiä asetuksista — ne vaikuttavat heti peliin.</li>
+        <li>Pelit tallentuvat automaattisesti tälle laitteelle. 📂 Omat pelit -listasta voit pelata, muokata, kopioida ja poistaa pelejäsi.</li>
+      </ul>
+      <h3>🤖 AI tekee pelin</h3>
+      <ul>
+        <li>Napauta päävalikossa <b>🤖 AI tekee pelin</b> ja kerro idea omin sanoin, esimerkiksi: ”Tee helppo joulupeli, jossa on paljon kolikoita ja avain”.</li>
+        <li>AI rakentaa pelimallin ja lataa palikat editoriin. Sen jälkeen voit itse lisätä, poistaa ja muuttaa palikoita ennen pelaamista.</li>
+        <li>Kokeile myös sanoja: vaikea, mahdoton, pitkä, avaruus, aavikko, yö, portaali, pomppualusta, liikkuva taso, paljon vihollisia tai 5 elämää.</li>
+        <li>Editorissa <b>🤖 AI-apuri</b>-nappi avaa saman apurin kesken oman pelin tekemisen.</li>
+      </ul>
+      <h3>🧊 Uudet palikat ja voimat</h3>
+      <ul>
+        <li>🧊 <b>Jää</b> on liukas, 🌋 <b>laava</b> satuttaa kuten piikki, 🧱 <b>hajoava palikka</b> murenee jalkojen alla ja palaa myöhemmin.</li>
+        <li>⬅️➡️ <b>Liukuhihna</b> kuljettaa sinua. 🔘 <b>Kytkin</b> avaa ja sulkee 🧲 kytkinportin.</li>
+        <li>⭐ <b>Tähti</b> antaa ison bonuspisteen, 🛡️ <b>kilpi</b> suojaa yhdeltä vahingolta, ⚡ <b>nopeus</b> kiihdyttää, 🧲 <b>magneetti</b> vetää kolikoita ja 🪽 <b>kaksoishyppy</b> antaa toisen hypyn ilmassa.</li>
+        <li>Hyppää vihollisen päälle kukistaaksesi sen. Sivusta osuminen vie elämän ja heittää sinut taaksepäin, mutta saat hetken suojan.</li>
+        <li>Tason lopussa saat 1–3 ⭐ tähteä kolikoista, ajasta ja elämistä. Paras aika ja pisteet tallentuvat.</li>
+      </ul>
+      <h3>🎚️ Useat tasot</h3>
+      <ul>
+        <li>Editorin yläreunassa ovat tasovälilehdet: lisää, kopioi, poista, nimeä ja siirrä tasoja ◀ ▶-napeilla.</li>
+        <li>Pelaaminen etenee tasolta seuraavalle. ▶ Testaa heti pelaa valittua tasoa ja palaa editoriin.</li>
+      </ul>
+      <h3>🛠️ Editorityökalut</h3>
+      <ul>
+        <li>🖌️ Maalaa siveltimellä (koko 1–3), 🪣 täytä alue, 💧 pipetillä kopioit palan kentästä ja ✋ siirrät yksittäisen palan raahaamalla.</li>
+        <li>🔎 Tarkista kenttä kertoo, jos aloitus, maali, avain, ovi tai portaalin pari puuttuu. 🩹 Korjaa automaattisesti lisää puuttuvat palat tuhoamatta kenttää.</li>
+        <li>Paletti on jaettu ryhmiin: Rakenne, Esteet, Tavarat, Voimat ja Koristeet.</li>
+      </ul>
+      <h3>🔗 Jakokoodi</h3>
+      <ul>
+        <li>📂 Omat pelit -listassa <b>🔗 Jaa koodina</b> tekee TOP1:-koodin, jonka voit lähettää kaverille esimerkiksi WhatsAppissa.</li>
+        <li>Kaveri liittää koodin <b>📥 Tuo koodilla</b> -kenttään ja saa pelin omiin peleihinsä uutena kopiona.</li>
+      </ul>
+      <h3>💡 Vinkkejä</h3>
+      <ul>
+        <li>Laita kaksi 🌀 portaalia, niin ne yhdistyvät toisiinsa.</li>
+        <li>🟪 Liikkuva taso kuljettaa sinua, 🦇 liikkuva vihollinen lentää edestakaisin.</li>
+        <li>🎲 Satunnainen kenttä arpoo uuden kentän, jos ideat loppuvat!</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI ============ -->
+<section id="ai" class="screen">
+  <div class="topbar">
+    <button class="icon-btn" id="btnAiBack" aria-label="Takaisin">⬅️</button>
+    <h2>🤖 AI-apuri</h2>
+  </div>
+  <div class="ai-wrap">
+    <div class="ai-head">
+      <span class="ai-robot">🤖</span>
+      <h2>Kerro AI:lle millaisen pelin haluat</h2>
+      <p>AI rakentaa pelimallin ja lataa palikat editoriin.<br>Sen jälkeen voit itse lisätä ja poistaa palikoita.</p>
+    </div>
+    <textarea id="aiIdea" rows="3" maxlength="300" placeholder="Tee helppo joulupeli, jossa on paljon kolikoita ja avain" aria-label="Kerro millaisen pelin haluat"></textarea>
+    <div class="ai-chips" id="aiChips"></div>
+    <p class="ai-note" style="text-align:left;font-size:16px">📚 Valmiit mallit — napauta, niin AI lataa palikat editoriin:</p>
+    <div class="template-grid" id="templateGrid"></div>
+    <p class="ai-note">💡 Voit myös pyytää muutosta nykyiseen kenttään: ”tee helpommaksi”, ”lisää kolikoita”, ”poista piikit”, ”lisää portaali”. Monitasoinen peli: ”3 tasoa”.</p>
+    <div class="ai-row">
+      <button class="ghost" id="btnAiDice">🎲 Arvo idea</button>
+      <button class="ghost" id="btnAiMic">🎤 Sano ääneen</button>
+    </div>
+    <p class="ai-note" id="aiMicNote" style="display:none">🎤 Puheentunnistus ei ole käytössä tässä selaimessa — kirjoita idea tekstikenttään.</p>
+    <button class="ai-generate" id="btnAiGenerate">✨ Tee pelimalli</button>
+    <div id="aiReplaceRow" style="display:none">
+      <button class="pick" id="btnAiReplace" style="width:100%">🔁 Korvaa nykyinen kenttä: EI</button>
+      <p class="ai-note" style="margin-top:8px">Ilman korvausta AI tekee uuden pelin, eikä vanha pelisi katoa.</p>
+    </div>
+    <div id="aiThinking" aria-live="polite">
+      <div class="think-blocks"><span>🟫</span><span>🪙</span><span>🔑</span><span>👾</span><span>🏁</span></div>
+      <p>🤖 AI miettii ja rakentaa palikoita…</p>
+    </div>
+    <div id="aiSummary" aria-live="polite">
+      <h3>🎉 Pelimalli on valmis!</h3>
+      <p id="aiSummaryText"></p>
+      <p class="ai-edit-hint">🛠️ Palikat on ladattu editoriin. Voit itse laittaa lisää palikoita tai poistaa AI:n palikoita ennen pelaamista.</p>
+      <div class="d-btns">
+        <button class="primary" id="btnAiPlay">▶️ Pelaa heti</button>
+        <button class="ghost" id="btnAiEdit">🛠️ Muokkaa palikoita itse</button>
+        <button class="ghost" id="btnAiAgain">🔁 Tee uusi versio</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section id="play" class="screen">
+  <canvas id="gameCanvas"></canvas>
+  <div id="hud">
+    <div class="hud-box"><span id="hudLives">❤️❤️❤️</span><span id="hudCoins">🪙 0</span><span id="hudScore">⭐ 0</span><span id="hudKey"></span><span id="hudPowers"></span><span id="hudTime">⏱️ 0:00</span></div>
+    <span class="spacer"></span>
+    <button id="btnPause" aria-label="Tauko">⏸️</button>
+    <button id="btnRestart" aria-label="Aloita alusta">🔄</button>
+    <button id="btnExitPlay" aria-label="Takaisin valikkoon">🏠</button>
+  </div>
+  <div id="msg"></div>
+  <div id="controls">
+    <div class="ctl-group">
+      <button class="ctl" id="ctlLeft" aria-label="Liiku vasemmalle">◀</button>
+      <button class="ctl" id="ctlRight" aria-label="Liiku oikealle">▶</button>
+    </div>
+    <div class="ctl-group">
+      <button class="ctl jump" id="ctlJump" aria-label="Hyppää">⬆</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OVERLAYS ============ -->
+<div class="overlay" id="pauseOverlay">
+  <div class="dialog">
+    <div class="d-emoji">⏸️</div>
+    <h2>Tauko</h2>
+    <p id="pauseGameName"></p>
+    <div class="d-btns">
+      <button class="primary" id="btnResume">▶️ Jatka pelaamista</button>
+      <button class="ghost" id="btnPauseRestart">🔄 Aloita alusta</button>
+      <button class="ghost" id="btnPauseEdit">🛠️ Takaisin editoriin</button>
+      <button class="ghost" id="btnPauseMenu">🏠 Päävalikkoon</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="winOverlay">
+  <div class="dialog">
+    <div class="d-emoji">🏆</div>
+    <h2>Maaliin pääsit!</h2>
+    <p id="winText">Hienoa työtä!</p>
+    <div class="stats">
+      <span id="winCoins">🪙 0</span><span id="winTime">⏱️ 0:00</span><span id="winScore">⭐ 0</span>
+    </div>
+    <div class="d-btns">
+      <button class="primary" id="btnWinNext" style="display:none">➡️ Seuraava taso</button>
+      <button class="primary" id="btnWinAgain">🔄 Pelaa uudelleen</button>
+      <button class="ghost" id="btnWinEdit">🛠️ Muokkaa peliä</button>
+      <button class="ghost" id="btnWinMenu">🏠 Päävalikkoon</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="loseOverlay">
+  <div class="dialog">
+    <div class="d-emoji">💥</div>
+    <h2>Elämät loppuivat!</h2>
+    <p>Ei hätää — yritä uudelleen, kyllä se onnistuu!</p>
+    <div class="stats"><span id="loseCoins">🪙 0</span><span id="loseTime">⏱️ 0:00</span></div>
+    <div class="d-btns">
+      <button class="primary" id="btnLoseAgain">🔄 Yritä uudelleen</button>
+      <button class="ghost" id="btnLoseEdit">🛠️ Muokkaa peliä</button>
+      <button class="ghost" id="btnLoseMenu">🏠 Päävalikkoon</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="confirmOverlay">
+  <div class="dialog">
+    <div class="d-emoji" id="confirmEmoji">⚠️</div>
+    <h2 id="confirmTitle">Oletko varma?</h2>
+    <p id="confirmText"></p>
+    <div class="d-btns">
+      <button class="danger" id="btnConfirmYes">Kyllä</button>
+      <button class="ghost" id="btnConfirmNo">Peruuta</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="shareOverlay">
+  <div class="dialog">
+    <div class="d-emoji">🔗</div>
+    <h2>Jaa koodina</h2>
+    <p id="shareText">Kopioi koodi ja lähetä se kaverille. Kaveri liittää sen Omat pelit -sivun ”Tuo koodilla” -kenttään.</p>
+    <textarea class="share-code" id="shareCode" readonly aria-label="Pelin jakokoodi"></textarea>
+    <div class="d-btns">
+      <button class="primary" id="btnCopyShare">📋 Kopioi koodi</button>
+      <button class="ghost" id="btnCloseShare">Sulje</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast">💾 Tallennettu!</div>
+
+<script>
+"use strict";
+/* ================= CONSTANTS ================= */
+var COLS=28, ROWS=13, TILE=48;
+var SAVE_KEY="teeOmaPeliSave_v1";
+var THEMES=[
+  {id:"paiva",label:"☀️ Päivä"},
+  {id:"yo",label:"🌙 Yö"},
+  {id:"joulu",label:"🎄 Joulu"},
+  {id:"aavikko",label:"🏜️ Aavikko"},
+  {id:"avaruus",label:"🚀 Avaruus"},
+  {id:"linna",label:"🏰 Linna"},
+  {id:"viidakko",label:"🌴 Viidakko"},
+  {id:"talvi",label:"❄️ Talvi"},
+  {id:"tulivuori",label:"🌋 Tulivuori"},
+  {id:"meri",label:"🌊 Meri"}
+];
+var HEROES=["🦊","🐰","🐱","🐼","🐧","🦄","🤖","🦸","🐶","🎅","👽"];
+var TOOLS=[
+  {ch:".",icon:"🧽",label:"Tyhjä",group:"Rakenne"},
+  {ch:"#",icon:"🟫",label:"Maa",group:"Rakenne"},
+  {ch:"=",icon:"🪵",label:"Taso",group:"Rakenne"},
+  {ch:"I",icon:"🧊",label:"Jää (liukas)",group:"Rakenne"},
+  {ch:"X",icon:"🧱",label:"Hajoava palikka",group:"Rakenne"},
+  {ch:"M",icon:"🟪",label:"Liikkuva taso",group:"Rakenne"},
+  {ch:"b",icon:"🍄",label:"Pomppualusta",group:"Rakenne"},
+  {ch:"<",icon:"⬅️",label:"Liukuhihna vas.",group:"Rakenne"},
+  {ch:">",icon:"➡️",label:"Liukuhihna oik.",group:"Rakenne"},
+  {ch:"^",icon:"🔺",label:"Piikki",group:"Esteet"},
+  {ch:"V",icon:"🌋",label:"Laava",group:"Esteet"},
+  {ch:"D",icon:"🚪",label:"Lukittu ovi",group:"Esteet"},
+  {ch:"B",icon:"🧲",label:"Kytkinportti",group:"Esteet"},
+  {ch:"w",icon:"🔘",label:"Kytkin",group:"Esteet"},
+  {ch:"e",icon:"👾",label:"Vihollinen",group:"Esteet"},
+  {ch:"E",icon:"🦇",label:"Liikkuva viholl.",group:"Esteet"},
+  {ch:"o",icon:"🪙",label:"Kolikko",group:"Tavarat"},
+  {ch:"h",icon:"❤️",label:"Sydän",group:"Tavarat"},
+  {ch:"k",icon:"🔑",label:"Avain",group:"Tavarat"},
+  {ch:"*",icon:"⭐",label:"Tähti (bonus)",group:"Tavarat"},
+  {ch:"S",icon:"🚩",label:"Aloitus",group:"Tavarat"},
+  {ch:"G",icon:"🏁",label:"Maali",group:"Tavarat"},
+  {ch:"c",icon:"⛳",label:"Checkpoint",group:"Tavarat"},
+  {ch:"p",icon:"🌀",label:"Portaali",group:"Tavarat"},
+  {ch:"u",icon:"🛡️",label:"Kilpi",group:"Voimat"},
+  {ch:"r",icon:"⚡",label:"Nopeusvoima",group:"Voimat"},
+  {ch:"m",icon:"🧲",label:"Magneetti",group:"Voimat"},
+  {ch:"j",icon:"🪽",label:"Kaksoishyppy",group:"Voimat"},
+  {ch:"T",icon:"🌳",label:"Puu",group:"Koristeet"},
+  {ch:"L",icon:"☁️",label:"Pilvi",group:"Koristeet"},
+  {ch:"F",icon:"🌸",label:"Kukka",group:"Koristeet"},
+  {ch:"J",icon:"🎄",label:"Joulukuusi",group:"Koristeet"}
+];
+var PAL_GROUPS=["Rakenne","Esteet","Tavarat","Voimat","Koristeet"];
+function toolOf(ch){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].ch===ch)return TOOLS[i];return TOOLS[0];}
+function uid(){return "g"+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);}
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function fmtTime(s){s=Math.floor(s);return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
+
+/* ================= LEVELS ================= */
+function gridFromRows(rows){
+  var g=[];
+  for(var y=0;y<ROWS;y++){
+    var row=(rows[y]||"");
+    var arr=[];
+    for(var x=0;x<COLS;x++)arr.push(row.charAt(x)||".");
+    g.push(arr);
+  }
+  return g;
+}
+function exampleGrid(){
+  return gridFromRows([
+    "............................",
+    "....L..........L.......L....",
+    "............................",
+    "............................",
+    ".................k...h......",
+    "................=====.......",
+    "......o.o...........E.......",
+    ".....=====.....o.o.o........",
+    "..............=====...M.....",
+    "........................#...",
+    "..T........e.....c...o..D...",
+    ".S.p...F.....^^......p..D.GJ",
+    "############################"
+  ]);
+}
+function blankGrid(){
+  var g=gridFromRows([]);
+  for(var x=0;x<COLS;x++)g[ROWS-1][x]="#";
+  g[ROWS-2][1]="S";
+  g[ROWS-2][COLS-2]="G";
+  return g;
+}
+function randomGrid(){
+  var g=blankGrid(),x,y,i;
+  for(x=0;x<COLS;x++){g[ROWS-1][x]="#";}
+  /* platforms */
+  var plats=6+Math.floor(Math.random()*4);
+  for(i=0;i<plats;i++){
+    var px=2+Math.floor(Math.random()*(COLS-8));
+    var py=4+Math.floor(Math.random()*6);
+    var len=3+Math.floor(Math.random()*3);
+    for(x=px;x<Math.min(COLS-1,px+len);x++){
+      g[py][x]="=";
+      if(Math.random()<0.55&&g[py-1][x]===".")g[py-1][x]="o";
+    }
+  }
+  function put(ch,count,minY,maxY){
+    var tries=0,placed=0;
+    while(placed<count&&tries<200){
+      tries++;
+      x=2+Math.floor(Math.random()*(COLS-4));
+      y=minY+Math.floor(Math.random()*(maxY-minY+1));
+      if(g[y][x]==="."){g[y][x]=ch;placed++;}
+    }
+  }
+  put("o",10,2,ROWS-3);
+  put("^",3,ROWS-2,ROWS-2);
+  put("e",2,ROWS-2,ROWS-2);
+  put("E",1,3,6);
+  put("b",1,ROWS-2,ROWS-2);
+  put("h",1,2,6);
+  put("*",1,3,6);put("u",1,ROWS-2,ROWS-2);put("j",1,ROWS-2,ROWS-2);
+  put("I",3,ROWS-2,ROWS-2);put("X",1,ROWS-2,ROWS-2);
+  put("T",2,ROWS-2,ROWS-2);
+  put("F",3,ROWS-2,ROWS-2);
+  put("L",3,1,2);
+  /* key + door + checkpoint + portals */
+  put("k",1,2,5);
+  g[ROWS-2][COLS-4]="D";g[ROWS-3][COLS-4]="D";g[ROWS-4][COLS-4]="D";
+  if(g[ROWS-5][COLS-4]===".")g[ROWS-5][COLS-4]="#";
+  g[ROWS-2][Math.floor(COLS/2)]="c";
+  g[ROWS-2][3]="p";g[ROWS-2][COLS-7]="p";
+  g[ROWS-2][1]="S";g[ROWS-2][COLS-2]="G";
+  return g;
+}
+function newGame(name,grid){
+  var g0=grid||blankGrid();
+  return {id:uid(),name:name,theme:"paiva",hero:"🦊",gravity:100,jump:100,speed:100,
+          lives:3,music:true,sfx:true,grid:g0,editorLevel:0,
+          levels:[{name:"Taso 1",grid:g0}],bestScore:0,bestTime:0,bestStars:0,
+          updated:Date.now()};
+}
+function ensureLevels(g){
+  if(!g.levels||!g.levels.length){
+    g.levels=[{name:"Taso 1",grid:g.grid||blankGrid()}];
+  }
+  g.levels=g.levels.slice(0,30).map(function(lv,i){
+    if(!lv||typeof lv!=="object")lv={};
+    if(!lv.name)lv.name="Taso "+(i+1);
+    if(!lv.grid||lv.grid.length!==ROWS)lv.grid=blankGrid();
+    lv.grid=lv.grid.map(function(r){
+      var a=Array.isArray(r)?r:String(r).split("");
+      while(a.length<COLS)a.push(".");
+      return a.slice(0,COLS);
+    });
+    return lv;
+  });
+  if(typeof g.editorLevel!=="number"||g.editorLevel<0||g.editorLevel>=g.levels.length)g.editorLevel=0;
+  g.grid=g.levels[g.editorLevel].grid;
+  if(!g.bestScore)g.bestScore=0;
+  if(!g.bestTime)g.bestTime=0;
+  if(!g.bestStars)g.bestStars=0;
+}
+function syncGrid(g){
+  if(!g)return;
+  ensureLevelsLight(g);
+  g.levels[g.editorLevel].grid=g.grid;
+}
+function ensureLevelsLight(g){
+  if(!g.levels||!g.levels.length)g.levels=[{name:"Taso 1",grid:g.grid||blankGrid()}];
+  if(typeof g.editorLevel!=="number"||g.editorLevel<0||g.editorLevel>=g.levels.length)g.editorLevel=0;
+}
+function setEditorLevel(g,idx){
+  ensureLevels(g);
+  g.editorLevel=clamp(idx,0,g.levels.length-1);
+  g.grid=g.levels[g.editorLevel].grid;
+}
+
+/* ================= STATE + SAVE ================= */
+var state={games:[],currentId:null,graphics:"high"};
+var GRAPHICS_MODES=["low","medium","high","best"];
+function graphicsLabel(m){return m==="low"?"LOW":m==="medium"?"MEDIUM":m==="best"?"BEST PERFORMANCE":"HIGH";}
+function currentGame(){
+  for(var i=0;i<state.games.length;i++)if(state.games[i].id===state.currentId)return state.games[i];
+  return state.games[0]||null;
+}
+function save(showToast){
+  state.games.forEach(function(g){syncGrid(g);});
+  try{
+    localStorage.setItem(SAVE_KEY,JSON.stringify(state));
+    if(showToast)toast("💾 Tallennettu!");
+  }catch(e){ if(showToast)toast("⚠️ Tallennus epäonnistui"); }
+  updateMenuLabels();
+}
+var saveTimer=null;
+function autosave(){
+  var g=currentGame(); if(g){g.updated=Date.now();syncGrid(g);}
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(function(){save(false);},350);
+}
+function loadState(){
+  try{
+    var raw=localStorage.getItem(SAVE_KEY);
+    if(raw){
+      var parsed=JSON.parse(raw);
+      if(parsed&&parsed.games&&parsed.games.length){
+        state=parsed;
+        if(!state.graphics||GRAPHICS_MODES.indexOf(state.graphics)<0)state.graphics="high";
+        /* repair + migrate old single-level games to level 1 */
+        state.games.forEach(function(g){
+          if(!g.grid||g.grid.length!==ROWS)g.grid=exampleGrid();
+          g.grid=g.grid.map(function(r){
+            var a=Array.isArray(r)?r:String(r).split("");
+            while(a.length<COLS)a.push(".");
+            return a.slice(0,COLS);
+          });
+          ensureLevels(g);
+          if(!g.theme)g.theme="paiva";
+          if(!g.hero)g.hero="🦊";
+          if(!g.gravity)g.gravity=100;
+          if(!g.jump)g.jump=100;
+          if(!g.speed)g.speed=100;
+          if(!g.lives)g.lives=3;
+          if(g.music===undefined)g.music=true;
+          if(g.sfx===undefined)g.sfx=true;
+        });
+        if(!currentGame())state.currentId=state.games[0].id;
+        return;
+      }
+    }
+  }catch(e){}
+  var ex=newGame("⭐ Esimerkkipeli",exampleGrid());
+  ex.levels.push({name:"Uudet voimat",grid:gridFromRows([
+    "............................",
+    "....L..........L.......L....",
+    "............................",
+    "..........*.................",
+    ".........=====....j.........",
+    "....u..........=====...m....",
+    "...====..o.o.......o.o......",
+    "..........====..X...........",
+    ".....r..........X....w..B...",
+    "........................B...",
+    "..T.....e....>>....VV...B...",
+    ".S..F....III....^^......B.GJ",
+    "############################"
+  ])});
+  state={games:[ex],currentId:ex.id,graphics:"high"};
+  save(false);
+}
+
+/* ================= AUDIO ================= */
+var audioCtx=null,masterGain=null,musicTimer=null,musicStep=0;
+function ensureAudio(){
+  if(audioCtx){if(audioCtx.state==="suspended")audioCtx.resume();return;}
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    audioCtx=new AC();
+    masterGain=audioCtx.createGain();
+    masterGain.gain.value=0.5;
+    masterGain.connect(audioCtx.destination);
+  }catch(e){}
+}
+function tone(freq,dur,type,vol,when,slideTo){
+  if(!audioCtx)return;
+  var t=audioCtx.currentTime+(when||0);
+  var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+  if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+  g.gain.setValueAtTime(vol||0.18,t);
+  g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  o.connect(g);g.connect(masterGain);
+  o.start(t);o.stop(t+dur+0.02);
+}
+function sfx(name){
+  var g=currentGame();
+  if(g&&!g.sfx)return;
+  ensureAudio();if(!audioCtx)return;
+  if(name==="jump")tone(320,0.18,"square",0.10,0,720);
+  else if(name==="coin"){tone(988,0.09,"square",0.10);tone(1319,0.22,"square",0.10,0.08);}
+  else if(name==="hurt")tone(300,0.3,"sawtooth",0.14,0,90);
+  else if(name==="key"){tone(784,0.12,"triangle",0.16);tone(1047,0.12,"triangle",0.16,0.1);tone(1568,0.25,"triangle",0.16,0.2);}
+  else if(name==="door")tone(196,0.35,"triangle",0.18,0,392);
+  else if(name==="bounce")tone(200,0.28,"sine",0.2,0,900);
+  else if(name==="portal"){tone(1200,0.3,"sine",0.12,0,300);tone(300,0.3,"sine",0.12,0.15,1200);}
+  else if(name==="heart"){tone(659,0.14,"triangle",0.16);tone(880,0.28,"triangle",0.16,0.12);}
+  else if(name==="checkpoint")tone(880,0.2,"triangle",0.15);
+  else if(name==="stomp")tone(500,0.16,"square",0.12,0,140);
+  else if(name==="click")tone(660,0.07,"triangle",0.10);
+  else if(name==="win"){[523,659,784,1047,784,1047].forEach(function(f,i){tone(f,0.28,"triangle",0.17,i*0.14);});}
+  else if(name==="power"){[659,880,1175].forEach(function(f,i){tone(f,0.18,"triangle",0.15,i*0.08);});}
+  else if(name==="switch"){tone(440,0.1,"square",0.1);tone(880,0.18,"square",0.1,0.09);}
+  else if(name==="star"){[1047,1319,1568,2093].forEach(function(f,i){tone(f,0.22,"triangle",0.16,i*0.09);});}
+  else if(name==="levelclear"){[523,659,784,1047].forEach(function(f,i){tone(f,0.3,"triangle",0.17,i*0.13);});}
+  else if(name==="shield")tone(523,0.25,"sine",0.16,0,784);
+  else if(name==="lose"){[440,392,330,262].forEach(function(f,i){tone(f,0.32,"triangle",0.16,i*0.18);});}
+}
+var MELODY=[523,587,659,784,659,587,523,587,659,659,587,587,523,0,392,0];
+var BASS=[131,0,196,0,147,0,196,0,131,0,196,0,165,0,196,0];
+function musicShouldPlay(){
+  var g=currentGame();
+  if(!g||!g.music)return false;
+  if(play.running&&play.paused)return false;
+  return screen==="menu"||screen==="play"||screen==="editor"||screen==="ai";
+}
+function updateMusic(){
+  if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
+  if(!audioCtx||!musicShouldPlay())return;
+  musicTimer=setInterval(function(){
+    if(!musicShouldPlay()){updateMusic();return;}
+    var i=musicStep%MELODY.length;
+    if(MELODY[i])tone(MELODY[i],0.24,"triangle",0.07);
+    if(BASS[i])tone(BASS[i],0.3,"sine",0.09);
+    musicStep++;
+  },260);
+}
+
+/* ================= UI HELPERS ================= */
+var screen="menu";
+function $(id){return document.getElementById(id);}
+var toastTimer=null;
+function toast(text){
+  var t=$("toast");t.textContent=text;t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove("show");},1800);
+}
+var confirmCb=null;
+function askConfirm(emoji,title,text,yesLabel,cb){
+  $("confirmEmoji").textContent=emoji;
+  $("confirmTitle").textContent=title;
+  $("confirmText").textContent=text;
+  $("btnConfirmYes").textContent=yesLabel;
+  confirmCb=cb;
+  $("confirmOverlay").classList.add("active");
+}
+$("btnConfirmYes").addEventListener("click",function(){
+  $("confirmOverlay").classList.remove("active");
+  sfx("click");
+  if(confirmCb)confirmCb();
+  confirmCb=null;
+});
+$("btnConfirmNo").addEventListener("click",function(){
+  $("confirmOverlay").classList.remove("active");
+  sfx("click");confirmCb=null;
+});
+function showScreen(name){
+  screen=name;
+  ["menu","editor","games","help","play","ai"].forEach(function(s){
+    $(s).classList.toggle("active",s===name);
+  });
+  document.body.classList.toggle("locked",name==="play");
+  window.scrollTo(0,0);
+  if(name==="editor"){syncEditorUI();resizeEditor();}
+  if(name==="games")renderGamesList();
+  if(name==="menu")updateMenuLabels();
+  updateMusic();
+}
+function updateMenuLabels(){
+  var g=currentGame();
+  $("menuCurrentName").textContent=g?("▶ "+g.name):"";
+  var n=state.games.length;
+  $("menuGamesCount").textContent=n+(n===1?" peli tallennettu":" peliä tallennettu");
+  var snd=g&&(g.music||g.sfx);
+  $("btnSoundMenu").textContent=snd?"🔊 Äänet: päällä":"🔇 Äänet: pois";
+  $("btnGraphicsMenu").textContent="🎨 Grafiikka: "+graphicsLabel(state.graphics);
+  if(g){ensureLevelsLight(g);$("menuCurrentName").textContent="▶ "+g.name+(g.levels.length>1?" • "+g.levels.length+" tasoa":"")+(g.bestStars?" • ⭐"+g.bestStars:"");}
+}
+document.querySelectorAll("[data-go]").forEach(function(b){
+  b.addEventListener("click",function(){ensureAudio();sfx("click");showScreen(b.getAttribute("data-go"));});
+});
+document.addEventListener("pointerdown",function(){ensureAudio();updateMusic();},{once:false});
+
+/* ================= DRAWING ================= */
+function themeColors(theme){
+  if(theme==="yo")return{sky1:"#0b1035",sky2:"#2b2a6b",hill:"#1d2b53",ground:"#3b3f63",grass:"#4c5a8a",dirt:"#2e3350"};
+  if(theme==="joulu")return{sky1:"#123a6d",sky2:"#3d7bd6",hill:"#dceefc",ground:"#ffffff",grass:"#eef7ff",dirt:"#b8d4ea"};
+  if(theme==="aavikko")return{sky1:"#f7b733",sky2:"#fc4a1a",hill:"#e8a04c",ground:"#f2c572",grass:"#ffd98a",dirt:"#d99a4e"};
+  if(theme==="avaruus")return{sky1:"#050514",sky2:"#1b1040",hill:"#241a4d",ground:"#4a3f78",grass:"#6d5fb8",dirt:"#352a5c"};
+  if(theme==="linna")return{sky1:"#334155",sky2:"#94a3b8",hill:"#475569",ground:"#64748b",grass:"#94a3b8",dirt:"#475569"};
+  if(theme==="viidakko")return{sky1:"#14532d",sky2:"#4ade80",hill:"#166534",ground:"#365314",grass:"#22c55e",dirt:"#3f6212"};
+  if(theme==="talvi")return{sky1:"#7dd3fc",sky2:"#e0f2fe",hill:"#f0f9ff",ground:"#ffffff",grass:"#f8fafc",dirt:"#bae6fd"};
+  if(theme==="tulivuori")return{sky1:"#1c0a00",sky2:"#7c2d12",hill:"#431407",ground:"#57534e",grass:"#f97316",dirt:"#292524"};
+  if(theme==="meri")return{sky1:"#0369a1",sky2:"#7dd3fc",hill:"#0ea5e9",ground:"#fde68a",grass:"#fef3c7",dirt:"#d97706"};
+  return{sky1:"#4db2ff",sky2:"#bfe9ff",hill:"#7ed491",ground:"#8a5a33",grass:"#3fbf4f",dirt:"#6e4525"};
+}
+var qualityFactor=1,fpsAvg=60;
+function particleScale(){
+  if(state.graphics==="low")return 0.25;
+  if(state.graphics==="medium")return 0.6;
+  if(state.graphics==="best")return qualityFactor;
+  return 1;
+}
+function detailLevel(){
+  if(state.graphics==="low")return 0;
+  if(state.graphics==="medium")return 1;
+  if(state.graphics==="best")return qualityFactor<0.45?0:(qualityFactor<0.8?1:2);
+  return 2;
+}
+var decoStars=[];
+for(var si=0;si<140;si++)decoStars.push({x:Math.random(),y:Math.random()*0.75,r:Math.random()*1.8+0.6,tw:Math.random()*6.28});
+function drawBackground(ctx,w,h,theme,camX,time){
+  var c=themeColors(theme);
+  var grad=ctx.createLinearGradient(0,0,0,h);
+  grad.addColorStop(0,c.sky1);grad.addColorStop(1,c.sky2);
+  ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+  var par=camX*0.25;
+  if((theme==="yo"||theme==="avaruus"||theme==="joulu"||theme==="linna")&&detailLevel()>0){
+    ctx.fillStyle="#fff";
+    decoStars.forEach(function(s){
+      var x=((s.x*w*1.4-par)% (w+40)+(w+40))%(w+40)-20;
+      ctx.globalAlpha=0.45+0.55*Math.abs(Math.sin(time*1.4+s.tw));
+      ctx.beginPath();ctx.arc(x,s.y*h,s.r,0,6.29);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+  }
+  if(theme==="paiva"||theme==="aavikko"){
+    ctx.fillStyle="#fff7ae";
+    ctx.beginPath();ctx.arc(w*0.84-(par*0.1%(w*0.2)),h*0.16,Math.min(w,h)*0.07+16,0,6.29);ctx.fill();
+    ctx.fillStyle="rgba(255,240,150,.35)";
+    ctx.beginPath();ctx.arc(w*0.84-(par*0.1%(w*0.2)),h*0.16,Math.min(w,h)*0.11+24,0,6.29);ctx.fill();
+  }
+  if(theme==="yo"||theme==="joulu"){
+    ctx.fillStyle="#fef9c3";
+    ctx.beginPath();ctx.arc(w*0.85,h*0.15,26,0,6.29);ctx.fill();
+    ctx.fillStyle=c.sky1;
+    ctx.beginPath();ctx.arc(w*0.85+13,h*0.13,22,0,6.29);ctx.fill();
+  }
+  if(theme==="avaruus"){
+    ctx.fillStyle="#c084fc";ctx.beginPath();ctx.arc(w*0.8,h*0.2,30,0,6.29);ctx.fill();
+    ctx.strokeStyle="#f0abfc";ctx.lineWidth=6;
+    ctx.beginPath();ctx.ellipse(w*0.8,h*0.2,52,14,-0.35,0,6.29);ctx.stroke();
+    ctx.fillStyle="#38bdf8";ctx.beginPath();ctx.arc(w*0.14,h*0.3,18,0,6.29);ctx.fill();
+  }
+  /* far parallax silhouettes per theme */
+  if(detailLevel()>0){
+    var far=camX*0.12;
+    ctx.fillStyle=(theme==="paiva"||theme==="viidakko")?"rgba(21,101,52,.38)":"rgba(0,0,0,.2)";
+    if(theme==="linna"){
+      for(var li=0;li<4;li++){
+        var lx=((li*340+40-far)%(w+340)+(w+340))%(w+340)-170,lb=h*0.88;
+        ctx.fillRect(lx,lb-150,90,150);ctx.fillRect(lx-14,lb-190,34,190);ctx.fillRect(lx+70,lb-190,34,190);
+        ctx.beginPath();ctx.moveTo(lx-18,lb-190);ctx.lineTo(lx+3,lb-232);ctx.lineTo(lx+24,lb-190);ctx.closePath();ctx.fill();
+        ctx.beginPath();ctx.moveTo(lx+66,lb-190);ctx.lineTo(lx+87,lb-232);ctx.lineTo(lx+108,lb-190);ctx.closePath();ctx.fill();
+        ctx.fillStyle="rgba(253,224,71,.85)";
+        ctx.fillRect(lx+36,lb-118,14,20);ctx.fillRect(lx-4,lb-160,10,14);ctx.fillRect(lx+82,lb-160,10,14);
+        ctx.fillStyle="rgba(0,0,0,.22)";
+      }
+    }else if(theme==="tulivuori"){
+      for(var vi=0;vi<3;vi++){
+        var vx=((vi*460+80-far)%(w+460)+(w+460))%(w+460)-230,vb=h*0.9;
+        ctx.beginPath();ctx.moveTo(vx,vb);ctx.lineTo(vx+120,vb-230);ctx.lineTo(vx+160,vb-230);ctx.lineTo(vx+290,vb);ctx.closePath();ctx.fill();
+        ctx.fillStyle="rgba(249,115,22,.9)";
+        ctx.beginPath();ctx.moveTo(vx+118,vb-232);ctx.lineTo(vx+162,vb-232);ctx.lineTo(vx+150,vb-196);ctx.lineTo(vx+132,vb-196);ctx.closePath();ctx.fill();
+        ctx.fillStyle="rgba(0,0,0,.22)";
+      }
+    }else if(theme==="viidakko"||theme==="paiva"){
+      for(var ti=0;ti<7;ti++){
+        var tx2=((ti*190+30-far)%(w+200)+(w+200))%(w+200)-100,tb=h*0.9;
+        ctx.fillRect(tx2-4,tb-52,8,52);
+        ctx.beginPath();ctx.arc(tx2,tb-72,30,0,6.29);ctx.arc(tx2-24,tb-54,21,0,6.29);ctx.arc(tx2+24,tb-54,21,0,6.29);ctx.fill();
+      }
+    }else if(theme==="meri"){
+      ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=3;
+      for(var wi=0;wi<5;wi++){
+        ctx.beginPath();
+        for(var wx=0;wx<=w;wx+=18){
+          var wy2=h*(0.72+wi*0.05)+Math.sin((wx+camX*0.3+time*60)*0.03+wi)*5;
+          if(wx===0)ctx.moveTo(wx,wy2);else ctx.lineTo(wx,wy2);
+        }
+        ctx.stroke();
+      }
+    }else{
+      /* mountains */
+      ctx.beginPath();ctx.moveTo(0,h*0.9);
+      for(var mi=0;mi<=8;mi++){
+        var mx=mi*(w/8)-((far)%(w/8));
+        ctx.lineTo(mx,h*0.9-((mi%3)+1)*h*0.09);
+        ctx.lineTo(mx+w/16,h*0.9);
+      }
+      ctx.lineTo(w,h*0.9);ctx.closePath();ctx.fill();
+    }
+  }
+  /* clouds / hills */
+  ctx.fillStyle="rgba(255,255,255,.85)";
+  if(theme!=="avaruus"){
+    for(var i=0;i<6;i++){
+      var cx=((i*263+80-par*0.6)%(w+220)+(w+220))%(w+220)-110;
+      var cy=h*(0.1+ (i%3)*0.09);
+      ctx.beginPath();
+      ctx.ellipse(cx,cy,42,17,0,0,6.29);
+      ctx.ellipse(cx+30,cy+5,32,14,0,0,6.29);
+      ctx.ellipse(cx-32,cy+6,30,13,0,0,6.29);
+      ctx.fill();
+    }
+  }
+  ctx.fillStyle=c.hill;
+  ctx.beginPath();ctx.moveTo(0,h);
+  for(var hx=0;hx<=w;hx+=24){
+    var wy=h*0.86-Math.sin((hx+par)*0.008)*h*0.06-Math.sin((hx+par)*0.021)*h*0.025;
+    ctx.lineTo(hx,wy);
+  }
+  ctx.lineTo(w,h);ctx.closePath();ctx.fill();
+  if(theme==="joulu"){
+    ctx.fillStyle="rgba(255,255,255,.95)";
+    for(var fi=0;fi<70;fi++){
+      var fx=((fi*97+time*36)%(w+20)+(w+20))%(w+20)-10;
+      var fy=((fi*61+time*55)%(h+20)+(h+20))%(h+20)-10;
+      ctx.beginPath();ctx.arc(fx,fy,2.2,0,6.29);ctx.fill();
+    }
+  }
+  if(theme==="talvi"||theme==="joulu"){
+    if(detailLevel()>0){ctx.fillStyle="rgba(255,255,255,.95)";
+    for(var sfi=0;sfi<Math.round(50*particleScale())+10;sfi++){
+      var sfx=((sfi*83+time*30)%(w+20)+(w+20))%(w+20)-10;
+      var sfy=((sfi*57+time*48)%(h+20)+(h+20))%(h+20)-10;
+      ctx.beginPath();ctx.arc(sfx,sfy,2,0,6.29);ctx.fill();
+    }}
+  }
+  if(theme==="aavikko"&&detailLevel()>0){
+    ctx.strokeStyle="rgba(255,220,150,.5)";ctx.lineWidth=2;
+    for(var sdi=0;sdi<24;sdi++){
+      var sdx=((sdi*131-time*140)%(w+60)+(w+60))%(w+60)-30;
+      var sdy=h*0.55+((sdi*47)%Math.max(40,h*0.35));
+      ctx.beginPath();ctx.moveTo(sdx,sdy);ctx.lineTo(sdx+22,sdy-3);ctx.stroke();
+    }
+  }
+  if(theme==="tulivuori"&&detailLevel()>0){
+    ctx.fillStyle="rgba(251,146,60,.9)";
+    for(var emi=0;emi<26;emi++){
+      var emx=((emi*97+time*22)%(w+20)+(w+20))%(w+20)-10;
+      var emy=h-(((emi*61+time*70)%(h+20)+(h+20))%(h+20));
+      ctx.beginPath();ctx.arc(emx,emy,2.1,0,6.29);ctx.fill();
+    }
+  }
+  if(theme==="aavikko"){
+    ctx.fillStyle="#2e7d32";
+    for(var ci=0;ci<4;ci++){
+      var ccx=((ci*389+120-par)%(w+160)+(w+160))%(w+160)-80;
+      var base=h*0.93;
+      ctx.fillRect(ccx-5,base-56,10,56);
+      ctx.fillRect(ccx-20,base-42,8,24);ctx.fillRect(ccx-20,base-42,16,8);
+      ctx.fillRect(ccx+12,base-48,8,26);ctx.fillRect(ccx+4,base-30,16,8);
+    }
+  }
+}
+function drawEmoji(ctx,emoji,cx,cy,size,flip){
+  ctx.save();
+  ctx.translate(cx,cy);
+  if(flip)ctx.scale(-1,1);
+  ctx.font=size+"px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(emoji,0,1);
+  ctx.restore();
+}
+function drawTile(ctx,ch,px,py,size,theme,time,opts){
+  opts=opts||{};
+  var c=themeColors(theme);
+  var cx=px+size/2,cy=py+size/2;
+  if(ch==="#"){
+    ctx.fillStyle=c.dirt;ctx.fillRect(px,py,size,size);
+    ctx.fillStyle=c.grass;ctx.fillRect(px,py,size,size*0.3);
+    ctx.fillStyle="rgba(0,0,0,.18)";
+    var seed=((px*7+py*13)%17);
+    ctx.beginPath();ctx.arc(px+size*(0.25+seed*0.03),py+size*0.62,size*0.07,0,6.29);ctx.fill();
+    ctx.beginPath();ctx.arc(px+size*0.72,py+size*0.8,size*0.06,0,6.29);ctx.fill();
+    ctx.strokeStyle="rgba(0,0,0,.15)";ctx.lineWidth=1;ctx.strokeRect(px+0.5,py+0.5,size-1,size-1);
+  }else if(ch==="="){
+    ctx.fillStyle="#a16207";ctx.fillRect(px,py+size*0.08,size,size*0.34);
+    ctx.fillStyle="#ca8a04";ctx.fillRect(px,py+size*0.08,size,size*0.14);
+    ctx.fillStyle="rgba(0,0,0,.25)";
+    ctx.fillRect(px+size*0.08,py+size*0.2,3,3);ctx.fillRect(px+size*0.88,py+size*0.2,3,3);
+  }else if(ch==="^"){
+    ctx.fillStyle="#94a3b8";
+    for(var i=0;i<3;i++){
+      ctx.beginPath();
+      ctx.moveTo(px+i*size/3,py+size);
+      ctx.lineTo(px+i*size/3+size/6,py+size*0.22);
+      ctx.lineTo(px+(i+1)*size/3,py+size);
+      ctx.closePath();ctx.fill();
+    }
+    ctx.fillStyle="#64748b";ctx.fillRect(px,py+size*0.88,size,size*0.12);
+  }else if(ch==="o"){
+    var sq=Math.abs(Math.cos(time*3.2+px*0.05));
+    ctx.save();ctx.translate(cx,cy+Math.sin(time*3+px*0.04)*2);ctx.scale(0.35+0.65*sq,1);
+    ctx.fillStyle="#facc15";ctx.beginPath();ctx.arc(0,0,size*0.3,0,6.29);ctx.fill();
+    ctx.strokeStyle="#b45309";ctx.lineWidth=Math.max(2,size*0.06);ctx.stroke();
+    if(detailLevel()>1){ctx.fillStyle="rgba(250,204,21,.35)";ctx.beginPath();ctx.arc(0,0,size*0.44,0,6.29);ctx.fill();}
+    ctx.fillStyle="#b45309";ctx.font="900 "+(size*0.34)+"px sans-serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("€",0,1);
+    ctx.restore();
+  }else if(ch==="h"){
+    drawEmoji(ctx,"❤️",cx,cy+Math.sin(time*3.4+px)*2,size*0.78);
+  }else if(ch==="k"){
+    if(detailLevel()>0){ctx.fillStyle="rgba(253,224,71,"+(0.28+0.16*Math.sin(time*5+py))+")";
+      ctx.beginPath();ctx.arc(cx,cy,size*0.48,0,6.29);ctx.fill();}
+    drawEmoji(ctx,"🔑",cx,cy+Math.sin(time*3+py)*2.5,size*0.8);
+  }else if(ch==="D"){
+    ctx.fillStyle="#7c2d12";ctx.fillRect(px+size*0.08,py,size*0.84,size);
+    ctx.fillStyle="#9a3412";ctx.fillRect(px+size*0.16,py+size*0.08,size*0.68,size*0.84);
+    ctx.strokeStyle="rgba(0,0,0,.35)";ctx.lineWidth=2;
+    ctx.strokeRect(px+size*0.16,py+size*0.08,size*0.68,size*0.84);
+    drawEmoji(ctx,"🔒",cx,cy,size*0.52);
+  }else if(ch==="G"){
+    ctx.fillStyle="#e2e8f0";ctx.fillRect(cx-2,py+size*0.06,4,size*0.94);
+    var wave=Math.sin(time*6)*3;
+    for(var ry=0;ry<3;ry++)for(var rx=0;rx<4;rx++){
+      ctx.fillStyle=(rx+ry)%2?"#111827":"#ffffff";
+      ctx.fillRect(cx+2+rx*size*0.11,py+size*0.08+ry*size*0.12+wave*(rx/4),size*0.11,size*0.12);
+    }
+    drawEmoji(ctx,"🏁",cx,py+size*0.82,size*0.4);
+  }else if(ch==="S"){
+    ctx.fillStyle="#e2e8f0";ctx.fillRect(cx-2,py+size*0.1,4,size*0.9);
+    ctx.fillStyle="#22c55e";
+    ctx.beginPath();ctx.moveTo(cx+2,py+size*0.1);ctx.lineTo(cx+size*0.46,py+size*0.26);ctx.lineTo(cx+2,py+size*0.42);ctx.closePath();ctx.fill();
+    if(opts.editor)drawEmoji(ctx,"🚩",cx,py+size*0.78,size*0.42);
+  }else if(ch==="e"){
+    drawEmoji(ctx,"👾",cx,cy+Math.sin(time*7+px)*1.5,size*0.86,opts.flip);
+  }else if(ch==="E"){
+    drawEmoji(ctx,"🦇",cx,cy+Math.sin(time*9+px)*3,size*0.86,opts.flip);
+  }else if(ch==="M"){
+    ctx.fillStyle="#7c3aed";ctx.fillRect(px,py+size*0.14,size,size*0.4);
+    ctx.fillStyle="#a78bfa";ctx.fillRect(px,py+size*0.14,size,size*0.16);
+    ctx.fillStyle="#fff";ctx.font="900 "+(size*0.3)+"px sans-serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("◀ ▶",cx,py+size*0.36);
+  }else if(ch==="b"){
+    drawEmoji(ctx,"🍄",cx,py+size*0.62,size*0.92);
+  }else if(ch==="p"){
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(time*2.4);
+    for(var a=0;a<3;a++){
+      ctx.strokeStyle=["#22d3ee","#e879f9","#818cf8"][a];
+      ctx.lineWidth=Math.max(3,size*0.09);
+      ctx.beginPath();ctx.arc(0,0,size*(0.36-a*0.1),a*2.1,a*2.1+4.2);ctx.stroke();
+    }
+    ctx.restore();
+  }else if(ch==="c"){
+    ctx.fillStyle="#e2e8f0";ctx.fillRect(cx-2,py+size*0.14,4,size*0.86);
+    ctx.fillStyle=opts.active?"#22c55e":"#f97316";
+    ctx.beginPath();ctx.moveTo(cx+2,py+size*0.14);ctx.lineTo(cx+size*0.42,py+size*0.3);ctx.lineTo(cx+2,py+size*0.46);ctx.closePath();ctx.fill();
+    drawEmoji(ctx,"⛳",cx,py+size*0.8,size*0.38);
+  }else if(ch==="I"){
+    ctx.fillStyle="#bae6fd";ctx.fillRect(px,py,size,size);
+    ctx.fillStyle="#e0f2fe";ctx.fillRect(px,py,size,size*0.32);
+    ctx.strokeStyle="rgba(2,132,199,.55)";ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(px+size*0.15,py+size*0.75);ctx.lineTo(px+size*0.5,py+size*0.45);ctx.lineTo(px+size*0.85,py+size*0.7);ctx.stroke();
+    ctx.strokeStyle="rgba(255,255,255,.8)";ctx.strokeRect(px+1,py+1,size-2,size-2);
+  }else if(ch==="V"){
+    ctx.fillStyle="#dc2626";ctx.fillRect(px,py+size*0.25,size,size*0.75);
+    ctx.fillStyle="#f97316";
+    ctx.beginPath();ctx.moveTo(px,py+size*0.3);
+    for(var lvi=0;lvi<=4;lvi++)ctx.lineTo(px+lvi*size/4,py+size*0.3+Math.sin(time*5+lvi*1.6+px*0.05)*size*0.07);
+    ctx.lineTo(px+size,py+size);ctx.lineTo(px,py+size);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#fde047";
+    ctx.beginPath();ctx.arc(px+size*(0.3+0.2*Math.sin(time*3+px)),py+size*0.62,size*0.09,0,6.29);ctx.fill();
+    ctx.beginPath();ctx.arc(px+size*0.72,py+size*(0.78+0.06*Math.cos(time*4+py)),size*0.07,0,6.29);ctx.fill();
+  }else if(ch==="X"){
+    ctx.fillStyle="#b45309";ctx.fillRect(px,py,size,size);
+    ctx.fillStyle="#d97706";ctx.fillRect(px,py,size,size*0.3);
+    ctx.strokeStyle="rgba(0,0,0,.55)";ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.moveTo(px+size*0.2,py+size*0.15);ctx.lineTo(px+size*0.45,py+size*0.5);ctx.lineTo(px+size*0.3,py+size*0.85);
+    ctx.moveTo(px+size*0.8,py+size*0.2);ctx.lineTo(px+size*0.55,py+size*0.55);ctx.lineTo(px+size*0.75,py+size*0.9);
+    ctx.stroke();
+    if(opts.crumbling){ctx.fillStyle="rgba(0,0,0,.25)";ctx.fillRect(px,py,size,size*(opts.crumbling));}
+  }else if(ch==="<"||ch===">"){
+    ctx.fillStyle="#334155";ctx.fillRect(px,py+size*0.1,size,size*0.42);
+    ctx.fillStyle="#64748b";ctx.fillRect(px,py+size*0.1,size,size*0.14);
+    ctx.fillStyle="#facc15";ctx.font="900 "+(size*0.36)+"px sans-serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    var coff=((time*46)%(size*0.5))*(ch===">"?1:-1);
+    ctx.fillText(ch===">"?"▶▶":"◀◀",cx+coff-size*0.12,py+size*0.33);
+    ctx.beginPath();ctx.arc(px+size*0.2,py+size*0.62,size*0.09,0,6.29);ctx.arc(px+size*0.8,py+size*0.62,size*0.09,0,6.29);ctx.fill();
+  }else if(ch==="w"){
+    ctx.fillStyle="#475569";ctx.fillRect(px+size*0.18,py+size*0.68,size*0.64,size*0.24);
+    drawEmoji(ctx,opts.switchOn?"🟢":"🔘",cx,py+size*0.55,size*0.66);
+  }else if(ch==="B"){
+    ctx.fillStyle=opts.gateOpen?"rgba(100,116,139,.25)":"#475569";
+    ctx.fillRect(px+size*0.06,py,size*0.88,size);
+    ctx.fillStyle=opts.gateOpen?"rgba(148,163,184,.3)":"#94a3b8";
+    for(var gbi=0;gbi<3;gbi++)ctx.fillRect(px+size*(0.16+gbi*0.28),py,size*0.13,size);
+    ctx.fillRect(px+size*0.06,py+size*0.42,size*0.88,size*0.16);
+    if(!opts.gateOpen)drawEmoji(ctx,"🔘",cx,cy,size*0.44);
+  }else if(ch==="*"){
+    if(detailLevel()>0){ctx.fillStyle="rgba(253,224,71,"+(0.3+0.18*Math.sin(time*5+px))+")";
+      ctx.beginPath();ctx.arc(cx,cy,size*0.5,0,6.29);ctx.fill();}
+    drawEmoji(ctx,"⭐",cx,cy+Math.sin(time*3.4+px)*3,size*0.9);
+  }else if(ch==="u"){
+    drawEmoji(ctx,"🛡️",cx,cy+Math.sin(time*3+px)*2.5,size*0.84);
+  }else if(ch==="r"){
+    drawEmoji(ctx,"⚡",cx,cy+Math.sin(time*6+px)*2.5,size*0.84);
+  }else if(ch==="m"){
+    drawEmoji(ctx,"🧲",cx,cy+Math.sin(time*3+py)*2.5,size*0.84);
+  }else if(ch==="j"){
+    drawEmoji(ctx,"🪽",cx,cy+Math.sin(time*4+px)*3,size*0.88);
+  }else if(ch==="T"){
+    drawEmoji(ctx,"🌳",cx,py+size*0.42,size*1.25);
+  }else if(ch==="L"){
+    drawEmoji(ctx,"☁️",cx,cy,size*1.05);
+  }else if(ch==="F"){
+    drawEmoji(ctx,"🌸",cx,py+size*0.68,size*0.66);
+  }else if(ch==="J"){
+    drawEmoji(ctx,"🎄",cx,py+size*0.4,size*1.3);
+  }
+}
+
+/* ================= EDITOR ================= */
+var selectedTool="#";
+var undoStack=[],redoStack=[];
+var palGroup="Rakenne",editMode="paint",brushSize=1;
+var editorRevealStart=0;
+var editorView={zoom:1.7,pan:0}; /* pan in tiles */
+var editCanvas=$("editCanvas"),editCtx=editCanvas.getContext("2d");
+function pushUndo(keepRedo){
+  var g=currentGame();if(!g)return;
+  undoStack.push(JSON.stringify(g.grid));
+  if(undoStack.length>60)undoStack.shift();
+  if(!keepRedo)redoStack=[];
+}
+function buildPalette(){
+  var tabs=$("palTabs");tabs.innerHTML="";
+  PAL_GROUPS.forEach(function(gr){
+    var b=document.createElement("button");
+    b.className="pal-tab"+(gr===palGroup?" sel":"");
+    b.textContent=gr;
+    b.addEventListener("click",function(){ensureAudio();sfx("click");palGroup=gr;buildPalette();});
+    tabs.appendChild(b);
+  });
+  var pal=$("palette");pal.innerHTML="";
+  TOOLS.filter(function(t){return t.group===palGroup;}).forEach(function(t){
+    var b=document.createElement("button");
+    b.className="pal-btn"+(t.ch===selectedTool?" sel":"");
+    b.innerHTML='<span class="pi">'+t.icon+'</span><span class="pl">'+t.label+'</span>';
+    b.setAttribute("aria-label","Valitse pala: "+t.label);
+    b.addEventListener("click",function(){
+      ensureAudio();sfx("click");
+      selectedTool=t.ch;
+      if(editMode==="pipette"||editMode==="move")setEditMode("paint");
+      buildPalette();updateSelectedLabel();
+    });
+    pal.appendChild(b);
+  });
+}
+function setEditMode(mode){
+  editMode=mode;
+  document.querySelectorAll("#toolModeRow [data-mode]").forEach(function(b){
+    b.classList.toggle("sel",b.getAttribute("data-mode")===mode);
+  });
+  updateSelectedLabel();
+}
+function updateSelectedLabel(){
+  var t=toolOf(selectedTool);
+  var modeTxt=editMode==="fill"?"🪣 Täyttö: ":editMode==="pipette"?"💧 Pipetti — napauta palaa kentässä":editMode==="move"?"✋ Raahaa pala uuteen paikkaan":"Valittu: ";
+  $("selectedLabel").textContent=(editMode==="paint"||editMode==="fill")?modeTxt+t.icon+" "+t.label:modeTxt;
+}
+function editorMetrics(){
+  var w=editCanvas.clientWidth,h=editCanvas.clientHeight;
+  var fit=Math.min(w/COLS,h/ROWS);
+  var maxZoom=(h/ROWS)/fit;
+  var tile=fit*Math.min(editorView.zoom,maxZoom);
+  var viewTiles=w/tile;
+  var maxPan=Math.max(0,COLS-viewTiles);
+  editorView.pan=clamp(editorView.pan,0,maxPan);
+  var originX=-editorView.pan*tile;
+  var originY=Math.max(0,h-ROWS*tile-4);
+  return{w:w,h:h,tile:tile,originX:originX,originY:originY,maxPan:maxPan};
+}
+function resizeEditor(){
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var w=editCanvas.clientWidth,h=editCanvas.clientHeight;
+  if(!w||!h)return;
+  editCanvas.width=Math.round(w*dpr);editCanvas.height=Math.round(h*dpr);
+  editCtx.setTransform(dpr,0,0,dpr,0,0);
+  drawEditor();
+}
+function drawEditor(){
+  var g=currentGame();if(!g||screen!=="editor")return;
+  var m=editorMetrics(),time=performance.now()/1000;
+  drawBackground(editCtx,m.w,m.h,g.theme,editorView.pan*m.tile,time);
+  var revealP=editorRevealStart?(performance.now()-editorRevealStart)/800:1;
+  for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++){
+    var px=m.originX+x*m.tile,py=m.originY+y*m.tile;
+    if(px+m.tile<0||px>m.w)continue;
+    var ch=g.grid[y][x];
+    if(ch!=="."&&(revealP>=1||(x+y)/(COLS+ROWS)<=revealP))drawTile(editCtx,ch,px,py,m.tile,g.theme,time,{editor:true,gateOpen:false,switchOn:false});
+    editCtx.strokeStyle="rgba(255,255,255,.28)";editCtx.lineWidth=1;
+    editCtx.strokeRect(px+0.5,py+0.5,m.tile-1,m.tile-1);
+  }
+  var pr=$("panRange");
+  pr.max=Math.max(1,Math.round(m.maxPan*10));
+  pr.value=Math.round(editorView.pan*10);
+  pr.disabled=m.maxPan<=0.01;
+}
+var painting=false,paintMoved=false,lastPaintCell="",moveFrom=null;
+function cellAt(clientX,clientY){
+  var rect=editCanvas.getBoundingClientRect();
+  var m=editorMetrics();
+  var x=Math.floor((clientX-rect.left-m.originX)/m.tile);
+  var y=Math.floor((clientY-rect.top-m.originY)/m.tile);
+  if(x<0||x>=COLS||y<0||y>=ROWS)return null;
+  return{x:x,y:y};
+}
+function setCell(g,x,y,ch){
+  if(x<0||x>=COLS||y<0||y>=ROWS)return;
+  if(ch==="S"||ch==="G"){
+    for(var yy=0;yy<ROWS;yy++)for(var xx=0;xx<COLS;xx++)
+      if(g.grid[yy][xx]===ch&&!(xx===x&&yy===y))g.grid[yy][xx]=".";
+  }
+  g.grid[y][x]=ch;
+}
+function floodFill(g,sx,sy,ch){
+  var target=g.grid[sy][sx];
+  if(target===ch)return false;
+  if(ch==="S"||ch==="G"){setCell(g,sx,sy,ch);return true;}
+  var stack=[[sx,sy]],seen={},changed=false;
+  while(stack.length){
+    var cur=stack.pop(),x=cur[0],y=cur[1],key=x+","+y;
+    if(seen[key]||x<0||x>=COLS||y<0||y>=ROWS)continue;
+    seen[key]=true;
+    if(g.grid[y][x]!==target)continue;
+    g.grid[y][x]=ch;changed=true;
+    stack.push([x+1,y],[x-1,y],[x,y+1],[x,y-1]);
+  }
+  return changed;
+}
+function paintAt(clientX,clientY){
+  var g=currentGame();if(!g)return;
+  var cell=cellAt(clientX,clientY);if(!cell)return;
+  var x=cell.x,y=cell.y;
+  if(editMode==="pipette"){
+    selectedTool=g.grid[y][x];
+    palGroup=toolOf(selectedTool).group;
+    buildPalette();setEditMode("paint");
+    toast("💧 Kopioitu: "+toolOf(selectedTool).icon+" "+toolOf(selectedTool).label);
+    sfx("click");return;
+  }
+  if(editMode==="move"){
+    if(!moveFrom){
+      if(g.grid[y][x]==="."){toast("✋ Napauta ensin palaa, jonka haluat siirtää");return;}
+      moveFrom={x:x,y:y,ch:g.grid[y][x]};
+      toast("✋ "+toolOf(moveFrom.ch).icon+" valittu — napauta uusi paikka");
+      return;
+    }
+    if(moveFrom.x===x&&moveFrom.y===y){moveFrom=null;toast("Siirto peruttu");return;}
+    pushUndo();
+    g.grid[moveFrom.y][moveFrom.x]=".";
+    setCell(g,x,y,moveFrom.ch);
+    moveFrom=null;drawEditor();autosave();sfx("click");
+    toast("✋ Pala siirretty!");
+    return;
+  }
+  var key=x+","+y+","+selectedTool+","+editMode;
+  if(key===lastPaintCell)return;
+  lastPaintCell=key;
+  if(editMode==="fill"){
+    if(g.grid[y][x]===selectedTool)return;
+    pushUndo();
+    if(floodFill(g,x,y,selectedTool)){drawEditor();autosave();sfx("click");}
+    return;
+  }
+  /* paint with brush */
+  var changed=false;
+  for(var by=0;by<brushSize;by++)for(var bx=0;bx<brushSize;bx++){
+    var px2=x+bx,py2=y+by;
+    if(px2<COLS&&py2<ROWS&&g.grid[py2][px2]!==selectedTool)changed=true;
+  }
+  if(!changed)return;
+  if(!paintMoved){pushUndo();paintMoved=true;}
+  for(var by2=0;by2<brushSize;by2++)for(var bx2=0;bx2<brushSize;bx2++)
+    setCell(g,x+bx2,y+by2,selectedTool);
+  drawEditor();autosave();
+}
+editCanvas.addEventListener("pointerdown",function(e){
+  ensureAudio();
+  painting=true;paintMoved=false;lastPaintCell="";
+  try{editCanvas.setPointerCapture(e.pointerId);}catch(err){}
+  paintAt(e.clientX,e.clientY);
+  e.preventDefault();
+});
+editCanvas.addEventListener("pointermove",function(e){
+  if(painting&&(editMode==="paint"))paintAt(e.clientX,e.clientY);
+});
+function endPaint(e){
+  if(e&&editMode==="move"&&moveFrom&&painting){
+    var cell=cellAt(e.clientX,e.clientY);
+    if(cell&&!(cell.x===moveFrom.x&&cell.y===moveFrom.y)){
+      var g=currentGame();
+      pushUndo();
+      g.grid[moveFrom.y][moveFrom.x]=".";
+      setCell(g,cell.x,cell.y,moveFrom.ch);
+      moveFrom=null;drawEditor();autosave();sfx("click");
+      toast("✋ Pala siirretty!");
+    }
+  }
+  painting=false;lastPaintCell="";
+}
+editCanvas.addEventListener("pointerup",endPaint);
+editCanvas.addEventListener("pointercancel",endPaint);
+document.querySelectorAll("#toolModeRow [data-mode]").forEach(function(b){
+  b.addEventListener("click",function(){
+    ensureAudio();sfx("click");moveFrom=null;
+    setEditMode(b.getAttribute("data-mode"));
+  });
+});
+document.querySelectorAll(".brush-btn").forEach(function(b){
+  b.addEventListener("click",function(){
+    ensureAudio();sfx("click");
+    brushSize=parseInt(b.getAttribute("data-brush"),10);
+    document.querySelectorAll(".brush-btn").forEach(function(x){x.classList.toggle("sel",x===b);});
+    toast("🖌️ Sivellinkoko "+brushSize);
+  });
+});
+$("panRange").addEventListener("input",function(){
+  editorView.pan=parseFloat(this.value)/10;drawEditor();
+});
+$("btnZoomIn").addEventListener("click",function(){sfx("click");editorView.zoom=clamp(editorView.zoom*1.3,0.8,4);drawEditor();});
+$("btnZoomOut").addEventListener("click",function(){sfx("click");editorView.zoom=clamp(editorView.zoom/1.3,0.8,4);drawEditor();});
+$("btnUndo").addEventListener("click",function(){
+  var g=currentGame();if(!g||!undoStack.length){toast("Ei kumottavaa");return;}
+  redoStack.push(JSON.stringify(g.grid));
+  g.grid=JSON.parse(undoStack.pop());syncGrid(g);
+  sfx("click");drawEditor();autosave();toast("↩️ Kumottu");
+});
+$("btnRedo").addEventListener("click",function(){
+  var g=currentGame();if(!g||!redoStack.length){toast("Ei tehtävää uudelleen");return;}
+  undoStack.push(JSON.stringify(g.grid));
+  g.grid=JSON.parse(redoStack.pop());syncGrid(g);
+  sfx("click");drawEditor();autosave();toast("↪️ Tehty uudelleen");
+});
+$("btnShowAll").addEventListener("click",function(){
+  sfx("click");editorView.zoom=0.8;editorView.pan=0;drawEditor();
+  toast("🗺️ Koko kenttä näkyvissä");
+});
+$("btnClear").addEventListener("click",function(){
+  askConfirm("🗑️","Tyhjennetäänkö kenttä?","Kaikki palat poistetaan. Aloitus ja maali jäävät paikoilleen.","Kyllä, tyhjennä",function(){
+    var g=currentGame();pushUndo();g.grid=blankGrid();
+    drawEditor();autosave();toast("🗑️ Kenttä tyhjennetty");
+  });
+});
+$("btnRandom").addEventListener("click",function(){
+  askConfirm("🎲","Arvotaanko satunnainen kenttä?","Nykyinen kenttä korvataan uudella satunnaisella kentällä.","Kyllä, arvo kenttä",function(){
+    var g=currentGame();pushUndo();g.grid=randomGrid();
+    drawEditor();autosave();toast("🎲 Uusi satunnainen kenttä!");
+  });
+});
+$("btnExample").addEventListener("click",function(){
+  askConfirm("⭐","Palautetaanko esimerkkikenttä?","Nykyinen kenttä korvataan esimerkkikentällä.","Kyllä, palauta",function(){
+    var g=currentGame();pushUndo();g.grid=exampleGrid();
+    drawEditor();autosave();toast("⭐ Esimerkkikenttä palautettu");
+  });
+});
+function doSave(){var g=currentGame();if(g)g.updated=Date.now();save(true);sfx("click");}
+$("btnSaveTop").addEventListener("click",doSave);
+$("btnSaveBottom").addEventListener("click",doSave);
+$("btnTestPlay").addEventListener("click",function(){save(false);var g=currentGame();ensureLevels(g);startPlay(g.editorLevel,true);});
+
+/* settings UI */
+function buildPickRow(el,items,getVal,setVal){
+  el.innerHTML="";
+  items.forEach(function(it){
+    var b=document.createElement("button");
+    b.className="pick"+(it.cls?" "+it.cls:"")+(getVal()===it.value?" sel":"");
+    b.textContent=it.label;
+    b.addEventListener("click",function(){
+      ensureAudio();sfx("click");setVal(it.value);autosave();syncEditorUI();drawEditor();
+    });
+    el.appendChild(b);
+  });
+}
+function sliderLabel(v){
+  if(v<75)return"pieni ("+v+"%)";
+  if(v<95)return"hieman pieni ("+v+"%)";
+  if(v<=110)return"normaali ("+v+"%)";
+  if(v<=135)return"iso ("+v+"%)";
+  return"todella iso ("+v+"%)";
+}
+function syncEditorUI(){
+  var g=currentGame();if(!g)return;
+  $("gameName").value=g.name;
+  buildPickRow($("themeRow"),THEMES.map(function(t){return{label:t.label,value:t.id};}),
+    function(){return g.theme;},function(v){g.theme=v;});
+  buildPickRow($("heroRow"),HEROES.map(function(h){return{label:h,value:h,cls:"hero-pick"};}),
+    function(){return g.hero;},function(v){g.hero=v;});
+  buildPickRow($("livesRow"),[1,2,3,5,9].map(function(n){return{label:"❤️ × "+n,value:n};}),
+    function(){return g.lives;},function(v){g.lives=v;});
+  $("gravityRange").value=g.gravity;$("gravityVal").textContent=sliderLabel(g.gravity);
+  $("jumpRange").value=g.jump;$("jumpVal").textContent=sliderLabel(g.jump);
+  $("speedRange").value=g.speed;$("speedVal").textContent=sliderLabel(g.speed);
+  buildPickRow($("graphicsRow"),GRAPHICS_MODES.map(function(m){return{label:graphicsLabel(m),value:m};}),
+    function(){return state.graphics;},function(v){state.graphics=v;updateMenuLabels();});
+  renderLevelBar();
+  $("musicToggle").textContent=g.music?"🎵 Musiikki: päällä":"🎵 Musiikki: pois";
+  $("musicToggle").classList.toggle("sel",!!g.music);
+  $("sfxToggle").textContent=g.sfx?"🔊 Ääniefektit: päällä":"🔇 Ääniefektit: pois";
+  $("sfxToggle").classList.toggle("sel",!!g.sfx);
+  updateSelectedLabel();
+}
+$("gameName").addEventListener("input",function(){
+  var g=currentGame();if(!g)return;
+  g.name=this.value.trim()||"Nimetön peli";autosave();
+});
+[["gravityRange","gravity","gravityVal"],["jumpRange","jump","jumpVal"],["speedRange","speed","speedVal"]].forEach(function(cfg){
+  $(cfg[0]).addEventListener("input",function(){
+    var g=currentGame();if(!g)return;
+    g[cfg[1]]=parseInt(this.value,10);
+    $(cfg[2]).textContent=sliderLabel(g[cfg[1]]);
+    autosave();
+  });
+});
+$("musicToggle").addEventListener("click",function(){
+  var g=currentGame();g.music=!g.music;ensureAudio();sfx("click");
+  autosave();syncEditorUI();updateMusic();
+});
+$("sfxToggle").addEventListener("click",function(){
+  var g=currentGame();g.sfx=!g.sfx;ensureAudio();sfx("click");
+  autosave();syncEditorUI();
+});
+/* ---- levels ---- */
+function renderLevelBar(){
+  var g=currentGame();if(!g)return;
+  ensureLevels(g);
+  var bar=$("levelBar");bar.innerHTML="";
+  g.levels.forEach(function(lv,i){
+    var b=document.createElement("button");
+    b.className="level-tab"+(i===g.editorLevel?" sel":"");
+    b.textContent=(i+1)+". "+lv.name;
+    b.addEventListener("click",function(){
+      ensureAudio();sfx("click");
+      syncGrid(g);setEditorLevel(g,i);undoStack=[];redoStack=[];moveFrom=null;
+      editorView.pan=0;syncEditorUI();drawEditor();autosave();
+    });
+    bar.appendChild(b);
+  });
+  $("levelName").value=g.levels[g.editorLevel].name;
+}
+$("levelName").addEventListener("input",function(){
+  var g=currentGame();if(!g)return;ensureLevels(g);
+  g.levels[g.editorLevel].name=this.value.trim()||("Taso "+(g.editorLevel+1));
+  autosave();
+  var tabs=$("levelBar").children;
+  if(tabs[g.editorLevel])tabs[g.editorLevel].textContent=(g.editorLevel+1)+". "+g.levels[g.editorLevel].name;
+});
+$("btnLevelAdd").addEventListener("click",function(){
+  var g=currentGame();ensureLevels(g);syncGrid(g);
+  if(g.levels.length>=30){toast("Tasoja voi olla enintään 30");return;}
+  g.levels.push({name:"Taso "+(g.levels.length+1),grid:blankGrid()});
+  setEditorLevel(g,g.levels.length-1);undoStack=[];redoStack=[];
+  sfx("click");syncEditorUI();drawEditor();autosave();
+  toast("➕ Uusi taso "+g.levels.length+" lisätty!");
+});
+$("btnLevelCopy").addEventListener("click",function(){
+  var g=currentGame();ensureLevels(g);syncGrid(g);
+  if(g.levels.length>=30){toast("Tasoja voi olla enintään 30");return;}
+  var copy=JSON.parse(JSON.stringify(g.levels[g.editorLevel]));
+  copy.name=copy.name+" (kopio)";
+  g.levels.splice(g.editorLevel+1,0,copy);
+  setEditorLevel(g,g.editorLevel+1);undoStack=[];redoStack=[];
+  sfx("click");syncEditorUI();drawEditor();autosave();
+  toast("📋 Taso kopioitu!");
+});
+$("btnLevelDel").addEventListener("click",function(){
+  var g=currentGame();ensureLevels(g);
+  if(g.levels.length<=1){toast("Pelissä pitää olla vähintään yksi taso");return;}
+  var lv=g.levels[g.editorLevel];
+  askConfirm("🗑️","Poistetaanko taso?","“"+lv.name+"” poistetaan pysyvästi pelistä.","Kyllä, poista taso",function(){
+    g.levels.splice(g.editorLevel,1);
+    setEditorLevel(g,Math.min(g.editorLevel,g.levels.length-1));
+    undoStack=[];redoStack=[];
+    syncEditorUI();drawEditor();autosave();toast("🗑️ Taso poistettu");
+  });
+});
+function moveLevel(dir){
+  var g=currentGame();ensureLevels(g);syncGrid(g);
+  var i=g.editorLevel,j=i+dir;
+  if(j<0||j>=g.levels.length){toast(dir<0?"Taso on jo ensimmäinen":"Taso on jo viimeinen");return;}
+  var tmp=g.levels[i];g.levels[i]=g.levels[j];g.levels[j]=tmp;
+  setEditorLevel(g,j);
+  sfx("click");syncEditorUI();drawEditor();autosave();
+  toast("🎚️ Taso siirretty paikalle "+(j+1));
+}
+$("btnLevelLeft").addEventListener("click",function(){moveLevel(-1);});
+$("btnLevelRight").addEventListener("click",function(){moveLevel(1);});
+
+/* ---- level check + autofix ---- */
+function checkLevel(grid){
+  var warns=[];
+  var starts=findAll(grid,"S"),goals=findAll(grid,"G");
+  var keys=findAll(grid,"k"),doors=findAll(grid,"D"),portals=findAll(grid,"p");
+  var switches=findAll(grid,"w"),gates=findAll(grid,"B");
+  if(!starts.length)warns.push("🚩 Aloituspaikka puuttuu.");
+  if(starts.length>1)warns.push("🚩 Aloituspaikkoja on "+starts.length+" — vain yksi toimii.");
+  if(!goals.length)warns.push("🏁 Maali puuttuu.");
+  if(goals.length>1)warns.push("🏁 Maaleja on "+goals.length+" — vain yksi tarvitaan.");
+  if(doors.length&&!keys.length)warns.push("🔑 Lukittu ovi on kentässä, mutta avain puuttuu — maaliin ei pääse oven läpi.");
+  if(keys.length&&!doors.length)warns.push("🚪 Avain on kentässä, mutta lukittua ovea ei ole.");
+  if(portals.length===1)warns.push("🌀 Portaaleja on vain yksi — portaali tarvitsee parin.");
+  if(gates.length&&!switches.length)warns.push("🔘 Kytkinportti on kentässä, mutta kytkin puuttuu — portti ei aukea.");
+  if(switches.length&&!gates.length)warns.push("🧲 Kytkin on kentässä, mutta kytkinporttia ei ole.");
+  /* reachability: flood fill through non-solid, generous jump allowance */
+  if(starts.length&&goals.length){
+    var seen={},stack=[[starts[0].x,starts[0].y]],reached=false;
+    function passable(x,y){
+      if(x<0||x>=COLS||y<0||y>=ROWS)return false;
+      var ch=grid[y][x];
+      return ch!=="#"&&ch!=="I"&&ch!=="X"&&ch!=="B";
+    }
+    while(stack.length){
+      var cur=stack.pop(),x=cur[0],y=cur[1],key=x+","+y;
+      if(seen[key])continue;seen[key]=true;
+      if(grid[y][x]==="G"){reached=true;break;}
+      var dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,-1],[2,-1],[-2,-1],[1,-2],[-1,-2],[2,-2],[-2,-2],[0,-2],[0,-3],[3,0],[-3,0],[3,-2],[-3,-2]];
+      for(var di=0;di<dirs.length;di++){
+        var nx=x+dirs[di][0],ny=y+dirs[di][1];
+        if(passable(nx,ny))stack.push([nx,ny]);
+      }
+    }
+    if(!reached)warns.push("🏁 Maali näyttää saavuttamattomalta — tarkista seinät, ovi ja hypyt. (Tarkistus on arvio.)");
+  }
+  return warns;
+}
+function showCheck(){
+  var g=currentGame();if(!g)return;
+  var warns=checkLevel(g.grid);
+  var box=$("checkBox");
+  box.classList.add("active");
+  box.classList.toggle("ok",!warns.length);
+  box.innerHTML=warns.length?
+    "<b>🔎 Kentän tarkistus:</b><br>"+warns.map(function(w){return "⚠️ "+w;}).join("<br>")+"<br>Napauta 🩹 Korjaa automaattisesti, niin lisään puuttuvat palat."
+    :"✅ <b>Kenttä näyttää hyvältä!</b> Aloitus, maali ja tärkeät palat ovat paikallaan.";
+  return warns;
+}
+$("btnCheck").addEventListener("click",function(){ensureAudio();sfx("click");showCheck();});
+$("btnAutoFix").addEventListener("click",function(){
+  var g=currentGame();if(!g)return;
+  ensureAudio();
+  pushUndo();
+  var grid=g.grid,fixed=[];
+  function findFreeGround(prefX){
+    for(var d=0;d<COLS;d++){
+      var tries=[prefX+d,prefX-d];
+      for(var ti=0;ti<tries.length;ti++){
+        var x=tries[ti];
+        if(x>=0&&x<COLS&&grid[ROWS-2][x]===".")return x;
+      }
+    }
+    return -1;
+  }
+  if(!findAll(grid,"S").length){var sx=findFreeGround(1);if(sx>=0){grid[ROWS-2][sx]="S";fixed.push("🚩 aloitus");}}
+  if(!findAll(grid,"G").length){var gx=findFreeGround(COLS-2);if(gx>=0){grid[ROWS-2][gx]="G";fixed.push("🏁 maali");}}
+  if(findAll(grid,"D").length&&!findAll(grid,"k").length){
+    var kx=findFreeGround(5);if(kx>=0){grid[ROWS-2][kx]="k";fixed.push("🔑 avain");}
+  }
+  if(findAll(grid,"k").length&&!findAll(grid,"D").length){
+    var goal=findAll(grid,"G")[0];
+    var dx=goal?Math.max(3,goal.x-2):COLS-4;
+    if(grid[ROWS-2][dx]==="."||grid[ROWS-2][dx]==="o"){
+      grid[ROWS-2][dx]="D";if(grid[ROWS-3][dx]===".")grid[ROWS-3][dx]="D";
+      fixed.push("🚪 lukittu ovi");
+    }
+  }
+  var portals=findAll(grid,"p");
+  if(portals.length===1){
+    var px2=findFreeGround(portals[0].x<COLS/2?COLS-5:3);
+    if(px2>=0){grid[ROWS-2][px2]="p";fixed.push("🌀 portaalin pari");}
+  }
+  if(findAll(grid,"B").length&&!findAll(grid,"w").length){
+    var wx=findFreeGround(4);if(wx>=0){grid[ROWS-2][wx]="w";fixed.push("🔘 kytkin");}
+  }
+  /* ensure ground under start/goal */
+  ["S","G"].forEach(function(ch){
+    var t=findAll(grid,ch)[0];
+    if(t&&t.y+1<ROWS&&grid[t.y+1][t.x]==="."){grid[t.y+1][t.x]="#";fixed.push("🟫 maa "+ch+"-palan alle");}
+  });
+  if(!fixed.length){undoStack.pop();toast("✅ Ei korjattavaa — kenttä on kunnossa!");}
+  else{toast("🩹 Korjattu: "+fixed.join(", "));sfx("key");}
+  drawEditor();autosave();showCheck();
+});
+function createNewGame(){
+  var g=newGame("🎮 Minun pelini "+(state.games.length+1),blankGrid());
+  state.games.push(g);state.currentId=g.id;undoStack=[];
+  save(true);showScreen("editor");toast("➕ Uusi peli luotu — maalaa kenttä!");
+}
+$("btnNewGame").addEventListener("click",createNewGame);
+$("btnNewGame2").addEventListener("click",createNewGame);
+
+/* ================= MY GAMES ================= */
+function themeLabel(id){
+  for(var i=0;i<THEMES.length;i++)if(THEMES[i].id===id)return THEMES[i].label;
+  return id;
+}
+function countTiles(g,ch){
+  var n=0;g.grid.forEach(function(r){r.forEach(function(c){if(c===ch)n++;});});return n;
+}
+function renderGamesList(){
+  var wrap=$("gamesList");wrap.innerHTML="";
+  state.games.forEach(function(g){
+    var card=document.createElement("div");card.className="game-card";
+    var info=document.createElement("div");info.className="gc-info";
+    info.innerHTML='<div class="gc-name"></div><div class="gc-sub"></div>';
+    info.querySelector(".gc-name").textContent=(g.id===state.currentId?"⭐ ":"")+g.name.replace(/^⭐\s*/,"");
+    ensureLevels(g);
+    var totalCoins=0;g.levels.forEach(function(lv){lv.grid.forEach(function(r){r.forEach(function(c){if(c==="o")totalCoins++;});});});
+    info.querySelector(".gc-sub").textContent=themeLabel(g.theme)+" • 🎚️ "+g.levels.length+(g.levels.length===1?" taso":" tasoa")+" • 🪙 "+totalCoins+" • ❤️ × "+g.lives+
+      (g.bestStars?" • ⭐ "+g.bestStars:"")+(g.bestTime?" • ⏱️ "+fmtTime(g.bestTime):"")+(g.bestScore?" • 🏅 "+g.bestScore:"");
+    var hero=document.createElement("div");hero.className="gc-hero";hero.textContent=g.hero;
+    var btns=document.createElement("div");btns.className="gc-btns";
+    function mkBtn(cls,label,fn){
+      var b=document.createElement("button");b.className=cls;b.textContent=label;
+      b.addEventListener("click",function(){ensureAudio();sfx("click");fn();});
+      btns.appendChild(b);
+    }
+    mkBtn("gc-play","▶️ Pelaa",function(){state.currentId=g.id;save(false);startPlay();});
+    mkBtn("gc-edit","🛠️ Muokkaa",function(){state.currentId=g.id;undoStack=[];save(false);showScreen("editor");});
+    mkBtn("gc-copy","🔗 Jaa koodina",function(){openShare(g);});
+    mkBtn("gc-copy","📋 Kopioi",function(){
+      var copy=JSON.parse(JSON.stringify(g));
+      copy.id=uid();copy.name=g.name+" (kopio)";copy.updated=Date.now();ensureLevels(copy);
+      state.games.push(copy);save(false);renderGamesList();toast("📋 Peli kopioitu!");
+    });
+    mkBtn("gc-del","🗑️ Poista",function(){
+      askConfirm("🗑️","Poistetaanko peli?","“"+g.name+"” poistetaan pysyvästi.","Kyllä, poista",function(){
+        state.games=state.games.filter(function(x){return x.id!==g.id;});
+        if(!state.games.length){
+          var ex=newGame("⭐ Esimerkkipeli",exampleGrid());
+          state.games=[ex];
+        }
+        if(!currentGame())state.currentId=state.games[0].id;
+        save(false);renderGamesList();toast("🗑️ Peli poistettu");
+      });
+    });
+    card.appendChild(hero);card.appendChild(info);card.appendChild(btns);
+    wrap.appendChild(card);
+  });
+}
+
+/* ================= SHARE CODE ================= */
+function encodeShareCode(g){
+  ensureLevels(g);syncGrid(g);
+  var data={
+    v:1,name:g.name,theme:g.theme,hero:g.hero,
+    gravity:g.gravity,jump:g.jump,speed:g.speed,lives:g.lives,
+    music:g.music,sfx:g.sfx,
+    levels:g.levels.map(function(lv){
+      return{name:lv.name,rows:lv.grid.map(function(r){return r.join("");})};
+    })
+  };
+  var json=JSON.stringify(data);
+  var b64=btoa(unescape(encodeURIComponent(json)));
+  return "TOP1:"+b64;
+}
+function decodeShareCode(code){
+  code=String(code||"").trim();
+  if(code.indexOf("TOP1:")!==0)throw new Error("Koodin pitää alkaa TOP1:");
+  var json=decodeURIComponent(escape(atob(code.slice(5).replace(/\s+/g,""))));
+  var data=JSON.parse(json);
+  if(!data||!Array.isArray(data.levels)||!data.levels.length)throw new Error("Koodissa ei ole tasoja");
+  if(data.levels.length>30)throw new Error("Koodissa on liian monta tasoa");
+  var levels=data.levels.map(function(lv,i){
+    if(!lv||!Array.isArray(lv.rows))throw new Error("Taso "+(i+1)+" on virheellinen");
+    var grid=[];
+    for(var y=0;y<ROWS;y++){
+      var row=String(lv.rows[y]||"");
+      var arr=[];
+      for(var x=0;x<COLS;x++){
+        var ch=row.charAt(x)||".";
+        arr.push(toolOf(ch).ch===ch||ch==="."?ch:".");
+      }
+      grid.push(arr);
+    }
+    return{name:String(lv.name||("Taso "+(i+1))).slice(0,30),grid:grid};
+  });
+  var g=newGame(String(data.name||"Tuotu peli").slice(0,30),levels[0].grid);
+  g.levels=levels;g.editorLevel=0;g.grid=levels[0].grid;
+  g.theme=THEMES.some(function(t){return t.id===data.theme;})?data.theme:"paiva";
+  g.hero=HEROES.indexOf(data.hero)>=0?data.hero:"🦊";
+  g.gravity=clamp(parseInt(data.gravity,10)||100,40,160);
+  g.jump=clamp(parseInt(data.jump,10)||100,60,150);
+  g.speed=clamp(parseInt(data.speed,10)||100,50,160);
+  g.lives=clamp(parseInt(data.lives,10)||3,1,9);
+  g.music=data.music!==false;g.sfx=data.sfx!==false;
+  ensureLevels(g);
+  return g;
+}
+function openShare(g){
+  try{
+    $("shareCode").value=encodeShareCode(g);
+    $("shareText").textContent="”"+g.name+"” ("+(g.levels?g.levels.length:1)+" tasoa). Kopioi koodi ja lähetä se kaverille. Kaveri liittää sen Omat pelit -sivun ”Tuo koodilla” -kenttään.";
+    $("shareOverlay").classList.add("active");
+  }catch(e){toast("⚠️ Jakokoodin luonti epäonnistui");}
+}
+$("btnCloseShare").addEventListener("click",function(){
+  sfx("click");$("shareOverlay").classList.remove("active");
+});
+$("btnCopyShare").addEventListener("click",function(){
+  var ta=$("shareCode");ta.focus();ta.select();
+  function done(){toast("📋 Jakokoodi kopioitu!");sfx("key");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ta.value).then(done,function(){
+      try{document.execCommand("copy");done();}
+      catch(e){toast("Kopioi koodi tekstikentästä käsin");}
+    });
+  }else{
+    try{document.execCommand("copy");done();}
+    catch(e){toast("Kopioi koodi tekstikentästä käsin");}
+  }
+});
+$("btnImport").addEventListener("click",function(){
+  ensureAudio();
+  var err=$("importError");err.style.display="none";
+  try{
+    var g=decodeShareCode($("importCode").value);
+    state.games.push(g);
+    save(false);renderGamesList();
+    $("importCode").value="";
+    sfx("key");
+    toast("📥 Peli ”"+g.name+"” tuotu omiin peleihin!");
+  }catch(e){
+    sfx("hurt");
+    err.textContent="⚠️ Virheellinen jakokoodi: "+(e&&e.message?e.message:"tarkista, että kopioit koko koodin")+". Peliä ei lisätty.";
+    err.style.display="block";
+  }
+});
+
+/* ================= AI-APURI =================
+   Paikallinen generaattori: ymmärtää suomenkielisiä avainsanoja ja
+   rakentaa pelattavan kentän palikoista editoriin muokattavaksi. */
+var AI_IDEAS=[
+  "Helppo joulupeli, paljon kolikoita",
+  "3 tasoa linnapeli, avain ja portaali",
+  "Tulivuoripeli, ei vihollisia, 20 kolikkoa",
+  "Merisaaret, silta ja 5 sydäntä",
+  "Vaikea sokkelo, 3 vihollista"
+];
+var AI_TEMPLATES=[
+  {icon:"🎄",name:"Jouluseikkailu",desc:"3 tasoa, helppo",idea:"Helppo joulupeli, 3 tasoa, paljon kolikoita, avain ja portaali"},
+  {icon:"🚀",name:"Avaruushyppy",desc:"Iso hyppy, portaali",idea:"Avaruuspeli, iso hyppy, portaali, liikkuva taso, 20 kolikkoa"},
+  {icon:"🏰",name:"Linnatorni",desc:"Torni ja avain",idea:"Linnapeli, torni, avain ja ovi, checkpoint"},
+  {icon:"🌋",name:"Tulivuori",desc:"Laavaa ja piikkejä",idea:"Vaikea tulivuoripeli, paljon piikkejä, pomppualusta"},
+  {icon:"🌊",name:"Merisaaret",desc:"Saaret ja silta",idea:"Meripeli, saaret ja silta, paljon kolikoita, ei vihollisia"},
+  {icon:"🌀",name:"Sokkelo",desc:"Luola-sokkelo",idea:"Yöpeli, sokkelo ja luola, avain, 5 elämää"}
+];
+var AI_DICE_IDEAS=AI_IDEAS.concat([
+  "Nopea robotin avaruuspeli, liikkuva taso ja portaali",
+  "Pieni helppo metsäpeli, vähän vihollisia ja paljon sydämiä",
+  "Pitkä yöpeli, checkpoint ja 5 elämää, iso hyppy",
+  "Aavikkopeli, pomppualustoja ja paljon tasoja",
+  "Joulupeli tontulla, avain, ovi ja paljon koristeita",
+  "Helppo päiväpeli kissalla, vähän piikkejä ja paljon kolikoita"
+]);
+var aiFromEditor=false,aiReplace=false,aiWasReplace=false,aiTargetId=null,aiBusy=false;
+
+function aiAmount(text,stem){
+  if(new RegExp("(ei|ilman)[^.]{0,16}("+stem+")").test(text))return "none";
+  if(new RegExp("(paljon|runsaasti|monta)[^.]{0,20}("+stem+")").test(text))return "paljon";
+  if(new RegExp("(vähän|muutama|muutamia|pari)[^.]{0,20}("+stem+")").test(text))return "vähän";
+  return null;
+}
+function aiCount(text,stem){
+  var m=text.match(new RegExp("(\\d+)\\s*("+stem+")"));
+  return m?parseInt(m[1],10):null;
+}
+function parseAiIdea(raw){
+  var text=" "+String(raw||"").toLowerCase()+" ";
+  var spec={
+    theme:"paiva",forest:false,difficulty:"normaali",length:"normaali",
+    coinsAmt:null,enemiesAmt:null,spikesAmt:null,heartsAmt:null,platformsAmt:null,
+    coinsCount:null,enemiesCount:null,spikesCount:null,heartsCount:null,
+    keyDoor:false,portal:false,bounce:false,bounceAsked:false,
+    moving:false,movingAsked:false,checkpoint:false,decorations:true,
+    hero:null,speed:100,jump:100,gravity:100,lives:null,
+    structure:null,levels:1
+  };
+  /* teema */
+  if(/linna|castle/.test(text))spec.theme="linna";
+  else if(/viidakko|jungle/.test(text))spec.theme="viidakko";
+  else if(/talvi|winter|lumi/.test(text))spec.theme="talvi";
+  else if(/tulivuori|volcano|laava/.test(text))spec.theme="tulivuori";
+  else if(/meri|sea|ocean|saari/.test(text))spec.theme="meri";
+  else if(/joulu|christmas/.test(text))spec.theme="joulu";
+  else if(/avaruus|space/.test(text))spec.theme="avaruus";
+  else if(/aavikko|desert/.test(text))spec.theme="aavikko";
+  else if(/yö|night/.test(text))spec.theme="yo";
+  else if(/metsä|forest/.test(text)){spec.theme="paiva";spec.forest=true;}
+  else if(/päivä|day/.test(text))spec.theme="paiva";
+  /* vaikeus */
+  if(/mahdot|impossible/.test(text))spec.difficulty="mahdoton";
+  else if(/vaike|hard/.test(text))spec.difficulty="vaikea";
+  else if(/helpp|helpo|easy/.test(text))spec.difficulty="helppo";
+  /* pituus */
+  if(/pitkä|pitkän|long|iso (helppo |vaikea )?\w*peli|iso kenttä|big/.test(text))spec.length="pitkä";
+  else if(/lyhyt|lyhyen|short|pieni (helppo |vaikea |normaali )?\w*peli|pieni kenttä|small/.test(text))spec.length="lyhyt";
+  /* määrät */
+  spec.coinsAmt=aiAmount(text,"kolik|coins");
+  spec.enemiesAmt=aiAmount(text,"viholl|enemies|enemy");
+  spec.spikesAmt=aiAmount(text,"piik|spikes");
+  spec.heartsAmt=aiAmount(text,"sydä|hearts");
+  spec.platformsAmt=aiAmount(text,"taso|platforms");
+  spec.coinsCount=aiCount(text,"kolik");
+  spec.enemiesCount=aiCount(text,"viholl");
+  spec.spikesCount=aiCount(text,"piik");
+  spec.heartsCount=aiCount(text,"sydä");
+  if(spec.heartsAmt===null&&spec.heartsCount===null&&/sydä|heart/.test(text))spec.heartsCount=2;
+  /* ominaisuudet */
+  if(/avain|avaimen|lukittu|lukko|key|door/.test(text)||/\bovi\b|oven/.test(text))spec.keyDoor=true;
+  if(/portaali|teleport|portal/.test(text))spec.portal=true;
+  if(/pomppu|trampoliini|bounce/.test(text)){spec.bounce=true;spec.bounceAsked=true;}
+  if(/liikkuva|moving/.test(text)){spec.moving=true;spec.movingAsked=true;}
+  if(/checkpoint|talletus|tallennuspiste|välipiste|välitallennus/.test(text))spec.checkpoint=true;
+  if(/silta|bridge/.test(text))spec.structure="silta";
+  else if(/torni|tower/.test(text))spec.structure="torni";
+  else if(/luola|cave/.test(text))spec.structure="luola";
+  else if(/sokkelo|labyrintti|maze/.test(text))spec.structure="sokkelo";
+  else if(/saaret|saari|islands/.test(text))spec.structure="saaret";
+  var levelsMatch=text.match(/(\d+)\s*(tasoa|taso|level)/);
+  if(levelsMatch)spec.levels=clamp(parseInt(levelsMatch[1],10),1,10);
+  else if(/monta tasoa|useita tasoja/.test(text))spec.levels=3;
+  if(/ei koristeita|ilman koristeita|ei koriste/.test(text))spec.decorations=false;
+  /* hahmo */
+  var heroWords=[["tont","🎅"],["pukki","🎅"],["puki","🎅"],["kiss","🐱"],["koir","🐶"],
+    ["robot","🤖"],["avaruusolen","👽"],["olento","👽"],["alien","👽"],["ket","🦊"],
+    ["kani","🐰"],["jän","🐰"],["panda","🐼"],["pingviini","🐧"],
+    ["yksisarvi","🦄"],["sankari","🦸"]];
+  for(var hi=0;hi<heroWords.length;hi++){
+    if(text.indexOf(heroWords[hi][0])>=0){spec.hero=heroWords[hi][1];break;}
+  }
+  /* asetukset */
+  if(/nopea|nopeasti|fast/.test(text))spec.speed=130;
+  if(/hidas|hitaasti|slow/.test(text))spec.speed=75;
+  if(/iso hyppy|korkea hyppy|korkealle|high jump/.test(text))spec.jump=135;
+  if(/pieni hyppy|matala hyppy|low jump/.test(text))spec.jump=75;
+  if(/pieni painovoima|vähän painovoimaa|kuun painovoima|low gravity/.test(text))spec.gravity=60;
+  if(/iso painovoima|suuri painovoima|paljon painovoimaa|high gravity/.test(text))spec.gravity=140;
+  var livesMatch=text.match(/(\d+)\s*eläm/);
+  if(livesMatch)spec.lives=clamp(parseInt(livesMatch[1],10),1,9);
+  else if(/paljon elämiä/.test(text))spec.lives=9;
+  else if(/vähän elämiä/.test(text))spec.lives=1;
+  if(spec.lives===null){
+    spec.lives=spec.difficulty==="helppo"?5:(spec.difficulty==="mahdoton"?2:3);
+  }
+  return spec;
+}
+function aiRnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function aiShuffle(arr){
+  for(var i=arr.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1)),t=arr[i];arr[i]=arr[j];arr[j]=t;
+  }
+  return arr;
+}
+function countInGrid(g,ch){
+  var n=0;g.forEach(function(r){r.forEach(function(c){if(c===ch)n++;});});return n;
+}
+function generateAiGrid(spec){
+  var g=blankGrid();
+  g[ROWS-2][1]=".";g[ROWS-2][COLS-2]=".";
+  var goalX=spec.length==="lyhyt"?19:COLS-2;
+  var doorX=spec.keyDoor?goalX-2:null;
+  var smallJump=spec.jump<85;
+  var reserved={};
+  function reserve(x){reserved[x]=true;}
+  reserve(0);reserve(1);reserve(2);reserve(goalX);reserve(goalX+1);
+  if(doorX!==null){reserve(doorX-1);reserve(doorX);reserve(doorX+1);}
+  var platforms=[];
+  function addPlatform(x,y,w){
+    var placed=false;
+    for(var i=0;i<w;i++){
+      var px=x+i;
+      if(px>=0&&px<COLS&&y>=0&&y<ROWS&&g[y][px]==="."){g[y][px]="=";placed=true;}
+    }
+    if(placed)platforms.push({x:x,y:y,w:w});
+  }
+  function placeGround(ch,preferredX,maxX){
+    for(var pass=0;pass<2;pass++)
+    for(var d=0;d<COLS;d++){
+      var tries=[preferredX+d,preferredX-d];
+      for(var ti=0;ti<tries.length;ti++){
+        var x=tries[ti];
+        if(x>=3&&x<=maxX&&!reserved[x]&&(pass===1||g[ROWS-2][x]===".")){
+          g[ROWS-2][x]=ch;reserve(x);return x;
+        }
+      }
+    }
+    return -1;
+  }
+  /* tasot: korkeus muuttuu vähän kerrallaan, jotta reitti on hypättävissä */
+  var platCount=spec.length==="lyhyt"?4:(spec.length==="pitkä"?9:6);
+  if(spec.platformsAmt==="paljon")platCount+=3;
+  if(spec.platformsAmt==="vähän")platCount-=2;
+  if(spec.platformsAmt==="none")platCount=2;
+  platCount=clamp(platCount,2,11);
+  var maxPlatX=doorX!==null?doorX-4:goalX-3;
+  var minRow=smallJump?7:5,maxRow=smallJump?10:9,stepMax=smallJump?1:2;
+  var row=aiRnd(8,maxRow);
+  for(var pi=0;pi<platCount;pi++){
+    var zone=(maxPlatX-3)/platCount;
+    var px=3+Math.floor(pi*zone)+aiRnd(0,1);
+    var pw=aiRnd(3,4);
+    if(px+pw>maxPlatX+1)px=Math.max(3,maxPlatX+1-pw);
+    row=clamp(row+aiRnd(-stepMax,stepMax),minRow,maxRow);
+    addPlatform(px,row,pw);
+  }
+  /* avain portaiden päässä, aina ennen ovea */
+  if(spec.keyDoor){
+    var keyPlatX=Math.max(6,doorX-10);
+    addPlatform(keyPlatX-4,smallJump?10:9,3);
+    addPlatform(keyPlatX,smallJump?8:7,3);
+    g[(smallJump?8:7)-1][keyPlatX+1]="k";
+  }
+  /* portaali aina parina, toinen ennen ovea */
+  var placedPortal=false;
+  if(spec.portal){
+    var pMax=doorX!==null?doorX-2:goalX-2;
+    var p1=placeGround("p",4,pMax);
+    var p2=placeGround("p",doorX!==null?doorX-3:goalX-3,pMax);
+    placedPortal=p1>=0&&p2>=0&&p1!==p2;
+  }
+  /* checkpoint järkevästi puolivälissä */
+  var wantCheckpoint=spec.checkpoint||spec.length==="pitkä"||
+    spec.difficulty==="vaikea"||spec.difficulty==="mahdoton";
+  var placedCheckpoint=false;
+  if(wantCheckpoint){
+    placedCheckpoint=placeGround("c",Math.floor(goalX/2)+aiRnd(-1,1),
+      doorX!==null?doorX-2:goalX-2)>=0;
+  }
+  /* pomppualusta + palkintotaso sen yläpuolelle */
+  var wantBounce=spec.bounce||(!spec.bounceAsked&&spec.difficulty!=="helppo"&&Math.random()<0.35);
+  var placedBounce=false;
+  if(wantBounce){
+    var bx=placeGround("b",aiRnd(6,Math.max(7,maxPlatX-2)),
+      doorX!==null?doorX-2:goalX-2);
+    if(bx>=0){placedBounce=true;addPlatform(bx-1,5,3);}
+  }
+  /* liikkuva taso */
+  var wantMoving=spec.moving||(!spec.movingAsked&&
+    (spec.difficulty==="vaikea"||spec.difficulty==="mahdoton")&&Math.random()<0.5);
+  var placedMoving=false;
+  if(wantMoving){
+    var mx=aiRnd(8,Math.max(9,maxPlatX-3));
+    if(g[8][mx]!=="k"&&g[8][mx+1]!=="k"){
+      g[8][mx]="M";if(g[8][mx+1]==="=")g[8][mx+1]=".";
+      placedMoving=true;
+    }
+  }
+  /* lukittu ovi ennen maalia + katto, ettei yli hypätä */
+  if(doorX!==null){
+    var doorTop=spec.jump>115?7:9;
+    for(var dy=doorTop;dy<=ROWS-2;dy++)g[dy][doorX]="D";
+    g[doorTop-1][doorX]="#";
+  }
+  g[ROWS-2][1]="S";
+  g[ROWS-2][goalX]="G";
+  /* piikit: hypättävän levyisiä ryhmiä, ei aloituksen päälle */
+  var spikeTiles=spec.spikesCount!==null?clamp(spec.spikesCount,0,10):
+    spec.spikesAmt==="none"?0:
+    spec.spikesAmt==="vähän"?1:
+    spec.spikesAmt==="paljon"?8:
+    spec.difficulty==="helppo"?0:
+    spec.difficulty==="normaali"?2:
+    spec.difficulty==="vaikea"?5:8;
+  var spikeWidth=(smallJump||spec.speed<85)?1:
+    (spec.difficulty==="vaikea"||spec.difficulty==="mahdoton"||spec.spikesAmt==="paljon")?2:1;
+  var spikeTries=0;
+  while(spikeTiles>0&&spikeTries<80){
+    spikeTries++;
+    var sx=aiRnd(5,(doorX!==null?doorX-3:goalX-3));
+    var sw=Math.min(spikeWidth,spikeTiles),ok=true;
+    for(var si2=-1;si2<=sw;si2++)if(reserved[sx+si2]||g[ROWS-2][sx+si2]==="o")ok=false;
+    if(!ok)continue;
+    for(var sj=0;sj<sw;sj++){g[ROWS-2][sx+sj]="^";reserve(sx+sj);}
+    spikeTiles-=sw;
+  }
+  /* viholliset erilleen toisistaan ja aloituksesta */
+  var enemyCount=spec.enemiesCount!==null?clamp(spec.enemiesCount,0,8):
+    spec.enemiesAmt==="none"?0:
+    spec.enemiesAmt==="vähän"?1:
+    spec.enemiesAmt==="paljon"?6:
+    spec.difficulty==="helppo"?1:
+    spec.difficulty==="normaali"?2:
+    spec.difficulty==="vaikea"?4:6;
+  if(spec.enemiesCount===null&&spec.enemiesAmt===null){
+    if(spec.length==="lyhyt")enemyCount=Math.max(0,enemyCount-1);
+    if(spec.length==="pitkä")enemyCount+=1;
+  }
+  enemyCount=clamp(enemyCount,0,8);
+  var flyCount=enemyCount>=4?(spec.difficulty==="mahdoton"?2:1):0;
+  var groundEnemies=enemyCount-flyCount,enemyXs=[],eTries=0,placedGround=0;
+  while(placedGround<groundEnemies&&eTries<120){
+    eTries++;
+    var ex=aiRnd(6,(doorX!==null?doorX-3:goalX-3));
+    if(reserved[ex]||g[ROWS-2][ex]==="o")continue;
+    var tooClose=false;
+    enemyXs.forEach(function(ox){if(Math.abs(ox-ex)<3)tooClose=true;});
+    if(tooClose)continue;
+    g[ROWS-2][ex]="e";reserve(ex);enemyXs.push(ex);placedGround++;
+  }
+  var placedFly=0,fTries=0;
+  while(placedFly<flyCount&&fTries<60){
+    fTries++;
+    var fx=aiRnd(8,goalX-4),fy=aiRnd(4,6);
+    if(g[fy][fx]==="."){g[fy][fx]="E";placedFly++;}
+  }
+  /* kolikot reitin varrelle: tasojen päälle ja maan lähelle */
+  var coinCount=spec.coinsCount!==null?clamp(spec.coinsCount,0,30):
+    spec.coinsAmt==="none"?0:
+    spec.coinsAmt==="vähän"?6:
+    spec.coinsAmt==="paljon"?22:12;
+  if(spec.coinsCount===null&&spec.coinsAmt!=="none"){
+    if(spec.difficulty==="helppo")coinCount+=4;
+    if(spec.length==="pitkä")coinCount+=4;
+    if(spec.length==="lyhyt")coinCount=Math.max(3,coinCount-2);
+  }
+  var coinCandidates=[];
+  platforms.forEach(function(p){
+    for(var ci=0;ci<p.w;ci++){
+      if(p.y-1>=0&&g[p.y-1][p.x+ci]===".")coinCandidates.push({x:p.x+ci,y:p.y-1});
+    }
+  });
+  aiShuffle(coinCandidates);
+  var coinsPlaced=0,coinTargetOnPlatforms=Math.ceil(coinCount*0.7);
+  coinCandidates.forEach(function(c){
+    if(coinsPlaced<coinTargetOnPlatforms&&g[c.y][c.x]==="."){
+      g[c.y][c.x]="o";coinsPlaced++;
+    }
+  });
+  var groundCoins=[];
+  for(var gx=3;gx<goalX;gx++){
+    if(g[ROWS-2][gx]==="."&&!reserved[gx])groundCoins.push({x:gx,y:ROWS-2});
+    if(g[ROWS-3][gx]===".")groundCoins.push({x:gx,y:ROWS-3});
+  }
+  aiShuffle(groundCoins);
+  groundCoins.forEach(function(c){
+    if(coinsPlaced<coinCount&&g[c.y][c.x]==="."){
+      g[c.y][c.x]="o";coinsPlaced++;
+    }
+  });
+  if(coinsPlaced<coinCount){
+    var extraCoins=[];
+    for(var ey=2;ey<ROWS-1;ey++)for(var ex2=2;ex2<goalX;ex2++)
+      if(g[ey][ex2]===".")extraCoins.push({x:ex2,y:ey});
+    aiShuffle(extraCoins);
+    extraCoins.forEach(function(c){
+      if(coinsPlaced<coinCount&&g[c.y][c.x]==="."){g[c.y][c.x]="o";coinsPlaced++;}
+    });
+  }
+  /* sydämet korkeille tasoille */
+  var heartCount=spec.heartsCount!==null?clamp(spec.heartsCount,0,5):
+    spec.heartsAmt==="none"?0:
+    spec.heartsAmt==="vähän"?1:
+    spec.heartsAmt==="paljon"?3:
+    spec.difficulty==="helppo"?2:
+    spec.difficulty==="mahdoton"?0:1;
+  var heartSpots=platforms.slice().sort(function(a,b){return a.y-b.y;});
+  var heartsPlaced=0;
+  heartSpots.forEach(function(p){
+    if(heartsPlaced>=heartCount)return;
+    var hx=p.x+Math.floor(p.w/2);
+    if(p.y-1>=0&&g[p.y-1][hx]==="."){g[p.y-1][hx]="h";heartsPlaced++;}
+  });
+  if(heartsPlaced<heartCount){
+    var hx2=placeGround("h",Math.floor(goalX*0.7),goalX-2);
+    if(hx2>=0)heartsPlaced++;
+  }
+  /* koristeet teeman mukaan */
+  if(spec.decorations){
+    var clouds=aiRnd(3,5);
+    for(var cli=0;cli<clouds;cli++){
+      var clx=aiRnd(1,COLS-2),cly=aiRnd(1,2);
+      if(g[cly][clx]===".")g[cly][clx]="L";
+    }
+    var decorCount=spec.forest?7:spec.theme==="joulu"?5:spec.theme==="aavikko"?2:4;
+    var decorTries=0,decorPlaced=0;
+    while(decorPlaced<decorCount&&decorTries<80){
+      decorTries++;
+      var dx=aiRnd(3,COLS-2);
+      if(reserved[dx]||g[ROWS-2][dx]!==".")continue;
+      var dch;
+      if(spec.theme==="joulu")dch="J";
+      else if(spec.forest||spec.theme==="yo")dch="T";
+      else if(spec.theme==="aavikko")dch="F";
+      else if(spec.theme==="avaruus")continue;
+      else dch=Math.random()<0.5?"T":"F";
+      g[ROWS-2][dx]=dch;decorPlaced++;
+    }
+  }
+  /* rakenteet */
+  if(spec.structure==="silta"){
+    for(var brx=4;brx<goalX-2;brx++){
+      if(brx%7===6)continue;
+      if(g[8][brx]===".")g[8][brx]="=";
+      if(brx%5===0&&g[7][brx]===".")g[7][brx]="o";
+    }
+  }else if(spec.structure==="torni"){
+    var towerX=Math.max(8,goalX-9);
+    for(var tw=0;tw<5;tw++){
+      addPlatform(towerX+(tw%2?2:0),10-tw*1,3);
+    }
+    if(g[4][towerX+2]===".")g[4][towerX+2]="*";
+  }else if(spec.structure==="luola"){
+    for(var cvx=5;cvx<goalX-3;cvx++){
+      if(cvx%6!==0&&g[3][cvx]===".")g[3][cvx]="#";
+      if(cvx%4===0&&g[4][cvx]===".")g[4][cvx]="L";
+    }
+  }else if(spec.structure==="sokkelo"){
+    [7,12,17,21].forEach(function(wx){
+      if(wx>=goalX-2)return;
+      var gapY=aiRnd(8,10);
+      for(var wy=6;wy<=ROWS-2;wy++){
+        if(wy===gapY||wy===gapY+1)continue;
+        if(g[wy][wx]==="."||g[wy][wx]==="o")g[wy][wx]="#";
+      }
+      addPlatform(wx-2,gapY+2,2);
+    });
+  }else if(spec.structure==="saaret"){
+    for(var isx=6;isx<goalX-3;isx+=7){
+      g[ROWS-1][isx]=".";g[ROWS-1][isx+1]=".";
+      if(g[ROWS-2][isx]==="." )g[ROWS-2][isx]="o";
+      addPlatform(isx-1,9,4);
+    }
+  }
+  /* uudet palikat teeman ja vaikeuden mukaan */
+  function sprinkle(ch,count,groundOnly){
+    var tries2=0,placed2=0;
+    while(placed2<count&&tries2<90){
+      tries2++;
+      var sx2=aiRnd(4,Math.max(5,goalX-3));
+      var sy2=groundOnly?ROWS-2:aiRnd(5,ROWS-2);
+      if(reserved[sx2]&&sy2===ROWS-2)continue;
+      if(g[sy2][sx2]==="."){g[sy2][sx2]=ch;placed2++;}
+    }
+    return placed2;
+  }
+  if(spec.theme==="talvi"||spec.theme==="joulu")sprinkle("I",spec.theme==="talvi"?6:3,true);
+  if(spec.theme==="tulivuori")sprinkle("V",spec.difficulty==="helppo"?1:3,true);
+  if(spec.difficulty==="vaikea"||spec.difficulty==="mahdoton")sprinkle("X",2,true);
+  if(Math.random()<0.6)sprinkle("*",1,false);
+  sprinkle("u",spec.difficulty==="helppo"?1:(Math.random()<0.5?1:0),true);
+  if(Math.random()<0.5)sprinkle("r",1,true);
+  if(coinCount>=14)sprinkle("m",1,true);
+  if(spec.structure==="torni"||Math.random()<0.4)sprinkle("j",1,true);
+  if(Math.random()<0.45){
+    var swx=placeGround("w",aiRnd(5,8),goalX-4);
+    if(swx>=0){
+      var gateX=Math.min(goalX-3,swx+aiRnd(5,8));
+      if(!reserved[gateX]&&g[ROWS-2][gateX]==="."){
+        g[ROWS-2][gateX]="B";g[ROWS-3][gateX]="B";
+        if(g[ROWS-4][gateX]===".")g[ROWS-4][gateX]="=";
+      }
+    }
+  }
+  return{grid:g,placed:{
+    coins:countInGrid(g,"o"),enemies:countInGrid(g,"e")+countInGrid(g,"E"),
+    spikes:countInGrid(g,"^"),hearts:countInGrid(g,"h"),
+    keyDoor:spec.keyDoor,portal:placedPortal,bounce:placedBounce,
+    moving:placedMoving,checkpoint:placedCheckpoint,
+    stars:countInGrid(g,"*"),structure:spec.structure
+  }};
+}
+function aiThemeHero(spec){
+  if(spec.hero)return spec.hero;
+  if(spec.theme==="joulu")return "🎅";
+  if(spec.theme==="avaruus")return "👽";
+  if(spec.theme==="linna")return "🦸";
+  if(spec.theme==="viidakko")return "🦊";
+  if(spec.theme==="meri")return "🐧";
+  return null;
+}
+function aiGameName(spec){
+  var base=spec.theme==="linna"?"AI:n linnapeli":
+    spec.theme==="viidakko"?"AI:n viidakkopeli":
+    spec.theme==="talvi"?"AI:n talvipeli":
+    spec.theme==="tulivuori"?"AI:n tulivuoripeli":
+    spec.theme==="meri"?"AI:n meripeli":
+    spec.theme==="joulu"?"AI:n joulupeli":
+    spec.theme==="yo"?"AI:n yöpeli":
+    spec.theme==="aavikko"?"AI:n aavikkopeli":
+    spec.theme==="avaruus"?"AI:n avaruuspeli":
+    spec.forest?"AI:n metsäpeli":"AI:n tasohyppely";
+  var exists=state.games.some(function(g){return g.name===base;});
+  if(!exists)return base;
+  var n=2;
+  while(state.games.some(function(g){return g.name===base+" "+n;}))n++;
+  return base+" "+n;
+}
+function aiSummaryText(spec,placed,hero){
+  var themeName=spec.theme==="linna"?"linnateema":
+    spec.theme==="viidakko"?"viidakkoteema":
+    spec.theme==="talvi"?"talviteema":
+    spec.theme==="tulivuori"?"tulivuoriteema":
+    spec.theme==="meri"?"meriteema":
+    spec.theme==="joulu"?"jouluteema":
+    spec.theme==="yo"?"yöteema":
+    spec.theme==="aavikko"?"aavikkoteema":
+    spec.theme==="avaruus"?"avaruusteema":
+    spec.forest?"metsäteema":"päiväteema";
+  var parts=[themeName];
+  if(spec.levels>1)parts.push(spec.levels+" tasoa (vaikeus kasvaa)");
+  if(spec.structure)parts.push(spec.structure+"-rakenne");
+  parts.push(spec.difficulty);
+  if(spec.length!=="normaali")parts.push(spec.length);
+  parts.push(placed.coins+" kolikkoa");
+  parts.push(placed.enemies+" vihollista");
+  if(placed.spikes>0)parts.push(placed.spikes+" piikkiä");
+  if(placed.hearts>0)parts.push(placed.hearts+" sydäntä");
+  if(placed.keyDoor)parts.push("avain ja lukittu ovi");
+  if(placed.portal)parts.push("portaalipari");
+  if(placed.bounce)parts.push("pomppualusta");
+  if(placed.moving)parts.push("liikkuva taso");
+  if(placed.checkpoint)parts.push("checkpoint");
+  if(placed.stars>0)parts.push(placed.stars+" tähti");
+  parts.push(hero+" hahmo");
+  parts.push(spec.lives+" elämää");
+  return "🤖 AI teki: "+parts.join(", ")+".";
+}
+function applyAiToGame(game,spec,grid,idea,levels){
+  if(levels&&levels.length){
+    game.levels=levels;game.editorLevel=0;game.grid=levels[0].grid;
+  }else{
+    ensureLevels(game);
+    game.levels[game.editorLevel].grid=grid;
+    game.grid=grid;
+  }
+  game.theme=spec.theme;
+  var hero=aiThemeHero(spec);
+  if(hero)game.hero=hero;
+  game.gravity=spec.gravity;
+  game.jump=spec.jump;
+  game.speed=spec.speed;
+  game.lives=spec.lives;
+  game.aiIdea=idea;
+  game.updated=Date.now();
+}
+function aiModifyCommand(idea){
+  var t=String(idea||"").toLowerCase();
+  if(/helpommaksi|helpompi|easier/.test(t))return "easier";
+  if(/vaikeammaksi|vaikeampi|harder/.test(t))return "harder";
+  if(/lisää kolikoita|enemmän kolikoita|more coins/.test(t))return "coins";
+  if(/lisää vihollisia|enemmän vihollisia|more enemies/.test(t))return "enemies";
+  if(/poista piikit|ei piikkejä|remove spikes/.test(t))return "nospikes";
+  if(/lisää portaali|portaali/.test(t)&&/lisää|add/.test(t))return "portal";
+  if(/poista viholliset|ei vihollisia/.test(t)&&/poista|remove/.test(t))return "noenemies";
+  return null;
+}
+function applyAiModify(grid,cmd){
+  var g=JSON.parse(JSON.stringify(grid));
+  var notes=[];
+  function freeGround(pref){
+    for(var d=0;d<COLS;d++){
+      var tries=[pref+d,pref-d];
+      for(var ti=0;ti<tries.length;ti++){
+        var x=tries[ti];
+        if(x>=3&&x<COLS-2&&g[ROWS-2][x]===".")return x;
+      }
+    }
+    return -1;
+  }
+  function sprinkle(ch,count){
+    var placed=0,tries=0;
+    while(placed<count&&tries<120){
+      tries++;
+      var x=aiRnd(3,COLS-4),y=aiRnd(4,ROWS-2);
+      if(g[y][x]==="."){g[y][x]=ch;placed++;}
+    }
+    return placed;
+  }
+  if(cmd==="easier"||cmd==="nospikes"){
+    var removed=0;
+    for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++)
+      if(g[y][x]==="^"||g[y][x]==="V"){g[y][x]=".";removed++;}
+    notes.push(removed+" piikkiä/laavaa poistettu");
+    if(cmd==="easier"){
+      var en=findAll(g,"e").concat(findAll(g,"E"));
+      en.slice(Math.ceil(en.length/2)).forEach(function(t){g[t.y][t.x]=".";});
+      if(en.length)notes.push("puolet vihollisista poistettu");
+      var hx=freeGround(14);if(hx>=0){g[ROWS-2][hx]="h";notes.push("sydän lisätty");}
+      sprinkle("o",6);notes.push("kolikoita lisätty");
+    }
+  }else if(cmd==="harder"){
+    sprinkle("^",3);sprinkle("e",2);
+    notes.push("3 piikkiä ja 2 vihollista lisätty");
+  }else if(cmd==="coins"){
+    notes.push(sprinkle("o",10)+" kolikkoa lisätty");
+  }else if(cmd==="enemies"){
+    var n=0;
+    for(var i=0;i<3;i++){var ex=freeGround(6+i*6);if(ex>=0){g[ROWS-2][ex]="e";n++;}}
+    notes.push(n+" vihollista lisätty");
+  }else if(cmd==="noenemies"){
+    var rn=0;
+    for(var y2=0;y2<ROWS;y2++)for(var x2=0;x2<COLS;x2++)
+      if(g[y2][x2]==="e"||g[y2][x2]==="E"){g[y2][x2]=".";rn++;}
+    notes.push(rn+" vihollista poistettu");
+  }else if(cmd==="portal"){
+    var existing=findAll(g,"p").length;
+    if(existing>=2)notes.push("portaalipari on jo kentässä");
+    else{
+      var p1=freeGround(4),p2=freeGround(COLS-6);
+      if(p1>=0)g[ROWS-2][p1]="p";
+      if(existing===0&&p2>=0&&p2!==p1)g[ROWS-2][p2]="p";
+      notes.push("portaalipari lisätty");
+    }
+  }
+  return{grid:g,notes:notes};
+}
+function generateAi(isNewVersion){
+  if(aiBusy)return;
+  var idea=$("aiIdea").value.trim();
+  if(!idea){
+    toast("✏️ Kirjoita ensin idea tai valitse esimerkki!");
+    $("aiIdea").focus();
+    return;
+  }
+  ensureAudio();sfx("click");
+  aiBusy=true;
+  $("btnAiGenerate").disabled=true;
+  $("btnAiAgain").disabled=true;
+  $("aiSummary").classList.remove("active");
+  $("aiThinking").classList.add("active");
+  setTimeout(function(){
+    var cmd=!isNewVersion?aiModifyCommand(idea):null;
+    if(cmd){
+      var source=currentGame();ensureLevels(source);
+      var mod=applyAiModify(source.grid,cmd);
+      var mTarget;
+      if(aiFromEditor){
+        mTarget=source;pushUndo();
+        mTarget.grid=mod.grid;syncGrid(mTarget);aiWasReplace=true;
+      }else{
+        mTarget=JSON.parse(JSON.stringify(source));
+        mTarget.id=uid();mTarget.name=source.name+" (AI-muokattu)";
+        ensureLevels(mTarget);
+        mTarget.grid=mod.grid;syncGrid(mTarget);
+        state.games.push(mTarget);aiWasReplace=false;
+      }
+      state.currentId=mTarget.id;aiTargetId=mTarget.id;
+      mTarget.updated=Date.now();save(false);
+      $("aiSummaryText").textContent="🤖 AI muokkasi kenttää: "+mod.notes.join(", ")+"."+
+        (aiFromEditor?" Voit kumota muutoksen editorissa ↩️ Kumoa-napilla.":" Muutos tehtiin kopioon, vanha pelisi säilyi.");
+      $("aiThinking").classList.remove("active");
+      $("aiSummary").classList.add("active");
+      $("btnAiGenerate").disabled=false;$("btnAiAgain").disabled=false;
+      aiBusy=false;sfx("key");toast("🤖 Kenttä muokattu!");
+      $("aiSummary").scrollIntoView({behavior:"smooth",block:"nearest"});
+      return;
+    }
+    var spec=parseAiIdea(idea);
+    var levels=[],result=null;
+    for(var li=0;li<spec.levels;li++){
+      var lspec=JSON.parse(JSON.stringify(spec));
+      if(li>0){
+        if(lspec.enemiesCount!==null)lspec.enemiesCount=clamp(lspec.enemiesCount+li,0,8);
+        else if(lspec.enemiesAmt!=="none"&&li>=2)lspec.enemiesAmt="paljon";
+        if(lspec.spikesCount!==null)lspec.spikesCount=clamp(lspec.spikesCount+li,0,10);
+        if(li>=2&&lspec.difficulty==="helppo")lspec.difficulty="normaali";
+        if(li>=3&&lspec.difficulty==="normaali")lspec.difficulty="vaikea";
+      }
+      var lres=generateAiGrid(lspec);
+      if(li===0)result=lres;
+      levels.push({name:"Taso "+(li+1),grid:lres.grid});
+    }
+    var target=null;
+    if(isNewVersion&&aiTargetId){
+      for(var i=0;i<state.games.length;i++)
+        if(state.games[i].id===aiTargetId)target=state.games[i];
+    }
+    if(target){
+      state.currentId=target.id;
+      if(aiWasReplace)pushUndo();
+      applyAiToGame(target,spec,result.grid,idea,levels);
+    }else if(aiReplace&&aiFromEditor){
+      target=currentGame();
+      pushUndo();
+      applyAiToGame(target,spec,result.grid,idea,levels);
+      aiWasReplace=true;
+    }else{
+      target=newGame(aiGameName(spec),result.grid);
+      applyAiToGame(target,spec,result.grid,idea,levels);
+      state.games.push(target);
+      state.currentId=target.id;
+      undoStack=[];redoStack=[];
+      aiWasReplace=false;
+    }
+    aiTargetId=target.id;
+    save(false);
+    $("aiSummaryText").textContent=aiSummaryText(spec,result.placed,target.hero);
+    $("aiThinking").classList.remove("active");
+    $("aiSummary").classList.add("active");
+    $("btnAiGenerate").disabled=false;
+    $("btnAiAgain").disabled=false;
+    aiBusy=false;
+    sfx("key");
+    toast("🤖 Pelimalli valmis!");
+    $("aiSummary").scrollIntoView({behavior:"smooth",block:"nearest"});
+  },850);
+}
+function updateAiReplaceBtn(){
+  var b=$("btnAiReplace");
+  b.textContent="🔁 Korvaa nykyinen kenttä: "+(aiReplace?"JOO":"EI");
+  b.classList.toggle("sel",aiReplace);
+}
+function openAi(fromEditor){
+  ensureAudio();sfx("click");
+  aiFromEditor=fromEditor;
+  aiReplace=false;
+  aiTargetId=null;
+  updateAiReplaceBtn();
+  $("aiReplaceRow").style.display=fromEditor?"block":"none";
+  $("aiSummary").classList.remove("active");
+  $("aiThinking").classList.remove("active");
+  showScreen("ai");
+}
+$("btnAiMenu").addEventListener("click",function(){openAi(false);});
+$("btnAiEditor").addEventListener("click",function(){openAi(true);});
+$("btnAiBack").addEventListener("click",function(){
+  sfx("click");
+  showScreen(aiFromEditor?"editor":"menu");
+});
+$("btnAiReplace").addEventListener("click",function(){
+  aiReplace=!aiReplace;sfx("click");updateAiReplaceBtn();
+});
+$("btnAiGenerate").addEventListener("click",function(){generateAi(false);});
+$("btnAiAgain").addEventListener("click",function(){generateAi(true);});
+$("btnAiDice").addEventListener("click",function(){
+  ensureAudio();sfx("click");
+  var current=$("aiIdea").value.trim(),idea=current;
+  while(idea===current)idea=AI_DICE_IDEAS[Math.floor(Math.random()*AI_DICE_IDEAS.length)];
+  $("aiIdea").value=idea;
+  toast("🎲 Idea arvottu — napauta ✨ Tee pelimalli!");
+});
+$("btnAiPlay").addEventListener("click",function(){
+  sfx("click");save(false);startPlay(0,false);
+});
+$("btnAiEdit").addEventListener("click",function(){
+  sfx("click");
+  editorView.pan=0;
+  editorRevealStart=performance.now();
+  showScreen("editor");
+  toast("🛠️ Lisää tai poista palikoita itse!");
+});
+(function buildAiChips(){
+  var wrap=$("aiChips");
+  AI_IDEAS.forEach(function(idea){
+    var b=document.createElement("button");
+    b.className="idea-chip";
+    b.textContent="💡 "+idea;
+    b.addEventListener("click",function(){
+      ensureAudio();sfx("click");
+      $("aiIdea").value=idea;
+      toast("💡 Idea valittu — napauta ✨ Tee pelimalli!");
+    });
+    wrap.appendChild(b);
+  });
+})();
+(function buildTemplates(){
+  var wrap=$("templateGrid");
+  AI_TEMPLATES.forEach(function(t){
+    var b=document.createElement("button");
+    b.className="template-btn";
+    b.innerHTML=t.icon+" "+t.name+"<small>"+t.desc+"</small>";
+    b.addEventListener("click",function(){
+      ensureAudio();sfx("click");
+      $("aiIdea").value=t.idea;
+      generateAi(false);
+    });
+    wrap.appendChild(b);
+  });
+})();
+(function setupAiMic(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var btn=$("btnAiMic");
+  if(!SR){
+    btn.style.display="none";
+    $("aiMicNote").style.display="block";
+    return;
+  }
+  btn.addEventListener("click",function(){
+    ensureAudio();sfx("click");
+    try{
+      var rec=new SR();
+      rec.lang="fi-FI";
+      rec.interimResults=false;
+      rec.maxAlternatives=1;
+      btn.textContent="🎤 Kuuntelen… sano idea!";
+      btn.disabled=true;
+      rec.onresult=function(e){
+        var said=e.results[0][0].transcript;
+        if(said){
+          $("aiIdea").value=said;
+          toast("🎤 Kuulin: "+said);
+        }
+      };
+      rec.onerror=function(){
+        toast("🎤 Mikrofonia ei voitu käyttää — kirjoita idea.");
+      };
+      rec.onend=function(){
+        btn.textContent="🎤 Sano ääneen";
+        btn.disabled=false;
+      };
+      rec.start();
+    }catch(err){
+      btn.textContent="🎤 Sano ääneen";
+      btn.disabled=false;
+      toast("🎤 Mikrofonia ei voitu käyttää — kirjoita idea.");
+    }
+  });
+})();
+
+/* ================= PLAY ================= */
+var gameCanvas=$("gameCanvas"),gameCtx=gameCanvas.getContext("2d");
+var play={
+  running:false,paused:false,finished:false,
+  grid:[],coinsTotal:0,coins:0,lives:3,hasKey:false,doorOpen:false,
+  time:0,camX:0,shake:0,msgTimer:0,
+  player:null,enemies:[],platforms:[],particles:[],
+  spawn:{x:0,y:0},checkpoint:null,portalCooldown:0,invuln:0,
+  levelIdx:0,fromEditor:false,score:0,combo:0,comboTimer:0,
+  shield:false,speedTimer:0,magnetTimer:0,doubleTimer:0,doubleUsed:false,
+  gateOpen:false,switchCooldown:0,crumbles:{},landTimer:0,runDust:0,
+  totalCoins:0,totalTime:0,totalStars:0,totalScore:0,flash:0
+};
+var keys={left:false,right:false,jump:false};
+function findTile(grid,ch){
+  for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++)if(grid[y][x]===ch)return{x:x,y:y};
+  return null;
+}
+function findAll(grid,ch){
+  var out=[];
+  for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++)if(grid[y][x]===ch)out.push({x:x,y:y});
+  return out;
+}
+function startPlay(levelIdx,fromEditor,keepTotals){
+  var g=currentGame();if(!g)return;
+  ensureAudio();ensureLevels(g);
+  if(typeof levelIdx!=="number")levelIdx=0;
+  play.levelIdx=clamp(levelIdx,0,g.levels.length-1);
+  play.fromEditor=!!fromEditor;
+  if(!keepTotals){play.totalCoins=0;play.totalTime=0;play.totalStars=0;play.totalScore=0;}
+  play.grid=JSON.parse(JSON.stringify(g.levels[play.levelIdx].grid));
+  /* ensure start & goal exist */
+  if(!findTile(play.grid,"S"))play.grid[ROWS-2][1]="S";
+  if(!findTile(play.grid,"G"))play.grid[ROWS-2][COLS-2]="G";
+  play.coinsTotal=0;play.grid.forEach(function(r){r.forEach(function(c){if(c==="o")play.coinsTotal++;});});
+  play.coins=0;play.lives=g.lives;play.hasKey=false;play.doorOpen=false;
+  play.time=0;play.paused=false;play.finished=false;play.running=true;
+  play.particles=[];play.portalCooldown=0;play.invuln=0;play.checkpoint=null;
+  play.score=0;play.combo=0;play.comboTimer=0;play.shield=false;
+  play.speedTimer=0;play.magnetTimer=0;play.doubleTimer=0;play.doubleUsed=false;
+  play.gateOpen=false;play.switchCooldown=0;play.crumbles={};play.landTimer=0;play.flash=0;
+  var s=findTile(play.grid,"S");
+  play.spawn={x:s.x*TILE+TILE/2,y:(s.y+1)*TILE};
+  play.player={x:play.spawn.x-17,y:play.spawn.y-42,w:34,h:42,vx:0,vy:0,onGround:false,face:1,coyote:0,jumpBuffer:0,standingOn:null};
+  play.enemies=[];
+  findAll(play.grid,"e").forEach(function(t){
+    play.enemies.push({x:t.x*TILE+6,y:(t.y+1)*TILE-36,w:36,h:36,vx:-70,dir:-1,fly:false,baseY:(t.y+1)*TILE-36,phase:Math.random()*6,alive:true});
+    play.grid[t.y][t.x]=".";
+  });
+  findAll(play.grid,"E").forEach(function(t){
+    play.enemies.push({x:t.x*TILE+6,y:t.y*TILE+6,w:36,h:36,vx:-95,dir:-1,fly:true,baseY:t.y*TILE+6,phase:Math.random()*6,alive:true});
+    play.grid[t.y][t.x]=".";
+  });
+  play.platforms=[];
+  findAll(play.grid,"M").forEach(function(t){
+    play.platforms.push({x:t.x*TILE,y:t.y*TILE+TILE*0.14,w:TILE*2,h:20,baseX:t.x*TILE,phase:Math.random()*6,dx:0});
+    play.grid[t.y][t.x]=".";
+  });
+  play.camX=clamp(play.player.x-gameCanvas.clientWidth/2,0,Math.max(0,COLS*TILE-gameCanvas.clientWidth));
+  $("pauseOverlay").classList.remove("active");
+  $("winOverlay").classList.remove("active");
+  $("loseOverlay").classList.remove("active");
+  showScreen("play");
+  resizeGame();
+  updateHUD();
+  showMsg((g.levels.length>1?("🎚️ "+(play.levelIdx+1)+"/"+g.levels.length+" "+g.levels[play.levelIdx].name+" — "):"")+"🏁 Pääse maaliin, "+g.hero+"!");
+  updateMusic();
+}
+function showMsg(text){
+  var m=$("msg");m.textContent=text;m.style.opacity="1";
+  play.msgTimer=2.4;
+}
+function updateHUD(){
+  var hearts="";
+  for(var i=0;i<Math.min(play.lives,9);i++)hearts+="❤️";
+  if(play.lives>9)hearts+="+"+(play.lives-9);
+  $("hudLives").textContent=hearts||"💔";
+  $("hudCoins").textContent="🪙 "+play.coins+"/"+play.coinsTotal;
+  $("hudScore").textContent="⭐ "+play.score+(play.combo>1?" 🔥×"+play.combo:"");
+  $("hudKey").textContent=play.doorOpen?"🔓":(play.hasKey?"🔑":"");
+  var pw=[];
+  if(play.shield)pw.push("🛡️");
+  if(play.speedTimer>0)pw.push("⚡"+Math.ceil(play.speedTimer));
+  if(play.magnetTimer>0)pw.push("🧲"+Math.ceil(play.magnetTimer));
+  if(play.doubleTimer>0)pw.push("🪽"+Math.ceil(play.doubleTimer));
+  $("hudPowers").textContent=pw.join(" ");
+  $("hudTime").textContent="⏱️ "+fmtTime(play.time);
+}
+function resizeGame(){
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var w=gameCanvas.clientWidth,h=gameCanvas.clientHeight;
+  if(!w||!h)return;
+  gameCanvas.width=Math.round(w*dpr);gameCanvas.height=Math.round(h*dpr);
+  gameCtx.setTransform(dpr,0,0,dpr,0,0);
+}
+function tileAt(tx,ty){
+  if(tx<0||tx>=COLS)return"#";
+  if(ty<0)return".";
+  if(ty>=ROWS)return".";
+  return play.grid[ty][tx];
+}
+function isSolid(ch){return ch==="#"||ch==="I"||ch==="X"||(ch==="D"&&!play.doorOpen)||(ch==="B"&&!play.gateOpen);}
+function burst(x,y,emoji,n){
+  n=Math.max(1,Math.round((n||8)*particleScale()));
+  for(var i=0;i<n;i++){
+    play.particles.push({x:x,y:y,vx:(Math.random()-0.5)*260,vy:-Math.random()*260-40,
+      life:0.7+Math.random()*0.4,emoji:emoji,size:14+Math.random()*12});
+  }
+}
+function respawn(){
+  var p=play.player;
+  var sp=play.checkpoint||play.spawn;
+  p.x=sp.x-p.w/2;p.y=sp.y-p.h;p.vx=0;p.vy=0;
+  play.invuln=1.6;
+}
+function hurtPlayer(cause){
+  if(play.invuln>0||play.finished)return;
+  var p=play.player;
+  if(play.shield&&cause!=="fall"){
+    play.shield=false;play.invuln=1.6;sfx("shield");
+    showMsg("🛡️ Kilpi suojasi sinua!");
+    burst(p.x+17,p.y+20,"🛡️",8);updateHUD();
+    p.vy=-420;p.vx=(p.face>0?-1:1)*220;
+    return;
+  }
+  play.lives--;play.combo=0;play.flash=0.25;
+  play.shake=cause==="fall"?0.35:0.18;sfx("hurt");
+  burst(p.x+17,p.y+20,"💥",10);
+  updateHUD();
+  if(play.lives<=0){
+    play.finished=true;sfx("lose");
+    $("loseCoins").textContent="🪙 "+(play.totalCoins+play.coins);
+    $("loseTime").textContent="⏱️ "+fmtTime(play.totalTime+play.time);
+    setTimeout(function(){$("loseOverlay").classList.add("active");},450);
+  }else if(cause==="fall"){
+    showMsg("🕳️ Putosi! Elämä meni.");
+    respawn();
+  }else{
+    showMsg(cause==="spike"?"🔺 Piikit! Elämä meni.":cause==="lava"?"🌋 Laava! Elämä meni.":"👾 Vihollinen osui! Elämä meni.");
+    play.invuln=2;
+    p.vy=-480;
+    p.vx=(cause==="enemy"?(p.x+17<play.lastEnemyX?-1:1):(p.face>0?-1:1))*260;
+  }
+}
+function winGame(){
+  if(play.finished)return;
+  play.finished=true;
+  var g=currentGame();ensureLevels(g);
+  var isLast=play.levelIdx>=g.levels.length-1;
+  sfx(isLast?"win":"levelclear");
+  burst(play.player.x+17,play.player.y,"🎉",26);
+  burst(play.player.x+17,play.player.y-30,"⭐",14);
+  var coinFrac=play.coinsTotal?play.coins/play.coinsTotal:1;
+  var stars=1+(coinFrac>=0.55?1:0)+((coinFrac>=0.9||play.time<45)?1:0);
+  var levelScore=play.score+play.lives*100+stars*250;
+  play.totalCoins+=play.coins;play.totalTime+=play.time;
+  play.totalStars+=stars;play.totalScore+=levelScore;
+  if(play.totalScore>(g.bestScore||0))g.bestScore=play.totalScore;
+  if(isLast){
+    if(!g.bestTime||play.totalTime<g.bestTime)g.bestTime=Math.round(play.totalTime);
+    if(play.totalStars>(g.bestStars||0))g.bestStars=play.totalStars;
+  }
+  save(false);
+  var starTxt="⭐".repeat(stars)+"☆".repeat(3-stars);
+  document.querySelector("#winOverlay .d-emoji").textContent=isLast?"🏆":"🎉";
+  document.querySelector("#winOverlay h2").textContent=isLast?
+    (g.levels.length>1?"Koko peli läpäisty!":"Maaliin pääsit!"):
+    ("Taso "+(play.levelIdx+1)+" läpäisty!");
+  $("winCoins").textContent="🪙 "+(isLast?play.totalCoins:play.coins+"/"+play.coinsTotal);
+  $("winTime").textContent="⏱️ "+fmtTime(isLast?play.totalTime:play.time);
+  $("winScore").textContent=starTxt+" "+levelScore+" pistettä";
+  $("winText").textContent=isLast?
+    ("Yhteensä "+play.totalStars+" ⭐ tähteä, "+play.totalCoins+" kolikkoa ja "+play.totalScore+" pistettä. Paras aika: "+fmtTime(g.bestTime||play.totalTime)+"."):
+    (coinFrac>=1&&play.coinsTotal>0?"Uskomatonta — keräsit kaikki kolikot! 🪙✨":"Hienoa työtä, "+g.hero+"! Seuraava taso odottaa.");
+  $("btnWinNext").style.display=isLast?"none":"block";
+  $("btnWinAgain").textContent=isLast?"🔄 Pelaa uudelleen alusta":"🔄 Pelaa taso uudelleen";
+  setTimeout(function(){$("winOverlay").classList.add("active");},500);
+}
+function overlap(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
+
+function collectCoin(px,py){
+  play.coins++;play.combo++;play.comboTimer=2.5;
+  var pts=10*Math.min(play.combo,8);
+  play.score+=pts;sfx("coin");
+  burst(px,py,"✨",6);
+  if(play.combo>=3)showMsg("🔥 Kolikkocombo ×"+play.combo+"! +"+pts);
+  updateHUD();
+}
+function updatePlay(dt){
+  var g=currentGame(),p=play.player;
+  if(!g||!p)return;
+  play.time+=dt;
+  if(play.portalCooldown>0)play.portalCooldown-=dt;
+  if(play.invuln>0)play.invuln-=dt;
+  if(play.shake>0)play.shake-=dt;
+  if(play.msgTimer>0){play.msgTimer-=dt;if(play.msgTimer<=0)$("msg").style.opacity="0";}
+  if(play.flash>0)play.flash-=dt;
+  if(play.landTimer>0)play.landTimer-=dt;
+  if(play.switchCooldown>0)play.switchCooldown-=dt;
+  if(play.comboTimer>0){play.comboTimer-=dt;if(play.comboTimer<=0){play.combo=0;updateHUD();}}
+  ["speedTimer","magnetTimer","doubleTimer"].forEach(function(k){
+    if(play[k]>0){play[k]-=dt;if(play[k]<=0){play[k]=0;updateHUD();}}
+  });
+  /* crumbling tiles respawn */
+  Object.keys(play.crumbles).forEach(function(key){
+    var cr=play.crumbles[key];
+    if(cr.state==="gone"){cr.timer-=dt;if(cr.timer<=0){play.grid[cr.y][cr.x]="X";delete play.crumbles[key];}}
+  });
+  /* magnet pulls nearby coins */
+  if(play.magnetTimer>0){
+    var pcx=p.x+p.w/2,pcy=p.y+p.h/2;
+    for(var my=0;my<ROWS;my++)for(var mx2=0;mx2<COLS;mx2++){
+      if(play.grid[my][mx2]!=="o")continue;
+      var dx=(mx2*TILE+24)-pcx,dy=(my*TILE+24)-pcy;
+      if(dx*dx+dy*dy<(TILE*2.6)*(TILE*2.6)){
+        play.grid[my][mx2]=".";collectCoin(mx2*TILE+24,my*TILE+24);
+      }
+    }
+  }
+
+  var gravity=1850*(g.gravity/100);
+  var jumpVel=850*(g.jump/100);
+  var maxSpeed=275*(g.speed/100)*(play.speedTimer>0?1.55:1);
+
+  /* moving platforms */
+  play.platforms.forEach(function(pl){
+    var nx=pl.baseX+Math.sin(play.time*0.9+pl.phase)*TILE*1.6;
+    pl.dx=nx-pl.x;pl.x=nx;
+  });
+  if(p.standingOn)p.x+=p.standingOn.dx;
+
+  /* ground surface effects */
+  var groundCh=".";
+  if(p.onGround){
+    var gtx=Math.floor((p.x+p.w/2)/TILE),gty=Math.floor((p.y+p.h+4)/TILE);
+    groundCh=tileAt(gtx,gty);
+    if(groundCh==="X"){
+      var ckey=gtx+","+gty;
+      if(!play.crumbles[ckey])play.crumbles[ckey]={x:gtx,y:gty,state:"cracking",timer:0.65};
+    }
+    if(groundCh==="<")p.x-=150*dt;
+    if(groundCh===">")p.x+=150*dt;
+  }
+  Object.keys(play.crumbles).forEach(function(key){
+    var cr=play.crumbles[key];
+    if(cr.state==="cracking"){
+      cr.timer-=dt;
+      if(cr.timer<=0&&play.grid[cr.y][cr.x]==="X"){
+        play.grid[cr.y][cr.x]=".";
+        cr.state="gone";cr.timer=3;
+        burst(cr.x*TILE+24,cr.y*TILE+24,"🧱",7);
+      }
+    }
+  });
+  /* horizontal */
+  var onIce=p.onGround&&groundCh==="I";
+  var accel=p.onGround?(onIce?900:2600):1700;
+  if(keys.left){p.vx=Math.max(p.vx-accel*dt,-maxSpeed);p.face=-1;}
+  else if(keys.right){p.vx=Math.min(p.vx+accel*dt,maxSpeed);p.face=1;}
+  else{
+    var fr=(p.onGround?(onIce?260:2400):250)*dt;
+    if(Math.abs(p.vx)<=fr)p.vx=0;else p.vx-=Math.sign(p.vx)*fr;
+  }
+  if(p.onGround)p.coyote=0.12;else if(p.coyote>0)p.coyote-=dt;
+  if(keys.jump)p.jumpBuffer=0.12;else if(p.jumpBuffer>0)p.jumpBuffer-=dt;
+  if(p.onGround)play.doubleUsed=false;
+  if(p.jumpBuffer>0&&p.coyote>0){
+    p.vy=-jumpVel;p.onGround=false;p.coyote=0;p.jumpBuffer=0;p.standingOn=null;
+    sfx("jump");
+    burst(p.x+p.w/2,p.y+p.h,"💨",4);
+  }else if(p.jumpBuffer>0&&play.doubleTimer>0&&!play.doubleUsed&&!p.onGround){
+    p.vy=-jumpVel*0.92;p.jumpBuffer=0;play.doubleUsed=true;
+    sfx("power");burst(p.x+p.w/2,p.y+p.h,"🪽",9);
+    showMsg("🪽 Kaksoishyppy!");
+  }
+  /* variable jump height */
+  if(!keys.jump&&p.vy<-320)p.vy+=gravity*1.9*dt;
+  p.vy=Math.min(p.vy+gravity*dt,1150);
+
+  /* move X + collide */
+  p.x+=p.vx*dt;
+  var ty0=Math.floor(p.y/TILE),ty1=Math.floor((p.y+p.h-1)/TILE);
+  if(p.vx>0){
+    var tx=Math.floor((p.x+p.w)/TILE);
+    for(var ty=ty0;ty<=ty1;ty++)if(isSolid(tileAt(tx,ty))){p.x=tx*TILE-p.w-0.01;p.vx=0;break;}
+  }else if(p.vx<0){
+    var tx2=Math.floor(p.x/TILE);
+    for(var ty2=ty0;ty2<=ty1;ty2++)if(isSolid(tileAt(tx2,ty2))){p.x=(tx2+1)*TILE+0.01;p.vx=0;break;}
+  }
+  p.x=clamp(p.x,0,COLS*TILE-p.w);
+
+  /* move Y + collide */
+  var prevBottom=p.y+p.h;
+  p.y+=p.vy*dt;
+  var wasGround=p.onGround;
+  p.onGround=false;p.standingOn=null;
+  var tx0=Math.floor(p.x/TILE),tx1=Math.floor((p.x+p.w-1)/TILE);
+  if(p.vy>=0){
+    var tyb=Math.floor((p.y+p.h)/TILE);
+    for(var tx3=tx0;tx3<=tx1;tx3++){
+      var ch=tileAt(tx3,tyb);
+      if(isSolid(ch)||((ch==="="||ch==="<"||ch===">")&&prevBottom<=tyb*TILE+14)){
+        p.y=tyb*TILE-p.h;p.vy=0;p.onGround=true;break;
+      }
+    }
+    if(!p.onGround){
+      for(var pi=0;pi<play.platforms.length;pi++){
+        var pl=play.platforms[pi];
+        if(p.x+p.w>pl.x+4&&p.x<pl.x+pl.w-4&&prevBottom<=pl.y+16&&p.y+p.h>=pl.y){
+          p.y=pl.y-p.h;p.vy=0;p.onGround=true;p.standingOn=pl;break;
+        }
+      }
+    }
+  }else{
+    var tyt=Math.floor(p.y/TILE);
+    for(var tx4=tx0;tx4<=tx1;tx4++){
+      if(isSolid(tileAt(tx4,tyt))){p.y=(tyt+1)*TILE+0.01;p.vy=0;break;}
+    }
+  }
+  if(p.onGround&&!wasGround){
+    play.landTimer=0.16;
+    if(detailLevel()>0)burst(p.x+p.w/2,p.y+p.h,"💨",5);
+  }
+  if(p.onGround&&Math.abs(p.vx)>190&&detailLevel()>1){
+    play.runDust-=dt;
+    if(play.runDust<=0){play.runDust=0.14;burst(p.x+p.w/2-p.face*12,p.y+p.h,"💨",2);}
+  }
+  if(p.y>ROWS*TILE+80){ /* fell out */
+    play.invuln=0;hurtPlayer("fall");
+    return;
+  }
+
+  /* tile interactions */
+  var cx=Math.floor((p.x+p.w/2)/TILE),cy=Math.floor((p.y+p.h/2)/TILE);
+  for(var iy=cy-1;iy<=cy+1;iy++)for(var ix=cx-1;ix<=cx+1;ix++){
+    if(ix<0||ix>=COLS||iy<0||iy>=ROWS)continue;
+    var tch=play.grid[iy][ix];
+    if(tch==="."||tch==="#"||tch==="=")continue;
+    var box={x:ix*TILE+6,y:iy*TILE+6,w:TILE-12,h:TILE-12};
+    if(!overlap(p,box))continue;
+    if(tch==="o"){
+      play.grid[iy][ix]=".";collectCoin(ix*TILE+24,iy*TILE+24);
+    }else if(tch==="*"){
+      play.grid[iy][ix]=".";play.score+=500;sfx("star");
+      showMsg("⭐ Tähti! +500 pistettä");
+      burst(ix*TILE+24,iy*TILE+24,"⭐",14);updateHUD();
+    }else if(tch==="u"){
+      play.grid[iy][ix]=".";play.shield=true;sfx("power");
+      showMsg("🛡️ Kilpi! Suojaa yhdeltä vahingolta.");
+      burst(ix*TILE+24,iy*TILE+24,"🛡️",9);updateHUD();
+    }else if(tch==="r"){
+      play.grid[iy][ix]=".";play.speedTimer=8;sfx("power");
+      showMsg("⚡ Nopeusvoima 8 sekuntia!");
+      burst(ix*TILE+24,iy*TILE+24,"⚡",9);updateHUD();
+    }else if(tch==="m"){
+      play.grid[iy][ix]=".";play.magnetTimer=10;sfx("power");
+      showMsg("🧲 Magneetti 10 sekuntia!");
+      burst(ix*TILE+24,iy*TILE+24,"🧲",9);updateHUD();
+    }else if(tch==="j"){
+      play.grid[iy][ix]=".";play.doubleTimer=20;sfx("power");
+      showMsg("🪽 Kaksoishyppy 20 sekuntia! Hyppää ilmassa uudelleen.");
+      burst(ix*TILE+24,iy*TILE+24,"🪽",9);updateHUD();
+    }else if(tch==="w"){
+      if(play.switchCooldown<=0){
+        play.gateOpen=!play.gateOpen;play.switchCooldown=0.8;sfx("switch");
+        showMsg(play.gateOpen?"🔘 Kytkinportti aukesi!":"🔘 Kytkinportti sulkeutui!");
+        burst(ix*TILE+24,iy*TILE+24,"✨",7);
+      }
+    }else if(tch==="V"){
+      var lavaBox={x:ix*TILE+6,y:iy*TILE+TILE*0.35,w:TILE-12,h:TILE*0.65};
+      if(overlap(p,lavaBox))hurtPlayer("lava");
+    }else if(tch==="h"){
+      play.grid[iy][ix]=".";play.lives=Math.min(play.lives+1,12);sfx("heart");
+      showMsg("❤️ Lisäelämä!");burst(ix*TILE+24,iy*TILE+24,"❤️",8);updateHUD();
+    }else if(tch==="k"){
+      play.grid[iy][ix]=".";play.hasKey=true;sfx("key");
+      showMsg("🔑 Avain löytyi! Etsi lukittu ovi.");updateHUD();
+    }else if(tch==="D"){
+      if(play.hasKey&&!play.doorOpen){
+        play.doorOpen=true;sfx("door");
+        showMsg("🔓 Ovi aukesi!");
+        findAll(play.grid,"D").forEach(function(d){play.grid[d.y][d.x]=".";burst(d.x*TILE+24,d.y*TILE+24,"✨",5);});
+        updateHUD();
+      }else if(!play.doorOpen){
+        showMsg("🔒 Lukossa! Tarvitset 🔑 avaimen.");
+      }
+    }else if(tch==="^"){
+      var spikeBox={x:ix*TILE+8,y:iy*TILE+TILE*0.45,w:TILE-16,h:TILE*0.55};
+      if(overlap(p,spikeBox))hurtPlayer("spike");
+    }else if(tch==="b"){
+      if(p.vy>=-60){
+        p.vy=-1280;p.onGround=false;sfx("bounce");
+        burst(ix*TILE+24,iy*TILE+30,"🍄",6);
+      }
+    }else if(tch==="p"){
+      if(play.portalCooldown<=0){
+        var portals=findAll(play.grid,"p").filter(function(q){return!(q.x===ix&&q.y===iy);});
+        if(portals.length){
+          var dest=portals[0];
+          p.x=dest.x*TILE+TILE/2-p.w/2;p.y=(dest.y+1)*TILE-p.h-2;p.vy=0;
+          play.portalCooldown=1.1;sfx("portal");
+          burst(p.x+17,p.y+20,"🌀",10);
+          showMsg("🌀 Portaali!");
+        }
+      }
+    }else if(tch==="c"){
+      var sp={x:ix*TILE+TILE/2,y:(iy+1)*TILE};
+      if(!play.checkpoint||play.checkpoint.x!==sp.x){
+        play.checkpoint=sp;sfx("checkpoint");
+        showMsg("⛳ Checkpoint tallennettu!");
+        burst(ix*TILE+24,iy*TILE+20,"⭐",8);
+      }
+    }else if(tch==="G"){
+      winGame();
+    }
+    if(play.finished)return;
+  }
+
+  /* enemies */
+  play.enemies.forEach(function(en){
+    if(!en.alive)return;
+    en.x+=en.vx*dt;
+    if(en.fly){
+      en.y=en.baseY+Math.sin(play.time*2.6+en.phase)*26;
+    }
+    /* turn at walls / edges */
+    var aheadX=en.dir<0?en.x-4:en.x+en.w+4;
+    var atx=Math.floor(aheadX/TILE);
+    var midTy=Math.floor((en.y+en.h/2)/TILE);
+    var belowTy=Math.floor((en.y+en.h+8)/TILE);
+    if(isSolid(tileAt(atx,midTy))||(!en.fly&&!isSolid(tileAt(atx,belowTy))&&["=","<",">"].indexOf(tileAt(atx,belowTy))<0)){
+      en.dir*=-1;en.vx=Math.abs(en.vx)*en.dir;
+      en.x+=en.vx*dt*2;
+    }
+    en.x=clamp(en.x,0,COLS*TILE-en.w);
+    if(overlap(p,en)){
+      play.lastEnemyX=en.x+en.w/2;
+      if(p.vy>140&&p.y+p.h-en.y<26){
+        en.alive=false;p.vy=keys.jump?-820:-620;sfx("stomp");
+        play.score+=150;updateHUD();
+        burst(en.x+18,en.y+10,"⭐",10);
+        showMsg("⭐ Vihollinen kukistettu!");
+      }else{
+        hurtPlayer("enemy");
+      }
+    }
+  });
+
+  /* particles */
+  play.particles=play.particles.filter(function(pt){
+    pt.life-=dt;pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;pt.vy+=620*dt;
+    return pt.life>0;
+  });
+
+  /* camera */
+  var vw=gameCanvas.clientWidth;
+  var scale=playScale();
+  var viewW=vw/scale;
+  var target=clamp(p.x+p.w/2-viewW/2+p.face*TILE*1.1+p.vx*0.12,0,Math.max(0,COLS*TILE-viewW));
+  play.camX+=(target-play.camX)*Math.min(1,dt*7);
+  updateHUDTime();
+}
+var hudSecond=-1;
+function updateHUDTime(){
+  var s=Math.floor(play.time);
+  if(s!==hudSecond){hudSecond=s;updateHUD();}
+}
+function playScale(){
+  var w=gameCanvas.clientWidth,h=gameCanvas.clientHeight;
+  if(!w||!h)return 1;
+  return Math.min(h/(ROWS*TILE),w/(8*TILE));
+}
+function drawPlay(time){
+  var g=currentGame();if(!g)return;
+  var w=gameCanvas.clientWidth,h=gameCanvas.clientHeight;
+  if(!w||!h)return;
+  var scale=playScale();
+  var reserve=Math.min(118,h*0.17);
+  var offsetY=(h-reserve)/scale-ROWS*TILE;
+  drawBackground(gameCtx,w,h,g.theme,play.camX*scale,time);
+  gameCtx.save();
+  if(play.shake>0){
+    gameCtx.translate((Math.random()-0.5)*play.shake*22,(Math.random()-0.5)*play.shake*22);
+  }
+  gameCtx.scale(scale,scale);
+  gameCtx.translate(-play.camX,offsetY);
+  var x0=Math.max(0,Math.floor(play.camX/TILE)-1);
+  var x1=Math.min(COLS-1,Math.ceil((play.camX+w/scale)/TILE)+1);
+  for(var y=0;y<ROWS;y++)for(var x=x0;x<=x1;x++){
+    var ch=play.grid[y][x];
+    if(ch!=="."){
+      var opts={};
+      if(ch==="c"&&play.checkpoint&&Math.abs(play.checkpoint.x-(x*TILE+24))<2)opts.active=true;
+      if(ch==="B")opts.gateOpen=play.gateOpen;
+      if(ch==="w")opts.switchOn=play.gateOpen;
+      if(ch==="X"&&play.crumbles[x+","+y])opts.crumbling=1-Math.max(0,play.crumbles[x+","+y].timer)/0.65;
+      drawTile(gameCtx,ch,x*TILE,y*TILE,TILE,g.theme,time,opts);
+    }
+  }
+  play.platforms.forEach(function(pl){
+    drawTile(gameCtx,"M",pl.x,pl.y-TILE*0.14,TILE,g.theme,time);
+    drawTile(gameCtx,"M",pl.x+TILE,pl.y-TILE*0.14,TILE,g.theme,time);
+  });
+  play.enemies.forEach(function(en){
+    if(!en.alive)return;
+    drawEmoji(gameCtx,en.fly?"🦇":"👾",en.x+en.w/2,en.y+en.h/2+(en.fly?0:Math.sin(time*8+en.phase)*2),44,en.dir>0);
+  });
+  /* player */
+  var p=play.player;
+  if(p&&!(play.invuln>0&&Math.floor(time*12)%2===0)){
+    var bob=p.onGround&&Math.abs(p.vx)>30?Math.abs(Math.sin(time*14))*4:0;
+    gameCtx.fillStyle="rgba(0,0,0,.25)";
+    gameCtx.beginPath();gameCtx.ellipse(p.x+p.w/2,p.y+p.h+3,16,5,0,0,6.29);gameCtx.fill();
+    if(play.shield){
+      gameCtx.strokeStyle="rgba(56,189,248,.85)";gameCtx.lineWidth=3;
+      gameCtx.beginPath();gameCtx.arc(p.x+p.w/2,p.y+p.h/2,30+Math.sin(time*5)*2,0,6.29);gameCtx.stroke();
+    }
+    var squash=1,stretch=1;
+    if(play.landTimer>0){squash=1.18;stretch=0.82;}
+    else if(!p.onGround){stretch=1+clamp(Math.abs(p.vy)/4200,0,0.22);squash=2-stretch;}
+    gameCtx.save();
+    gameCtx.translate(p.x+p.w/2,p.y+p.h-bob);
+    gameCtx.scale(squash*(p.face<0?-1:1),stretch);
+    gameCtx.font="46px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
+    gameCtx.textAlign="center";gameCtx.textBaseline="middle";
+    gameCtx.fillText(g.hero,0,-23);
+    gameCtx.restore();
+  }
+  play.particles.forEach(function(pt){
+    gameCtx.globalAlpha=clamp(pt.life,0,1);
+    drawEmoji(gameCtx,pt.emoji,pt.x,pt.y,pt.size);
+  });
+  gameCtx.globalAlpha=1;
+  gameCtx.restore();
+  if(play.flash>0){
+    gameCtx.fillStyle="rgba(239,68,68,"+(play.flash*0.9)+")";
+    gameCtx.fillRect(0,0,w,h);
+  }
+}
+
+/* main loop */
+var lastTs=0,editorDrawAcc=0;
+function loop(ts){
+  requestAnimationFrame(loop);
+  var rawDt=(ts-lastTs)/1000;
+  if(rawDt>0&&rawDt<0.5){
+    fpsAvg=fpsAvg*0.95+(1/rawDt)*0.05;
+    if(state.graphics==="best"){
+      if(fpsAvg<38)qualityFactor=Math.max(0.2,qualityFactor-0.02);
+      else if(fpsAvg>55)qualityFactor=Math.min(1,qualityFactor+0.01);
+    }else qualityFactor=1;
+  }
+  var dt=Math.min(0.033,rawDt||0.016);
+  lastTs=ts;
+  var time=ts/1000;
+  if(screen==="play"&&play.running){
+    if(!play.paused&&!play.finished)updatePlay(dt);
+    else if(play.particles.length){
+      play.particles=play.particles.filter(function(pt){
+        pt.life-=dt;pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;pt.vy+=620*dt;return pt.life>0;
+      });
+    }
+    drawPlay(time);
+  }else if(screen==="editor"){
+    editorDrawAcc+=dt;
+    if(editorRevealStart&&performance.now()-editorRevealStart<850){drawEditor();}
+    else if(editorDrawAcc>0.12){editorDrawAcc=0;drawEditor();}
+  }else if(screen==="menu"){
+    drawMenuStars(time);
+  }
+}
+function drawMenuStars(time){
+  var cv=$("menuStars"),ctx=cv.getContext("2d");
+  var w=cv.clientWidth,h=cv.clientHeight;
+  if(!w)return;
+  if(cv.width!==w){cv.width=w;cv.height=h;}
+  ctx.clearRect(0,0,w,h);
+  decoStars.forEach(function(s){
+    ctx.globalAlpha=0.3+0.7*Math.abs(Math.sin(time*1.6+s.tw));
+    ctx.fillStyle="#fff";
+    ctx.beginPath();ctx.arc(s.x*w,s.y*h,s.r,0,6.29);ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  ctx.font="30px sans-serif";ctx.textAlign="center";
+  var floaters=["🪙","⭐","🍄","🔑","❤️"];
+  floaters.forEach(function(e,i){
+    var fx=w*(0.1+i*0.2),fy=h*0.9+Math.sin(time*1.8+i*1.7)*10;
+    ctx.globalAlpha=0.75;ctx.fillText(e,fx,fy);
+  });
+  ctx.globalAlpha=1;
+}
+
+/* play controls */
+function bindCtl(id,prop){
+  var el=$(id);
+  function on(e){e.preventDefault();ensureAudio();keys[prop]=true;el.classList.add("pressed");}
+  function off(e){if(e)e.preventDefault();keys[prop]=false;el.classList.remove("pressed");}
+  el.addEventListener("pointerdown",on);
+  el.addEventListener("pointerup",off);
+  el.addEventListener("pointercancel",off);
+  el.addEventListener("pointerleave",off);
+  el.addEventListener("contextmenu",function(e){e.preventDefault();});
+}
+bindCtl("ctlLeft","left");bindCtl("ctlRight","right");bindCtl("ctlJump","jump");
+document.addEventListener("keydown",function(e){
+  if(screen!=="play")return;
+  var k=e.key.toLowerCase();
+  if(k==="arrowleft"||k==="a"){keys.left=true;e.preventDefault();}
+  if(k==="arrowright"||k==="d"){keys.right=true;e.preventDefault();}
+  if(k==="arrowup"||k==="w"||k===" "){keys.jump=true;e.preventDefault();}
+  if(k==="escape"||k==="p")togglePause();
+});
+document.addEventListener("keyup",function(e){
+  var k=e.key.toLowerCase();
+  if(k==="arrowleft"||k==="a")keys.left=false;
+  if(k==="arrowright"||k==="d")keys.right=false;
+  if(k==="arrowup"||k==="w"||k===" ")keys.jump=false;
+});
+function togglePause(){
+  if(screen!=="play"||play.finished)return;
+  play.paused=!play.paused;
+  var pg=currentGame();$("pauseGameName").textContent=pg?(pg.name+" • Taso "+(play.levelIdx+1)+"/"+(pg.levels?pg.levels.length:1)):"";
+  $("pauseOverlay").classList.toggle("active",play.paused);
+  sfx("click");updateMusic();
+}
+$("btnPause").addEventListener("click",togglePause);
+$("btnResume").addEventListener("click",togglePause);
+$("btnRestart").addEventListener("click",function(){sfx("click");startPlay(play.levelIdx,play.fromEditor,true);});
+$("btnExitPlay").addEventListener("click",function(){
+  sfx("click");play.running=false;showScreen("menu");
+});
+$("btnPauseRestart").addEventListener("click",function(){$("pauseOverlay").classList.remove("active");startPlay(play.levelIdx,play.fromEditor,true);});
+$("btnPauseEdit").addEventListener("click",function(){
+  $("pauseOverlay").classList.remove("active");play.paused=false;play.running=false;
+  var g=currentGame();if(g)setEditorLevel(g,play.levelIdx);
+  showScreen("editor");
+});
+$("btnPauseMenu").addEventListener("click",function(){
+  $("pauseOverlay").classList.remove("active");play.paused=false;play.running=false;showScreen("menu");
+});
+$("btnWinNext").addEventListener("click",function(){
+  $("winOverlay").classList.remove("active");
+  startPlay(play.levelIdx+1,play.fromEditor,true);
+});
+$("btnWinAgain").addEventListener("click",function(){
+  $("winOverlay").classList.remove("active");
+  var g=currentGame();ensureLevels(g);
+  if(play.levelIdx>=g.levels.length-1)startPlay(0,play.fromEditor,false);
+  else startPlay(play.levelIdx,play.fromEditor,true);
+});
+$("btnLoseAgain").addEventListener("click",function(){$("loseOverlay").classList.remove("active");startPlay(play.levelIdx,play.fromEditor,true);});
+$("btnWinEdit").addEventListener("click",function(){$("winOverlay").classList.remove("active");play.running=false;var g=currentGame();if(g)setEditorLevel(g,play.levelIdx);showScreen("editor");});
+$("btnLoseEdit").addEventListener("click",function(){$("loseOverlay").classList.remove("active");play.running=false;var g=currentGame();if(g)setEditorLevel(g,play.levelIdx);showScreen("editor");});
+$("btnWinMenu").addEventListener("click",function(){$("winOverlay").classList.remove("active");play.running=false;showScreen("menu");});
+$("btnLoseMenu").addEventListener("click",function(){$("loseOverlay").classList.remove("active");play.running=false;showScreen("menu");});
+
+/* ================= MENU ================= */
+$("btnPlay").addEventListener("click",function(){ensureAudio();sfx("click");startPlay();});
+$("btnEdit").addEventListener("click",function(){ensureAudio();sfx("click");showScreen("editor");});
+$("btnGames").addEventListener("click",function(){ensureAudio();sfx("click");showScreen("games");});
+$("btnHelp").addEventListener("click",function(){ensureAudio();sfx("click");showScreen("help");});
+$("btnFullscreen").addEventListener("click",function(){
+  ensureAudio();sfx("click");
+  try{
+    if(document.fullscreenElement)document.exitFullscreen();
+    else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();
+    else toast("Koko näyttö ei ole käytössä tässä näkymässä");
+  }catch(e){toast("Koko näyttö ei ole käytössä tässä näkymässä");}
+});
+$("btnGraphicsMenu").addEventListener("click",function(){
+  ensureAudio();sfx("click");
+  var i=GRAPHICS_MODES.indexOf(state.graphics);
+  state.graphics=GRAPHICS_MODES[(i+1)%GRAPHICS_MODES.length];
+  save(false);updateMenuLabels();
+  toast("🎨 Grafiikka: "+graphicsLabel(state.graphics));
+});
+$("btnWhatsNew").addEventListener("click",function(){
+  ensureAudio();sfx("click");showScreen("help");
+  setTimeout(function(){$("whatsNewCard").scrollIntoView({behavior:"smooth"});},60);
+});
+$("btnSoundMenu").addEventListener("click",function(){
+  var g=currentGame();if(!g)return;
+  ensureAudio();
+  var on=!(g.music||g.sfx);
+  g.music=on;g.sfx=on;
+  autosave();updateMenuLabels();updateMusic();
+  if(on)sfx("click");
+  toast(on?"🔊 Äänet päällä":"🔇 Äänet pois");
+});
+
+/* ================= INIT ================= */
+window.addEventListener("resize",function(){
+  if(screen==="editor")resizeEditor();
+  if(screen==="play")resizeGame();
+});
+loadState();
+buildPalette();
+setEditMode("paint");
+updateSelectedLabel();
+updateMenuLabels();
+showScreen("menu");
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

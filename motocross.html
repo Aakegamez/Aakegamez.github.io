@@ -1,0 +1,2166 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Motocross</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#7ec8f7;color:#10202e;touch-action:none;overscroll-behavior:none}
+button{font-family:inherit;cursor:pointer;border:0;min-height:40px}
+button:active{transform:scale(.96)}
+#app{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#5db9f5 0%,#a8dcff 45%,#dff3ff 70%,#bfe3c8 100%)}
+body.rotated #app{inset:auto;left:0;top:0;width:100dvh;height:100dvw;transform-origin:0 0;transform:translateY(100dvh) rotate(-90deg)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hidden{display:none!important}
+/* ---------- HUD ---------- */
+#hud{position:absolute;inset:0;pointer-events:none;z-index:5}
+#topbar{position:absolute;top:calc(6px + env(safe-area-inset-top,0px));left:6px;right:6px;display:flex;gap:6px;align-items:flex-start;justify-content:space-between}
+.pill{background:rgba(10,30,45,.78);color:#fff;border-radius:14px;padding:7px 12px;font-weight:800;font-size:17px;box-shadow:0 3px 10px rgba(0,0,0,.35);white-space:nowrap}
+.pill small{display:block;font-size:11px;font-weight:600;opacity:.85}
+#moneyPill{color:#ffd94d}
+#fpsPill{font-size:13px;padding:7px 9px}
+#topBtns{display:flex;gap:6px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end}
+.hbtn{min-width:44px;background:rgba(10,30,45,.82);color:#fff;border-radius:14px;padding:8px 11px;font-weight:800;font-size:15px;box-shadow:0 3px 10px rgba(0,0,0,.35);min-height:42px}
+.hbtn.on{background:#f59e0b;color:#201400}
+#objective{position:absolute;top:calc(60px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:rgba(255,255,255,.88);border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap;max-width:94%}
+#toast{position:absolute;top:15%;left:50%;transform:translate(-50%,-50%);background:rgba(10,30,45,.9);color:#fff;border-radius:16px;padding:10px 16px;font-weight:800;font-size:16.5px;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90%;z-index:30}
+#toast.show{opacity:1}
+#speedo{position:absolute;left:12px;bottom:112px;background:rgba(10,30,45,.8);color:#fff;border-radius:50%;width:92px;height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 12px rgba(0,0,0,.4)}
+#speedo b{font-size:30px;line-height:1}
+#speedo span{font-size:11px;opacity:.85}
+#boostWrap{position:absolute;left:16px;bottom:212px;width:84px;background:rgba(10,30,45,.7);border-radius:10px;padding:4px 6px;color:#fff;font-size:11px;font-weight:800;text-align:center}
+#boostBar{height:9px;background:#33475a;border-radius:6px;overflow:hidden;margin-top:2px}
+#boostFill{height:100%;width:100%;background:linear-gradient(90deg,#38bdf8,#f59e0b);border-radius:6px}
+/* ---------- Controls ---------- */
+.controls{position:absolute;inset:0;pointer-events:none;z-index:6}
+.controls button{pointer-events:auto}
+#joyBase{position:absolute;left:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:124px;height:124px;border-radius:50%;background:rgba(10,30,45,.35);border:3px solid rgba(255,255,255,.55);pointer-events:auto;touch-action:none}
+#joyKnob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 4px 12px rgba(0,0,0,.4);transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:24px}
+#steerBtns{position:absolute;left:14px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:10px}
+.bigbtn{width:76px;height:76px;border-radius:50%;background:rgba(10,30,45,.78);color:#fff;font-size:30px;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.4);border:3px solid rgba(255,255,255,.4)}
+#pedals{position:absolute;right:14px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+#gasBtn{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4ade80,#16a34a);color:#fff;font-size:17px;font-weight:900;box-shadow:0 5px 16px rgba(0,0,0,.45);border:3px solid rgba(255,255,255,.5)}
+#brakeBtn{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f87171,#dc2626);color:#fff;font-size:15px;font-weight:900;box-shadow:0 5px 16px rgba(0,0,0,.45);border:3px solid rgba(255,255,255,.5)}
+#gasBtn.held,#brakeBtn.held,.bigbtn.held{filter:brightness(1.35);transform:scale(.94)}
+#actionBar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:min(96%,560px)}
+.abtn{border-radius:16px;padding:12px 16px;font-size:17px;font-weight:900;color:#fff;background:linear-gradient(#3b82f6,#1d4ed8);box-shadow:0 4px 14px rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.45);min-height:52px}
+.abtn.green{background:linear-gradient(#22c55e,#15803d)}
+.abtn.orange{background:linear-gradient(#f59e0b,#d97706)}
+.abtn.red{background:linear-gradient(#ef4444,#b91c1c)}
+.abtn.dark{background:linear-gradient(#475569,#1e293b)}
+.abtn.on{outline:3px solid #ffd94d}
+#extraBtns{position:absolute;right:12px;bottom:calc(202px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:grid;grid-template-columns:1fr 1fr;gap:7px;width:232px;max-width:62vw}
+.ebtn{border-radius:14px;padding:10px 6px;font-size:14.5px;font-weight:900;color:#fff;background:rgba(10,30,45,.82);box-shadow:0 3px 10px rgba(0,0,0,.4);border:2px solid rgba(255,255,255,.35);min-height:48px;text-align:center}
+.ebtn.on{background:#f59e0b;color:#201400}
+.ebtn.held{filter:brightness(1.4)}
+/* ---------- Menu & panels ---------- */
+.panelWrap{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(6,25,40,.45)}
+.card{background:linear-gradient(#ffffff,#e8f4ff);border-radius:24px;box-shadow:0 14px 44px rgba(0,0,0,.45);padding:20px;max-width:560px;width:100%;max-height:94%;overflow-y:auto;touch-action:pan-y}
+.card h1{margin:0;font-size:44px;letter-spacing:1px;color:#0b4f8a;text-align:center;text-shadow:2px 2px 0 #ffd94d}
+.card h2{margin:0 0 10px;font-size:26px;color:#0b4f8a;text-align:center}
+.sub{text-align:center;font-weight:700;color:#3c5a70;margin:4px 0 12px}
+.versionTag{display:inline-block;background:#f59e0b;color:#201400;font-weight:900;border-radius:999px;padding:3px 12px;font-size:14px}
+.center{text-align:center}
+#playBtn{display:block;width:100%;padding:18px;font-size:28px;font-weight:900;color:#fff;background:linear-gradient(#22c55e,#15803d);border-radius:18px;box-shadow:0 6px 20px rgba(21,128,61,.5);margin:12px 0}
+.seg{display:flex;gap:8px;margin:8px 0}
+.seg button{flex:1;padding:12px;border-radius:14px;font-size:16px;font-weight:800;background:#dbeafe;color:#0b4f8a;border:3px solid transparent;min-height:50px}
+.seg button.on{background:#0b4f8a;color:#fff;border-color:#ffd94d}
+.label{font-weight:900;margin-top:12px;color:#24465c}
+.howto{background:#fff;border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.55;margin-top:12px}
+.menuRow{display:flex;gap:8px;margin-top:10px}
+.menuRow button{flex:1;padding:13px;border-radius:14px;font-size:16px;font-weight:900;background:#f59e0b;color:#201400;min-height:52px}
+.menuRow button.blue{background:#3b82f6;color:#fff}
+.bikeCard{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px;margin:10px 0;box-shadow:0 3px 10px rgba(0,0,0,.12);border:3px solid transparent}
+.bikeCard.selected{border-color:#22c55e}
+.bikeSwatch{width:58px;height:58px;border-radius:14px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:inset 0 -8px 14px rgba(0,0,0,.25)}
+.bikeInfo{flex:1;min-width:0}
+.bikeInfo b{font-size:18px}
+.bikeInfo div{font-size:13.5px;color:#47657a;line-height:1.4}
+.bikeBtn{border-radius:13px;padding:12px 14px;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(#22c55e,#15803d);min-height:50px;white-space:nowrap}
+.bikeBtn.select{background:linear-gradient(#3b82f6,#1d4ed8)}
+.bikeBtn:disabled{background:#94a3b8}
+.closeBtn{display:block;width:100%;padding:14px;border-radius:14px;font-size:17px;font-weight:900;background:#0b4f8a;color:#fff;margin-top:12px}
+#confirmCard{text-align:center}
+#confirmText{font-size:19px;font-weight:700;line-height:1.5}
+.confirmRow{display:flex;gap:10px;margin-top:16px}
+.confirmRow button{flex:1;padding:15px;border-radius:14px;font-size:18px;font-weight:900;color:#fff;min-height:56px}
+#confirmYes{background:linear-gradient(#22c55e,#15803d)}
+#confirmNo{background:linear-gradient(#ef4444,#b91c1c)}
+#errorBox{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(10,20,30,.85);color:#fff;text-align:center;padding:20px}
+@media (max-height:520px){
+  .card h1{font-size:32px}#playBtn{padding:12px;font-size:23px}
+  #joyBase{width:104px;height:104px}.bigbtn{width:64px;height:64px}
+  #gasBtn{width:78px;height:78px}#brakeBtn{width:64px;height:64px}
+  #speedo{width:76px;height:76px;bottom:96px}#speedo b{font-size:24px}
+  #boostWrap{bottom:178px}
+  .abtn{padding:9px 12px;font-size:15px;min-height:46px}
+  #extraBtns{bottom:calc(198px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:224px}
+  .ebtn{padding:6px 4px;font-size:13px;min-height:38px}
+  #objective{top:calc(56px + env(safe-area-inset-top,0px));font-size:13px}
+}
+@media (max-width:560px){
+  .pill{font-size:15px;padding:6px 9px}.hbtn{font-size:13.5px;padding:7px 8px}
+  #objective{font-size:13px;padding:4px 10px}
+  #toast{top:315px}
+  #actionBar{bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:97%}
+  .abtn{padding:10px 11px;font-size:15px;min-height:48px}
+  #extraBtns{bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:218px}
+  .ebtn{padding:8px 4px;font-size:13.5px;min-height:44px}
+  #speedo{bottom:182px;width:80px;height:80px}#speedo b{font-size:25px}#boostWrap{bottom:270px}
+  #objective{top:calc(148px + env(safe-area-inset-top,0px))}
+  .card h1{font-size:36px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="gl"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <div style="display:flex;gap:6px">
+        <div class="pill" id="moneyPill">💰 0 €</div>
+        <div class="pill" id="fpsPill">FPS --<small>Versio 2</small></div>
+      </div>
+      <div id="topBtns">
+        <button class="hbtn" id="shopBtn">🏪 Kauppa</button>
+        <button class="hbtn" id="worldBtn">🌍 Maailmat</button>
+        <button class="hbtn" id="camBtn">🎥 KAMERA 1st</button>
+        <button class="hbtn" id="fsBtn">📱 Sivuttain</button>
+        <button class="hbtn" id="settingsBtn">⚙️</button>
+      </div>
+    </div>
+    <div id="objective">🏁 Aja motocross-radalle ja ansaitse rahaa!</div>
+    <div id="speedo" class="hidden"><b id="speedVal">0</b><span>km/h</span></div>
+    <div id="boostWrap" class="hidden">⚡ BOOST<div id="boostBar"><div id="boostFill"></div></div></div>
+  </div>
+
+  <div class="controls hidden" id="controls">
+    <div id="joyBase"><div id="joyKnob">🕹️</div></div>
+    <div id="steerBtns" class="hidden">
+      <button class="bigbtn" id="steerL" aria-label="Ohjaa vasemmalle">◀</button>
+      <button class="bigbtn" id="steerR" aria-label="Ohjaa oikealle">▶</button>
+    </div>
+    <div id="extraBtns"></div>
+    <div id="actionBar">
+      <button class="abtn orange" id="spawnBtn">🏍️ SPAWN</button>
+      <button class="abtn green hidden" id="sitBtn">🦵 ISTU</button>
+      <button class="abtn green hidden" id="startBtn">🔑 START</button>
+      <button class="abtn dark hidden" id="lightBtn">💡 VALO</button>
+      <button class="abtn red hidden" id="dismountBtn">⬇️ NOUSE POIS</button>
+    </div>
+    <div id="pedals" class="hidden">
+      <button id="gasBtn">KAASU ⛽</button>
+      <button id="brakeBtn">JARRU 🛑</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <div class="panelWrap" id="menu">
+    <div class="card">
+      <h1>🏍️ MOTOCROSS</h1>
+      <div class="center"><span class="versionTag">Versio 2</span></div>
+      <p class="sub">Synnyt mopokaupan pihalle. Osta mopoja, spawnaa omasi valikosta,<br>istu päälle, paina START ja aja 5 eri maailmassa!</p>
+      <div class="center pill" style="display:inline-block" id="menuMoney">💰 0 €</div>
+      <button id="playBtn">▶️ PELAA</button>
+      <div class="label">🎥 Kamera</div>
+      <div class="seg" id="menuCamSeg">
+        <button data-cam="first">👀 1st person</button>
+        <button data-cam="third">🎥 3rd person</button>
+      </div>
+      <div class="label">⚡ Grafiikka</div>
+      <div class="seg" id="menuGfxSeg">
+        <button data-gfx="kevyt">⚡ Kevyt (nopea)</button>
+        <button data-gfx="normaali">✨ Normaali</button>
+      </div>
+      <div class="menuRow">
+        <button id="menuShopBtn">🏪 Mopokauppa</button>
+        <button class="blue" id="menuWorldBtn">🌍 Maailmat</button>
+      </div>
+      <div class="menuRow">
+        <button class="blue" id="menuFsBtn">📱 Koko näyttö sivuttain</button>
+      </div>
+      <div class="howto">
+        <b>Näin pelaat:</b><br>
+        🕹️ Vasen joystick = kävely · raahaa ruutua toisella sormella = kamera<br>
+        🏍️ <b>SPAWN</b> avaa valikon omistamistasi mopoista → 🦵 <b>ISTU</b> (jalka nousee mopon yli!) → 🔑 <b>START</b> käynnistää<br>
+        💡 VALO, ⚡ TURBO, 🔥 NITRO, 🦵 KEULI, 📯 TÖÖTTI ja ◀▶ VILKUT löytyvät reunoilta mallin mukaan<br>
+        🌍 <b>Maailmat</b>: mopokauppa, motocross-rata, metsäpolku, hiekkakuoppa ja iltakaupunki — kaikissa tienaat rahaa!<br>
+        ⛓️ Ketju, renkaat ja rattaat pyörivät oikeasti ajon mukaan. Ensimmäinen mopo on ilmainen!
+      </div>
+    </div>
+  </div>
+
+  <div class="panelWrap hidden" id="shopPanel">
+    <div class="card">
+      <h2>🏪 MOPOKAUPPA</h2>
+      <div class="center"><span class="pill" id="shopMoney" style="color:#ffd94d">💰 0 €</span></div>
+      <div id="bikeList"></div>
+      <button class="closeBtn" id="shopClose">✔️ Sulje kauppa</button>
+    </div>
+  </div>
+
+  <div class="panelWrap hidden" id="spawnPanel">
+    <div class="card">
+      <h2>🏍️ VALITSE MOPO</h2>
+      <p class="sub">Nämä mopot omistat. Valittu ilmestyy eteesi.</p>
+      <div id="spawnList"></div>
+      <button class="closeBtn" id="spawnClose">✖️ Peruuta</button>
+    </div>
+  </div>
+
+  <div class="panelWrap hidden" id="worldPanel">
+    <div class="card">
+      <h2>🌍 MAAILMAT</h2>
+      <p class="sub">Rahat ja moposi säilyvät maailmasta toiseen.</p>
+      <div id="worldList"></div>
+      <button class="closeBtn" id="worldClose">✖️ Sulje</button>
+    </div>
+  </div>
+
+  <div class="panelWrap hidden" id="settingsPanel">
+    <div class="card">
+      <h2>⚙️ Asetukset</h2>
+      <div class="label">🎥 Kamera</div>
+      <div class="seg" id="setCamSeg">
+        <button data-cam="first">👀 1st person</button>
+        <button data-cam="third">🎥 3rd person</button>
+      </div>
+      <div class="label">⚡ Grafiikka</div>
+      <div class="seg" id="setGfxSeg">
+        <button data-gfx="kevyt">⚡ Kevyt (nopea)</button>
+        <button data-gfx="normaali">✨ Normaali</button>
+      </div>
+      <div class="label">🔊 Äänet</div>
+      <div class="seg" id="setSoundSeg">
+        <button data-sound="on">🔊 Päällä</button>
+        <button data-sound="off">🔇 Pois</button>
+      </div>
+      <div class="menuRow">
+        <button id="testSoundBtn">🔊 Testaa ääni</button>
+        <button class="blue" id="setFsBtn">📱 Koko näyttö sivuttain</button>
+      </div>
+      <button class="closeBtn" id="settingsClose">✔️ Sulje</button>
+    </div>
+  </div>
+
+  <div class="panelWrap hidden" id="confirmPanel" style="z-index:40">
+    <div class="card" id="confirmCard" style="max-width:420px">
+      <div id="confirmText">Oletko varma?</div>
+      <div class="confirmRow">
+        <button id="confirmYes">✔️ Kyllä</button>
+        <button id="confirmNo">✖️ Peruuta</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="errorBox" class="hidden">
+    <div>
+      <h2>😕 Peli ei käynnistynyt</h2>
+      <p id="errorMsg">Laitteesi selain ei tukenut 3D-grafiikkaa.</p>
+      <button class="abtn green" onclick="location.reload()">🔄 Yritä uudelleen</button>
+    </div>
+  </div>
+</div>
+<script>
+"use strict";
+/* ================= MOTOCROSS Versio 2 ================= */
+var SAVE_KEY="motocrossSave_v1";
+function clamp(v,a,b){return v<a?a:(v>b?b:v)}
+function lerp(a,b,t){return a+(b-a)*t}
+function angLerp(a,b,t){var d=(b-a)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return a+d*t}
+function dist2d(ax,az,bx,bz){var dx=ax-bx,dz=az-bz;return Math.sqrt(dx*dx+dz*dz)}
+function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+function hexRgb(h){return [parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255]}
+function shade(c,f){return [clamp(c[0]*f,0,1),clamp(c[1]*f,0,1),clamp(c[2]*f,0,1)]}
+
+/* ---------- Mopot ---------- */
+var BIKES=[
+ {id:"helmi",name:"Helmi 50",type:"mopo",price:0,color:"#ec4899",color2:"#fbcfe8",top:45,power:7,wheel:.30,desc:"Ilmainen aloitusmopo. Kiltti ja helppo ajaa.",features:["💡 Ajovalo"]},
+ {id:"katu",name:"Katu 50",type:"mopo",price:800,color:"#2563eb",color2:"#bfdbfe",top:55,power:8.5,wheel:.31,desc:"Sininen katumopo tuulilasilla ja tavaratelineellä.",features:["💡 Ajovalo","🪟 Tuulilasi"]},
+ {id:"crossi",name:"Crossi 50",type:"cross",price:1500,color:"#dc2626",color2:"#ffffff",top:65,power:10.5,wheel:.36,desc:"Punainen crossimopo nappularenkailla. Hyppää korkealle!",features:["💡 Ajovalo","🛞 Nappularenkaat"]},
+ {id:"turbomopo",name:"Turbo Mopo X",type:"mopo",price:3000,color:"#7c3aed",color2:"#22d3ee",top:85,power:13,wheel:.32,turbo:true,desc:"Violetti turbomopo! Paina TURBO ja lennä.",features:["💡 Ajovalo","⚡ TURBO"]},
+ {id:"enduro",name:"Enduro 125",type:"cross",price:5000,color:"#16a34a",color2:"#fef08a",top:100,power:15,wheel:.38,desc:"Vihreä enduro isolla moottorilla ja korkealla pakoputkella.",features:["💡 Ajovalo","🛞 Nappularenkaat","🔊 Kova ääni"]},
+ {id:"supermoto",name:"Supermoto 125",type:"supermoto",price:7500,color:"#f97316",color2:"#111827",top:115,power:17,wheel:.34,supermoto:true,desc:"Oranssi supermoto leveine katurenkaineen. Keuli, tööttää ja vilkuta!",features:["💡 Ajovalo","🦵 Keuliminen","📯 Töötti","◀▶ Vilkut"]},
+ {id:"superturbo",name:"Supermoto Turbo 250",type:"supermoto",price:12000,color:"#0891b2",color2:"#facc15",top:140,power:21,wheel:.35,supermoto:true,turbo:true,nitro:true,desc:"Turbo + nitro! Sininen peto kahdella pakoputkella.",features:["💡 Ajovalo","⚡ TURBO","🔥 NITRO","🦵 Keuliminen","📯 Töötti","◀▶ Vilkut"]},
+ {id:"kulta",name:"Kultainen Supermoto 450",type:"supermoto",price:20000,color:"#eab308",color2:"#78350f",top:165,power:26,wheel:.36,supermoto:true,turbo:true,nitro:true,desc:"Kultainen kuninkaallinen. Nopein kaikista!",features:["💡 Ajovalo","⚡ TURBO","🔥 NITRO","🦵 Keuliminen","📯 Töötti","◀▶ Vilkut","👑 Kultaa"]}
+];
+function bikeById(id){for(var i=0;i<BIKES.length;i++)if(BIKES[i].id===id)return BIKES[i];return BIKES[0]}
+
+/* ---------- Tallennus ---------- */
+var save={money:1000,owned:["helmi"],selected:"helmi",camera:"first",gfx:"kevyt",sound:true,laps:0,world:"kauppa"};
+try{var raw=localStorage.getItem(SAVE_KEY);if(raw){var p=JSON.parse(raw);for(var k in save)if(p[k]!==undefined)save[k]=p[k];}}catch(e){}
+if(!save.owned||!save.owned.length)save.owned=["helmi"];
+if(save.owned.indexOf("helmi")<0)save.owned.push("helmi");
+function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
+persist();
+
+/* ---------- Tila ---------- */
+var G={
+ started:false,mode:"walk", // walk | mounting | seated | dismounting
+ player:{x:0,z:3,y:0,yaw:0,vy:0,walkPhase:0,moving:false},
+ camYaw:0,camPitch:-0.02,lookOffYaw:0,lookOffPitch:0,
+ bike:{spawned:false,x:0,z:4,y:0,yaw:0,speed:0,steer:0,lean:0,pitch:0,vy:0,air:false,airTime:0,wheelSpin:0,modelId:save.selected},
+ engineOn:false,lightOn:false,indicator:0,blinkT:0,boost:1,wheelie:0,wheelieTime:0,
+ mountT:0,mountFrom:null,keys:{},joy:{x:0,y:0,active:false},
+ gas:false,brake:false,steerL:false,steerR:false,turboHeld:false,nitroHeld:false,wheelieHeld:false,
+ nextGate:0,lapStart:0,shake:0,time:0,particles:[],panelOpen:true,brakeSquealT:0,susp:0.35,prevGas:false,prevWheelie:0
+};
+window.__motocross=G;
+
+/* ================= WebGL ================= */
+var canvas=document.getElementById("gl");
+var gl=null;
+try{gl=canvas.getContext("webgl",{alpha:true,antialias:true,powerPreference:"high-performance"})||canvas.getContext("experimental-webgl",{alpha:true});}catch(e){}
+if(!gl){document.getElementById("errorBox").classList.remove("hidden");throw new Error("no webgl");}
+canvas.addEventListener("webglcontextlost",function(e){e.preventDefault();document.getElementById("errorBox").classList.remove("hidden");document.getElementById("errorMsg").textContent="3D-grafiikka katkesi. Paina Yritä uudelleen — rahasi ja moposi ovat tallessa.";});
+function makeShader(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s}
+function makeProgram(vs,fs){var p=gl.createProgram();gl.attachShader(p,makeShader(gl.VERTEX_SHADER,vs));gl.attachShader(p,makeShader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);return p}
+var prog=makeProgram(
+ "attribute vec3 aPos;attribute vec3 aNor;attribute vec4 aCol;uniform mat4 uMVP;uniform vec3 uCam;varying vec4 vCol;varying vec3 vNor;varying float vDist;"+
+ "void main(){gl_Position=uMVP*vec4(aPos,1.0);vCol=aCol;vNor=aNor;vDist=distance(aPos,uCam);}",
+ "precision mediump float;varying vec4 vCol;varying vec3 vNor;varying float vDist;uniform vec3 uFog;"+
+ "void main(){vec3 n=normalize(vNor);vec3 sun=normalize(vec3(0.45,0.85,0.35));float dif=max(dot(n,sun),0.0);"+
+ "float li=0.52+0.58*dif;vec3 c=vCol.rgb*li;float f=smoothstep(70.0,210.0,vDist);c=mix(c,uFog,f);"+
+ "gl_FragColor=vec4(c,vCol.a);}");
+var texProg=makeProgram(
+ "attribute vec3 aPos;attribute vec2 aUV;uniform mat4 uMVP;varying vec2 vUV;void main(){gl_Position=uMVP*vec4(aPos,1.0);vUV=aUV;}",
+ "precision mediump float;uniform sampler2D uTex;varying vec2 vUV;void main(){gl_FragColor=texture2D(uTex,vUV);}");
+var aPos=gl.getAttribLocation(prog,"aPos"),aNor=gl.getAttribLocation(prog,"aNor"),aCol=gl.getAttribLocation(prog,"aCol");
+var uMVP=gl.getUniformLocation(prog,"uMVP"),uCam=gl.getUniformLocation(prog,"uCam"),uFog=gl.getUniformLocation(prog,"uFog");
+var tPos=gl.getAttribLocation(texProg,"aPos"),tUV=gl.getAttribLocation(texProg,"aUV");
+var tMVP=gl.getUniformLocation(texProg,"uMVP"),tTex=gl.getUniformLocation(texProg,"uTex");
+gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+
+/* Matriisit */
+function matMul(a,b){var o=new Float32Array(16);for(var c=0;c<4;c++)for(var r=0;r<4;r++){var s=0;for(var k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s;}return o}
+function matPersp(fov,asp,n,f){var t=1/Math.tan(fov/2),o=new Float32Array(16);o[0]=t/asp;o[5]=t;o[10]=(f+n)/(n-f);o[11]=-1;o[14]=2*f*n/(n-f);return o}
+function matLook(eye,center,up){
+ var zx=eye[0]-center[0],zy=eye[1]-center[1],zz=eye[2]-center[2];var zl=Math.hypot(zx,zy,zz)||1;zx/=zl;zy/=zl;zz/=zl;
+ var xx=up[1]*zz-up[2]*zy,xy=up[2]*zx-up[0]*zz,xz=up[0]*zy-up[1]*zx;var xl=Math.hypot(xx,xy,xz)||1;xx/=xl;xy/=xl;xz/=xl;
+ var yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;
+ var o=new Float32Array(16);
+ o[0]=xx;o[4]=xy;o[8]=xz;o[1]=yx;o[5]=yy;o[9]=yz;o[2]=zx;o[6]=zy;o[10]=zz;
+ o[12]=-(xx*eye[0]+xy*eye[1]+xz*eye[2]);o[13]=-(yx*eye[0]+yy*eye[1]+yz*eye[2]);o[14]=-(zx*eye[0]+zy*eye[1]+zz*eye[2]);o[15]=1;return o}
+
+/* Vektorit & suunnat: yaw 0 = -Z (kauppaa kohti), eteen = [sin,0,-cos] */
+function fwdOf(yaw){return [Math.sin(yaw),0,-Math.cos(yaw)]}
+function rightOf(yaw){return [Math.cos(yaw),0,Math.sin(yaw)]}
+function basisOf(yaw,pitch,roll){
+ var f=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)];
+ var r0=rightOf(yaw);
+ var u0=[r0[1]*f[2]-r0[2]*f[1],r0[2]*f[0]-r0[0]*f[2],r0[0]*f[1]-r0[1]*f[0]];
+ var cr=Math.cos(roll||0),sr=Math.sin(roll||0);
+ var r=[r0[0]*cr+u0[0]*sr,r0[1]*cr+u0[1]*sr,r0[2]*cr+u0[2]*sr];
+ var u=[u0[0]*cr-r0[0]*sr,u0[1]*cr-r0[1]*sr,u0[2]*cr-r0[2]*sr];
+ return [r,u,f];
+}
+
+/* ---------- Meshin rakentaja ---------- */
+function Builder(){this.pos=[];this.nor=[];this.col=[]}
+var B=null; // nykyinen rakentaja
+Builder.prototype.vert=function(p,n,c,a){this.pos.push(p[0],p[1],p[2]);this.nor.push(n[0],n[1],n[2]);this.col.push(c[0],c[1],c[2],a===undefined?1:a)};
+Builder.prototype.quad=function(p1,p2,p3,p4,n,c,a){this.vert(p1,n,c,a);this.vert(p2,n,c,a);this.vert(p3,n,c,a);this.vert(p1,n,c,a);this.vert(p3,n,c,a);this.vert(p4,n,c,a)};
+Builder.prototype.tri=function(p1,p2,p3,n,c,a){this.vert(p1,n,c,a);this.vert(p2,n,c,a);this.vert(p3,n,c,a)};
+function off(c,ax,s){return [c[0]+ax[0]*s,c[1]+ax[1]*s,c[2]+ax[2]*s]}
+function addBoxBasis(c,axes,sizes,color,alpha){
+ var hs=[sizes[0]/2,sizes[1]/2,sizes[2]/2],corners=[];
+ for(var i=0;i<8;i++){var p=c.slice();
+  p=off(p,axes[0],(i&1?hs[0]:-hs[0]));p=off(p,axes[1],(i&2?hs[1]:-hs[1]));p=off(p,axes[2],(i&4?hs[2]:-hs[2]));corners.push(p);}
+ var faces=[[[4,5,6,7],2,1],[[1,0,3,2],2,-1],[[5,1,2,6],0,1],[[0,4,7,3],0,-1],[[7,6,2,3],1,1],[[0,1,5,4],1,-1]];
+ var col=typeof color==="string"?hexRgb(color):color;
+ for(var fi=0;fi<6;fi++){var f=faces[fi],ax=axes[f[1]];
+  var n=[ax[0]*f[2],ax[1]*f[2],ax[2]*f[2]];
+  var cc=shade(col,f[1]===1?(f[2]>0?1.08:0.62):(f[1]===0?0.9:0.98));
+  B.quad(corners[f[0][0]],corners[f[0][1]],corners[f[0][2]],corners[f[0][3]],n,cc,alpha);}
+}
+function addBox(x,y,z,sx,sy,sz,color,yaw,pitch,roll,alpha){
+ addBoxBasis([x,y,z],basisOf(yaw||0,pitch||0,roll||0),[sx,sy,sz],color,alpha);
+}
+function addCyl(p1,p2,r,color,seg,alpha,r2){
+ seg=seg||10;var col=typeof color==="string"?hexRgb(color):color;
+ var ax=[p2[0]-p1[0],p2[1]-p1[1],p2[2]-p1[2]];var len=Math.hypot(ax[0],ax[1],ax[2])||1;ax=[ax[0]/len,ax[1]/len,ax[2]/len];
+ var ref=Math.abs(ax[1])>0.9?[1,0,0]:[0,1,0];
+ var u=[ref[1]*ax[2]-ref[2]*ax[1],ref[2]*ax[0]-ref[0]*ax[2],ref[0]*ax[1]-ref[1]*ax[0]];
+ var ul=Math.hypot(u[0],u[1],u[2])||1;u=[u[0]/ul,u[1]/ul,u[2]/ul];
+ var v=[ax[1]*u[2]-ax[2]*u[1],ax[2]*u[0]-ax[0]*u[2],ax[0]*u[1]-ax[1]*u[0]];
+ var rr2=(r2===undefined?r:r2);
+ for(var i=0;i<seg;i++){
+  var a1=i/seg*Math.PI*2,a2=(i+1)/seg*Math.PI*2;
+  var d1=[u[0]*Math.cos(a1)+v[0]*Math.sin(a1),u[1]*Math.cos(a1)+v[1]*Math.sin(a1),u[2]*Math.cos(a1)+v[2]*Math.sin(a1)];
+  var d2=[u[0]*Math.cos(a2)+v[0]*Math.sin(a2),u[1]*Math.cos(a2)+v[1]*Math.sin(a2),u[2]*Math.cos(a2)+v[2]*Math.sin(a2)];
+  var q1=[p1[0]+d1[0]*r,p1[1]+d1[1]*r,p1[2]+d1[2]*r],q2=[p1[0]+d2[0]*r,p1[1]+d2[1]*r,p1[2]+d2[2]*r];
+  var q3=[p2[0]+d2[0]*rr2,p2[1]+d2[1]*rr2,p2[2]+d2[2]*rr2],q4=[p2[0]+d1[0]*rr2,p2[1]+d1[1]*rr2,p2[2]+d1[2]*rr2];
+  var nm=[(d1[0]+d2[0])/2,(d1[1]+d2[1])/2,(d1[2]+d2[2])/2];
+  B.quad(q1,q2,q3,q4,nm,shade(col,0.82+0.3*Math.max(0,nm[1])),alpha);
+  B.tri(p1,q2,q1,[-ax[0],-ax[1],-ax[2]],shade(col,0.75),alpha);
+  B.tri(p2,q4,q3,ax,shade(col,0.95),alpha);
+ }
+}
+function addSphere(c,rx,ry,rz,color,seg,alpha,yaw){
+ seg=seg||10;var col=typeof color==="string"?hexRgb(color):color;
+ var basis=basisOf(yaw||0,0,0);
+ function pt(th,ph){
+  var lx=Math.sin(ph)*Math.cos(th)*rx,ly=Math.cos(ph)*ry,lz=Math.sin(ph)*Math.sin(th)*rz;
+  return [c[0]+basis[0][0]*lx+basis[1][0]*ly+basis[2][0]*lz,
+          c[1]+basis[0][1]*lx+basis[1][1]*ly+basis[2][1]*lz,
+          c[2]+basis[0][2]*lx+basis[1][2]*ly+basis[2][2]*lz];
+ }
+ var rows=6;
+ for(var j=0;j<rows;j++){
+  var ph1=j/rows*Math.PI,ph2=(j+1)/rows*Math.PI;
+  for(var i=0;i<seg;i++){
+   var th1=i/seg*Math.PI*2,th2=(i+1)/seg*Math.PI*2;
+   var p1=pt(th1,ph1),p2=pt(th2,ph1),p3=pt(th2,ph2),p4=pt(th1,ph2);
+   var mid=[(p1[0]+p3[0])/2-c[0],(p1[1]+p3[1])/2-c[1],(p1[2]+p3[2])/2-c[2]];
+   var ml=Math.hypot(mid[0],mid[1],mid[2])||1;mid=[mid[0]/ml,mid[1]/ml,mid[2]/ml];
+   B.quad(p1,p2,p3,p4,mid,shade(col,0.78+0.34*Math.max(0,mid[1])),alpha);
+  }
+ }
+}
+function addDisc(x,y,z,rx,rz,color,yaw,alpha){
+ var col=typeof color==="string"?hexRgb(color):color,basis=basisOf(yaw||0,0,0),seg=18;
+ for(var i=0;i<seg;i++){
+  var a1=i/seg*Math.PI*2,a2=(i+1)/seg*Math.PI*2;
+  var p1=off(off([x,y,z],basis[0],Math.cos(a1)*rx),basis[2],Math.sin(a1)*rz);
+  var p2=off(off([x,y,z],basis[0],Math.cos(a2)*rx),basis[2],Math.sin(a2)*rz);
+  B.tri([x,y,z],p2,p1,[0,1,0],col,alpha);
+ }
+}
+function addWedge(x,z,yaw,len,wid,h,color){
+ // ramppi: matala takana (-eteen), korkea edessä (+eteen)
+ var basis=basisOf(yaw,0,0),col=typeof color==="string"?hexRgb(color):color;
+ function L(lx,ly,lz){return [x+basis[0][0]*lx+basis[2][0]*lz,ly,z+basis[0][2]*lx+basis[2][2]*lz]}
+ var a=L(-wid/2,0,-len/2),b=L(wid/2,0,-len/2),c=L(wid/2,0,len/2),d=L(-wid/2,0,len/2);
+ var c2=L(wid/2,h,len/2),d2=L(-wid/2,h,len/2);
+ var slopeN=[basis[2][0]*-h/len,1,basis[2][2]*-h/len];var sl=Math.hypot(slopeN[0],slopeN[1],slopeN[2]);slopeN=[slopeN[0]/sl,slopeN[1]/sl,slopeN[2]/sl];
+ B.quad(a,b,c2,d2,slopeN,shade(col,1.05));
+ B.quad(d,c,c2,d2,basis[2],shade(col,0.8));
+ B.tri(a,d2,d,[-basis[0][0],0,-basis[0][2]],shade(col,0.85));
+ B.tri(b,c,c2,basis[0],shade(col,0.9));
+ // raidat rampin reunaan
+ for(var i=-2;i<=2;i++){var lx=i*wid/5;var p1=L(lx-0.22,0.02,-len/2),p2=L(lx+0.22,0.02,-len/2);
+  var p3=L(lx+0.22,h+0.02,len/2),p4=L(lx-0.22,h+0.02,len/2);
+  B.quad(p1,p2,p3,p4,slopeN,hexRgb(i%2?"#f8fafc":"#dc2626"));}
+}
+
+/* ---------- Tekstikyltit (canvas-tekstuuri) ---------- */
+var signQuads=[];
+function makeSign(text,sub,x,y,z,w,h,yaw,bg,fg){
+ var cv=document.createElement("canvas");cv.width=512;cv.height=Math.max(64,Math.round(512*h/w));
+ var ctx=cv.getContext("2d");
+ ctx.fillStyle=bg;ctx.fillRect(0,0,cv.width,cv.height);
+ ctx.strokeStyle=fg;ctx.lineWidth=10;ctx.strokeRect(8,8,cv.width-16,cv.height-16);
+ ctx.fillStyle=fg;ctx.textAlign="center";ctx.textBaseline="middle";
+ var fs=sub?cv.height*0.34:cv.height*0.46;
+ ctx.font="900 "+fs+"px system-ui,sans-serif";
+ while(ctx.measureText(text).width>cv.width-40&&fs>14){fs-=4;ctx.font="900 "+fs+"px system-ui,sans-serif";}
+ ctx.fillText(text,cv.width/2,sub?cv.height*0.32:cv.height*0.52);
+ if(sub){ctx.font="800 "+(cv.height*0.26)+"px system-ui,sans-serif";ctx.fillText(sub,cv.width/2,cv.height*0.72);}
+ var tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ var r=rightOf(yaw);
+ var bl=[x-r[0]*w/2,y-h/2,z-r[2]*w/2],br=[x+r[0]*w/2,y-h/2,z+r[2]*w/2];
+ var tr=[x+r[0]*w/2,y+h/2,z+r[2]*w/2],tl=[x-r[0]*w/2,y+h/2,z-r[2]*w/2];
+ signQuads.push({tex:tex,verts:new Float32Array([].concat(bl,[0,1],br,[1,1],tr,[1,0],bl,[0,1],tr,[1,0],tl,[0,0]))});
+}
+
+/* ================= Maasto & rata ================= */
+var WORLDS=[
+ {id:"kauppa",name:"🏪 Mopokaupan piha",desc:"Kauppa, myyntimopot ja motocross-rata samassa paikassa.",lap:200,spawn:[0,3,0],
+  sky:"linear-gradient(#5db9f5 0%,#a8dcff 45%,#dff3ff 70%,#bfe3c8 100%)",fog:[0.72,0.86,0.97],
+  ramps:[{x:28,z:23,yaw:Math.PI/2,len:8,wid:7,h:1.7},{x:52,z:68,yaw:Math.PI,len:8,wid:7,h:1.9},
+   {x:-28,z:87,yaw:-Math.PI/2,len:8,wid:7,h:1.7},{x:-52,z:42,yaw:0,len:8,wid:7,h:1.9},
+   {x:0,z:55,yaw:Math.PI/2,len:9,wid:8,h:2.2}],
+  mounds:[{x:40,z:40,r:7,h:1.1},{x:-40,z:70,r:7,h:1.1},{x:18,z:74,r:6,h:.9},{x:-18,z:36,r:6,h:.9}],
+  gates:[[0,23],[52,55],[0,87],[-52,55]]},
+ {id:"rata",name:"🏁 Motocross-rata",desc:"Iso kilparata katsomoineen, isoja hyppyreitä ja mutakumpareita.",lap:250,spawn:[0,-16,Math.PI],
+  sky:"linear-gradient(#38bdf8 0%,#bae6fd 55%,#fef9c3 100%)",fog:[0.78,0.88,0.95],
+  ramps:[{x:30,z:23,yaw:Math.PI/2,len:10,wid:9,h:2.4},{x:52,z:70,yaw:Math.PI,len:10,wid:9,h:2.6},
+   {x:-30,z:87,yaw:-Math.PI/2,len:10,wid:9,h:2.4},{x:-52,z:40,yaw:0,len:10,wid:9,h:2.6},
+   {x:0,z:55,yaw:Math.PI/2,len:11,wid:10,h:3.0},{x:18,z:38,yaw:Math.PI,len:8,wid:7,h:1.8},
+   {x:-18,z:72,yaw:0,len:8,wid:7,h:1.8}],
+  mounds:[{x:38,z:42,r:8,h:1.5},{x:-38,z:68,r:8,h:1.5},{x:14,z:76,r:6,h:1.1},{x:-14,z:34,r:6,h:1.1},{x:0,z:40,r:5,h:.9}],
+  gates:[[0,23],[52,55],[0,87],[-52,55]]},
+ {id:"metsa",name:"🌲 Metsäpolku",desc:"Mutkitteleva polku kuusimetsässä, tukkihyppyreitä ja mökki.",lap:300,spawn:[0,-20,Math.PI],
+  sky:"linear-gradient(#7dd3fc 0%,#d9f99d 70%,#86efac 100%)",fog:[0.62,0.82,0.70],
+  ramps:[{x:20,z:8,yaw:Math.PI,len:8,wid:6,h:1.6},{x:40,z:44,yaw:Math.PI/2,len:8,wid:6,h:1.8},
+   {x:8,z:78,yaw:-Math.PI/2,len:8,wid:6,h:1.6},{x:-34,z:66,yaw:0,len:8,wid:6,h:1.8},
+   {x:-16,z:26,yaw:Math.PI,len:7,wid:6,h:1.4}],
+  mounds:[{x:28,z:62,r:7,h:1.2},{x:-26,z:44,r:7,h:1.2},{x:6,z:48,r:6,h:1.0},{x:-44,z:14,r:6,h:1.0}],
+  gates:[[0,-6],[40,34],[0,86],[-40,34]]},
+ {id:"hiekka",name:"🏜️ Hiekkakuoppa",desc:"Hiekkavuoria, kaivinkone ja jyrkkiä hyppyreitä. Pöly lentää!",lap:350,spawn:[0,-20,Math.PI],
+  sky:"linear-gradient(#fbbf24 0%,#fde68a 45%,#fef3c7 100%)",fog:[0.95,0.85,0.62],
+  ramps:[{x:24,z:2,yaw:Math.PI,len:10,wid:9,h:2.8},{x:46,z:52,yaw:Math.PI/2,len:10,wid:9,h:3.0},
+   {x:0,z:88,yaw:-Math.PI/2,len:10,wid:9,h:2.8},{x:-46,z:52,yaw:0,len:10,wid:9,h:3.0},
+   {x:0,z:44,yaw:Math.PI,len:9,wid:8,h:2.4}],
+  mounds:[{x:30,z:70,r:11,h:2.4},{x:-30,z:70,r:11,h:2.4},{x:34,z:24,r:9,h:1.9},{x:-34,z:24,r:9,h:1.9},
+   {x:0,z:66,r:8,h:1.6},{x:-14,z:96,r:9,h:1.8},{x:16,z:-2,r:8,h:1.5}],
+  gates:[[0,-4],[46,42],[0,94],[-46,42]]},
+ {id:"kaupunki",name:"🌆 Iltakaupunki",desc:"Neonvalot, talot ja kadut iltahämärässä. Ajovalo päälle!",lap:400,spawn:[0,-24,Math.PI],
+  sky:"linear-gradient(#312e81 0%,#7c3aed 42%,#f97316 78%,#fbbf24 100%)",fog:[0.45,0.36,0.62],
+  ramps:[{x:24,z:6,yaw:Math.PI,len:8,wid:7,h:1.9},{x:48,z:48,yaw:Math.PI/2,len:8,wid:7,h:2.1},
+   {x:0,z:90,yaw:-Math.PI/2,len:8,wid:7,h:1.9},{x:-48,z:48,yaw:0,len:8,wid:7,h:2.1},
+   {x:0,z:48,yaw:Math.PI/2,len:8,wid:7,h:1.7}],
+  mounds:[{x:30,z:74,r:6,h:.8},{x:-30,z:74,r:6,h:.8},{x:26,z:26,r:5,h:.7},{x:-26,z:26,r:5,h:.7}],
+  gates:[[0,-12],[48,38],[0,96],[-48,38]]}
+];
+function worldById(id){for(var i=0;i<WORLDS.length;i++)if(WORLDS[i].id===id)return WORLDS[i];return WORLDS[0]}
+function curWorld(){return worldById(save.world)}
+var RAMPS=[],MOUNDS=[],GATES=[];
+function applyWorldData(){var w=curWorld();RAMPS=w.ramps;MOUNDS=w.mounds;GATES=w.gates;}
+applyWorldData();
+function terrainH(x,z){
+ var h=0,i;
+ for(i=0;i<RAMPS.length;i++){var r=RAMPS[i],f=fwdOf(r.yaw),rt=rightOf(r.yaw);
+  var dx=x-r.x,dz=z-r.z,u=dx*f[0]+dz*f[2],v=dx*rt[0]+dz*rt[2];
+  if(Math.abs(v)<r.wid/2&&u>-r.len/2&&u<=r.len/2)h=Math.max(h,r.h*(u+r.len/2)/r.len);}
+ for(i=0;i<MOUNDS.length;i++){var m=MOUNDS[i],d=dist2d(x,z,m.x,m.z);
+  if(d<m.r)h=Math.max(h,m.h*Math.cos(d/m.r*Math.PI/2));}
+ return h;
+}
+var TREES=[],COLLIDERS=[];
+function trackPoint(t){
+ // superellipsi: suorakulmainen rata pyöristetyin kulmin, keskus (0,55)
+ var a=t*Math.PI*2,c=Math.cos(a),s=Math.sin(a),e=0.62;
+ var x=52*Math.sign(c)*Math.pow(Math.abs(c),e);
+ var z=55+32*Math.sign(s)*Math.pow(Math.abs(s),e);
+ return [x,z];
+}
+
+/* ================= Mopomalli (oikea 3D) ================= */
+function buildBike(model,x,y,z,yaw,pitch,roll,steer,wheelSpin,opts){
+ opts=opts||{};var detail=opts.detail!==undefined?opts.detail:(save.gfx==="normaali"?1:0);var susp=opts.susp!==undefined?opts.susp:0.35;
+ var basis=basisOf(yaw,pitch||0,roll||0);
+ var R=basis[0],U=basis[1],F=basis[2];
+ function L(lx,ly,lz){return [x+R[0]*lx+U[0]*ly+F[0]*lz,y+R[1]*lx+U[1]*ly+F[1]*lz,z+R[2]*lx+U[2]*ly+F[2]*lz]}
+ function box(lx,ly,lz,sx,sy,sz,color,extraPitch,extraRoll,alpha){
+  var b=basis;
+  if(extraPitch||extraRoll){
+   // käännä paikallisesti: pitch = F/U-taso, roll = R/U-taso
+   var cp=Math.cos(extraPitch||0),sp=Math.sin(extraPitch||0),cr=Math.cos(extraRoll||0),sr=Math.sin(extraRoll||0);
+   var F2=[F[0]*cp+U[0]*sp,F[1]*cp+U[1]*sp,F[2]*cp+U[2]*sp];
+   var U2=[U[0]*cp-F[0]*sp,U[1]*cp-F[1]*sp,U[2]*cp-F[2]*sp];
+   var R2=[R[0]*cr+U2[0]*sr,R[1]*cr+U2[1]*sr,R[2]*cr+U2[2]*sr];
+   var U3=[U2[0]*cr-R[0]*sr,U2[1]*cr-R[1]*sr,U2[2]*cr-R[2]*sr];
+   b=[R2,U3,F2];
+  }
+  addBoxBasis(L(lx,ly,lz),b,[sx,sy,sz],color,alpha);
+ }
+ function tube(a,b,r,color,seg){addCyl(L(a[0],a[1],a[2]),L(b[0],b[1],b[2]),r,color,seg||8)}
+ function ball(lx,ly,lz,rx,ry,rz,color,alpha){addSphere(L(lx,ly,lz),rx,ry,rz,color,10,alpha,yaw)}
+ var isMopo=model.type==="mopo",isSuper=model.type==="supermoto";
+ var wr=model.wheel, wb=isMopo?1.18:1.42; // akseliväli
+ var frontZ=wb/2,rearZ=-wb/2;
+ var tireW=isSuper?0.15:(isMopo?0.09:0.11);
+ var seatY=isMopo?0.78:0.92;
+ var col=model.color,col2=model.color2;
+ var dark="#1f2937",metal="#9ca3af",chrome="#e5e7eb";
+ // varjo
+ if(!opts.noShadow)addDisc(x,terrainH(x,z)+0.03,z,0.55,wb*0.72,"#000000",yaw,0.22);
+ // --- renkaat ---
+ function wheel(cz,steerA){
+  var cx=0;
+  if(steerA){var piv=0.42,dz=cz-piv;cx=Math.sin(steerA)*dz;cz=piv+Math.cos(steerA)*dz;}
+  var c=L(cx,wr,cz);
+  var axis=[R[0]*Math.cos(steerA||0)+F[0]*Math.sin(steerA||0),R[1]*Math.cos(steerA||0)+F[1]*Math.sin(steerA||0),R[2]*Math.cos(steerA||0)+F[2]*Math.sin(steerA||0)];
+  var fAxis=[F[0]*Math.cos(steerA||0)-R[0]*Math.sin(steerA||0),F[1]*Math.cos(steerA||0)-R[1]*Math.sin(steerA||0),F[2]*Math.cos(steerA||0)-R[2]*Math.sin(steerA||0)];
+  function disc(rad,w,color,seg,off){var o=off||0;
+   addCyl([c[0]+axis[0]*(o-w/2),c[1]+axis[1]*(o-w/2),c[2]+axis[2]*(o-w/2)],
+          [c[0]+axis[0]*(o+w/2),c[1]+axis[1]*(o+w/2),c[2]+axis[2]*(o+w/2)],rad,color,seg||16);}
+  disc(wr,tireW,"#111827",20);                       // rengas
+  disc(wr*0.88,tireW+0.018,"#1f2937",20);            // sivuseinät
+  disc(wr*0.60,tireW*0.55,"#374151",16);             // vanteen sisäosa
+  disc(wr*0.34,tireW+0.045,"#d1d5db",18,tireW*0.18); // jarrulevy
+  disc(wr*0.16,tireW+0.06,model.id==="kulta"?"#facc15":metal,12); // napa
+  var i,a,d,tan;
+  // jarrulevyn reiät pyörivät mukana
+  for(i=0;i<6;i++){a=wheelSpin+i*Math.PI/3;
+   d=[fAxis[0]*Math.cos(a)+U[0]*Math.sin(a),fAxis[1]*Math.cos(a)+U[1]*Math.sin(a),fAxis[2]*Math.cos(a)+U[2]*Math.sin(a)];
+   addBoxBasis([c[0]+d[0]*wr*0.25+axis[0]*(tireW*0.55),c[1]+d[1]*wr*0.25+axis[1]*(tireW*0.55),c[2]+d[2]*wr*0.25+axis[2]*(tireW*0.55)],
+    [axis,d,fAxis],[0.02,0.045,0.045],"#4b5563");}
+  // pinnat
+  var spokes=detail?10:7;
+  for(i=0;i<spokes;i++){a=wheelSpin+i*Math.PI/spokes;
+   d=[fAxis[0]*Math.cos(a)+U[0]*Math.sin(a),fAxis[1]*Math.cos(a)+U[1]*Math.sin(a),fAxis[2]*Math.cos(a)+U[2]*Math.sin(a)];
+   addCyl([c[0]-d[0]*wr*0.58,c[1]-d[1]*wr*0.58,c[2]-d[2]*wr*0.58],
+          [c[0]+d[0]*wr*0.58,c[1]+d[1]*wr*0.58,c[2]+d[2]*wr*0.58],0.013,chrome,5);}
+  // vannekehät palasina (pyöriminen näkyy) + punainen venttiili
+  var rimN=detail?14:10;
+  for(i=0;i<rimN;i++){a=wheelSpin+i/rimN*Math.PI*2;
+   d=[fAxis[0]*Math.cos(a)+U[0]*Math.sin(a),fAxis[1]*Math.cos(a)+U[1]*Math.sin(a),fAxis[2]*Math.cos(a)+U[2]*Math.sin(a)];
+   tan=[-fAxis[0]*Math.sin(a)+U[0]*Math.cos(a),-fAxis[1]*Math.sin(a)+U[1]*Math.cos(a),-fAxis[2]*Math.sin(a)+U[2]*Math.cos(a)];
+   addBoxBasis([c[0]+d[0]*wr*0.60,c[1]+d[1]*wr*0.60,c[2]+d[2]*wr*0.60],[axis,d,tan],
+    [tireW*0.72,0.05,wr*0.30],i===0?"#dc2626":(model.id==="kulta"?"#facc15":"#9ca3af"));}
+  // kulutuspinta / nastat pyörivät renkaan mukana
+  var treadN=model.type==="cross"?(detail?18:13):(detail?20:14);
+  for(i=0;i<treadN;i++){a=wheelSpin+i/treadN*Math.PI*2;
+   d=[fAxis[0]*Math.cos(a)+U[0]*Math.sin(a),fAxis[1]*Math.cos(a)+U[1]*Math.sin(a),fAxis[2]*Math.cos(a)+U[2]*Math.sin(a)];
+   tan=[-fAxis[0]*Math.sin(a)+U[0]*Math.cos(a),-fAxis[1]*Math.sin(a)+U[1]*Math.cos(a),-fAxis[2]*Math.sin(a)+U[2]*Math.cos(a)];
+   if(model.type==="cross"){
+    addBoxBasis([c[0]+d[0]*wr*1.005,c[1]+d[1]*wr*1.005,c[2]+d[2]*wr*1.005],[axis,d,tan],
+     [tireW+0.045,0.055,0.085],"#0b1220");
+   }else{ // vinot urat katupyörään
+    var side=(i%2?1:-1)*tireW*0.24;
+    addBoxBasis([c[0]+d[0]*wr*0.995+axis[0]*side,c[1]+d[1]*wr*0.995+axis[1]*side,c[2]+d[2]*wr*0.995+axis[2]*side],
+     [axis,d,tan],[tireW*0.55,0.028,0.10],"#030712");
+   }}
+  return c;
+ }
+ wheel(rearZ,0);
+ var frontCenter=wheel(frontZ,steer||0);
+ // --- etuhaarukka + ohjaustanko (kääntyy) ---
+ var st=steer||0;
+ function steerPt(lx,ly,lz){var piv=0.42,dz=lz-piv;
+  return [lx*Math.cos(st)+Math.sin(st)*dz,ly,piv+Math.cos(st)*dz-lx*Math.sin(st)];}
+ var headTop=steerPt(0,seatY+0.28,0.40),headBot=steerPt(0,seatY-0.05,0.46);
+ tube([headBot[0]-0.07,headBot[1],headBot[2]],[Math.sin(st)*(frontZ-0.42)-0.07*Math.cos(st),wr,0.42+Math.cos(st)*(frontZ-0.42)+0.07*Math.sin(st)],0.028,chrome);
+ tube([headBot[0]+0.07,headBot[1],headBot[2]],[Math.sin(st)*(frontZ-0.42)+0.07*Math.cos(st),wr,0.42+Math.cos(st)*(frontZ-0.42)-0.07*Math.sin(st)],0.028,chrome);
+ tube(headBot,headTop,0.04,col);
+ var barC=steerPt(0,seatY+0.36,0.34);
+ var gripL=steerPt(-0.34,seatY+0.38,0.28),gripR=steerPt(0.34,seatY+0.38,0.28);
+ tube(headTop,barC,0.03,metal);
+ tube(steerPt(-0.36,seatY+0.38,0.27),steerPt(0.36,seatY+0.38,0.27),0.024,metal);
+ tube(steerPt(-0.36,seatY+0.38,0.27),steerPt(-0.24,seatY+0.38,0.29),0.036,dark); // kahvat
+ tube(steerPt(0.24,seatY+0.38,0.29),steerPt(0.36,seatY+0.38,0.27),0.036,dark);
+ for(var gi=0;gi<3;gi++){ // kahvojen renkaat
+  tube(steerPt(-0.345+gi*0.04,seatY+0.38,0.275),steerPt(-0.335+gi*0.04,seatY+0.38,0.278),0.042,col);
+  tube(steerPt(0.335-gi*0.04,seatY+0.38,0.278),steerPt(0.345-gi*0.04,seatY+0.38,0.275),0.042,col);}
+ var barPad=steerPt(0,seatY+0.40,0.28);
+ box(barPad[0],barPad[1],barPad[2],0.24,0.09,0.09,col); // tankopadin väri
+ var levL=steerPt(-0.27,seatY+0.35,0.40),levR=steerPt(0.27,seatY+0.35,0.40);
+ box(levL[0],levL[1],levL[2],0.20,0.018,0.035,chrome,0.15); // kytkinvipu
+ box(levR[0],levR[1],levR[2],0.20,0.018,0.035,chrome,0.15); // jarruvipu
+ if(model.type!=="mopo"){ // käsisuojat crossiin ja supermotoon
+  var hgL=steerPt(-0.42,seatY+0.40,0.36),hgR=steerPt(0.42,seatY+0.40,0.36);
+  box(hgL[0],hgL[1],hgL[2],0.06,0.17,0.30,col);box(hgR[0],hgR[1],hgR[2],0.06,0.17,0.30,col);}
+ // peilit supermotoon ja katumopoon
+ if(true){ // peilit kaikissa malleissa
+  tube(steerPt(-0.28,seatY+0.40,0.28),steerPt(-0.40,seatY+0.58,0.26),0.014,dark);
+  tube(steerPt(0.28,seatY+0.40,0.28),steerPt(0.40,seatY+0.58,0.26),0.014,dark);
+  var mL=steerPt(-0.42,seatY+0.60,0.26),mR=steerPt(0.42,seatY+0.60,0.26);
+  box(mL[0],mL[1],mL[2],0.13,0.09,0.03,dark);box(mR[0],mR[1],mR[2],0.13,0.09,0.03,dark);
+ }
+ // mittaristo
+ var dash=steerPt(0,seatY+0.40,0.36);
+ box(dash[0],dash[1],dash[2],0.20,0.05,0.13,dark,-0.5);
+ var dashFace=steerPt(0,seatY+0.425,0.335);
+ box(dashFace[0],dashFace[1],dashFace[2],0.16,0.012,0.09,opts.engineOn?"#38bdf8":"#334155",-0.5);
+ // ajovalo
+ var lamp=steerPt(0,seatY+0.16,0.50);
+ tube(steerPt(0,seatY+0.16,0.44),steerPt(0,seatY+0.16,0.54),0.085,dark,12);
+ tube(steerPt(0,seatY+0.16,0.535),steerPt(0,seatY+0.16,0.565),0.072,opts.lightOn?"#fef9c3":"#dbeafe",12);
+ if(opts.lightOn){
+  var lp=L(lamp[0],lamp[1],lamp[2]);
+  var coneEnd=[lp[0]+F[0]*9,Math.max(0.15,lp[1]-1.1),lp[2]+F[2]*9];
+  addCyl(lp,coneEnd,0.10,"#fef08a",12,0.10,1.5);
+  addDisc(x+F[0]*7.5,terrainH(x+F[0]*7.5,z+F[2]*7.5)+0.05,z+F[2]*7.5,1.7,3.0,"#fef9c3",yaw,0.30);
+ }
+ // etulokasuoja
+ var fend=steerPt(0,wr*2+0.07,frontZ-0.05);
+ box(fend[0],fend[1],fend[2],tireW+0.10,0.035,0.55,col,model.type==="cross"?0.35:0.12);
+ if(model.type==="cross"){var plate=steerPt(0,seatY+0.22,0.52);box(plate[0],plate[1],plate[2],0.30,0.34,0.03,"#ffffff",-0.25);}
+ if(model.id==="katu"){var shield=steerPt(0,seatY+0.55,0.44);box(shield[0],shield[1],shield[2],0.44,0.42,0.02,"#bae6fd",-0.35,0,0.55);}
+ // vilkut
+ if(true){ // vilkut kaikissa malleissa
+  var blink=opts.blink;
+  var indL=steerPt(-0.30,seatY+0.12,0.48),indR=steerPt(0.30,seatY+0.12,0.48);
+  ball(indL[0],indL[1],indL[2],0.045,0.045,0.045,(opts.indicator===-1&&blink)?"#fbbf24":"#92400e");
+  ball(indR[0],indR[1],indR[2],0.045,0.045,0.045,(opts.indicator===1&&blink)?"#fbbf24":"#92400e");
+  ball(-0.24,seatY+0.02,rearZ-0.18,0.04,0.04,0.04,(opts.indicator===-1&&blink)?"#fbbf24":"#92400e");
+  ball(0.24,seatY+0.02,rearZ-0.18,0.04,0.04,0.04,(opts.indicator===1&&blink)?"#fbbf24":"#92400e");
+ }
+ // --- runko & moottori ---
+ tube([0,seatY+0.05,0.42],[0,0.42,0.05],0.045,col);
+ tube([0,0.42,0.05],[0,seatY-0.02,-0.35],0.045,col);
+ tube([-0.09,0.38,-0.05],[-0.09,wr,rearZ],0.03,metal); // takahaarukka
+ tube([0.09,0.38,-0.05],[0.09,wr,rearZ],0.03,metal);
+ tube([0,seatY-0.05,-0.30],[0,wr+0.05,rearZ+0.08],0.035,"#dc2626"); // iskari
+ var engCol=model.id==="kulta"?"#b45309":"#4b5563";
+ tube([-0.19,0.36,-0.02],[0.19,0.36,-0.02],0.20,engCol,16);        // kampikammio pyöreänä
+ tube([-0.215,0.36,-0.02],[-0.19,0.36,-0.02],0.145,metal,14);     // vasen moottorikansi
+ tube([0.19,0.36,-0.02],[0.215,0.36,-0.02],0.145,col,14);         // oikea kansi mopon värillä
+ ball(0.225,0.44,0.06,0.035,0.035,0.035,dark);                     // öljykorkki
+ for(var bi=0;bi<6;bi++){var ba=bi/6*Math.PI*2;                    // kannen pultit
+  ball(-0.222,0.36+Math.sin(ba)*0.11,-0.02+Math.cos(ba)*0.11,0.018,0.018,0.018,chrome);
+  ball(0.222,0.36+Math.sin(ba)*0.11,-0.02+Math.cos(ba)*0.11,0.018,0.018,0.018,chrome);}
+ box(0,0.52,0.16,0.30,0.34,0.30,"#374151",-0.42);                  // sylinteri kallistettuna eteen
+ for(var fi2=0;fi2<(detail?6:4);fi2++)                             // jäähdytysrivat
+  box(0,0.40+fi2*0.055,0.10+fi2*0.038,0.38,0.022,0.36,dark,-0.42);
+ box(0,0.70,0.27,0.32,0.10,0.30,col,-0.42);                        // venttiilikansi värillisenä
+ tube([0.10,0.74,0.30],[0.20,0.86,0.20],0.022,"#111827");          // sytytystulpan johto
+ ball(0.10,0.74,0.30,0.035,0.035,0.035,"#f8fafc");                 // tulppa
+ box(0,0.55,-0.30,0.30,0.30,0.26,dark);                            // ilmansuodatinkotelo
+ tube([0,0.52,-0.16],[0,0.50,0.02],0.055,"#1f2937");               // imuputki / kaasutin
+ box(0,0.16,0.04,0.36,0.045,0.62,metal,0.06);                      // pohjapanssari
+ tube([-0.20,0.30,-0.18],[-0.34,0.24,-0.34],0.024,chrome);         // käynnistyspoljin
+ tube([-0.20,0.30,0.14],[-0.33,0.27,0.30],0.022,chrome);           // vaihdepoljin
+ tube([0.20,0.30,0.14],[0.33,0.27,0.30],0.022,chrome);             // takajarrupoljin
+ // pakoputki
+ var exhY=model.type==="cross"?0.72:0.42;
+ tube([0.10,0.30,0.25],[0.20,exhY-0.12,-0.25],0.04,chrome);
+ tube([0.20,exhY-0.12,-0.25],[0.20,exhY,rearZ-0.22],0.065,model.turbo?"#22d3ee":chrome,12);
+ tube([0.20,exhY,rearZ-0.22],[0.20,exhY,rearZ-0.30],0.05,dark,12);
+ for(var hi=0;hi<4;hi++)ball(0.27,exhY+0.015,-0.42-hi*0.11,0.02,0.02,0.035,dark); // lämpösuojan reiät
+ tube([0.16,0.34,0.28],[0.24,exhY-0.16,-0.10],0.028,"#b45309");   // pakosarja kuparin värisenä
+ if(model.id==="superturbo"||model.id==="kulta"){
+  tube([-0.10,0.30,0.25],[-0.20,exhY-0.12,-0.25],0.04,chrome);
+  tube([-0.20,exhY-0.12,-0.25],[-0.20,exhY,rearZ-0.22],0.065,chrome,12);
+ }
+ // turbo: ahdin + putket + spoileri
+ if(model.turbo){
+  ball(0.24,0.48,0.12,0.11,0.11,0.11,"#0ea5e9");
+  tube([0.24,0.48,0.12],[0.10,0.62,0.30],0.035,"#22d3ee");
+  box(0,seatY+0.22,rearZ-0.28,0.62,0.04,0.20,col2,0.25);
+  tube([-0.22,seatY+0.02,rearZ-0.20],[-0.22,seatY+0.20,rearZ-0.28],0.025,dark);
+  tube([0.22,seatY+0.02,rearZ-0.20],[0.22,seatY+0.20,rearZ-0.28],0.025,dark);
+ }
+ if(model.nitro){ // nitro-pullot
+  tube([-0.17,0.52,-0.42],[-0.17,0.52,-0.72],0.055,"#2563eb",10);
+  tube([0.17,0.52,-0.42],[0.17,0.52,-0.72],0.055,"#2563eb",10);
+ }
+ // --- kori tyypin mukaan ---
+ if(isMopo){
+  box(0,0.52,0.38,0.40,0.62,0.16,col,-0.18);            // etukate / jalkasuoja
+  box(0,0.30,0.05,0.42,0.07,0.55,dark);                  // jalkalauta
+  ball(0,0.62,-0.28,0.24,0.26,0.42,col);                 // takakate
+  box(0,seatY+0.03,-0.22,0.36,0.11,0.78,dark);           // pitkä istuin
+  box(0,seatY+0.10,rearZ-0.12,0.40,0.04,0.30,metal);     // tavarateline
+  ball(0,0.78,0.30,0.16,0.10,0.16,col2);                 // etukorin koriste
+ }else{
+  ball(0,seatY+0.02,0.12,0.20,0.17,0.34,col);            // tankki
+  box(0,seatY+0.10,-0.28,0.26,0.09,0.85,dark,0.06);      // istuin
+  box(-0.20,seatY-0.12,-0.05,0.05,0.34,0.62,col,0,0.18); // sivukatteet
+  box(0.20,seatY-0.12,-0.05,0.05,0.34,0.62,col,0,-0.18);
+  box(-0.19,0.62,0.28,0.05,0.30,0.44,col2,-0.2,0.15);
+  box(0.19,0.62,0.28,0.05,0.30,0.44,col2,-0.2,-0.15);
+  box(0,seatY+0.06,rearZ-0.10,0.24,0.05,0.42,col,0.38);  // takalokasuoja nouseva
+ }
+
+ // ---- KETJU: lenkit liikkuvat etu- ja takarattaan ympäri ajon mukaan ----
+ (function(){
+  var chainX=-0.205, rA=0.085, rB=0.175;
+  var A={z:-0.04,y:0.38}, Bp={z:rearZ,y:wr};
+  // takaratas + hampaat (pyörii renkaan mukana)
+  tube([chainX-0.018,Bp.y,Bp.z],[chainX+0.018,Bp.y,Bp.z],rB-0.02,model.id==="kulta"?"#facc15":"#6b7280",20);
+  var teeth=detail?16:12,i,a;
+  for(i=0;i<teeth;i++){a=wheelSpin+i/teeth*Math.PI*2;
+   box(chainX,Bp.y+Math.sin(a)*rB,Bp.z+Math.cos(a)*rB,0.032,0.05,0.05,"#374151",-a);}
+  for(i=0;i<5;i++){a=wheelSpin*1+i/5*Math.PI*2; // rattaan kevennysreiät
+   ball(chainX-0.022,Bp.y+Math.sin(a)*rB*0.55,Bp.z+Math.cos(a)*rB*0.55,0.014,0.038,0.038,dark);}
+  // eturatas pyörii nopeammin (välitys)
+  tube([chainX-0.02,A.y,A.z],[chainX+0.02,A.y,A.z],rA-0.015,"#4b5563",14);
+  for(i=0;i<10;i++){a=wheelSpin*2.06+i/10*Math.PI*2;
+   box(chainX,A.y+Math.sin(a)*rA,A.z+Math.cos(a)*rA,0.034,0.042,0.042,"#1f2937",-a);}
+  // ketjun reitti: yläjuoksu -> takaratas -> alajuoksu -> eturatas
+  var pts=[];
+  function line(p1,p2,n){for(var j=0;j<n;j++)pts.push([lerp(p1[0],p2[0],j/n),lerp(p1[1],p2[1],j/n)]);}
+  function arc(c,r,a1,a2,n){for(var j=0;j<n;j++){var t=lerp(a1,a2,j/n);
+   pts.push([c.z-Math.sin(t)*r,c.y+Math.cos(t)*r]);}}
+  line([A.z,A.y+rA],[Bp.z,Bp.y+rB],14);
+  arc(Bp,rB,0,Math.PI,14);
+  line([Bp.z,Bp.y-rB],[A.z,A.y-rA],14);
+  arc(A,rA,Math.PI,Math.PI*2,10);
+  var cum=[0],total=0;
+  for(i=0;i<pts.length;i++){var q=pts[(i+1)%pts.length];
+   total+=Math.hypot(q[0]-pts[i][0],q[1]-pts[i][1]);cum.push(total);}
+  var spacing=detail?0.062:0.082;
+  var nLinks=Math.floor(total/spacing);
+  var offset=(-wheelSpin*rB)%total; // yläjuoksu kulkee eteenpäin ajaessa
+  for(i=0;i<nLinks;i++){
+   var dist=((i*spacing+offset)%total+total)%total;
+   var seg=0;while(seg<pts.length-1&&cum[seg+1]<dist)seg++;
+   var p1=pts[seg],p2=pts[(seg+1)%pts.length];
+   var segLen=Math.max(0.0001,cum[seg+1]-cum[seg]),tt=(dist-cum[seg])/segLen;
+   var lz=lerp(p1[0],p2[0],tt),ly=lerp(p1[1],p2[1],tt);
+   var pitch=Math.atan2(p2[1]-p1[1],p2[0]-p1[0]);
+   box(chainX,ly,lz,0.04,0.048,0.07,i%2?"#9ca3af":"#4b5563",pitch);
+   if(detail)ball(chainX-0.024,ly,lz,0.012,0.016,0.016,"#e5e7eb"); // lenkin tappi
+  }
+  // ketjusuoja osittain yläjuoksun päällä
+  box(chainX-0.01,Bp.y+rB+0.055,rearZ+0.24,0.07,0.03,0.5,col,0.10);
+ })();
+ // ---- Iskunvaimentimet joustavat (susp 0=venynyt, 1=pohjassa) ----
+ (function(){
+  var comp=susp*0.16;
+  [-1,1].forEach(function(side){
+   var top=[side*0.15,seatY-0.06,-0.34],bot=[side*0.13,wr+0.06+comp,rearZ+0.10];
+   tube(top,bot,0.032,"#dc2626");
+   for(var i=0;i<(detail?7:5);i++){var t=i/((detail?7:5)-1);
+    var px=lerp(top[0],bot[0],t),py=lerp(top[1],bot[1],t),pz=lerp(top[2],bot[2],t);
+    tube([px-0.055,py,pz],[px+0.055,py,pz],0.052,i%2?"#f8fafc":"#f59e0b",10);} // jousikierrokset
+  });
+  // etuhaarukan palkeet / suojat
+  [-1,1].forEach(function(side){
+   for(var i=0;i<4;i++){var t=i/3;
+    var p1=steerPt(side*0.07,lerp(seatY-0.18,wr+0.22+comp*0.7,t),lerp(0.47,frontZ-0.04,t));
+    ball(p1[0],p1[1],p1[2],0.052,0.045,0.052,i%2?col:dark);}
+  });
+ })();
+ // ---- Vaijerit: jarru, kaasu, kytkin ----
+ (function(){
+  var hb=steerPt(0.30,seatY+0.36,0.32);
+  tube(hb,steerPt(0.16,seatY+0.10,0.48),0.013,dark);
+  tube(steerPt(0.16,seatY+0.10,0.48),[0.10,wr+0.10,frontZ-0.06],0.013,dark); // etujarruvaijeri
+  box(0.11,wr+0.08,frontZ-0.10,0.07,0.13,0.16,"#b91c1c");                    // jarrusatula
+  var hb2=steerPt(-0.30,seatY+0.36,0.32);
+  tube(hb2,steerPt(-0.12,seatY+0.08,0.44),0.013,dark);
+  tube(steerPt(-0.12,seatY+0.08,0.44),[-0.08,0.55,0.10],0.013,dark);          // kytkinvaijeri moottoriin
+  tube(steerPt(0.24,seatY+0.34,0.30),[0.06,0.62,0.06],0.012,"#374151");      // kaasuvaijeri
+ })();
+ // ---- Tarrat, raidat, satulan tikkaukset, heijastimet ----
+ (function(){
+  var seatTopY=isMopo?seatY+0.095:seatY+0.15;
+  for(var i=0;i<4;i++)box(0,seatTopY,(isMopo?-0.48:-0.58)+i*0.17,isMopo?0.30:0.20,0.012,0.03,col2,0.05);
+  if(!isMopo){
+   box(-0.235,seatY-0.10,-0.05,0.02,0.10,0.55,col2,0,0.18);   // sivukatteen raita
+   box(0.235,seatY-0.10,-0.05,0.02,0.10,0.55,col2,0,-0.18);
+   box(-0.225,0.64,0.28,0.02,0.09,0.38,col,-0.2,0.15);
+   box(0.225,0.64,0.28,0.02,0.09,0.38,col,-0.2,-0.15);
+   ball(0,seatY+0.20,0.16,0.055,0.03,0.055,chrome);            // tankin korkki
+   box(0,seatY+0.13,0.14,0.10,0.02,0.34,col2,0.12);            // tankin raita
+  }else{
+   box(-0.245,0.62,-0.28,0.02,0.12,0.5,col2);box(0.245,0.62,-0.28,0.02,0.12,0.5,col2);
+   box(0,0.66,0.47,0.30,0.10,0.03,col2,-0.18);                 // etukatteen tarra
+  }
+  ball(-0.26,0.55,frontZ-0.28,0.025,0.05,0.09,"#f97316");      // sivuheijastimet
+  ball(0.26,0.55,frontZ-0.28,0.025,0.05,0.09,"#f97316");
+  var fStripe=steerPt(0,wr*2+0.095,frontZ-0.05);
+  box(fStripe[0],fStripe[1],fStripe[2],0.09,0.015,0.5,col2,model.type==="cross"?0.35:0.12); // lokasuojan raita
+  // ajovalon suojaristikko
+  for(var gi2=-1;gi2<=1;gi2++){var gp=steerPt(gi2*0.05,seatY+0.16,0.585);
+   box(gp[0],gp[1],gp[2],0.014,0.17,0.014,dark);}
+ })();
+ // takavalo + rekisterikilpi
+ box(0,seatY-0.02,rearZ-0.24,0.16,0.08,0.04,opts.brake?"#ff2222":"#991b1b");
+ if(isSuper||isMopo)box(0,seatY-0.22,rearZ-0.26,0.24,0.16,0.02,"#f8fafc",0.2);
+ // jalkatapit
+ box(-0.26,0.42,-0.05,0.16,0.035,0.10,dark);
+ box(0.26,0.42,-0.05,0.16,0.035,0.10,dark);
+ for(var pi=0;pi<3;pi++){box(-0.31+pi*0.05,0.45,-0.05,0.02,0.03,0.09,metal);
+  box(0.21+pi*0.05,0.45,-0.05,0.02,0.03,0.09,metal);} // tappien hampaat
+ // sivujalka jos parkissa
+ if(opts.parked)tube([-0.10,0.40,-0.05],[-0.38,0.02,-0.18],0.025,dark);
+ return {
+  gripL:L(gripL[0],gripL[1],gripL[2]),gripR:L(gripR[0],gripR[1],gripR[2]),
+  seat:L(0,seatY+0.16,-0.18),seatY:seatY,
+  pegL:L(-0.28,0.46,-0.05),pegR:L(0.28,0.46,-0.05),
+  exhaust:L(0.20,exhY,rearZ-0.32),head:L(0,seatY+0.62,-0.12),
+  local:L,basis:basis
+ };
+}
+
+/* ================= Hahmo (oikea 3D) ================= */
+function buildCharacter(pose){
+ // pose: {hip,shoulder,head,yaw,handL,handR,footL,footR,kneeL,kneeR,elbowL,elbowR,helmet,lean}
+ var yaw=pose.yaw,basis=basisOf(yaw,0,0),R=basis[0],F=basis[2];
+ var skin="#f2c29b",jacket="#2563eb",pants="#1e3a5f",shoe="#111827";
+ addDisc(pose.hip[0],terrainH(pose.hip[0],pose.hip[2])+0.04,pose.hip[2],0.34,0.34,"#000000",0,0.22);
+ // jalat
+ addCyl(pose.hipL||pose.hip,pose.kneeL,0.085,pants,8);
+ addCyl(pose.kneeL,pose.footL,0.07,pants,8);
+ addCyl(pose.hipR||pose.hip,pose.kneeR,0.085,pants,8);
+ addCyl(pose.kneeR,pose.footR,0.07,pants,8);
+ addSphere(pose.kneeL,0.085,0.085,0.085,pants,8);
+ addSphere(pose.kneeR,0.085,0.085,0.085,pants,8);
+ // kengät
+ [pose.footL,pose.footR].forEach(function(f){
+  addBoxBasis([f[0]+F[0]*0.07,f[1]+0.02,f[2]+F[2]*0.07],basis,[0.11,0.08,0.28],shoe);});
+ // lantio + torso
+ addBoxBasis(pose.hip,basis,[0.36,0.24,0.24],pants);
+ var mid=[(pose.hip[0]+pose.shoulder[0])/2,(pose.hip[1]+pose.shoulder[1])/2,(pose.hip[2]+pose.shoulder[2])/2];
+ var torsoLen=Math.hypot(pose.shoulder[0]-pose.hip[0],pose.shoulder[1]-pose.hip[1],pose.shoulder[2]-pose.hip[2]);
+ var up=[(pose.shoulder[0]-pose.hip[0])/torsoLen,(pose.shoulder[1]-pose.hip[1])/torsoLen,(pose.shoulder[2]-pose.hip[2])/torsoLen];
+ var fwd2=[R[1]*up[2]-R[2]*up[1],R[2]*up[0]-R[0]*up[2],R[0]*up[1]-R[1]*up[0]];
+ addBoxBasis(mid,[R,up,fwd2],[0.46,torsoLen+0.14,0.27],jacket);
+ addBoxBasis([mid[0]+fwd2[0]*0.145,mid[1]+fwd2[1]*0.145,mid[2]+fwd2[2]*0.145],[R,up,fwd2],[0.30,torsoLen*0.7,0.03],"#f59e0b"); // liivi
+ // kädet
+ var shL=[pose.shoulder[0]-R[0]*0.26,pose.shoulder[1],pose.shoulder[2]-R[2]*0.26];
+ var shR=[pose.shoulder[0]+R[0]*0.26,pose.shoulder[1],pose.shoulder[2]+R[2]*0.26];
+ addCyl(shL,pose.elbowL,0.07,jacket,8);addCyl(pose.elbowL,pose.handL,0.06,jacket,8);
+ addCyl(shR,pose.elbowR,0.07,jacket,8);addCyl(pose.elbowR,pose.handR,0.06,jacket,8);
+ addSphere(pose.handL,0.075,0.075,0.075,pose.helmet?"#dc2626":skin,8);
+ addSphere(pose.handR,0.075,0.075,0.075,pose.helmet?"#dc2626":skin,8);
+ // pää
+ addSphere(pose.head,0.155,0.17,0.155,skin,12);
+ if(pose.helmet){
+  addSphere([pose.head[0]-F[0]*0.02,pose.head[1]+0.035,pose.head[2]-F[2]*0.02],0.185,0.19,0.195,"#dc2626",12);
+  addBoxBasis([pose.head[0]+F[0]*0.15,pose.head[1]+0.02,pose.head[2]+F[2]*0.15],basis,[0.26,0.11,0.06],"#1e293b"); // visiiri
+  addBoxBasis([pose.head[0],pose.head[1]+0.20,pose.head[2]],basis,[0.10,0.05,0.34],"#f8fafc"); // raita
+ }else{
+  addSphere([pose.head[0],pose.head[1]+0.07,pose.head[2]],0.165,0.12,0.165,"#0ea5e9",12); // lippis
+  addBoxBasis([pose.head[0]+F[0]*0.20,pose.head[1]+0.075,pose.head[2]+F[2]*0.20],basis,[0.20,0.03,0.16],"#0284c7");
+  addSphere([pose.head[0]+F[0]*0.14-R[0]*0.055,pose.head[1]+0.02,pose.head[2]+F[2]*0.14-R[2]*0.055],0.022,0.022,0.022,"#111827",6);
+  addSphere([pose.head[0]+F[0]*0.14+R[0]*0.055,pose.head[1]+0.02,pose.head[2]+F[2]*0.14+R[2]*0.055],0.022,0.022,0.022,"#111827",6);
+ }
+}
+function walkPose(p,phase,moving){
+ var f=fwdOf(p.yaw),r=rightOf(p.yaw),gy=p.y;
+ var sw=moving?Math.sin(phase)*0.34:0,sw2=moving?Math.sin(phase+Math.PI)*0.34:0;
+ var bob=moving?Math.abs(Math.sin(phase))*0.06:Math.sin(G.time*2)*0.015;
+ var hip=[p.x,gy+0.95+bob,p.z];
+ function pt(side,up,fw){return [p.x+r[0]*side+f[0]*fw,gy+up,p.z+r[2]*side+f[2]*fw]}
+ return {yaw:p.yaw,helmet:false,
+  hip:hip,hipL:pt(-0.13,0.95+bob,0),hipR:pt(0.13,0.95+bob,0),
+  shoulder:[p.x+f[0]*0.03,gy+1.48+bob,p.z+f[2]*0.03],
+  head:[p.x+f[0]*0.04,gy+1.72+bob,p.z+f[2]*0.04],
+  footL:pt(-0.14,0.06,sw),footR:pt(0.14,0.06,sw2),
+  kneeL:pt(-0.15,0.52,sw*0.55+0.06),kneeR:pt(0.15,0.52,sw2*0.55+0.06),
+  handL:pt(-0.34,0.92+bob,sw2*0.8),handR:pt(0.34,0.92+bob,sw*0.8),
+  elbowL:pt(-0.38,1.20+bob,sw2*0.4-0.05),elbowR:pt(0.38,1.20+bob,sw*0.4-0.05)};
+}
+
+/* ================= Maailma (staattinen) ================= */
+var staticBuilder=new Builder();
+function buildShopWorld(){
+ B=staticBuilder;
+ var i,j;
+ // nurmi
+ addBox(0,-0.06,30,260,0.1,260,"#4caf50");
+ for(i=0;i<26;i++){var gx=(Math.sin(i*37.7)*95),gz=30+Math.cos(i*23.3)*95;
+  addDisc(gx,0.005,gz,6+((i*7)%9),5+((i*5)%8),i%2?"#43a047":"#57b75c",i,0.55);}
+ // kaupan piha (asfaltti) + tie radalle
+ addBox(0,0.01,-8,52,0.06,34,"#4b5563");
+ addBox(0,0.012,15,10,0.06,16,"#4b5563");
+ for(i=-4;i<=4;i++)addBox(i*5.4,0.055,-11.5,0.14,0.02,5,"#f8fafc"); // parkkiruudut
+ addBox(0,0.055,-4,44,0.02,0.18,"#facc15");
+ for(i=0;i<6;i++)addBox(0,0.055,9+i*2.6,0.22,0.02,1.3,"#f8fafc");
+ // --- MOPOKAUPPA-rakennus ---
+ var shopZ=-30;
+ addBox(0,3.4,shopZ,40,6.8,13,"#f1f5f9");
+ addBox(0,7.15,shopZ,42,0.7,15,"#0b4f8a");
+ addBox(0,7.9,shopZ,38,0.9,12,"#083a66");
+ addBox(0,1.0,shopZ+6.6,40,2.0,0.25,"#f59e0b");
+ for(i=-3;i<=3;i++){ if(i===0)continue; // isot ikkunat
+  addBox(i*5.4,3.9,shopZ+6.55,4.4,3.4,0.15,"#7dd3fc");
+  addBox(i*5.4-0.9,4.4,shopZ+6.65,0.5,2.6,0.05,"#e0f2fe",0,0,0.5);
+  addBox(i*5.4,3.9,shopZ+6.62,4.5,0.14,0.08,"#334155");
+ }
+ addBox(0,2.2,shopZ+6.6,3.4,4.4,0.2,"#1e40af"); // ovi
+ addBox(-0.8,2.2,shopZ+6.72,1.3,3.6,0.06,"#93c5fd");
+ addBox(0.8,2.2,shopZ+6.72,1.3,3.6,0.06,"#93c5fd");
+ makeSign("🏍️ MOPOKAUPPA","Mopot · Crossit · Supermotot",0,8.05,shopZ+5.4,24,2.7,0,"#0b4f8a","#ffd94d");
+ makeSign("AVOINNA","Tervetuloa!",10.5,3.2,shopZ+6.85,4.6,1.7,0,"#16a34a","#ffffff");
+ COLLIDERS.push({x1:-20.5,x2:20.5,z1:shopZ-7,z2:shopZ+7});
+ // lipputangot + liput
+ [-17,17].forEach(function(fx){
+  addCyl([fx,0,-19],[fx,8.5,-19],0.09,"#cbd5e1",8);
+  addBox(fx+1.1,7.9,-19,2.2,1.1,0.06,fx<0?"#dc2626":"#2563eb",0,0,0.06);
+  COLLIDERS.push({x:fx,z:-19,r:0.5});
+ });
+ // myynnissä olevat mopot rivissä pihalla + hintakyltit
+ for(i=0;i<BIKES.length;i++){
+  var m=BIKES[i],bx=-19.25+i*5.5,bz=-15.5;
+  addDisc(bx,0.06,bz,1.5,1.9,"#64748b",0,0.9);
+  buildBike(m,bx,0.05,bz,Math.PI,0,0.05,0,i*1.3,{parked:true,noShadow:true});
+  addCyl([bx-0.9,0,bz+1.7],[bx-0.9,1.15,bz+1.7],0.04,"#475569",6);
+  addCyl([bx+0.9,0,bz+1.7],[bx+0.9,1.15,bz+1.7],0.04,"#475569",6);
+  makeSign(m.name,m.price===0?"ILMAINEN 🎁":fmt(m.price)+" €",bx,1.75,bz+1.7,3.1,1.15,0,"#ffffff","#0b4f8a");
+ }
+ // myyjä hahmo oven edessä
+ var seller=walkPose({x:3.4,z:-21.5,y:0,yaw:Math.PI},0,false);
+ buildCharacter(seller);
+ makeSign("👋 Tervetuloa!","Paina 🏪 Kauppa",3.4,2.55,-21.5,3.4,1.1,0,"#ffffff","#14532d");
+ // --- MOTOCROSS-RATA ---
+ var N=110,pts=[];
+ for(i=0;i<N;i++)pts.push(trackPoint(i/N));
+ for(i=0;i<N;i++){
+  var p1=pts[i],p2=pts[(i+1)%N];
+  var mx=(p1[0]+p2[0])/2,mz=(p1[1]+p2[1])/2;
+  var dx=p2[0]-p1[0],dz=p2[1]-p1[1],len=Math.hypot(dx,dz)+0.7;
+  var yaw=Math.atan2(dx,-dz);
+  addBox(mx,0.02,mz,9.5,0.07,len,"#8d6e63",yaw);
+  addBox(mx,0.045,mz,7.6,0.03,len,"#a1887f",yaw);
+  if(i%2===0){var r=rightOf(yaw);
+   addBox(mx+r[0]*4.9,0.09,mz+r[2]*4.9,0.8,0.16,len*0.92,"#dc2626",yaw);
+   addBox(mx-r[0]*4.9,0.09,mz-r[2]*4.9,0.8,0.16,len*0.92,"#f8fafc",yaw);}
+ }
+ // sisäkenttä: multaa + keskiramppi + kumpareet
+ addDisc(0,0.015,55,42,24,"#7cb342",0,0.8);
+ RAMPS.forEach(function(r){addWedge(r.x,r.z,r.yaw,r.len,r.wid,r.h,"#795548");});
+ MOUNDS.forEach(function(m){addSphere([m.x,-m.h*0.35,m.z],m.r,m.h*1.35,m.r,"#8d6e63",14);});
+ // lähtöportti
+ addCyl([-5.5,0,23],[-5.5,5.6,23],0.22,"#dc2626",10);
+ addCyl([5.5,0,23],[5.5,5.6,23],0.22,"#dc2626",10);
+ addBox(0,5.8,23,12.4,0.5,0.5,"#991b1b");
+ makeSign("🏁 MOTOCROSS-RATA","Kierros = +200 €",0,4.6,23.4,10.5,1.9,Math.PI,"#111827","#ffd94d");
+ makeSign("🏁 MOTOCROSS-RATA","Kierros = +200 €",0,4.6,22.6,10.5,1.9,0,"#111827","#ffd94d");
+ for(i=0;i<9;i++)addBox(-4.8+i*1.2,0.06,23,1.15,0.03,1.4,i%2?"#111827":"#f8fafc");
+ // rengaspinot, heinäpaalit, kartiot
+ function tireStack(x,z){for(var t=0;t<3;t++)addCyl([x,0.22+t*0.44,z],[x,0.64+t*0.44,z],0.55,t%2?"#dc2626":"#1f2937",14);
+  COLLIDERS.push({x:x,z:z,r:0.85});}
+ tireStack(-8,19);tireStack(8,19);tireStack(58,30);tireStack(58,80);tireStack(-58,30);tireStack(-58,80);tireStack(14,93);tireStack(-14,93);
+ [[20,16],[-20,16],[46,55],[-46,55],[0,40],[12,66],[-12,66]].forEach(function(h){
+  addCyl([h[0]-0.7,0.65,h[1]],[h[0]+0.7,0.65,h[1]],0.65,"#eab308",12);
+  COLLIDERS.push({x:h[0],z:h[1],r:1.0});});
+ function cone(x,z){addCyl([x,0,z],[x,0.62,z],0.30,"#f97316",10,1,0.05);
+  addBox(x,0.32,z,0.42,0.12,0.42,"#f8fafc");addBox(x,0.03,z,0.55,0.05,0.55,"#ea580c");}
+ cone(-4,2);cone(4,2);cone(-4,12);cone(4,12);cone(-9,-6);cone(9,-6);cone(24,17);cone(-24,17);
+ // aita radan ympäri (tolpat + nauha)
+ for(i=0;i<64;i++){var tp=trackPoint(i/64);
+  var out=[tp[0],tp[1]-55],ol=Math.hypot(out[0],out[1])||1;
+  var fx2=tp[0]+out[0]/ol*7.5,fz2=tp[1]+out[1]/ol*7.5;
+  addCyl([fx2,0,fz2],[fx2,1.0,fz2],0.06,"#f8fafc",6);
+  if(i%2===0)addBox(fx2,1.06,fz2,0.34,0.22,0.05,i%4?"#dc2626":"#2563eb",i);}
+ // puut
+ function tree(x,z,s,pine){
+  addCyl([x,0,z],[x,1.8*s,z],0.22*s,"#6d4c41",8);
+  if(pine){addCyl([x,1.4*s,z],[x,4.6*s,z],1.5*s,"#1b5e20",10,1,0.12);
+   addCyl([x,2.8*s,z],[x,5.6*s,z],1.0*s,"#2e7d32",10,1,0.08);}
+  else{addSphere([x,3.1*s,z],1.7*s,1.5*s,1.7*s,"#2e7d32",10);
+   addSphere([x+0.9*s,2.5*s,z+0.4*s],1.1*s,1.0*s,1.1*s,"#43a047",9);
+   addSphere([x-0.9*s,2.6*s,z-0.3*s],1.0*s,0.95*s,1.0*s,"#388e3c",9);}
+  TREES.push({x:x,z:z});COLLIDERS.push({x:x,z:z,r:0.55*s});
+ }
+ var treeSpots=[[-30,-22],[30,-22],[-34,-4],[34,-4],[-28,12],[28,12],[-70,10],[70,10],[-72,55],[72,55],
+  [-70,100],[70,100],[-34,104],[34,104],[0,108],[-16,44],[16,44],[0,66],[-30,55],[30,55],
+  [-88,-30],[88,-30],[-88,60],[88,60],[-50,-46],[50,-46],[0,-52],[-90,110],[90,110]];
+ treeSpots.forEach(function(t,idx){tree(t[0],t[1],0.9+((idx*37)%10)/14,idx%3===0);});
+ // lamppupylväät pihalla
+ [[-22,-8],[22,-8],[-22,14],[22,14]].forEach(function(l){
+  addCyl([l[0],0,l[1]],[l[0],6,l[1]],0.11,"#475569",8);
+  addSphere([l[0],6.15,l[1]],0.32,0.32,0.32,"#fef9c3",10);
+  COLLIDERS.push({x:l[0],z:l[1],r:0.45});});
+ // kukkulat + pilvet + aurinko
+ [[-130,-60,55,26],[120,-80,65,32],[-140,90,60,24],[135,110,70,30],[0,-150,80,34]].forEach(function(h){
+  addCyl([h[0],-2,h[1]],[h[0],h[3],h[1]],h[2],"#66bb6a",14,1,2);});
+ [[-60,42,-90],[40,48,-110],[90,40,20],[-95,45,60],[10,52,130]].forEach(function(c){
+  addSphere(c,13,3.2,6,[1.3,1.3,1.3],12,0.94);addSphere([c[0]+8,c[1]+1.2,c[2]],8,2.6,5,"#ffffff",10,0.92);
+  addSphere([c[0]-8,c[1]+0.8,c[2]+1],7,2.2,4.5,"#f1f5f9",10,0.92);});
+ addSphere([85,62,-130],9,9,9,[1.35,1.15,0.35],16);
+ // nuolikyltti radalle
+ addCyl([6,0,10],[6,2.2,10],0.07,"#475569",8);
+ makeSign("🏁 RATA ➜","Hyppää & tienaa!",6,2.9,10,4.4,1.5,Math.PI,"#dc2626","#ffffff");
+ makeSign("🏪 KAUPPA","Osta mopoja!",-6,2.9,10,4.4,1.5,0,"#0b4f8a","#ffffff");
+ addCyl([-6,0,10],[-6,2.2,10],0.07,"#475569",8);
+ B=null;
+}
+
+/* ---------- Muut maailmat ---------- */
+function wTree(x,z,sc,pine){
+ addCyl([x,0,z],[x,1.8*sc,z],0.22*sc,"#6d4c41",8);
+ if(pine){addCyl([x,1.4*sc,z],[x,4.6*sc,z],1.5*sc,"#14532d",10,1,0.12);
+  addCyl([x,2.8*sc,z],[x,5.8*sc,z],1.0*sc,"#166534",10,1,0.08);}
+ else{addSphere([x,3.1*sc,z],1.7*sc,1.5*sc,1.7*sc,"#2e7d32",10);
+  addSphere([x+0.9*sc,2.5*sc,z+0.4*sc],1.1*sc,1.0*sc,1.1*sc,"#43a047",9);}
+ TREES.push({x:x,z:z});COLLIDERS.push({x:x,z:z,r:0.55*sc});
+}
+function wTires(x,z){for(var t=0;t<3;t++)addCyl([x,0.22+t*0.44,z],[x,0.64+t*0.44,z],0.55,t%2?"#dc2626":"#1f2937",14);
+ COLLIDERS.push({x:x,z:z,r:0.85});}
+function wCone(x,z){addCyl([x,0,z],[x,0.62,z],0.30,"#f97316",10,1,0.05);
+ addBox(x,0.32,z,0.42,0.12,0.42,"#f8fafc");addBox(x,0.03,z,0.55,0.05,0.55,"#ea580c");}
+function wLamp(x,z,color){addCyl([x,0,z],[x,5.6,z],0.10,"#334155",8);
+ addSphere([x,5.8,z],0.30,0.30,0.30,color||"#fef9c3",10);
+ addDisc(x,0.06,z,2.6,2.6,"#fef9c3",0,0.16);COLLIDERS.push({x:x,z:z,r:0.45});}
+function wGateSign(w){
+ addCyl([-5.5,0,w.gates[0][1]],[-5.5,5.6,w.gates[0][1]],0.22,"#dc2626",10);
+ addCyl([5.5,0,w.gates[0][1]],[5.5,5.6,w.gates[0][1]],0.22,"#dc2626",10);
+ addBox(0,5.8,w.gates[0][1],12.4,0.5,0.5,"#991b1b");
+ makeSign(w.name,"Kierros = +"+w.lap+" €",0,4.6,w.gates[0][1]+0.4,11,1.9,Math.PI,"#111827","#ffd94d");
+ makeSign(w.name,"Kierros = +"+w.lap+" €",0,4.6,w.gates[0][1]-0.4,11,1.9,0,"#111827","#ffd94d");
+ for(var i=0;i<9;i++)addBox(-4.8+i*1.2,0.06,w.gates[0][1],1.15,0.03,1.4,i%2?"#111827":"#f8fafc");
+}
+function wTrackLoop(dirt,edge){
+ var N=110,i;
+ for(i=0;i<N;i++){var p1=trackPoint(i/N),p2=trackPoint((i+1)/N);
+  var mx=(p1[0]+p2[0])/2,mz=(p1[1]+p2[1])/2;
+  var dx=p2[0]-p1[0],dz=p2[1]-p1[1],len=Math.hypot(dx,dz)+0.7,yaw=Math.atan2(dx,-dz);
+  addBox(mx,0.02,mz,9.5,0.07,len,edge,yaw);
+  addBox(mx,0.045,mz,7.6,0.03,len,dirt,yaw);
+  if(i%2===0){var r=rightOf(yaw);
+   addBox(mx+r[0]*4.9,0.09,mz+r[2]*4.9,0.8,0.16,len*0.92,"#dc2626",yaw);
+   addBox(mx-r[0]*4.9,0.09,mz-r[2]*4.9,0.8,0.16,len*0.92,"#f8fafc",yaw);}}
+ for(i=0;i<64;i++){var tp=trackPoint(i/64);
+  var out=[tp[0],tp[1]-55],ol=Math.hypot(out[0],out[1])||1;
+  var fx=tp[0]+out[0]/ol*7.5,fz=tp[1]+out[1]/ol*7.5;
+  addCyl([fx,0,fz],[fx,1.0,fz],0.06,"#f8fafc",6);
+  if(i%2===0)addBox(fx,1.06,fz,0.34,0.22,0.05,i%4?"#dc2626":"#2563eb",i);}
+}
+function wRampsMounds(w,rampCol,moundCol){
+ w.ramps.forEach(function(r){addWedge(r.x,r.z,r.yaw,r.len,r.wid,r.h,rampCol);});
+ w.mounds.forEach(function(m){addSphere([m.x,-m.h*0.35,m.z],m.r,m.h*1.35,m.r,moundCol,14);});
+}
+function wSkyProps(dusk){
+ [[-130,-60,55,26],[120,-80,65,32],[-140,90,60,24],[135,110,70,30],[0,-150,80,34]].forEach(function(h){
+  addCyl([h[0],-2,h[1]],[h[0],h[3],h[1]],h[2],dusk?"#4c1d95":"#66bb6a",14,1,2);});
+ [[-60,42,-90],[40,48,-110],[90,40,20],[-95,45,60],[10,52,130]].forEach(function(c){
+  addSphere(c,13,3.2,6,dusk?"#7c3aed":"#ffffff",12,0.92);
+  addSphere([c[0]+8,c[1]+1.2,c[2]],8,2.6,5,dusk?"#a78bfa":"#ffffff",10,0.9);});
+ addSphere([85,dusk?26:62,-130],9,9,9,dusk?[1.3,0.55,0.25]:[1.35,1.15,0.35],16);
+}
+function buildAltWorld(w){
+ B=staticBuilder;
+ var i,j;
+ if(w.id==="rata"){
+  addBox(0,-0.06,35,260,0.1,260,"#6d4c41");
+  for(i=0;i<24;i++)addDisc(Math.sin(i*41.3)*95,0.005,35+Math.cos(i*27.7)*95,7+((i*7)%9),6+((i*5)%8),i%2?"#795548":"#5d4037",i,0.6);
+  wTrackLoop("#a1887f","#8d6e63");
+  addDisc(0,0.015,55,42,24,"#8d6e63",0,0.85);
+  wRampsMounds(w,"#795548","#8d6e63");
+  wGateSign(w);
+  // katsomot yleisöineen
+  [-1,1].forEach(function(side){
+   for(var row=0;row<4;row++)addBox(side*66,0.8+row*0.9,55,3.2,0.8,44,row%2?"#2563eb":"#1d4ed8");
+   addBox(side*68.5,5.6,55,0.4,4.5,46,"#0b4f8a");
+   addBox(side*66,7.9,55,7,0.35,47,"#dc2626",0,0,side*0.12);
+   for(var k=0;k<40;k++){var cz=36+(k*37)%38,row2=k%4;
+    addSphere([side*(64.8+row2*0.8),1.75+row2*0.9,cz],0.30,0.36,0.30,
+     ["#f59e0b","#ec4899","#22c55e","#38bdf8","#f8fafc"][k%5],7);}
+   COLLIDERS.push({x1:side>0?63:-70,x2:side>0?70:-63,z1:32,z2:78});
+  });
+  makeSign("🏁 KILPARATA","Yleisö hurraa!",0,3.2,-26,10,2.2,Math.PI,"#dc2626","#ffffff");
+  wTires(-8,14);wTires(8,14);wTires(58,30);wTires(58,80);wTires(-58,30);wTires(-58,80);
+  [[20,10],[-20,10],[46,55],[-46,55],[0,38]].forEach(function(h){
+   addCyl([h[0]-0.7,0.65,h[1]],[h[0]+0.7,0.65,h[1]],0.65,"#eab308",12);
+   COLLIDERS.push({x:h[0],z:h[1],r:1.0});});
+  for(i=0;i<10;i++){var fx=-45+i*10;addCyl([fx,0,-14],[fx,4.6,-14],0.06,"#f8fafc",6);
+   addBox(fx+0.8,4.1,-14,1.6,0.9,0.05,["#dc2626","#2563eb","#f59e0b","#16a34a"][i%4],0,0,0.08);}
+  [[-80,0],[80,0],[-80,105],[80,105],[0,112]].forEach(function(t,idx){wTree(t[0],t[1],1.1,idx%2===0);});
+  wSkyProps(false);
+ }
+ else if(w.id==="metsa"){
+  addBox(0,-0.06,35,280,0.1,280,"#2e7d32");
+  for(i=0;i<30;i++)addDisc(Math.sin(i*33.1)*105,0.005,35+Math.cos(i*21.9)*105,8+((i*7)%10),6+((i*5)%8),i%2?"#1b5e20":"#388e3c",i,0.55);
+  // mutkitteleva polku porttien kautta
+  var path=[[0,-26],[14,-6],[34,14],[40,34],[30,58],[12,76],[0,86],[-16,76],[-34,58],[-40,34],[-30,12],[-14,-8],[0,-26]];
+  for(i=0;i<path.length-1;i++){var a=path[i],b=path[i+1];
+   for(j=0;j<7;j++){var px=lerp(a[0],b[0],j/7),pz=lerp(a[1],b[1],j/7);
+    addDisc(px,0.03,pz,4.6,4.6,j%2?"#8d6e63":"#a1887f",i+j,0.95);}}
+  wRampsMounds(w,"#6d4c41","#4e342e");
+  // tukit hyppyrien vieressä + kannot
+  w.ramps.forEach(function(r){addCyl([r.x-4.5,0.45,r.z],[r.x+4.5,0.45,r.z],0.45,"#795548",10);
+   addCyl([r.x+5.5,0,r.z+3],[r.x+5.5,0.7,r.z+3],0.55,"#a1887f",10);});
+  wGateSign(w);
+  // tiheä kuusimetsä (ei polulle)
+  var placed=0;
+  for(i=0;i<220&&placed<95;i++){
+   var tx=Math.sin(i*47.31)*102,tz=35+Math.cos(i*29.17)*102;
+   var onPath=false;
+   for(j=0;j<path.length;j++)if(dist2d(tx,tz,path[j][0],path[j][1])<11)onPath=true;
+   if(onPath||Math.abs(tx)<9&&tz<0)continue;
+   wTree(tx,tz,0.95+((i*37)%10)/11,i%4!==0);placed++;
+  }
+  // mökki + nuotio + kivet + sienet
+  addBox(-58,1.7,86,11,3.4,8,"#8d6e63");addBox(-58,4.1,86,12.5,0.5,9.5,"#5d4037",0,0,0.0);
+  addCyl([-58,4.3,86],[-58,6.4,86],3.4,"#4e342e",4,1,0.2);
+  addBox(-58,1.5,90.1,2.2,3.0,0.2,"#4e342e");
+  addBox(-61,2.1,90.1,1.8,1.4,0.15,"#fde68a");addBox(-55,2.1,90.1,1.8,1.4,0.15,"#fde68a");
+  COLLIDERS.push({x1:-64,x2:-52,z1:81.5,z2:90.5});
+  makeSign("🏕️ METSÄMÖKKI","",-58,5.2,90.6,6.5,1.5,Math.PI,"#5d4037","#fde68a");
+  for(i=0;i<8;i++)addSphere([-46+Math.sin(i*39)*3,0.25,80+Math.cos(i*39)*3],0.4,0.3,0.4,"#78716c",8);
+  addCyl([-46,0.1,80],[-46,1.1,80],0.35,"#f97316",8,0.9,0.05);
+  addSphere([-46,1.25,80],0.30,0.45,0.30,"#fbbf24",8,0.9);
+  for(i=0;i<14;i++){var mx2=Math.sin(i*61.7)*70,mz2=35+Math.cos(i*43.3)*70;
+   addCyl([mx2,0,mz2],[mx2,0.32,mz2],0.09,"#f8fafc",7);
+   addCyl([mx2,0.30,mz2],[mx2,0.55,mz2],0.26,"#dc2626",9,1,0.04);}
+  [[24,-18],[-24,-18],[58,90],[-20,100]].forEach(function(t){wTree(t[0],t[1],1.25,false);});
+  wLamp(7,-16);wLamp(-7,20);
+  wSkyProps(false);
+ }
+ else if(w.id==="hiekka"){
+  addBox(0,-0.06,35,280,0.1,280,"#e7c07a");
+  for(i=0;i<28;i++)addDisc(Math.sin(i*39.7)*105,0.005,35+Math.cos(i*25.3)*105,9+((i*7)%11),7+((i*5)%9),i%2?"#dcb26a":"#f0cd8d",i,0.6);
+  var path2=[[0,-26],[20,-8],[40,18],[46,42],[34,70],[14,88],[0,94],[-16,86],[-36,68],[-46,42],[-36,16],[-18,-8],[0,-26]];
+  for(i=0;i<path2.length-1;i++){var a2=path2[i],b2=path2[i+1];
+   for(j=0;j<7;j++)addDisc(lerp(a2[0],b2[0],j/7),0.03,lerp(a2[1],b2[1],j/7),5.2,5.2,j%2?"#c99b57":"#dcb26a",i+j,0.95);}
+  wRampsMounds(w,"#c99b57","#dcb26a");
+  wGateSign(w);
+  // kaivinkone
+  var ex=62,ez=14;
+  addBox(ex-1.6,0.55,ez,1.1,1.1,5.4,"#374151");addBox(ex+1.6,0.55,ez,1.1,1.1,5.4,"#374151");
+  addBox(ex,1.9,ez,4.6,1.7,4.6,"#f59e0b");addBox(ex-1.2,3.6,ez+0.8,2.0,2.0,2.2,"#fbbf24");
+  addBox(ex-1.2,3.8,ez+1.95,1.7,1.4,0.12,"#7dd3fc");
+  addCyl([ex+1.2,3.4,ez+1.8],[ex+1.2,6.4,ez+6.5],0.42,"#f59e0b",10);
+  addCyl([ex+1.2,6.4,ez+6.5],[ex+1.2,2.6,ez+10.5],0.34,"#d97706",10);
+  addBox(ex+1.2,1.7,ez+11.2,2.4,1.6,1.6,"#4b5563",0,0.5);
+  COLLIDERS.push({x1:ex-3,x2:ex+3,z1:ez-3.2,z2:ez+3.2});
+  makeSign("🚜 HIEKKAKUOPPA","Isoja hyppyjä!",62,8.6,8,11,2.2,Math.PI,"#92400e","#fef3c7");
+  // hiekkakasat, kivet, tynnyrit, kartiot, lammikko
+  [[-64,8,9,3.4],[66,78,11,4.2],[-66,86,10,3.8],[58,-16,8,2.8],[-58,-18,8,2.8]].forEach(function(m){
+   addCyl([m[0],-0.4,m[1]],[m[0],m[3],m[1]],m[2],"#e7c07a",16,1,0.4);});
+  for(i=0;i<16;i++){var rx=Math.sin(i*53.9)*88,rz=35+Math.cos(i*31.7)*88;
+   addSphere([rx,0.35,rz],0.7+((i*13)%10)/12,0.55,0.7,"#a8a29e",8);
+   COLLIDERS.push({x:rx,z:rz,r:0.9});}
+  [[-10,-14],[10,-14],[-56,44],[56,44],[8,104],[-8,104]].forEach(function(c){wCone(c[0],c[1]);});
+  [[-14,34],[14,34],[-14,60],[14,60]].forEach(function(t){
+   addCyl([t[0],0,t[1]],[t[0],1.05,t[1]],0.42,"#2563eb",12);COLLIDERS.push({x:t[0],z:t[1],r:0.7});});
+  addDisc(-24,0.04,88,7,5,"#38bdf8",0.4,0.9);
+  wTires(-8,8);wTires(8,8);wTires(54,96);wTires(-54,96);
+  wSkyProps(false);
+ }
+ else if(w.id==="kaupunki"){
+  addBox(0,-0.06,35,280,0.1,280,"#1e293b");
+  // katuverkko
+  [-48,0,48].forEach(function(rx){addBox(rx,0.015,35,11,0.05,190,"#334155");
+   for(var d=-6;d<14;d++)addBox(rx,0.05,-40+d*11,0.28,0.02,4.5,"#facc15");});
+  [-12,38,96].forEach(function(rz){addBox(0,0.015,rz,190,0.05,11,"#334155");
+   for(var d2=-8;d2<9;d2++)addBox(d2*11,0.05,rz,4.5,0.02,0.28,"#facc15");});
+  for(i=0;i<20;i++)addDisc(Math.sin(i*43.7)*100,0.008,35+Math.cos(i*23.9)*100,7,6,i%2?"#273549":"#1c2a3d",i,0.6);
+  wRampsMounds(w,"#475569","#334155");
+  wGateSign(w);
+  // talot valaistuine ikkunoineen
+  var bcols=["#7c3aed","#0ea5e9","#ec4899","#f97316","#334155","#155e75"];
+  var spots=[[-72,-24],[-24,-26],[24,-26],[72,-24],[-72,14],[-24,14],[24,14],[72,14],
+   [-72,64],[-24,64],[24,64],[72,64],[-72,112],[-24,112],[24,112],[72,112],[-96,38],[96,38],[-96,88],[96,88]];
+  spots.forEach(function(sp,idx){
+   var bw=17,bd=15,bh=13+((idx*29)%16);
+   addBox(sp[0],bh/2,sp[1],bw,bh,bd,bcols[idx%6]);
+   addBox(sp[0],bh+0.35,sp[1],bw+1,0.7,bd+1,"#0f172a");
+   for(var fy=0;fy<Math.floor(bh/3.4);fy++)for(var fx2=-2;fx2<=2;fx2++){
+    var lit=((idx*7+fy*3+fx2+9)%3)!==0;
+    addBox(sp[0]+fx2*3.1,2.4+fy*3.4,sp[1]+bd/2+0.09,1.7,2.0,0.12,lit?"#fde68a":"#1e3a5f");
+    addBox(sp[0]+fx2*3.1,2.4+fy*3.4,sp[1]-bd/2-0.09,1.7,2.0,0.12,lit?"#bae6fd":"#1e3a5f");}
+   if(idx%4===0)makeSign(["🏍️ MOTO","🍔 BURGER","🎮 PELIHALLI","☕ KAHVILA","🏁 RATA"][idx%5],"",
+    sp[0],4.6,sp[1]+bd/2+0.35,9,1.8,Math.PI,"#111827",["#f0abfc","#fbbf24","#67e8f9","#fda4af","#86efac"][idx%5]);
+   COLLIDERS.push({x1:sp[0]-bw/2,x2:sp[0]+bw/2,z1:sp[1]-bd/2,z2:sp[1]+bd/2});
+  });
+  // pysäköidyt autot
+  [[-9,4,"#dc2626"],[9,26,"#2563eb"],[-9,58,"#f59e0b"],[57,20,"#16a34a"],[-57,76,"#e5e7eb"],[9,82,"#7c3aed"]].forEach(function(car){
+   addBox(car[0],0.62,car[1],1.9,0.75,4.4,car[2]);
+   addBox(car[0],1.22,car[1]-0.2,1.7,0.62,2.3,"#0f172a");
+   addBox(car[0],1.24,car[1]-0.2,1.74,0.4,2.0,"#7dd3fc");
+   [[-0.85,1.45],[0.85,1.45],[-0.85,-1.45],[0.85,-1.45]].forEach(function(wh){
+    addCyl([car[0]+wh[0]-0.14,0.36,car[1]+wh[1]],[car[0]+wh[0]+0.14,0.36,car[1]+wh[1]],0.36,"#111827",12);});
+   addBox(car[0]-0.6,0.72,car[1]+2.22,0.45,0.22,0.08,"#fef9c3");
+   addBox(car[0]+0.6,0.72,car[1]+2.22,0.45,0.22,0.08,"#fef9c3");
+   COLLIDERS.push({x:car[0],z:car[1],r:2.4});});
+  [[-7,-20],[7,-20],[-7,30],[7,30],[-7,66],[7,66],[41,10],[55,10],[-41,86],[-55,86]].forEach(function(l){
+   wLamp(l[0],l[1],"#fde68a");});
+  wCone(-4,-2);wCone(4,-2);wCone(-4,48);wCone(4,48);
+  makeSign("🌆 ILTAKAUPUNKI","Ajovalo päälle! 💡",0,3.4,-32,12,2.4,Math.PI,"#312e81","#f0abfc");
+  wSkyProps(true);
+ }
+ // lähtöpaikka
+ addDisc(w.spawn[0],0.055,w.spawn[1],3.2,3.2,"#22c55e",0,0.35);
+ B=null;
+}
+function buildWorld(){
+ COLLIDERS=[];TREES=[];
+ for(var i=0;i<signQuads.length;i++)gl.deleteTexture(signQuads[i].tex);
+ signQuads=[];
+ staticBuilder=new Builder();
+ if(curWorld().id==="kauppa")buildShopWorld();else buildAltWorld(curWorld());
+ B=null;
+}
+
+buildWorld();
+var staticBuf={};
+function uploadBuilder(bd){
+ var buf={count:bd.pos.length/3};
+ buf.pos=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf.pos);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(bd.pos),gl.STATIC_DRAW);
+ buf.nor=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf.nor);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(bd.nor),gl.STATIC_DRAW);
+ buf.col=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf.col);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(bd.col),gl.STATIC_DRAW);
+ return buf;
+}
+staticBuf=uploadBuilder(staticBuilder);
+var dynBuf={pos:gl.createBuffer(),nor:gl.createBuffer(),col:gl.createBuffer(),count:0};
+var signBuf=gl.createBuffer();
+function drawMesh(buf,mvp,cam){
+ gl.useProgram(prog);
+ gl.uniformMatrix4fv(uMVP,false,mvp);gl.uniform3fv(uCam,cam);gl.uniform3fv(uFog,curWorld().fog);
+ gl.bindBuffer(gl.ARRAY_BUFFER,buf.pos);gl.enableVertexAttribArray(aPos);gl.vertexAttribPointer(aPos,3,gl.FLOAT,false,0,0);
+ gl.bindBuffer(gl.ARRAY_BUFFER,buf.nor);gl.enableVertexAttribArray(aNor);gl.vertexAttribPointer(aNor,3,gl.FLOAT,false,0,0);
+ gl.bindBuffer(gl.ARRAY_BUFFER,buf.col);gl.enableVertexAttribArray(aCol);gl.vertexAttribPointer(aCol,4,gl.FLOAT,false,0,0);
+ gl.drawArrays(gl.TRIANGLES,0,buf.count);
+}
+
+/* ================= Äänet (syntetisoitu) ================= */
+var AC=null,engOsc=null,engOsc2=null,engGain=null,engFilter=null,turboOsc=null,turboGain=null,hornNodes=null,chainGain=null,chainFilter=null,windGain=null,windFilter=null;
+function initAudio(){
+ if(AC){if(AC.state==="suspended")AC.resume();return}
+ try{
+  AC=new (window.AudioContext||window.webkitAudioContext)();
+  engFilter=AC.createBiquadFilter();engFilter.type="lowpass";engFilter.frequency.value=900;
+  engGain=AC.createGain();engGain.gain.value=0;
+  engOsc=AC.createOscillator();engOsc.type="sawtooth";engOsc.frequency.value=60;
+  engOsc2=AC.createOscillator();engOsc2.type="square";engOsc2.frequency.value=30;
+  var g2=AC.createGain();g2.gain.value=0.55;
+  engOsc.connect(engFilter);engOsc2.connect(g2);g2.connect(engFilter);
+  engFilter.connect(engGain);engGain.connect(AC.destination);
+  engOsc.start();engOsc2.start();
+  turboOsc=AC.createOscillator();turboOsc.type="sine";turboOsc.frequency.value=1400;
+  turboGain=AC.createGain();turboGain.gain.value=0;
+  turboOsc.connect(turboGain);turboGain.connect(AC.destination);turboOsc.start();
+  engFilter.Q.value=2.2;
+  // ketjun + renkaiden suhina ja tuulen ääni kohinasta
+  var nlen=AC.sampleRate,nbuf=AC.createBuffer(1,nlen,AC.sampleRate),nd=nbuf.getChannelData(0);
+  for(var ni=0;ni<nlen;ni++)nd[ni]=Math.random()*2-1;
+  function noiseLoop(){var src=AC.createBufferSource();src.buffer=nbuf;src.loop=true;src.start();return src;}
+  chainFilter=AC.createBiquadFilter();chainFilter.type="bandpass";chainFilter.frequency.value=900;chainFilter.Q.value=1.4;
+  chainGain=AC.createGain();chainGain.gain.value=0;
+  noiseLoop().connect(chainFilter);chainFilter.connect(chainGain);chainGain.connect(AC.destination);
+  windFilter=AC.createBiquadFilter();windFilter.type="lowpass";windFilter.frequency.value=420;
+  windGain=AC.createGain();windGain.gain.value=0;
+  noiseLoop().connect(windFilter);windFilter.connect(windGain);windGain.connect(AC.destination);
+ }catch(e){AC=null}
+}
+function beep(freq,dur,type,vol,when,slideTo){
+ if(!AC||!save.sound)return;
+ var t=AC.currentTime+(when||0),o=AC.createOscillator(),g=AC.createGain();
+ o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+ if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+ g.gain.setValueAtTime(vol||0.16,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+ o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+0.03);
+}
+function noiseBurst(dur,vol,freq){
+ if(!AC||!save.sound)return;
+ var n=Math.floor(AC.sampleRate*dur),buf=AC.createBuffer(1,n,AC.sampleRate),d=buf.getChannelData(0);
+ for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+ var src=AC.createBufferSource();src.buffer=buf;
+ var f=AC.createBiquadFilter();f.type="lowpass";f.frequency.value=freq||800;
+ var g=AC.createGain();g.gain.value=vol;
+ src.connect(f);f.connect(g);g.connect(AC.destination);src.start();
+}
+function sndClick(){beep(700,0.07,"triangle",0.12)}
+function sndCoin(){beep(950,0.12,"square",0.10);beep(1420,0.22,"square",0.10,0.09)}
+function sndStart(){ // käynnistys: starttimoottori, sytytys, kierrokset nousevat ja tasaantuvat
+ if(!AC||!save.sound)return;
+ for(var i=0;i<6;i++){beep(135+i*14,0.10,"sawtooth",0.09,i*0.115,85);
+  beep(68,0.09,"square",0.10,i*0.115,52);}
+ noiseBurst(0.5,0.05,900);
+ beep(72,0.65,"sawtooth",0.18,0.72,265);       // moottori herää
+ beep(36,0.65,"square",0.14,0.72,132);
+ beep(265,0.35,"sawtooth",0.12,1.32,120);      // kierrokset laskevat tyhjäkäynnille
+ noiseBurst(0.3,0.12,600);
+}
+function sndPop(){ // pakoputken pauke kaasun päästössä
+ if(!AC||!save.sound)return;
+ noiseBurst(0.09,0.16,700);beep(95,0.12,"sine",0.14,0,55);
+ if(Math.random()<0.6)setTimeout(function(){noiseBurst(0.07,0.11,800);},90);
+}
+function sndCrash(){noiseBurst(0.4,0.35,600);beep(70,0.35,"sine",0.3,0,40)}
+function sndJump(){noiseBurst(0.4,0.13,1800);beep(420,0.35,"sine",0.07,0,980);beep(840,0.3,"triangle",0.04,0.05,1500)}
+function sndLand(){noiseBurst(0.22,0.24,420);beep(64,0.22,"sine",0.22,0,38);beep(320,0.14,"triangle",0.05,0.02,180)}
+function sndBrake(){beep(2100,0.22,"sine",0.045,0,1700)}
+function sndHorn(on){
+ if(!AC||!save.sound)return;
+ if(on&&!hornNodes){
+  var o1=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();
+  o1.type="square";o2.type="square";o1.frequency.value=392;o2.frequency.value=494;
+  g.gain.value=0.09;o1.connect(g);o2.connect(g);g.connect(AC.destination);
+  o1.start();o2.start();hornNodes={o1:o1,o2:o2,g:g};
+ }else if(!on&&hornNodes){
+  try{hornNodes.o1.stop();hornNodes.o2.stop();}catch(e){}
+  hornNodes=null;
+ }
+}
+function updateEngineSound(rpm01,boosting,speed01){
+ if(!AC)return;
+ var on=G.engineOn&&save.sound&&!G.panelOpen;
+ var m=currentModel();
+ var base=m.type==="mopo"?64:(m.type==="cross"?50:46);
+ var span=m.type==="mopo"?300:(m.type==="cross"?265:240);
+ var putput=rpm01<0.25?Math.sin(G.time*31)*7*(1-rpm01*3):Math.sin(G.time*47)*2.5;
+ var f=base+rpm01*span+putput;
+ engOsc.frequency.setTargetAtTime(f,AC.currentTime,0.04);
+ engOsc2.frequency.setTargetAtTime(f*0.5+2,AC.currentTime,0.04);
+ engFilter.frequency.setTargetAtTime(420+rpm01*3000,AC.currentTime,0.055);
+ engGain.gain.setTargetAtTime(on?0.05+rpm01*0.085:0,AC.currentTime,0.07);
+ turboOsc.frequency.setTargetAtTime(1050+rpm01*2100,AC.currentTime,0.05);
+ turboGain.gain.setTargetAtTime(on&&boosting?0.04:0,AC.currentTime,0.06);
+ if(chainGain){ // ketju suhisee nopeuden mukaan, tuuli voimistuu
+  var sp=speed01||0;
+  chainFilter.frequency.setTargetAtTime(650+sp*1900,AC.currentTime,0.08);
+  chainGain.gain.setTargetAtTime(on&&save.sound?sp*0.045:0,AC.currentTime,0.09);
+  windFilter.frequency.setTargetAtTime(320+sp*900,AC.currentTime,0.1);
+  windGain.gain.setTargetAtTime(save.sound&&!G.panelOpen?sp*sp*0.07:0,AC.currentTime,0.12);
+ }
+}
+
+/* ================= Käyttöliittymä ================= */
+function $(id){return document.getElementById(id)}
+var toastTimer=null;
+function toast(msg,ms){
+ var t=$("toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},ms||2200);
+}
+function updateMoneyUI(){
+ $("moneyPill").textContent="💰 "+fmt(save.money)+" €";
+ $("menuMoney").textContent="💰 "+fmt(save.money)+" € · 🏍️ "+save.owned.length+"/"+BIKES.length+" mopoa";
+ $("shopMoney").textContent="💰 "+fmt(save.money)+" €";
+}
+function earn(amount,why){
+ save.money+=amount;persist();updateMoneyUI();
+ toast("+"+amount+" €  "+why,2000);sndCoin();
+}
+var confirmCb=null;
+function askConfirm(text,cb){
+ $("confirmText").innerHTML=text;$("confirmPanel").classList.remove("hidden");
+ confirmCb=cb;
+}
+$("confirmYes").onclick=function(){$("confirmPanel").classList.add("hidden");sndClick();if(confirmCb)confirmCb();};
+$("confirmNo").onclick=function(){$("confirmPanel").classList.add("hidden");sndClick();confirmCb=null;};
+
+function renderShop(){
+ var list=$("bikeList");list.innerHTML="";
+ BIKES.forEach(function(m){
+  var owned=save.owned.indexOf(m.id)>=0,selected=save.selected===m.id;
+  var card=document.createElement("div");card.className="bikeCard"+(selected?" selected":"");
+  var feats=m.features.join(" · ");
+  card.innerHTML='<div class="bikeSwatch" style="background:'+m.color+'">🏍️</div>'+
+   '<div class="bikeInfo"><b>'+m.name+'</b> '+(m.type==="supermoto"?"🔥":m.type==="cross"?"🏁":"🛵")+
+   '<div>'+m.desc+'</div><div>🚀 Huippu '+m.top+' km/h · '+feats+'</div>'+
+   '<div><b>'+(owned?"✅ Omistettu":(m.price===0?"🎁 ILMAINEN":"💰 "+fmt(m.price)+" €"))+'</b></div></div>';
+  var btn=document.createElement("button");btn.className="bikeBtn";
+  if(selected){btn.textContent="✔️ Valittu";btn.disabled=true;}
+  else if(owned){btn.textContent="Valitse";btn.className+=" select";
+   btn.onclick=function(){selectBike(m);};}
+  else{btn.textContent="OSTA "+fmt(m.price)+" €";
+   btn.onclick=function(){buyBike(m);};}
+  card.appendChild(btn);list.appendChild(card);
+ });
+ updateMoneyUI();
+}
+function selectBike(m){
+ save.selected=m.id;persist();sndClick();
+ if(G.mode==="seated"){toast("🏍️ "+m.name+" valittu — se odottaa seuraavaa SPAWNia!");}
+ else if(G.bike.spawned){spawnBike(true);toast("🏍️ "+m.name+" spawnattu!");}
+ else toast("🏍️ "+m.name+" valittu! Paina SPAWN.");
+ renderShop();refreshControls();
+}
+function buyBike(m){
+ if(save.money<m.price){toast("😕 Rahaa ei ole tarpeeksi! Aja radalla ja tienaa lisää. 🏁",3000);beep(220,0.25,"square",0.12);return;}
+ askConfirm("Ostatko mopon <b>"+m.name+"</b><br>hintaan <b>"+fmt(m.price)+" €</b>?<br>Sinulle jää "+fmt(save.money-m.price)+" €.",function(){
+  if(save.money<m.price)return;
+  save.money-=m.price;save.owned.push(m.id);save.selected=m.id;persist();
+  updateMoneyUI();renderShop();refreshControls();sndCoin();
+  toast(G.mode==="seated"?"🎉 Ostit mopon "+m.name+"! Se odottaa seuraavaa SPAWNia.":"🎉 Ostit mopon "+m.name+"! Paina SPAWN ja aja!",3200);
+  if(G.mode!=="seated"&&G.started)spawnBike(true);
+ });
+}
+function openPanel(id){$(id).classList.remove("hidden");G.panelOpen=true;}
+function closePanel(id){$(id).classList.add("hidden");
+ G.panelOpen=["menu","shopPanel","settingsPanel","spawnPanel","worldPanel"].some(function(x){
+  return !$(x).classList.contains("hidden");});}
+$("shopBtn").onclick=function(){initAudio();sndClick();renderShop();openPanel("shopPanel");};
+$("menuShopBtn").onclick=function(){initAudio();sndClick();renderShop();openPanel("shopPanel");};
+$("shopClose").onclick=function(){sndClick();closePanel("shopPanel");};
+$("settingsBtn").onclick=function(){initAudio();sndClick();syncSegs();openPanel("settingsPanel");};
+$("settingsClose").onclick=function(){sndClick();closePanel("settingsPanel");};
+$("testSoundBtn").onclick=function(){initAudio();sndStart();
+ setTimeout(function(){beep(120,0.7,"sawtooth",0.14,0,420);beep(60,0.7,"square",0.10,0,210);},1750);
+ setTimeout(function(){sndPop();sndHorn(true);setTimeout(function(){sndHorn(false);sndCoin();},480);},2600);
+ toast("🔊 Käynnistys, kierrokset, pauke, töötti ja kolikko!");};
+
+function syncSegs(){
+ document.querySelectorAll("[data-cam]").forEach(function(b){b.classList.toggle("on",b.dataset.cam===save.camera)});
+ document.querySelectorAll("[data-gfx]").forEach(function(b){b.classList.toggle("on",b.dataset.gfx===save.gfx)});
+ document.querySelectorAll("[data-sound]").forEach(function(b){b.classList.toggle("on",(b.dataset.sound==="on")===save.sound)});
+ $("camBtn").textContent=save.camera==="first"?"🎥 KAMERA 1st":"🎥 KAMERA 3rd";
+}
+document.querySelectorAll("[data-cam]").forEach(function(b){b.onclick=function(){
+ save.camera=b.dataset.cam;persist();initAudio();sndClick();syncSegs();
+ toast(save.camera==="first"?"👀 1st person -kamera":"🎥 3rd person -kamera");};});
+document.querySelectorAll("[data-gfx]").forEach(function(b){b.onclick=function(){
+ save.gfx=b.dataset.gfx;persist();renderScale=save.gfx==="kevyt"?0.8:1;initAudio();sndClick();syncSegs();resize();
+ toast(save.gfx==="kevyt"?"⚡ Kevyt grafiikka (nopea)":"✨ Normaali grafiikka");};});
+document.querySelectorAll("[data-sound]").forEach(function(b){b.onclick=function(){
+ save.sound=b.dataset.sound==="on";persist();initAudio();sndClick();syncSegs();
+ if(!save.sound)sndHorn(false);};});
+$("camBtn").onclick=function(){
+ save.camera=save.camera==="first"?"third":"first";persist();sndClick();syncSegs();
+ toast(save.camera==="first"?"👀 1st person":"🎥 3rd person");};
+
+/* Koko näyttö sivuttain: suojaa fullscreen, käännä näkymä sivun sisällä jos ei onnistu */
+function goFullscreenSideways(){
+ initAudio();sndClick();
+ var el=document.documentElement;
+ var p=null;
+ try{if(el.requestFullscreen)p=el.requestFullscreen();}catch(e){}
+ function tryLock(){
+  try{
+   if(screen.orientation&&screen.orientation.lock){
+    var lp=screen.orientation.lock("landscape");
+    if(lp&&lp.catch)lp.catch(function(){rotateInside();});
+   }else rotateInside();
+  }catch(e){rotateInside();}
+ }
+ function rotateInside(){
+  if(window.innerHeight>window.innerWidth){
+   document.body.classList.add("rotated");
+   toast("📱 Näkymä käännetty sivuttain! Paina nappia uudelleen palataksesi.");
+   setTimeout(resize,60);
+  }
+ }
+ if(document.body.classList.contains("rotated")){
+  document.body.classList.remove("rotated");
+  try{if(document.exitFullscreen)document.exitFullscreen();}catch(e){}
+  setTimeout(resize,60);return;
+ }
+ if(p&&p.then)p.then(tryLock).catch(rotateInside);
+ else if(document.fullscreenElement)tryLock();
+ else rotateInside();
+ setTimeout(resize,250);
+}
+$("fsBtn").onclick=goFullscreenSideways;
+$("menuFsBtn").onclick=goFullscreenSideways;
+$("setFsBtn").onclick=goFullscreenSideways;
+
+$("playBtn").onclick=function(){
+ initAudio();sndClick();
+ G.started=true;G.panelOpen=false;
+ $("menu").classList.add("hidden");
+ $("hud").classList.remove("hidden");
+ $("controls").classList.remove("hidden");
+ refreshControls();updateMoneyUI();
+ toast("🌍 "+curWorld().name+"! Paina 🏍️ SPAWN ja valitse mopo.",3400);
+};
+
+/* ================= Toiminnot: SPAWN / ISTU / START ================= */
+function currentModel(){return bikeById(G.bike.modelId)}
+function spawnBike(silent){
+ var p=G.player,f=fwdOf(G.camYaw);
+ G.bike.spawned=true;G.bike.modelId=save.selected;
+ G.bike.x=clamp(p.x+f[0]*3.2,-95,95);G.bike.z=clamp(p.z+f[2]*3.2,-60,115);
+ G.bike.y=terrainH(G.bike.x,G.bike.z);
+ G.bike.yaw=G.camYaw;G.bike.speed=0;G.bike.vy=0;G.bike.air=false;G.bike.pitch=0;G.bike.lean=0;
+ G.engineOn=false;G.lightOn=false;G.indicator=0;G.boost=1;G.wheelie=0;
+ if(G.mode==="seated")G.mode="walk";
+ sndClick();
+ if(!silent)toast("🏍️ "+currentModel().name+" spawnattu! Mene viereen ja paina 🦵 ISTU.");
+ refreshControls();
+}
+function renderSpawnMenu(){
+ var list=$("spawnList");list.innerHTML="";
+ BIKES.forEach(function(m){
+  if(save.owned.indexOf(m.id)<0)return; // vain omistetut mopot
+  var card=document.createElement("div");
+  card.className="bikeCard"+(save.selected===m.id?" selected":"");
+  card.innerHTML='<div class="bikeSwatch" style="background:'+m.color+'">🏍️</div>'+
+   '<div class="bikeInfo"><b>'+m.name+'</b> '+(m.type==="supermoto"?"🔥":m.type==="cross"?"🏁":"🛵")+
+   '<div>'+m.desc+'</div><div>🚀 Huippu '+m.top+' km/h · '+m.features.join(" · ")+'</div></div>';
+  var btn=document.createElement("button");btn.className="bikeBtn";
+  btn.textContent="🏍️ SPAWNAA";
+  btn.onclick=function(){
+   save.selected=m.id;persist();initAudio();sndClick();
+   closePanel("spawnPanel");spawnBike(false);renderSpawnMenu();
+  };
+  card.appendChild(btn);list.appendChild(card);
+ });
+}
+$("spawnBtn").onclick=function(){initAudio();sndClick();renderSpawnMenu();openPanel("spawnPanel");};
+$("spawnClose").onclick=function(){sndClick();closePanel("spawnPanel");};
+
+function renderWorldMenu(){
+ var list=$("worldList");list.innerHTML="";
+ WORLDS.forEach(function(w){
+  var cur=save.world===w.id;
+  var card=document.createElement("div");card.className="bikeCard"+(cur?" selected":"");
+  card.innerHTML='<div class="bikeSwatch" style="background:'+(w.id==="kaupunki"?"#7c3aed":w.id==="hiekka"?"#f59e0b":w.id==="metsa"?"#16a34a":w.id==="rata"?"#dc2626":"#2563eb")+'">'+w.name.split(" ")[0]+'</div>'+
+   '<div class="bikeInfo"><b>'+w.name+'</b><div>'+w.desc+'</div>'+
+   '<div>🏁 Kierros +'+w.lap+' € · hypyt, keuliminen ja portit tuottavat</div></div>';
+  var btn=document.createElement("button");btn.className="bikeBtn"+(cur?"":" select");
+  btn.textContent=cur?"✔️ Olet täällä":"🌍 MATKUSTA";
+  btn.disabled=cur;
+  btn.onclick=function(){switchWorld(w.id);};
+  card.appendChild(btn);list.appendChild(card);
+ });
+}
+function applySky(){$("app").style.background=curWorld().sky;}
+function switchWorld(id){
+ initAudio();sndClick();
+ save.world=id;persist();applyWorldData();applySky();
+ buildWorld();
+ if(staticBuf.pos){gl.deleteBuffer(staticBuf.pos);gl.deleteBuffer(staticBuf.nor);gl.deleteBuffer(staticBuf.col);}
+ staticBuf=uploadBuilder(staticBuilder);
+ var w=curWorld();
+ G.mode="walk";G.engineOn=false;G.lightOn=false;G.indicator=0;G.wheelie=0;sndHorn(false);
+ G.bike.spawned=false;G.bike.speed=0;G.nextGate=0;G.lapStart=0;G.particles=[];
+ G.player.x=w.spawn[0];G.player.z=w.spawn[1];G.player.y=terrainH(w.spawn[0],w.spawn[1]);
+ G.player.yaw=w.spawn[2];G.camYaw=w.spawn[2];G.camPitch=-0.02;
+ G.lookOffYaw=0;G.lookOffPitch=0;
+ closePanel("worldPanel");
+ if(G.started)toast("🌍 "+w.name+"! Paina 🏍️ SPAWN ja valitse mopo.",3400);
+ else toast("🌍 Maailma: "+w.name);
+ renderWorldMenu();refreshControls();updateMoneyUI();
+}
+$("worldBtn").onclick=function(){initAudio();sndClick();renderWorldMenu();openPanel("worldPanel");};
+$("menuWorldBtn").onclick=function(){initAudio();sndClick();renderWorldMenu();openPanel("worldPanel");};
+$("worldClose").onclick=function(){sndClick();closePanel("worldPanel");};
+
+$("sitBtn").onclick=function(){
+ initAudio();
+ if(!G.bike.spawned){toast("Paina ensin 🏍️ SPAWN!");return;}
+ if(dist2d(G.player.x,G.player.z,G.bike.x,G.bike.z)>4.5){toast("🚶 Mene mopon viereen ensin!");return;}
+ G.mode="mounting";G.mountT=0;
+ var r=rightOf(G.bike.yaw);
+ G.mountFrom={x:G.bike.x-r[0]*0.85,z:G.bike.z-r[2]*0.85,y:terrainH(G.bike.x,G.bike.z),yaw:G.bike.yaw};
+ sndClick();refreshControls();
+};
+$("dismountBtn").onclick=function(){
+ if(Math.abs(G.bike.speed)>2.5){toast("🛑 Pysäytä mopo ensin (JARRU)!");return;}
+ G.mode="dismounting";G.mountT=0;G.engineOn=false;sndHorn(false);sndClick();refreshControls();
+};
+$("startBtn").onclick=function(){
+ initAudio();
+ if(!G.engineOn){
+  G.engineOn=true;sndStart();
+  toast("🔑 Moottori käynnissä! Paina KAASU ⛽",2400);
+ }else{
+  if(Math.abs(G.bike.speed)>2){toast("🛑 Pysäytä ensin!");return;}
+  G.engineOn=false;sndClick();toast("🔑 Moottori sammutettu.");
+ }
+ refreshControls();
+};
+$("lightBtn").onclick=function(){
+ G.lightOn=!G.lightOn;sndClick();beep(G.lightOn?1200:800,0.08,"triangle",0.1);
+ toast(G.lightOn?"💡 Ajovalo päällä!":"💡 Ajovalo pois.");
+ refreshControls();
+};
+
+function refreshControls(){
+ var m=currentModel(),seated=G.mode==="seated",walk=G.mode==="walk";
+ $("joyBase").classList.toggle("hidden",!walk);
+ $("spawnBtn").classList.toggle("hidden",!walk);
+ var near=G.bike.spawned&&dist2d(G.player.x,G.player.z,G.bike.x,G.bike.z)<=4.5;
+ $("sitBtn").classList.toggle("hidden",!(walk&&near));
+ $("startBtn").classList.toggle("hidden",!seated);
+ $("startBtn").textContent=G.engineOn?"⏹️ SAMMUTA":"🔑 START";
+ $("startBtn").classList.toggle("on",G.engineOn);
+ $("lightBtn").classList.toggle("hidden",!seated);
+ $("lightBtn").classList.toggle("on",G.lightOn);
+ $("dismountBtn").classList.toggle("hidden",!seated);
+ $("steerBtns").classList.toggle("hidden",!seated);
+ $("pedals").classList.toggle("hidden",!seated);
+ $("speedo").classList.toggle("hidden",!seated);
+ $("boostWrap").classList.toggle("hidden",!(seated&&(m.turbo||m.nitro)));
+ // lisäpainikkeet mallin mukaan
+ var ex=$("extraBtns");ex.innerHTML="";
+ if(seated){
+  function addBtn(label,id,hold,onClick){
+   var b=document.createElement("button");b.className="ebtn";b.id=id;b.textContent=label;
+   if(hold){holdButton(b,function(v){onClick(v);});}
+   else b.onclick=function(){initAudio();onClick();};
+   ex.appendChild(b);return b;
+  }
+  var wb=addBtn("🦵 KEULI!","wheelieBtn",true,function(v){
+    G.wheelieHeld=v;
+    if(v&&!G.engineOn)toast("🔑 Käynnistä ensin STARTilla, sitten KEULI!");
+    else if(v&&Math.abs(G.bike.speed)<4)toast("⛽ Aja ensin vauhtia, sitten KEULI!");
+   });
+  wb.style.gridColumn="1 / -1";wb.style.fontSize="19px";wb.style.minHeight="54px";
+  wb.style.background="linear-gradient(#f97316,#c2410c)";wb.style.borderColor="#ffd94d";
+  if(m.turbo)addBtn("⚡ TURBO","turboBtn",true,function(v){G.turboHeld=v;});
+  if(m.nitro)addBtn("🔥 NITRO","nitroBtn",true,function(v){G.nitroHeld=v;});
+  addBtn("📯 TÖÖTTI","hornBtn",true,function(v){initAudio();sndHorn(v&&G.engineOn);if(v&&!G.engineOn)toast("🔑 Käynnistä ensin STARTilla!");});
+  var bl=addBtn("◀ VILKKU","indLBtn",false,function(){G.indicator=G.indicator===-1?0:-1;sndClick();refreshControls();});
+  var br=addBtn("VILKKU ▶","indRBtn",false,function(){G.indicator=G.indicator===1?0:1;sndClick();refreshControls();});
+  bl.classList.toggle("on",G.indicator===-1);br.classList.toggle("on",G.indicator===1);
+ }
+ // tavoiteteksti
+ var obj=$("objective");
+ if(walk&&!G.bike.spawned)obj.textContent="🏍️ SPAWN: valitse omistamasi mopo";
+ else if(walk&&near)obj.textContent="🦵 Paina ISTU — jalka nousee mopon yli!";
+ else if(walk)obj.textContent="🚶 Mene moposi viereen ja paina ISTU";
+ else if(seated&&!G.engineOn)obj.textContent="🔑 Paina START käynnistääksesi moottorin";
+ else if(seated)obj.textContent="🏁 "+curWorld().name+": kierros +"+curWorld().lap+" € · 🦵 KEULI tuottaa!";
+ else obj.textContent="🦵 Istumassa...";
+}
+setInterval(function(){if(G.started&&G.mode==="walk")refreshControls();},700);
+
+/* ================= Ohjaus: kosketus + näppäimistö ================= */
+function holdButton(el,set){
+ function on(e){e.preventDefault();initAudio();el.classList.add("held");set(true);
+  try{el.setPointerCapture(e.pointerId);}catch(err){}}
+ function off(e){el.classList.remove("held");set(false);}
+ el.addEventListener("pointerdown",on);
+ el.addEventListener("pointerup",off);
+ el.addEventListener("pointercancel",off);
+ el.addEventListener("lostpointercapture",off);
+ el.addEventListener("contextmenu",function(e){e.preventDefault();});
+}
+holdButton($("gasBtn"),function(v){G.gas=v;if(v&&G.mode==="seated"&&!G.engineOn)toast("🔑 Paina ensin START!");});
+holdButton($("brakeBtn"),function(v){G.brake=v;});
+holdButton($("steerL"),function(v){G.steerL=v;});
+holdButton($("steerR"),function(v){G.steerR=v;});
+
+/* Joystick (vasen peukalo) */
+var joyId=null;
+var joyBase=$("joyBase"),joyKnob=$("joyKnob");
+function joyMove(e){
+ var r=joyBase.getBoundingClientRect();
+ var cx=r.left+r.width/2,cy=r.top+r.height/2;
+ var dx=e.clientX-cx,dy=e.clientY-cy;
+ if(document.body.classList.contains("rotated")){var t=dx;dx=-dy;dy=t;}
+ var max=r.width/2-8,len=Math.hypot(dx,dy);
+ if(len>max){dx=dx/len*max;dy=dy/len*max;}
+ joyKnob.style.transform="translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px))";
+ G.joy.x=dx/max;G.joy.y=dy/max;G.joy.active=true;
+}
+joyBase.addEventListener("pointerdown",function(e){e.preventDefault();initAudio();joyId=e.pointerId;
+ try{joyBase.setPointerCapture(e.pointerId);}catch(err){}joyMove(e);});
+joyBase.addEventListener("pointermove",function(e){if(e.pointerId===joyId)joyMove(e);});
+function joyEnd(e){if(e.pointerId!==joyId)return;joyId=null;G.joy.x=0;G.joy.y=0;G.joy.active=false;
+ joyKnob.style.transform="translate(-50%,-50%)";}
+joyBase.addEventListener("pointerup",joyEnd);
+joyBase.addEventListener("pointercancel",joyEnd);
+
+/* Kameran raahaus (toinen sormi / hiiri) */
+var camDrags={};
+canvas.addEventListener("pointerdown",function(e){
+ initAudio();camDrags[e.pointerId]={x:e.clientX,y:e.clientY};
+ try{canvas.setPointerCapture(e.pointerId);}catch(err){}
+});
+canvas.addEventListener("pointermove",function(e){
+ var d=camDrags[e.pointerId];if(!d)return;
+ var dx=e.clientX-d.x,dy=e.clientY-d.y;d.x=e.clientX;d.y=e.clientY;
+ if(document.body.classList.contains("rotated")){var t=dx;dx=-dy;dy=t;}
+ if(G.mode==="walk"){G.camYaw+=dx*0.0052;G.camPitch=clamp(G.camPitch-dy*0.004,-0.9,0.9);}
+ else{G.lookOffYaw=clamp(G.lookOffYaw+dx*0.0052,-2.4,2.4);G.lookOffPitch=clamp(G.lookOffPitch-dy*0.004,-0.8,0.8);}
+});
+function camEnd(e){delete camDrags[e.pointerId];}
+canvas.addEventListener("pointerup",camEnd);
+canvas.addEventListener("pointercancel",camEnd);
+
+window.addEventListener("keydown",function(e){
+ G.keys[e.key.toLowerCase()]=true;
+ if(e.key===" "){e.preventDefault();}
+ if(!G.started||G.panelOpen)return;
+ var k=e.key.toLowerCase();
+ if(k==="e"&&G.mode==="seated"){/* keuli näppäimellä E (pidä pohjassa) */}
+ if(k==="e"){if(G.mode==="walk"&&G.bike.spawned&&dist2d(G.player.x,G.player.z,G.bike.x,G.bike.z)<=4.5)$("sitBtn").click();else if(G.mode==="walk")$("spawnBtn").click();}
+ if(k==="r"&&G.mode==="seated")$("startBtn").click();
+ if(k==="l"&&G.mode==="seated")$("lightBtn").click();
+ if(k==="c")$("camBtn").click();
+ if(k==="f")goFullscreenSideways();
+ if(k==="q"&&G.mode==="seated")$("dismountBtn").click();
+ if(k==="h"&&G.mode==="seated"&&G.engineOn)sndHorn(true);
+});
+window.addEventListener("keyup",function(e){G.keys[e.key.toLowerCase()]=false;
+ if(e.key.toLowerCase()==="h")sndHorn(false);});
+document.addEventListener("gesturestart",function(e){e.preventDefault();});
+
+/* ================= Pelilogiikka ================= */
+/* GATES tulee maailmasta (applyWorldData) */
+function collide(x,z,r){
+ // palauttaa korjatun sijainnin + osuiko
+ var hit=false;
+ for(var i=0;i<COLLIDERS.length;i++){var c=COLLIDERS[i];
+  if(c.r!==undefined){var d=dist2d(x,z,c.x,c.z),min=c.r+r;
+   if(d<min&&d>0.001){x=c.x+(x-c.x)/d*min;z=c.z+(z-c.z)/d*min;hit=true;}}
+  else if(x>c.x1-r&&x<c.x2+r&&z>c.z1-r&&z<c.z2+r){
+   var dl=x-(c.x1-r),dr=(c.x2+r)-x,dn=z-(c.z1-r),ds=(c.z2+r)-z;
+   var m=Math.min(dl,dr,dn,ds);
+   if(m===dl)x=c.x1-r;else if(m===dr)x=c.x2+r;else if(m===dn)z=c.z1-r;else z=c.z2+r;
+   hit=true;}
+ }
+ x=clamp(x,-105,105);z=clamp(z,-62,122);
+ return {x:x,z:z,hit:hit};
+}
+function spawnParticles(x,y,z,n,color,spread,up,life,size){
+ var cap=save.gfx==="kevyt"?140:320;
+ for(var i=0;i<n&&G.particles.length<cap;i++){
+  G.particles.push({x:x,y:y,z:z,
+   vx:(Math.random()-0.5)*spread,vy:Math.random()*up,vz:(Math.random()-0.5)*spread,
+   life:life*(0.6+Math.random()*0.7),maxLife:life,color:color,size:size*(0.7+Math.random()*0.8)});
+ }
+}
+var lastGateCheck=0;
+function update(dt){
+ G.time+=dt;
+ var p=G.player,b=G.bike,m=currentModel();
+ // vilkku
+ G.blinkT+=dt;
+ if(G.indicator!==0&&G.blinkT>0.42){G.blinkT=0;beep(1500,0.03,"square",0.03);}
+ var blink=(G.time%0.84)<0.42;
+ G._blink=blink;
+
+ if(G.mode==="walk"&&G.started&&!G.panelOpen){
+  var ix=G.joy.x,iy=G.joy.y;
+  if(G.keys["w"]||G.keys["arrowup"])iy-=1;
+  if(G.keys["s"]||G.keys["arrowdown"])iy+=1;
+  if(G.keys["a"]||G.keys["arrowleft"])ix-=1;
+  if(G.keys["d"]||G.keys["arrowright"])ix+=1;
+  var mag=Math.hypot(ix,iy);
+  p.moving=mag>0.12;
+  if(p.moving){
+   if(mag>1){ix/=mag;iy/=mag;mag=1;}
+   var f=fwdOf(G.camYaw),r=rightOf(G.camYaw);
+   var mx=f[0]*-iy+r[0]*ix,mz=f[2]*-iy+r[2]*ix;
+   var ml=Math.hypot(mx,mz)||1;mx/=ml;mz/=ml;
+   var spd=(G.keys["shift"]?8.5:5.2)*mag;
+   var nx=p.x+mx*spd*dt,nz=p.z+mz*spd*dt;
+   var col=collide(nx,nz,0.45);p.x=col.x;p.z=col.z;
+   p.yaw=angLerp(p.yaw,Math.atan2(mx,-mz),Math.min(1,dt*12));
+   p.walkPhase+=dt*spd*1.9;
+  }else if(save.camera==="first"){p.yaw=angLerp(p.yaw,G.camYaw,Math.min(1,dt*10));}
+  p.y=terrainH(p.x,p.z);
+ }
+ if(G.mode==="mounting"||G.mode==="dismounting"){
+  G.mountT+=dt/1.5;
+  if(G.mountT>=1){
+   if(G.mode==="mounting"){G.mode="seated";toast("🦵 Istut mopon päällä! Paina 🔑 START.");}
+   else{G.mode="walk";
+    var r2=rightOf(b.yaw);
+    p.x=b.x-r2[0]*1.1;p.z=b.z-r2[2]*1.1;p.y=terrainH(p.x,p.z);p.yaw=b.yaw;
+    G.camYaw=b.yaw;toast("🚶 Nousit pois mopon päältä.");}
+   refreshControls();
+  }
+ }
+ if(G.mode==="seated"){
+  var gas=(G.gas||G.keys["w"]||G.keys["arrowup"])&&G.engineOn;
+  var brake=G.brake||G.keys["s"]||G.keys["arrowdown"]||G.keys[" "];
+  var steerIn=(G.steerR||G.keys["d"]||G.keys["arrowright"]?1:0)-(G.steerL||G.keys["a"]||G.keys["arrowleft"]?1:0);
+  b.steer=lerp(b.steer,steerIn,Math.min(1,dt*8));
+  var topMs=m.top/3.6;
+  var boosting=false;
+  if(gas&&!b.air){
+   var acc=m.power*(1-Math.max(0,b.speed)/ (topMs*1.12));
+   if((G.turboHeld||G.keys["shift"])&&m.turbo&&G.boost>0){acc+=13;boosting=true;G.boost=Math.max(0,G.boost-dt*0.38);}
+   if((G.nitroHeld||G.keys["n"])&&m.nitro&&G.boost>0){acc+=19;boosting=true;G.boost=Math.max(0,G.boost-dt*0.55);}
+   b.speed+=acc*dt;
+  }
+  if(!boosting)G.boost=Math.min(1,G.boost+dt*0.16);
+  if(brake&&!b.air){
+   if(b.speed>0.4){b.speed-=17*dt;
+    G.brakeSquealT-=dt;
+    if(b.speed>9&&G.brakeSquealT<=0){sndBrake();G.brakeSquealT=0.5;}
+   }else if(G.engineOn)b.speed=Math.max(-3.2,b.speed-4*dt);
+  }
+  // vierintä- ja ilmanvastus
+  b.speed-=b.speed*0.16*dt;
+  if(!gas&&!brake)b.speed-=Math.sign(b.speed)*Math.min(Math.abs(b.speed),1.1*dt);
+  b.speed=clamp(b.speed,-3.2,topMs*1.18);
+  // ohjaus
+  if(Math.abs(b.speed)>0.25){
+   var yawRate=b.steer*clamp(Math.abs(b.speed)/7,0,1)*1.55/(1+Math.abs(b.speed)*0.028);
+   if(G.wheelie>0.3)yawRate*=0.55; // keuliessa ohjaus rauhallisempi
+   b.yaw+=yawRate*dt*Math.sign(b.speed); // oikealle = oikealle, peruuttaessa kääntyy luonnollisesti
+  }
+  var leanTarget=-b.steer*clamp(Math.abs(b.speed)*0.020,0,0.52)*(b.air?0.25:1);
+  b.lean=lerp(b.lean,leanTarget,Math.min(1,dt*6));
+  // keuliminen kaikilla mopoilla (supermotolla helpompi ja pidempi)
+  var wMax=m.supermoto?1:(m.type==="cross"?0.88:0.78);
+  var wRise=m.supermoto?2.0:(m.type==="cross"?1.6:1.35);
+  var wantWheelie=(G.wheelieHeld||G.keys["e"])&&G.engineOn&&b.speed>(m.supermoto?3.5:4.5)&&!b.air;
+  if(wantWheelie){
+   G.wheelie=Math.min(wMax,G.wheelie+dt*wRise*(gas?1:0.55));
+   if(G.wheelie>0.45){G.wheelieTime+=dt;
+    if(G.wheelieTime>(m.supermoto?1.6:2)){G.wheelieTime=0;earn(25,"🦵 Keuliminen!");}}
+  }else{
+   // pehmeä laskeutuminen: kaasu pitää ylhäällä, jarru laskee nopeammin
+   var fall=brake?2.6:(gas?0.85:1.5);
+   G.wheelie=Math.max(0,G.wheelie-dt*fall*(m.supermoto?0.8:1));
+   G.wheelieTime=0;
+  }
+  if(G.prevWheelie>0.45&&G.wheelie<=0.08&&!b.air){ // etupyörä laskeutui
+   sndLand();G.susp=0.95;G.shake=Math.max(G.shake,0.10);
+   spawnParticles(b.x+fwdOf(b.yaw)[0]*0.8,b.y+0.15,b.z+fwdOf(b.yaw)[2]*0.8,8,"#cbd5e1",2.2,1.4,0.5,0.10);
+  }
+  G.prevWheelie=G.wheelie;
+  // liike + maasto/hypyt
+  var f2=fwdOf(b.yaw);
+  var prevGround=terrainH(b.x,b.z);
+  var nx2=b.x+f2[0]*b.speed*dt,nz2=b.z+f2[2]*b.speed*dt;
+  var col2=collide(nx2,nz2,0.55);
+  if(col2.hit&&Math.abs(b.speed)>5){sndCrash();G.shake=Math.min(0.7,Math.abs(b.speed)*0.03);
+   spawnParticles(b.x,b.y+0.5,b.z,14,"#fbbf24",4,3,0.5,0.09);
+   toast("💥 Törmäys!");b.speed*=0.3;}
+  else if(col2.hit)b.speed*=0.6;
+  b.x=col2.x;b.z=col2.z;
+  var ground=terrainH(b.x,b.z);
+  if(b.air){
+   b.vy-=21*dt;b.y+=b.vy*dt;b.airTime+=dt;
+   b.pitch=lerp(b.pitch,clamp(b.vy*0.028,-0.35,0.45)+G.wheelie*0.4,Math.min(1,dt*5));
+   if(b.y<=ground){
+    b.y=ground;b.air=false;
+    spawnParticles(b.x,ground+0.25,b.z,18,"#a1887f",4.5,2.6,0.7,0.13);
+    if(b.airTime>0.45){sndLand();earn(15+Math.round(b.airTime*35),"🕊️ Hyppy "+b.airTime.toFixed(1)+" s!");}
+    else sndLand();
+    b.airTime=0;b.vy=0;G.shake=Math.max(G.shake,0.14);G.susp=1; // jousitus pohjaa laskeutuessa
+   }
+  }else{
+   var slope=(ground-prevGround)/Math.max(0.001,Math.abs(b.speed)*dt);
+   if(ground<b.y-0.28&&b.speed>6){
+    b.air=true;b.airTime=0;b.vy=clamp(b.speed*0.30,2.2,8.5);sndJump();
+    toast("🕊️ ILMASSA!",900);
+   }else{
+    b.y=ground;
+    var fF=fwdOf(b.yaw);
+    var hF=terrainH(b.x+fF[0]*0.8,b.z+fF[2]*0.8),hB=terrainH(b.x-fF[0]*0.8,b.z-fF[2]*0.8);
+    b.pitch=lerp(b.pitch,Math.atan2(hF-hB,1.6)+G.wheelie*0.62,Math.min(1,dt*9));
+   }
+  }
+  b.wheelSpin+=b.speed*dt/Math.max(0.2,m.wheel);
+  p.x=b.x;p.z=b.z;p.y=b.y;p.yaw=b.yaw;
+  // pöly & pakokaasu & turbo-liekki
+  var onDirt=b.z>14;
+  if(Math.abs(b.speed)>4&&!b.air&&onDirt&&Math.random()<0.75)
+   spawnParticles(b.x-f2[0]*0.8,b.y+0.2,b.z-f2[2]*0.8,2,"#bcaaa4",1.6,1.6,0.8,0.16);
+  if(G.engineOn&&Math.random()<0.5){
+   var ex2=rightOf(b.yaw);
+   spawnParticles(b.x-f2[0]*1.05+ex2[0]*0.2,b.y+0.5,b.z-f2[2]*1.05+ex2[2]*0.2,1,
+    boosting?"#38bdf8":"#cbd5e1",0.7,1.1,0.55,boosting?0.17:0.11);
+  }
+  if(boosting)G.shake=Math.max(G.shake,0.06);
+  // kierrosportit
+  if(G.engineOn&&Math.abs(b.speed)>2){
+   var gate=GATES[G.nextGate];
+   if(dist2d(b.x,b.z,gate[0],gate[1])<11){
+    if(G.nextGate===0&&G.lapStart>0){
+     var lapT=(G.time-G.lapStart).toFixed(1);
+     save.laps++;persist();
+     earn(curWorld().lap,"🏁 Kierros "+save.laps+" aikaan "+lapT+" s!");
+    }
+    if(G.nextGate===0)G.lapStart=G.time;
+    G.nextGate=(G.nextGate+1)%4;
+   }
+  }
+  if(G.prevGas&&!gas&&G.engineOn&&b.speed>9&&Math.random()<0.8)sndPop(); // pakoputken pauke
+  G.prevGas=gas;
+  // jousitus: ilmassa venyy, maassa painuu vauhdin ja pomppujen mukaan
+  var suspTarget=b.air?0.06:clamp(0.34+Math.abs(b.speed)*0.007+(b.z>14?Math.sin(G.time*23)*0.05:0),0.1,0.85);
+  G.susp=lerp(G.susp,suspTarget,Math.min(1,dt*(b.air?5:9)));
+  // moottoriääni kierrosten mukaan
+  var rpm=G.engineOn?clamp(0.14+Math.abs(b.speed)/topMs*0.72+(gas?0.20:0),0,1):0;
+  updateEngineSound(rpm,boosting,clamp(Math.abs(b.speed)/topMs,0,1));
+  $("speedVal").textContent=Math.round(Math.abs(b.speed)*3.6);
+  $("boostFill").style.width=Math.round(G.boost*100)+"%";
+  // katseen palautus hitaasti eteen
+  if(Object.keys(camDrags).length===0){G.lookOffYaw=lerp(G.lookOffYaw,0,dt*0.7);G.lookOffPitch=lerp(G.lookOffPitch,0,dt*0.7);}
+ }else{
+  updateEngineSound(0,false,0);
+ }
+ // hiukkaset
+ for(var i=G.particles.length-1;i>=0;i--){var pt=G.particles[i];
+  pt.life-=dt;if(pt.life<=0){G.particles.splice(i,1);continue;}
+  pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;pt.z+=pt.vz*dt;pt.vy-=2.2*dt;
+  if(pt.y<terrainH(pt.x,pt.z)+0.08)pt.y=terrainH(pt.x,pt.z)+0.08;}
+ G.shake=Math.max(0,G.shake-dt*1.6);
+}
+
+/* Istumis-/nousuanimaation asento: jalka nousee mopon yli */
+function mountPose(t,reverse){
+ var b=G.bike,m=currentModel();
+ var basis=basisOf(b.yaw,0,0),R=basis[0],F=basis[2];
+ function L(lx,ly,lz){return [b.x+R[0]*lx+F[0]*lz,b.y+ly,b.z+R[2]*lx+F[2]*lz]}
+ var e=t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2; // easeInOut
+ if(reverse)e=1-e;
+ // lantio: mopon vasemmalta puolelta istuimelle
+ var hipSide=L(-0.85,0.95,-0.18),hipSeat=L(0,m.type==="mopo"?1.02:1.14,-0.18);
+ var hip=[lerp(hipSide[0],hipSeat[0],e),lerp(hipSide[1],hipSeat[1],e)+Math.sin(e*Math.PI)*0.16,lerp(hipSide[2],hipSeat[2],e)];
+ // oikea jalka kaaressa istuimen yli
+ var footRStart=L(-0.72,0.06,-0.05),footREnd=L(0.30,0.48,-0.05);
+ var legSwing=clamp((e-0.18)/0.55,0,1);
+ var footR=[lerp(footRStart[0],footREnd[0],legSwing),
+            lerp(footRStart[1],footREnd[1],legSwing)+Math.sin(legSwing*Math.PI)*0.95,
+            lerp(footRStart[2],footREnd[2],legSwing)];
+ var kneeR=[(hip[0]+footR[0])/2+F[0]*0.22,(hip[1]+footR[1])/2+0.18,(hip[2]+footR[2])/2+F[2]*0.22];
+ var footL=[lerp(L(-0.95,0.06,-0.02)[0],L(-0.30,0.48,-0.05)[0],e),
+            lerp(0.06,0.48,e)+b.y,
+            lerp(L(-0.95,0.06,-0.02)[2],L(-0.30,0.48,-0.05)[2],e)];
+ var kneeL=[(hip[0]+footL[0])/2+F[0]*0.26,(hip[1]+footL[1])/2+0.05,(hip[2]+footL[2])/2+F[2]*0.26];
+ var shoulder=[hip[0]+F[0]*(0.05+e*0.14),hip[1]+0.54,hip[2]+F[2]*(0.05+e*0.14)];
+ var head=[shoulder[0]+F[0]*0.05,shoulder[1]+0.27,shoulder[2]+F[2]*0.05];
+ var gripY=(m.type==="mopo"?0.78:0.92)+0.38;
+ var handL=[lerp(L(-1.15,0.92,0.1)[0],L(-0.32,gripY,0.28)[0],e),
+            lerp(b.y+0.92,b.y+gripY,e),
+            lerp(L(-1.15,0.92,0.1)[2],L(-0.32,gripY,0.28)[2],e)];
+ var handR=[lerp(L(-0.55,0.92,0.1)[0],L(0.32,gripY,0.28)[0],e),
+            lerp(b.y+0.92,b.y+gripY,e),
+            lerp(L(-0.55,0.92,0.1)[2],L(0.32,gripY,0.28)[2],e)];
+ return {yaw:b.yaw,helmet:e>0.55,hip:hip,
+  hipL:[hip[0]-R[0]*0.13,hip[1],hip[2]-R[2]*0.13],hipR:[hip[0]+R[0]*0.13,hip[1],hip[2]+R[2]*0.13],
+  shoulder:shoulder,head:head,footL:footL,footR:footR,kneeL:kneeL,kneeR:kneeR,
+  handL:handL,handR:handR,
+  elbowL:[(shoulder[0]+handL[0])/2-R[0]*0.16,(shoulder[1]+handL[1])/2-0.10,(shoulder[2]+handL[2])/2-R[2]*0.16],
+  elbowR:[(shoulder[0]+handR[0])/2+R[0]*0.16,(shoulder[1]+handR[1])/2-0.10,(shoulder[2]+handR[2])/2+R[2]*0.16]};
+}
+function seatedPose(info){
+ var b=G.bike,m=currentModel();
+ var basis=basisOf(b.yaw,b.pitch,b.lean),R=basis[0],U=basis[1],F=basis[2];
+ function L(lx,ly,lz){return [b.x+R[0]*lx+U[0]*ly+F[0]*lz,b.y+R[1]*lx+U[1]*ly+F[1]*lz,b.z+R[2]*lx+U[2]*ly+F[2]*lz]}
+ var seatY=m.type==="mopo"?0.78:0.92;
+ var bounce=G.engineOn?Math.sin(G.time*38)*0.006*(0.4+Math.abs(b.speed)*0.02):0;
+ var hip=L(0,seatY+0.24+bounce+G.wheelie*0.30,-0.20);
+ var leanF=0.16+clamp(Math.abs(b.speed)*0.004,0,0.14)-G.wheelie*0.22;
+ var shoulder=[hip[0]+F[0]*leanF+U[0]*0.52,hip[1]+F[1]*leanF+U[1]*0.52,hip[2]+F[2]*leanF+U[2]*0.52];
+ var head=[shoulder[0]+F[0]*0.06+U[0]*0.27,shoulder[1]+F[1]*0.06+U[1]*0.27,shoulder[2]+F[2]*0.06+U[2]*0.27];
+ return {yaw:b.yaw,helmet:true,hip:hip,
+  hipL:L(-0.13,seatY+0.22,-0.18),hipR:L(0.13,seatY+0.22,-0.18),
+  shoulder:shoulder,head:head,
+  footL:info.pegL,footR:info.pegR,
+  kneeL:L(-0.30,seatY-0.08,0.16),kneeR:L(0.30,seatY-0.08,0.16),
+  handL:info.gripL,handR:info.gripR,
+  elbowL:[(shoulder[0]+info.gripL[0])/2-R[0]*0.20-U[0]*0.08,(shoulder[1]+info.gripL[1])/2-R[1]*0.20-U[1]*0.08,(shoulder[2]+info.gripL[2])/2-R[2]*0.20-U[2]*0.08],
+  elbowR:[(shoulder[0]+info.gripR[0])/2+R[0]*0.20-U[0]*0.08,(shoulder[1]+info.gripR[1])/2+R[1]*0.20-U[1]*0.08,(shoulder[2]+info.gripR[2])/2+R[2]*0.20-U[2]*0.08]};
+}
+
+/* ================= Piirto & kamera ================= */
+var dynBuilder=new Builder();
+function cameraSetup(){
+ var p=G.player,b=G.bike,eye,lookYaw,lookPitch;
+ if(!G.started){ // valikon taustalla hidas kierto maailmassa
+  var a=G.time*0.07,w0=curWorld();
+  var cz=w0.id==="kauppa"?-16:24;
+  eye=[Math.sin(a)*19,5.0,cz+Math.cos(a)*15];
+  return {eye:eye,center:[0,1.8,cz]};
+ }
+ if(G.mode==="mounting"||G.mode==="dismounting"){
+  // sivukamera, jotta jalan nosto näkyy
+  var r=rightOf(b.yaw),f=fwdOf(b.yaw);
+  eye=[b.x-r[0]*4.6+f[0]*1.6,b.y+2.0,b.z-r[2]*4.6+f[2]*1.6];
+  return {eye:eye,center:[b.x,b.y+0.85,b.z]};
+ }
+ if(G.mode==="seated"){
+  lookYaw=b.yaw+G.lookOffYaw;lookPitch=G.lookOffPitch;
+  var f2=fwdOf(b.yaw),r2=rightOf(b.yaw);
+  if(save.camera==="first"){
+   var seatY=currentModel().type==="mopo"?0.78:0.92;
+   eye=[b.x-f2[0]*0.72,b.y+seatY+0.86+G.wheelie*0.42,b.z-f2[2]*0.72];
+   var lf=[Math.sin(lookYaw)*Math.cos(lookPitch-0.28),Math.sin(lookPitch-0.28)+b.pitch*0.55,-Math.cos(lookYaw)*Math.cos(lookPitch-0.28)];
+   return {eye:eye,center:[eye[0]+lf[0]*10,eye[1]+lf[1]*10,eye[2]+lf[2]*10]};
+  }
+  var back=6.9+Math.abs(b.speed)*0.045;
+  eye=[b.x-f2[0]*back*Math.cos(G.lookOffYaw)+r2[0]*back*Math.sin(G.lookOffYaw)*0.7,
+       b.y+2.45+Math.abs(b.speed)*0.012,
+       b.z-f2[2]*back*Math.cos(G.lookOffYaw)+r2[2]*back*Math.sin(G.lookOffYaw)*0.7];
+  var gy=terrainH(eye[0],eye[2])+0.6;if(eye[1]<gy)eye[1]=gy;
+  return {eye:eye,center:[b.x+f2[0]*1.3,b.y+0.95,b.z+f2[2]*1.3]};
+ }
+ // kävely
+ lookYaw=G.camYaw;lookPitch=G.camPitch;
+ var lf2=[Math.sin(lookYaw)*Math.cos(lookPitch),Math.sin(lookPitch),-Math.cos(lookYaw)*Math.cos(lookPitch)];
+ if(save.camera==="first"){
+  eye=[p.x,p.y+1.68,p.z];
+  return {eye:eye,center:[eye[0]+lf2[0]*10,eye[1]+lf2[1]*10,eye[2]+lf2[2]*10]};
+ }
+ eye=[p.x-lf2[0]*5.6,p.y+2.5-lf2[1]*3.2,p.z-lf2[2]*5.6];
+ var gy2=terrainH(eye[0],eye[2])+0.55;if(eye[1]<gy2)eye[1]=gy2;
+ return {eye:eye,center:[p.x,p.y+1.35,p.z]};
+}
+function render(){
+ var w=canvas.width,h=canvas.height;
+ gl.viewport(0,0,w,h);
+ gl.clearColor(0,0,0,0);
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ var cam=cameraSetup();
+ var eye=cam.eye.slice();
+ if(G.shake>0){eye[0]+=(Math.random()-0.5)*G.shake*0.25;eye[1]+=(Math.random()-0.5)*G.shake*0.2;}
+ var asp=w/Math.max(1,h);var mvp=matMul(matPersp(asp<0.8?1.32:(asp<1.25?1.2:1.12),asp,0.08,420),matLook(eye,cam.center,[0,1,0]));
+ drawMesh(staticBuf,mvp,eye);
+ // dynaaminen: mopo, hahmo, hiukkaset, porttimerkki
+ dynBuilder.pos.length=0;dynBuilder.nor.length=0;dynBuilder.col.length=0;
+ B=dynBuilder;
+ var b=G.bike,p=G.player;
+ var bikeInfo=null;
+ if(b.spawned){
+  bikeInfo=buildBike(currentModel(),b.x,b.y+G.wheelie*0.36,b.z,b.yaw,b.pitch,b.lean,b.steer*0.42,b.wheelSpin,{
+   lightOn:G.lightOn,engineOn:G.engineOn,brake:G.brake&&G.mode==="seated",
+   indicator:G.indicator,blink:G._blink,parked:G.mode==="walk",susp:G.susp});
+ }
+ if(G.started){
+  if(G.mode==="walk"){
+   if(save.camera==="third")buildCharacter(walkPose(p,p.walkPhase,p.moving));
+   else{ // 1st person: kädet näkyvät alareunassa heiluessa
+    var f=fwdOf(G.camYaw),r=rightOf(G.camYaw);
+    var sw=p.moving?Math.sin(p.walkPhase)*0.16:0;
+    [-1,1].forEach(function(s){
+     var hx=p.x+r[0]*0.32*s+f[0]*(0.52+(s<0?-sw:sw));
+     var hz=p.z+r[2]*0.32*s+f[2]*(0.52+(s<0?-sw:sw));
+     var hy=p.y+1.12+Math.abs(sw)*0.25;
+     addCyl([hx-r[0]*0.05*s-f[0]*0.24,hy+0.24,hz-r[2]*0.05*s-f[2]*0.24],[hx,hy,hz],0.055,"#2563eb",8);
+     addSphere([hx,hy,hz],0.07,0.07,0.07,"#f2c29b",8);
+    });
+   }
+  }else if(G.mode==="mounting"){
+   buildCharacter(mountPose(clamp(G.mountT,0,1),false));
+  }else if(G.mode==="dismounting"){
+   buildCharacter(mountPose(clamp(G.mountT,0,1),true));
+  }else if(G.mode==="seated"&&bikeInfo){
+   if(save.camera==="third")buildCharacter(seatedPose(bikeInfo));
+   else{ // 1st person: kädet kahvoilla + käsivarret (ohjaustanko & mittaristo mopomallista)
+    var pose=seatedPose(bikeInfo);
+    var shL=[pose.shoulder[0]-rightOf(b.yaw)[0]*0.26,pose.shoulder[1]-0.34,pose.shoulder[2]-rightOf(b.yaw)[2]*0.26];
+    var shR=[pose.shoulder[0]+rightOf(b.yaw)[0]*0.26,pose.shoulder[1]-0.34,pose.shoulder[2]+rightOf(b.yaw)[2]*0.26];
+    addCyl(shL,pose.elbowL,0.065,"#2563eb",8);addCyl(pose.elbowL,pose.handL,0.055,"#2563eb",8);
+    addCyl(shR,pose.elbowR,0.065,"#2563eb",8);addCyl(pose.elbowR,pose.handR,0.055,"#2563eb",8);
+    addSphere(pose.handL,0.075,0.075,0.075,"#dc2626",8);
+    addSphere(pose.handR,0.075,0.075,0.075,"#dc2626",8);
+   }
+  }
+ }
+ // seuraavan portin merkki (kelluva nuoli)
+ if(G.started&&G.mode==="seated"&&G.engineOn){
+  var gate=GATES[G.nextGate],bobY=4.4+Math.sin(G.time*3.2)*0.35;
+  addCyl([gate[0],bobY+1.1,gate[1]],[gate[0],bobY,gate[1]],0.55,"#22c55e",4,0.9,0.02);
+  addDisc(gate[0],terrainH(gate[0],gate[1])+0.12,gate[1],3.4,3.4,"#22c55e",0,0.20);
+ }
+ // hiukkaset
+ G.particles.forEach(function(pt){
+  var a=clamp(pt.life/pt.maxLife,0,1)*0.75;
+  addSphere([pt.x,pt.y,pt.z],pt.size,pt.size,pt.size,pt.color,6,a);
+ });
+ B=null;
+ dynBuf.count=dynBuilder.pos.length/3;
+ gl.bindBuffer(gl.ARRAY_BUFFER,dynBuf.pos);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(dynBuilder.pos),gl.DYNAMIC_DRAW);
+ gl.bindBuffer(gl.ARRAY_BUFFER,dynBuf.nor);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(dynBuilder.nor),gl.DYNAMIC_DRAW);
+ gl.bindBuffer(gl.ARRAY_BUFFER,dynBuf.col);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(dynBuilder.col),gl.DYNAMIC_DRAW);
+ drawMesh(dynBuf,mvp,eye);
+ // kyltit
+ gl.useProgram(texProg);
+ gl.uniformMatrix4fv(tMVP,false,mvp);
+ gl.uniform1i(tTex,0);gl.activeTexture(gl.TEXTURE0);
+ gl.bindBuffer(gl.ARRAY_BUFFER,signBuf);
+ gl.enableVertexAttribArray(tPos);gl.enableVertexAttribArray(tUV);
+ gl.vertexAttribPointer(tPos,3,gl.FLOAT,false,20,0);
+ gl.vertexAttribPointer(tUV,2,gl.FLOAT,false,20,12);
+ for(var i=0;i<signQuads.length;i++){
+  gl.bindTexture(gl.TEXTURE_2D,signQuads[i].tex);
+  gl.bufferData(gl.ARRAY_BUFFER,signQuads[i].verts,gl.DYNAMIC_DRAW);
+  gl.drawArrays(gl.TRIANGLES,0,6);
+ }
+ gl.disableVertexAttribArray(tPos);gl.disableVertexAttribArray(tUV);
+}
+
+/* ================= Resoluutio, FPS, silmukka ================= */
+var renderScale=(save.gfx==="kevyt"?0.8:1),fpsFrames=0,fpsTime=0,fpsShown=0,scaleTimer=0;
+function resize(){
+ var app=$("app");
+ var w=app.clientWidth||window.innerWidth,h=app.clientHeight||window.innerHeight;
+ var cap=save.gfx==="kevyt"?1:Math.min(1.6,window.devicePixelRatio||1);
+ var dpr=cap*renderScale;
+ canvas.width=Math.max(2,Math.round(w*dpr));
+ canvas.height=Math.max(2,Math.round(h*dpr));
+}
+window.addEventListener("resize",resize);
+window.addEventListener("orientationchange",function(){setTimeout(resize,120);});
+var lastT=performance.now();
+function loop(now){
+ requestAnimationFrame(loop);
+ var dt=Math.min(0.05,(now-lastT)/1000);lastT=now;
+ try{
+  update(dt);
+  render();
+ }catch(err){
+  document.getElementById("errorBox").classList.remove("hidden");
+  document.getElementById("errorMsg").textContent="Peliin tuli virhe: "+err.message+" — rahasi ja moposi ovat tallessa.";
+  throw err;
+ }
+ fpsFrames++;fpsTime+=dt;scaleTimer+=dt;
+ if(fpsTime>=0.5){
+  fpsShown=Math.round(fpsFrames/fpsTime);
+  $("fpsPill").innerHTML="FPS "+fpsShown+"<small>Versio 2 · "+(save.gfx==="kevyt"?"⚡ Kevyt":"✨ Normaali")+"</small>";
+  fpsFrames=0;fpsTime=0;
+ }
+ if(scaleTimer>1.4){ // dynaaminen resoluutio ettei lagi
+  scaleTimer=0;
+  if(fpsShown>0&&fpsShown<45&&renderScale>0.55){renderScale=Math.max(0.55,renderScale-0.15);resize();}
+  else if(fpsShown>57&&renderScale<1){renderScale=Math.min(1,renderScale+0.12);resize();}
+ }
+}
+(function(){var w=curWorld();
+ G.player.x=w.spawn[0];G.player.z=w.spawn[1];G.player.y=terrainH(w.spawn[0],w.spawn[1]);
+ G.player.yaw=w.spawn[2];G.camYaw=w.spawn[2];applySky();})();
+syncSegs();updateMoneyUI();resize();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
