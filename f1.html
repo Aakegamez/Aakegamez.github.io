@@ -231,7 +231,7 @@
 
 <div class="overlay" id="menu">
   <div class="panel">
-    <div class="kicker">FORMULA 1 · VERSIO 4</div>
+    <div class="kicker">FORMULA 1 · VERSIO 5</div>
     <h1>F1 <span>GRAND PRIX</span></h1>
     <p class="sub">4 Grands Prix, 7 faster AI rivals, live rank tower. Beat the two 👑 boss drivers on the front row — use DRS on the straights, don't bin it in the barriers.</p>
 
@@ -275,7 +275,7 @@
         <div class="bStripe" style="background:linear-gradient(90deg,#1b2a6b,#ff8000)"></div>
       </div>
     </div>
-    <div class="aiNote">🏎️ AI is faster now: quicker launches, late braking, real overtaking and DRS attacks. Bosses wear gold helmets with a 👑 name tag.</div>
+    <div class="aiNote">🏎️ AI is much faster through corners now: late braking, real corner speed, hard acceleration out, overtaking and DRS attacks. Bosses wear gold helmets with a 👑 name tag.</div>
 
     <div class="rowLabel">GRAPHICS</div>
     <div class="seg" id="qualSeg">
@@ -1882,10 +1882,13 @@ function updateAI(r,dt){
   var look=r.boss?1.18:1;
   var ahead1=sampleAt(r.s+(22+r.speed*0.5)*look);
   var ahead2=sampleAt(r.s+(54+r.speed*0.85)*look);
-  var curve=Math.max(ahead1.curve,ahead2.curve*0.88);
-  /* target speed from curvature: hairpin ~17.5 m/s, fast corner ~58, straight 85.5,
-     all scaled by driver skill — Leclerc/Verstappen carry the most speed */
-  var target=Math.min(89.5,clamp(88-curve*178,17.5,85.5)*r.skill);
+  var curve=Math.max(ahead1.curve,ahead2.curve*0.85);
+  /* corner speed from real corner radius: curve = tangent swing over 26 samples,
+     so radius = arc/curve and v = sqrt(lateral grip * radius). Tightest corners
+     now run ~28-31 m/s (was crawling at the old 17.5 floor), fast sweepers
+     50+, straights 85.5 — all scaled by skill, bosses carry the most speed */
+  var cornerV=Math.sqrt(22*(trackLen*26/900)/Math.max(curve,0.02));
+  var target=Math.min(89.5,clamp(cornerV,25,85.5)*r.skill);
   /* mild rubber-banding keeps the pack racing you; bosses barely slow down */
   var gap=r.progress-player.progress;
   var rb=DIFFS[difficulty].rubber*(r.boss?0.35:1);
@@ -1923,9 +1926,9 @@ function updateAI(r,dt){
     if(pGap>5&&pGap<15&&curve>0.10)
       laneTarget=clamp(laneTarget*0.45+(r.lane>=0?2.2:-2.2)*0.55,-4.6,4.6);
   }
-  /* stronger acceleration + later, harder braking than before */
-  var accel=(r.boss?25.5:22.5)*(1-r.speed/104);
-  var brakeDecel=r.boss?57:49;
+  /* hard acceleration out of corners + late, hard braking into them */
+  var accel=(r.boss?27:24)*(1-r.speed/104);
+  var brakeDecel=r.boss?60:52;
   r.braking=r.speed>target+2;
   if(r.speed<target)r.speed=Math.min(target,r.speed+accel*dt);
   else r.speed=Math.max(target,r.speed-brakeDecel*dt);
