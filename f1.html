@@ -231,9 +231,9 @@
 
 <div class="overlay" id="menu">
   <div class="panel">
-    <div class="kicker">FORMULA 1 · VERSIO 5</div>
+    <div class="kicker">FORMULA 1 · VERSIO 6</div>
     <h1>F1 <span>GRAND PRIX</span></h1>
-    <p class="sub">4 Grands Prix, 7 faster AI rivals, live rank tower. Beat the two 👑 boss drivers on the front row — use DRS on the straights, don't bin it in the barriers.</p>
+    <p class="sub">4 Grands Prix, 7 AI rivals at the same speed as you, live rank tower. Beat the two 👑 boss drivers on the front row — use DRS on the straights, don't bin it in the barriers.</p>
 
     <div class="rowLabel">YOUR CAR</div>
     <div class="swatches" id="swatches"></div>
@@ -275,7 +275,7 @@
         <div class="bStripe" style="background:linear-gradient(90deg,#1b2a6b,#ff8000)"></div>
       </div>
     </div>
-    <div class="aiNote">🏎️ AI is much faster through corners now: late braking, real corner speed, hard acceleration out, overtaking and DRS attacks. Bosses wear gold helmets with a 👑 name tag.</div>
+    <div class="aiNote">⚖️ Same speed for everyone: your car now has the exact same top speed (308 km/h, DRS 331), acceleration and braking as the boss cars — win with driving! Bosses wear gold helmets with a 👑 name tag.</div>
 
     <div class="rowLabel">GRAPHICS</div>
     <div class="seg" id="qualSeg">
@@ -1764,7 +1764,7 @@ function playerPosition(){
   return sorted.indexOf(player)+1;
 }
 /* ================= race update ================= */
-var GEAR_TOP=[0,24,33,42,51,60,68,76,86]; /* m/s per gear */
+var GEAR_TOP=[0,24,33,42,51,60,68,76,93]; /* m/s per gear (8th covers DRS 92) */
 function gearAndRpm(speed){
   var g=1;while(g<8&&speed>GEAR_TOP[g])g++;
   var lo=g===1?0:GEAR_TOP[g-1],hi=GEAR_TOP[g];
@@ -1779,24 +1779,30 @@ function updatePlayer(dt){
   var rel=r.pos.clone().sub(sm.p);
   var lat=rel.dot(sm.nor);
   var onGrass=Math.abs(lat)>HALF+1.1;
-  var topSpeed=drsOpen?91:84;
+  /* SAME speed as the AI: identical acceleration curve, top speed and
+     braking as the boss cars (27*(1-v/104), 85.5 m/s = 308 km/h, DRS 92,
+     brake 60). The old player-only aero drag capped you at ~64 m/s
+     (231 km/h) while the AI ran 85+ m/s — that is why your car was slower */
+  var topSpeed=drsOpen?92:85.5;
   if(onGrass)topSpeed=Math.min(topSpeed,30);
   if(input.gas){
-    var accel=24*(1-clamp(r.speed/topSpeed,0,1)*0.82)+(drsOpen?3.5:0);
-    r.speed+=accel*dt;
+    r.speed+=27*(1-r.speed/104)*dt;
   }
   if(input.brake){
-    r.speed-= (r.speed>0.5?40:14)*dt;
+    r.speed-= (r.speed>0.5?60:14)*dt;
     if(r.speed<-9)r.speed=-9;
   }
-  /* drag + rolling resistance */
-  r.speed-=r.speed*0.14*dt*(onGrass?3.2:1);
+  /* grass drag only — on track the accel curve already models aero drag,
+     exactly like the AI, so the speeds stay equal */
+  if(onGrass)r.speed-=r.speed*0.45*dt;
   if(!input.gas&&!input.brake)r.speed-=Math.sign(r.speed)*Math.min(Math.abs(r.speed),3.5*dt);
   if(r.speed>topSpeed)r.speed=Math.max(topSpeed,r.speed-26*dt);
-  /* steering: less lock at speed, none when stopped */
-  var lock=lerp(0.62,0.16,clamp(Math.abs(r.speed)/84,0,1));
+  /* steering: less lock at speed, none when stopped. Grip matches the AI
+     corner-speed model (~22 m/s² lateral), so you can carry the same
+     corner speed as the bosses */
+  var lock=lerp(0.64,0.18,clamp(Math.abs(r.speed)/85.5,0,1));
   if(Math.abs(r.speed)>0.4)
-    r.heading+=steerSmooth*lock*clamp(Math.abs(r.speed)/9,0,1)*dt*Math.sign(r.speed)*1.55;
+    r.heading+=steerSmooth*lock*clamp(Math.abs(r.speed)/9,0,1)*dt*Math.sign(r.speed)*1.58;
   var fwd=new THREE.Vector3(Math.sin(r.heading),0,Math.cos(r.heading));
   r.pos.addScaledVector(fwd,r.speed*dt);
   /* track limits / barriers */
@@ -2004,7 +2010,7 @@ function updateCamera(dt,t){
     shake*=Math.pow(0.02,dt);
   }
   camera.lookAt(camLook);
-  var targetFov=62+clamp(r.speed/91,0,1)*13+(drsOpen?4:0);
+  var targetFov=62+clamp(r.speed/92,0,1)*13+(drsOpen?4:0);
   if(Math.abs(camera.fov-targetFov)>0.05){
     camera.fov+=(targetFov-camera.fov)*Math.min(1,dt*3);
     camera.updateProjectionMatrix();
@@ -2279,7 +2285,7 @@ function frame(now){
     updateCamera(dt,elapsed);
     var gr=gearAndRpm(Math.max(0,player.speed));
     updateAudio(state==="countdown"&&input.gas?0.85:gr.rpm,
-      clamp(player.speed/91,0,1),input.gas?1:0);
+      clamp(player.speed/92,0,1),input.gas?1:0);
     if(((state==="menu"||state==="countdown")&&frameCount%2===1)||(state==="paused"&&frameCount%4!==0))
       return;
     /* planar reflection pass, then main render with bloom */
