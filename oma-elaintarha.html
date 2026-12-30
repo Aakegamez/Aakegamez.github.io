@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>Oma Eläintarha 3D — Versio 9</title>
+<title>Oma Eläintarha 3D — Versio 10</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overscroll-behavior:none}
@@ -746,6 +746,47 @@
     .card .nm{font-size:16px}
     .card .pr{font-size:17px}
   }
+  /* ===== VERSIO 10: Ghidorah huutaa 5 min välein -> 2x rahaa =====
+     Ajastin pieni vasemmassa yläreunassa FPS:n alla, iso 2x-merkki
+     sen alla reunassa — keskusta pysyy aina vapaana. */
+  #ghidorahTimer{position:absolute;left:calc(8px + var(--sal));top:calc(52px*var(--hs));
+    z-index:12;display:none;background:rgba(74,52,0,.92);color:#ffe9a8;
+    border:2px solid rgba(255,217,59,.75);border-radius:999px;
+    font-size:calc(15px*var(--hs));font-weight:900;padding:7px 12px;
+    box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  #ghidorahTimer.show{display:block}
+  #doubleMoney{position:absolute;left:calc(8px + var(--sal));top:calc(52px*var(--hs));
+    z-index:13;display:none;background:linear-gradient(180deg,#ffd93b,#f2a007);
+    color:#4d3600;border:3px solid #fff3bf;border-radius:20px;
+    font-size:calc(25px*var(--hs));font-weight:900;padding:10px 16px;
+    box-shadow:0 6px 20px rgba(0,0,0,.38);pointer-events:none;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+    animation:doublePulse 1s ease-in-out infinite}
+  #doubleMoney.show{display:block}
+  @keyframes doublePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  @media (prefers-reduced-motion:reduce){#doubleMoney{animation:none}}
+  #settingsGrid #ghidorahRoarBtn{background:linear-gradient(180deg,#fff3bf,#ffe066);
+    border-color:#f2b705;color:#5d4300}
+  #settingsGrid #ghidorahRoarBtn small{display:block;font-size:calc(14px*var(--hs));
+    font-weight:800;color:#7a5a00;margin-top:3px;line-height:1.25}
+  .card.ghCard{min-height:252px}
+  @media (max-width:560px){
+    #ghidorahTimer{top:calc(50px*var(--hs));font-size:calc(13.5px*var(--hs));padding:6px 10px}
+    #doubleMoney{top:calc(50px*var(--hs));font-size:calc(22px*var(--hs));padding:9px 14px}
+    .card.ghCard{min-height:246px}
+  }
+  @media (orientation:landscape) and (max-height:560px){
+    #ghidorahTimer{top:calc(48px*var(--hs))}
+    #doubleMoney{top:calc(48px*var(--hs));font-size:calc(22px*var(--hs))}
+  }
+  /* Versio 10 -lappu on leveämpi: yläpalkki ei saa vuotaa reunan yli */
+  html,body{overflow-x:hidden}
+  @media (max-width:560px){
+    #hud .pill{padding:6px 7px;min-width:0}
+    #stars{letter-spacing:0}
+    #verPill{font-size:calc(12px*var(--hs));padding:5px 7px;flex:0 1 auto}
+  }
 </style>
 </head>
 <body>
@@ -756,7 +797,7 @@
   <div class="pill" id="visitorPill">🧑‍🤝‍🧑 <span id="visitors">0</span></div>
   <div class="pill" id="animalPill">🐾 <span id="animalCount">0</span></div>
   <div class="pill" title="Kädessä oleva liha">🍖 <span id="meatCount">0</span></div>
-  <div class="pill" id="verPill">Versio 9</div>
+  <div class="pill" id="verPill">Versio 10</div>
 </div>
 
 <div id="stage">
@@ -768,6 +809,8 @@
   <div id="hint"></div>
   <div id="toast"></div>
   <div id="fps" aria-label="Ruudunpäivitys ja grafiikka">FPS --</div>
+  <div id="ghidorahTimer" aria-label="King Ghidorahin huutoajastin"></div>
+  <div id="doubleMoney" aria-label="Kaksinkertainen raha käynnissä"></div>
   <div id="gfxLabel" aria-hidden="true">Normaali</div>
   <button class="sideBtn" id="camBtn" aria-label="Sisä- tai ulkokulma" title="Sisä/ulkokulma">👁️</button>
   <div id="joy" aria-label="Liikkumisohjain"><div id="joyKnob">🕹️</div></div>
@@ -800,6 +843,7 @@
       <button class="sideBtn" id="perfBtn" aria-label="Grafiikka-asetus: Kevyt, Normaali, Korkea tai Paras suorituskyky" title="Grafiikka">🎨</button>
       <button type="button" id="hudSizeBtn" aria-label="HUD-koko: pieni, normaali tai iso">🔎 HUD: Iso</button>
       <button class="hudBtn" id="helpBtn" aria-label="Ohje">❓</button>
+      <button type="button" id="ghidorahRoarBtn">🐲 Ghidorah huutaa nyt<small id="ghidorahRoarSub">Huuto antaa 2x rahaa 60 s 💰</small></button>
       <button class="barBtn" id="newGameBtn"><span>🔄</span>Uusi peli</button>
     </div>
     <div class="row"><button type="button" class="primary" id="settingsDone">✅ Valmis — takaisin peliin</button></div>
@@ -1274,7 +1318,8 @@ function defaultState(){
       {type:"kukka",wx:-4,wz:30,happy:100,seed:3},
       {type:"kukka",wx:14,wz:30,happy:100,seed:4}
     ],
-    totalVisitors:0, goalsDone:{}, tutorialDone:false, v2Seen:true, v3Seen:true, v4Seen:false, v5Seen:false, v6Seen:false, v7Seen:false, v8Seen:false, v9Seen:false, mpName:"", ghidorahShows:0,
+    totalVisitors:0, goalsDone:{}, tutorialDone:false, v2Seen:true, v3Seen:true, v4Seen:false, v5Seen:false, v6Seen:false, v7Seen:false, v8Seen:false, v9Seen:false, v10Seen:false, mpName:"", ghidorahShows:0,
+    ghidorahRoarT:300, doubleMoneyT:0, ghidorahRoars:0,
     daily:{last:"",streak:0}, aftonGiftClaimed:false,
     workers:[], workersHired:0,
     muted:false, gfx:"normaali", hudSize:"iso"};
@@ -1324,6 +1369,14 @@ var player={x:0,z:27,yaw:0,pitch:0,bob:0,moving:0,vx:0,vz:0,run:false,heading:Ma
   if(typeof state.v7Seen!=="boolean") state.v7Seen=false;
   if(typeof state.v8Seen!=="boolean") state.v8Seen=false;
   if(typeof state.v9Seen!=="boolean") state.v9Seen=false;
+  if(typeof state.v10Seen!=="boolean") state.v10Seen=false;
+  if(typeof state.ghidorahRoarT!=="number"||!isFinite(state.ghidorahRoarT))
+    state.ghidorahRoarT=300;
+  state.ghidorahRoarT=Math.max(0,Math.min(300,state.ghidorahRoarT));
+  if(typeof state.doubleMoneyT!=="number"||!isFinite(state.doubleMoneyT))
+    state.doubleMoneyT=0;
+  state.doubleMoneyT=Math.max(0,Math.min(60,state.doubleMoneyT));
+  if(typeof state.ghidorahRoars!=="number") state.ghidorahRoars=0;
   if(typeof state.mpName!=="string") state.mpName="";
   if(!state.daily||typeof state.daily!=="object") state.daily={last:"",streak:0};
   if(typeof state.daily.last!=="string") state.daily.last="";
@@ -1472,7 +1525,73 @@ var ghost=null; /* {x,z,manual} rakentamisen esikatselu */
 var spawnTimer=0.4, shake=0, roarTimer=14, time=0, animalSoundTimer=6;
 var atomic={t:0,p:null,dirX:0,dirZ:-1,paid:false}, atomicCooldown=0;
 var ghidorahShow={t:0,p:null,phase:"",paid:false,fromX:0,fromZ:0};
-var ghidorahTimer=9, ghidorahCooldown=0;
+var ghidorahCooldown=0;
+/* ===== VERSIO 10: KING GHIDORAH HUUTAA 5 MIN VÄLEIN -> 2x RAHAA =====
+   Kun tarhassa on King Ghidorah, 5 minuutin ajastin käy. Huudon
+   jälkeen kaikki vierailija-, ravintola- ja näytösmaksut ovat
+   tuplana 60 sekuntia. Sitten 5 min ajastin alkaa alusta.
+   Vierailulla ajastin ja 2x ovat tauolla (isännän raha on isännän). */
+var GHIDORAH_ROAR_INTERVAL=300, DOUBLE_MONEY_TIME=60;
+var ghidorahRoarTimer=(typeof state.ghidorahRoarT==="number")?
+  Math.max(0,Math.min(GHIDORAH_ROAR_INTERVAL,state.ghidorahRoarT)):GHIDORAH_ROAR_INTERVAL;
+var doubleMoneyT=(typeof state.doubleMoneyT==="number")?
+  Math.max(0,Math.min(DOUBLE_MONEY_TIME,state.doubleMoneyT)):0;
+var ghidorahHudTick=0, ghidorahHudCache="";
+function hasGhidorah(){
+  return state.placed.some(function(p){return p.type==="kingGhidorah";});
+}
+function moneyMult(){
+  return (doubleMoneyT>0&&!(typeof mpVisiting==="function"&&mpVisiting()))?2:1;
+}
+function fmtClock(sec){
+  var t=Math.max(0,Math.ceil(sec));
+  return Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+}
+function refreshGhidorahHud(){
+  var visiting=(typeof mpVisiting==="function"&&mpVisiting());
+  var has=hasGhidorah();
+  var dbl=!visiting&&doubleMoneyT>0;
+  var showTimer=!visiting&&has&&!dbl;
+  var timerTxt=showTimer?("🐲 Ghidorah huutaa: "+fmtClock(ghidorahRoarTimer)):"";
+  var dblTxt=dbl?("💰 2x RAHAA "+fmtClock(doubleMoneyT)):"";
+  var subTxt=visiting?"Vierailulla isäntä päättää huudosta":
+    dbl?("💰 2x RAHAA käynnissä: "+fmtClock(doubleMoneyT)):
+    has?("Seuraava huuto: "+fmtClock(ghidorahRoarTimer)+" · sitten 2x rahaa 60 s"):
+    "Hanki ensin King Ghidorah BUILDista 🐲";
+  var key=timerTxt+"|"+dblTxt+"|"+subTxt;
+  if(key===ghidorahHudCache) return;
+  ghidorahHudCache=key;
+  var te=document.getElementById("ghidorahTimer");
+  if(te){ te.textContent=timerTxt; te.classList.toggle("show",!!timerTxt); }
+  var de=document.getElementById("doubleMoney");
+  if(de){ de.textContent=dblTxt; de.classList.toggle("show",!!dblTxt); }
+  var se=document.getElementById("ghidorahRoarSub");
+  if(se) se.textContent=subTxt;
+  if(!visiting){
+    state.ghidorahRoarT=Math.round(ghidorahRoarTimer*10)/10;
+    state.doubleMoneyT=Math.round(doubleMoneyT*10)/10;
+  }
+}
+function updateGhidorahMoney(dt){
+  /* Kutsutaan vain omassa tarhassa (ei vierailulla). */
+  if(doubleMoneyT>0){
+    doubleMoneyT-=dt;
+    if(doubleMoneyT<=0){
+      doubleMoneyT=0;
+      ghidorahRoarTimer=GHIDORAH_ROAR_INTERVAL;
+      toast("💰 2x RAHAA loppui. 🐲 Ghidorah huutaa taas 5 minuutin päästä!");
+      beep(660,0.12,"sine",0.08);
+      save();
+    }
+  }else if(hasGhidorah()){
+    ghidorahRoarTimer-=dt;
+    if(ghidorahRoarTimer<=0) triggerGhidorahRoar(false);
+  }else{
+    ghidorahRoarTimer=GHIDORAH_ROAR_INTERVAL;
+  }
+  ghidorahHudTick-=dt;
+  if(ghidorahHudTick<=0){ ghidorahHudTick=0.2; refreshGhidorahHud(); }
+}
 var actionCtx=null;
 
 function animals(){ return state.placed.filter(function(p){return !ITEMS[p.type].deco;}); }
@@ -1521,7 +1640,8 @@ var GOALS = [
   {id:"g20", emo:"👑", text:"Hanki Golden Freddy (1 B = 1 000 000 000 🪙)!", reward:100000000, test:function(){return state.placed.some(function(p){return p.type==="goldenFreddy";});}},
   {id:"g21", emo:"🎁", text:"Lunasta Päivitys 8:n LAHJA: William Afton (ilmainen!)", reward:50000, test:function(){return state.placed.some(function(p){return p.type==="williamAfton";});}},
   {id:"g22", emo:"🩸", text:"Hanki Prototype 2B Poppy Playtime -välilehdeltä", reward:5000000, test:function(){return state.placed.some(function(p){return p.type==="prototype2b";});}},
-  {id:"g23", emo:"🎁", text:"Daily Rewards: 3 päivän sarja", reward:25000, test:function(){return state.daily&&(state.daily.streak||0)>=3;}}
+  {id:"g23", emo:"🎁", text:"Daily Rewards: 3 päivän sarja", reward:25000, test:function(){return state.daily&&(state.daily.streak||0)>=3;}},
+  {id:"g24", emo:"💰", text:"King Ghidorah huutaa ja antaa 2x rahaa!", reward:1000000, test:function(){return (state.ghidorahRoars||0)>=1;}}
 ];
 
 /* ================= ÄÄNET: oikeat eläinten äänet WebAudiolla =================
@@ -5357,7 +5477,7 @@ function geoBox(){
   return makeGeo(pos,nor,idx);
 }
 function geoSphere(){
-  var seg=11,rings=8,pos=[],nor=[],idx=[];
+  var seg=12,rings=9,pos=[],nor=[],idx=[];
   for(var r=0;r<=rings;r++){
     var phi=r/rings*Math.PI, y=Math.cos(phi)*0.5, rad=Math.sin(phi)*0.5;
     for(var s2=0;s2<=seg;s2++){
@@ -5372,7 +5492,7 @@ function geoSphere(){
   return makeGeo(pos,nor,idx);
 }
 function geoCone(){
-  var seg=11,pos=[],nor=[],idx=[];
+  var seg=12,pos=[],nor=[],idx=[];
   for(var s=0;s<=seg;s++){
     var th=s/seg*Math.PI*2,x=Math.cos(th)*0.5,z=Math.sin(th)*0.5;
     pos.push(x,-0.5,z,0,0.5,0);
@@ -5389,7 +5509,7 @@ function geoCone(){
   return makeGeo(pos,nor,idx);
 }
 function geoCylinder(){
-  var seg=11,pos=[],nor=[],idx=[];
+  var seg=12,pos=[],nor=[],idx=[];
   for(var s=0;s<=seg;s++){
     var th=s/seg*Math.PI*2,x=Math.cos(th)*0.5,z=Math.sin(th)*0.5;
     pos.push(x,-0.5,z,x,0.5,z); nor.push(x*2,0,z*2,x*2,0,z*2);
@@ -5420,12 +5540,14 @@ function initGL(){
       "out vec3 vNor; out vec4 vCol; out float vFog; out vec3 vWorld; out float vMat; out vec3 vView;\n"+
       "void main(){ mat4 model=mat4(m0,m1,m2,m3);\n"+
       " vec4 wp=model*vec4(pos,1.0);\n"+
-      " vNor=normalize(mat3(model)*nor); vCol=col; vWorld=wp.xyz; vMat=mat;\n"+
+      " vec3 ms=vec3(length(m0.xyz),length(m1.xyz),length(m2.xyz));\n"+
+      " vNor=normalize((mat3(model)*nor)/max(ms*ms,vec3(0.0001)));\n"+
+      " vCol=col; vWorld=wp.xyz; vMat=mat;\n"+
       " vec4 vp=view*wp; vView=-vp.xyz; vFog=clamp((-vp.z-70.0)/125.0,0.0,1.0)*fogAmt;\n"+
       " gl_Position=proj*vp; }";
     var fs="#version 300 es\nprecision mediump float;\n"+
       "in vec3 vNor; in vec4 vCol; in float vFog; in vec3 vWorld; in float vMat; in vec3 vView;\n"+
-      "uniform float uTime; uniform float uPass; out vec4 outCol;\n"+
+      "uniform float uTime; uniform float uPass; uniform float uPattern; out vec4 outCol;\n"+
       "float hash(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }\n"+
       "void main(){ if(uPass<0.5&&vCol.a<0.985) discard;"+
       " if(uPass>0.5&&vCol.a>=0.985) discard; vec3 n=normalize(vNor);\n"+
@@ -5437,6 +5559,7 @@ function initGL(){
       " float fres=pow(1.0-max(dot(n,vd),0.0),3.0);\n"+
       " vec3 base=vCol.rgb; float spec=0.0; float rim=fres*0.14;\n"+
       " vec3 hv=normalize(sun+vd); float blinn=pow(max(dot(n,hv),0.0),42.0);\n"+
+      " if(uPattern>0.5){\n"+
       " if(vMat>0.5&&vMat<1.5){ float g=sin((vWorld.x+vWorld.z)*14.0+vWorld.y*3.0)*0.5+0.5;"+
       "   base*=0.88+0.18*g; }\n"+
       " else if(vMat>1.5&&vMat<2.5){ spec=blinn*0.5; base*=0.92+0.10*hash(floor(vWorld*6.0)); }\n"+
@@ -5444,16 +5567,23 @@ function initGL(){
       " else if(vMat>3.5&&vMat<4.5){ base*=0.82+0.30*hash(floor(vWorld*5.0)); }\n"+
       " else if(vMat>4.5&&vMat<5.5){ float w=sin(vWorld.x*3.1+uTime*2.2)*sin(vWorld.z*2.7-uTime*1.7);"+
       "   base+=vec3(0.10,0.16,0.18)*max(w,0.0); spec=blinn*0.7; }\n"+
-      " else if(vMat>5.5&&vMat<6.5){ float fur=hash(vec3(floor(vWorld.x*26.0),floor(vWorld.y*7.0),floor(vWorld.z*26.0)));"+
-      "   base*=0.90+0.16*fur; rim=fres*0.22; }\n"+
-      " else if(vMat>6.5&&vMat<7.5){ base*=0.95+0.08*sin(vWorld.y*22.0); }\n"+
-      " else if(vMat>7.5&&vMat<8.5){ vec3 cell=floor(vec3(vWorld.x*7.0,vWorld.y*7.0,vWorld.z*7.0));"+
-      "   float sc=hash(cell); base*=0.80+0.34*sc; spec=blinn*0.28; }\n"+
+      " else if(vMat>5.5&&vMat<6.5){ float strand=sin(vWorld.x*34.0+vWorld.z*27.0+vWorld.y*9.0);"+
+      "   base*=0.91+0.05*strand+0.05*fract(vWorld.y*6.0+vWorld.x*3.0); rim=fres*0.26; spec=blinn*0.08; }\n"+
+      " else if(vMat>6.5&&vMat<7.5){ float weave=sin(vWorld.x*46.0)*sin(vWorld.y*46.0);"+
+      "   base*=0.95+0.05*weave; rim=fres*0.16; }\n"+
+      " else if(vMat>7.5&&vMat<8.5){ vec3 sp=vWorld*6.5;"+
+      "   float row=floor(sp.y+sp.z*0.35); float off=mod(row,2.0)*0.5;"+
+      "   vec2 cell=vec2(floor(sp.x+sp.z+off),row); float sc=hash(vec3(cell,row*0.37));"+
+      "   float edge=smoothstep(0.0,0.35,fract(sp.y+sp.z*0.35));"+
+      "   base*=0.76+0.30*sc+0.12*edge; spec=blinn*0.34; rim=fres*0.18; }\n"+
       " else if(vMat>8.5&&vMat<9.5){ spec=blinn*0.95+fres*0.35; }\n"+
-      " else if(vMat>9.5&&vMat<10.5){ float fe=sin(vWorld.y*20.0+sin(vWorld.x*9.0)*1.4)*0.5+0.5;"+
-      "   base*=0.90+0.15*fe; rim=fres*0.2; }\n"+
-      " else if(vMat>10.5&&vMat<11.5){ base*=0.93+0.07*sin(vWorld.y*30.0+vWorld.x*4.0); spec=blinn*0.22; }\n"+
-      " else if(vMat>11.5){ spec=blinn*0.75+fres*0.3; base*=0.96+0.06*hash(floor(vWorld*11.0)); }\n"+
+      " else if(vMat>9.5&&vMat<10.5){ float fe=sin(vWorld.y*16.0+vWorld.x*7.0+vWorld.z*5.0)*0.5+0.5;"+
+      "   base*=0.88+0.15*fe; rim=fres*0.24; spec=blinn*0.1; }\n"+
+      " else if(vMat>10.5&&vMat<11.5){ float wr=sin(vWorld.y*26.0+vWorld.x*5.0);"+
+      "   base*=0.94+0.05*wr; spec=blinn*0.2; }\n"+
+      " else if(vMat>11.5){ spec=blinn*0.8+fres*0.34;"+
+      "   base*=0.96+0.04*sin(vWorld.y*18.0+vWorld.x*6.0); }\n"+
+      " }\n"+
       " vec3 c=base*(amb+0.62*wrap)+vec3(1.0,0.92,0.72)*(rim*diff+spec);\n"+
       " c=mix(c,vec3(0.72,0.87,0.97),vFog);\n"+
       " outCol=vec4(c,vCol.a); }";
@@ -5473,7 +5603,7 @@ function initGL(){
     glReady=true;
   }catch(e){ glReady=false; }
 }
-var curModel=matIdentity(), curAlpha=1, curDetail=true, curMat=0;
+var curModel=matIdentity(), curAlpha=1, curDetail=true, curMat=0, curSeed=0;
 /* materiaalit: 0 normaali 1 puu 2 metalli 3 lasi 4 kivi/ruoho 5 vesi 6 turkki 7 kangas
    8 suomut 9 kiiltävä (silmä/kuono/hammas) 10 höyhenet 11 iho 12 märkä iho */
 function part(geo,localMat,color){
@@ -5509,6 +5639,7 @@ function drawInstances(viewMat){
   gl.uniform1f(gl.getUniformLocation(glProg,"fogAmt"),
     gfxMode==="korkea"?0.62:gfxMode==="normaali"?0.52:gfxMode==="kevyt"?0.42:0.32);
   gl.uniform1f(gl.getUniformLocation(glProg,"uTime"),gfxMode==="paras"?0:time);
+  gl.uniform1f(gl.getUniformLocation(glProg,"uPattern"),gfxMode==="paras"?0:1);
   var uPass=gl.getUniformLocation(glProg,"uPass");
   for(var k in geos){
     var g=geos[k]; if(!g.count) continue;
@@ -5635,12 +5766,16 @@ function PM(mat,geo,x,y,z,sx,sy,sz,color,rx,ry,rz){
 function eyes(x,y,z,spread,size,iris){
   if(!curDetail) return;
   var old=curMat; curMat=9;
+  /* räpytys: jokaisella eläimellä oma rytminsä siemenen mukaan */
+  var blinkPhase=(time*0.42+curSeed*1.37)%1;
+  var blink=blinkPhase>0.965?0.12:blinkPhase>0.945?0.45:1;
   [-1,1].forEach(function(sd){
     /* silmänvalkuainen vain hieman näkyvissä, iiris + pupilli + kiilto */
-    P("sph",x+sd*spread,y,z,size*1.5,size*1.5,size*0.95,"#f5efe4");
-    P("sph",x+sd*spread,y,z+size*0.4,size*1.12,size*1.12,size*0.75,iris||"#4a2c10");
-    P("sph",x+sd*spread,y,z+size*0.66,size*0.62,size*0.72,size*0.5,"#0d0d0d");
-    P("sph",x+sd*spread+size*0.3,y+size*0.34,z+size*0.92,size*0.3,size*0.3,size*0.24,"#ffffff");
+    P("sph",x+sd*spread,y,z,size*1.5,size*1.5*blink,size*0.95,"#f5efe4");
+    P("sph",x+sd*spread,y,z+size*0.4,size*1.12,size*1.12*blink,size*0.75,iris||"#4a2c10");
+    P("sph",x+sd*spread,y,z+size*0.66,size*0.62,size*0.72*blink,size*0.5,"#0d0d0d");
+    if(blink>0.5)
+      P("sph",x+sd*spread+size*0.3,y+size*0.34,z+size*0.92,size*0.3,size*0.3,size*0.24,"#ffffff");
   });
   curMat=old;
 }
@@ -6138,7 +6273,8 @@ function buildBiped(spec,anim){
   leg(0.32*s,0,hipY,1.0*s,0.44*s,spec.c,-swing,spec.a,footOpts);
   var lean=spec.ape?0.28:0.12;
   var torsoY=hipY+0.62*s;
-  P("sph",0,torsoY,0.08*s,1.05*s,1.35*s,0.9*s,spec.c,lean,0,0);
+  var breatheB=1+Math.sin(time*(anim.behavior==="sleep"?1.0:1.9)+anim.seed*2)*0.02;
+  P("sph",0,torsoY,0.08*s,1.05*s*breatheB,1.35*s,0.9*s*breatheB,spec.c,lean,0,0);
   P("sph",0,torsoY-0.12*s,0.38*s,0.82*s,1.05*s,0.55*s,spec.b,lean,0,0);
   if(curDetail&&!spec.ape&&!spec.robot){
     /* vatsalevyt */
@@ -6266,7 +6402,8 @@ function buildBird(spec,anim){
         P("cyl",sd*0.2*s+(toe-1)*0.1*s,0.06*s,0.16*s,0.06*s,0.3*s,0.06*s,"#8a8f96",1.35,(toe-1)*0.5,0);
     });
   }
-  P("sph",0,bodyY,0,0.85*s,0.8*s,1.35*s,spec.c,fly?0.15:-0.25,0,0);
+  var breatheF=1+Math.sin(time*3.1+anim.seed*2)*0.025;
+  P("sph",0,bodyY,0,0.85*s*breatheF,0.8*s*breatheF,1.35*s,spec.c,fly?0.15:-0.25,0,0);
   P("sph",0,bodyY-0.18*s,0.3*s,0.66*s,0.6*s,0.95*s,spec.b,-0.25,0,0);
   var flap=fly?Math.sin(time*7+anim.seed)*0.75:0.12;
   var wingC=spec.wings==="moth"?"#f2d8a8":spec.c;
@@ -6763,6 +6900,7 @@ function buildToy(spec,anim){
   }
 }
 function buildAnimalModel(type,anim){
+  curSeed=anim.seed||0;
   /* materiaali lajin mukaan: turkki / suomut / höyhenet / iho / märkä iho */
   curMat=(type==="kala"||type==="krokotiili"||type==="kilpikonna"||
     type==="stegosaurus"||type==="triceratops"||type==="velociraptor"||
@@ -6770,8 +6908,10 @@ function buildAnimalModel(type,anim){
     type==="godzilla"||type==="babyGodzilla"||type==="kingGhidorah")?8:
     (type==="papukaija"||type==="pingviini"||type==="mothra")?10:
     (type==="norsu"||type==="possu"||type==="kong")?11:
-    (type==="delfiini"||type==="hai"||type==="valas"||type==="mustekala")?12:
-    type==="mechagodzilla"?2:6;
+    (type==="delfiini"||type==="hai"||type==="valas"||type==="mustekala"||
+     type==="prototype2b")?12:
+    (type==="mechagodzilla"||type==="goldenFreddy")?2:
+    (MODELS[type]&&(MODELS[type].kind==="anim"||MODELS[type].kind==="toy"))?7:6;
   var spec=MODELS[type]||{kind:"quad",c:"#b08968",b:"#e8d8c0",a:"#6f4e2e",s:1,ears:"point",tail:"long"};
   spec.type=type;
   anim.headYaw=anim.headYaw||0; anim.headPitch=anim.headPitch||0;
@@ -7889,7 +8029,14 @@ function buildWorldModels(){
       else if(p.type==="mustekala") flyY=bobY*0.5;
       var heading=p.heading||0;
       flyY+=(p.showY||0);
-      curModel=matTRS(p.ax,flyY,p.az,0,heading,0,mScale,scaleY,mScale);
+      /* luonnollinen kävely: vartalo keinahtelee ja pomppaa hieman,
+         paikallaan vain kevyt hengitysliike. Kala/lentäjä ei pompi. */
+      var groundWalk=p.moving&&!it.fly&&!(spec&&spec.kind==="fish");
+      var bounce=groundWalk?Math.abs(Math.sin(p.walkPh||0))*0.05*mScale:0;
+      var roll=groundWalk?Math.sin(p.walkPh||0)*0.035:
+        Math.sin(time*1.6+p.seed)*0.008;
+      var pitchW=groundWalk?Math.sin((p.walkPh||0)*2)*0.02:0;
+      curModel=matTRS(p.ax,flyY+bounce,p.az,pitchW,heading,roll,mScale,scaleY,mScale);
       buildAnimalModel(p.type,{moving:!!p.moving,phase:p.walkPh||0,seed:p.seed,fly:!!it.fly,
         headYaw:p.headYaw||0,headPitch:p.headPitch||0,bodyDrop:p.bodyDrop||0,
         behavior:p.behavior||"idle",wingFlap:p.wingFlap||0,lookAround:p.lookAround||0});
@@ -8586,7 +8733,8 @@ function openInfo(p){
     '<div class="infoFact"><b>💡 Hauska fakta</b><span>'+info.fact+'</span></div>'+
     '<div class="infoFact"><b>💗 Onnellisuus</b><span>'+Math.round(p.happy)+'% · ruokakuppi '+(p.food||0)+'/'+FOOD_MAX+
     ' · antaa +'+fmt(it.inc||0)+' 🪙/vieras</span></div>'+
-    (p.type==="kingGhidorah"?'<div class="infoFact"><b>🔊 Ääni</b><span>Ghidorah Legendary — soi kallionäytöksessä 🐲</span></div>':
+    (p.type==="kingGhidorah"?'<div class="infoFact"><b>🔊 Ääni</b><span>Ghidorah Legendary — soi kun se huutaa 🐲</span></div>'+
+      '<div class="infoFact"><b>💰 2x raha</b><span>Huutaa 5 min välein kallioltaan → kaikki maksut tuplana 60 s! Ajastin näkyy ruudun vasemmassa yläreunassa.</span></div>':
      p.type==="godzilla"?'<div class="infoFact"><b>🔊 Ääni</b><span>Atomic breath: Dragon Breath 🔵</span></div>':
      it.cat==="fnaf"?'<div class="infoFact"><b>🔊 Ääni</b><span>Musiikkirasia ja murina — paina Kuuntele ääni</span></div>':
      it.cat==="poppy"?'<div class="infoFact"><b>🔊 Ääni</b><span>Vinkulelu ja kikatus — paina Kuuntele ääni</span></div>':"");
@@ -8732,8 +8880,20 @@ function updateAnimals(dt){
         p.headYaw*=0.95; p.headPitch=0.38;
         p.bodyDrop=Math.min(0.22,(p.bodyDrop||0)+dt*0.25);
       }else{
-        p.headYaw=Math.sin(time*0.65+p.seed*3.1)*0.5;
-        p.headPitch=Math.sin(time*0.9+p.seed)*0.08;
+        /* katselee ympärilleen — ja jos pelaaja tulee aidan viereen,
+           pää kääntyy katsomaan pelaajaa kohti */
+        var pdNear=Math.hypot(player.x-p.ax,player.z-p.az);
+        if(pdNear<13&&typeof p.heading==="number"){
+          var wantYaw=Math.atan2(player.x-p.ax,player.z-p.az)-p.heading;
+          while(wantYaw>Math.PI)wantYaw-=Math.PI*2;
+          while(wantYaw<-Math.PI)wantYaw+=Math.PI*2;
+          wantYaw=Math.max(-0.85,Math.min(0.85,wantYaw));
+          p.headYaw+=(wantYaw-p.headYaw)*Math.min(1,dt*4);
+          p.headPitch+=(0.05-p.headPitch)*Math.min(1,dt*4);
+        }else{
+          p.headYaw=Math.sin(time*0.65+p.seed*3.1)*0.5;
+          p.headPitch=Math.sin(time*0.9+p.seed)*0.08;
+        }
         p.bodyDrop*=0.9;
       }
       if(p.pause<=0){
@@ -9050,9 +9210,9 @@ function updateVisitors(dt){
         v.bubbleT=2.4;
         if(!v.paid){
           v.paid=true;
-          var price=Math.round((ITEMS[v.target.type].inc||0)*(0.85+Math.random()*0.3));
+          var price=Math.round((ITEMS[v.target.type].inc||0)*(0.85+Math.random()*0.3))*moneyMult();
           state.coins+=price;
-          floaters.push({x:v.x,y:2.6,z:v.z,text:"+"+fmt(price)+" 🪙",life:1.4,maxLife:1.4});
+          floaters.push({x:v.x,y:2.6,z:v.z,text:"+"+fmt(price)+" 🪙"+(moneyMult()>1?" 💰2x":""),life:1.4,maxLife:1.4});
           if(Math.hypot(v.x-player.x,v.z-player.z)<26) sndCoin();
           updateHUD(); save();
         }
@@ -9070,8 +9230,9 @@ function updateVisitors(dt){
           var shopInc=state.placed.reduce(function(s2,p){
             return s2+(ITEMS[p.type].shop&&!isRestaurantType(p.type)?(ITEMS[p.type].inc||0):0);},0);
           if(shopInc&&Math.random()<0.4){ price2+=shopInc; v.bubble="Ostin herkkuja! 🍦"; }
+          price2*=moneyMult();
           state.coins+=price2;
-          floaters.push({x:v.x,y:2.6,z:v.z,text:"+"+fmt(price2)+" 🪙",life:1.4,maxLife:1.4});
+          floaters.push({x:v.x,y:2.6,z:v.z,text:"+"+fmt(price2)+" 🪙"+(moneyMult()>1?" 💰2x":""),life:1.4,maxLife:1.4});
           if(Math.hypot(v.x-player.x,v.z-player.z)<26) sndCoin();
           updateHUD(); save();
         }
@@ -9459,13 +9620,13 @@ function fireWorker(){
    Ghidorah nousee isolle kalliolle, heiluttaa siipiään, kolme päätä
    katsovat ympärilleen ja Akun Ghidorah Legendary -ääni soi.
    Vierailijat ihastelevat ja näytöksestä saa bonuksen. */
-function triggerGhidorahShow(p,auto){
+function triggerGhidorahShow(p,auto,roar){
   if(typeof mpVisiting==="function"&&mpVisiting()){
     if(!auto) toast("👀 Olet vierailulla — isäntä päättää näytöksistä.");
     return false;
   }
   if(ghidorahShow.t>0||!p) return false;
-  if(ghidorahCooldown>0){
+  if(ghidorahCooldown>0&&!roar){
     if(!auto) toast("🐲 Ghidorah lepää vielä "+Math.ceil(ghidorahCooldown)+" s…");
     return false;
   }
@@ -9475,26 +9636,61 @@ function triggerGhidorahShow(p,auto){
   ghidorahCooldown=50;
   p.pause=10; p.moving=true; p.behavior="idle"; p.toBowl=false;
   sndGhidorahAt(p.ax,p.az,1.15,true);
-  floaters.push({x:p.ax,y:16.5,z:p.az,text:"KING GHIDORAH!! 🐲",life:2.4,maxLife:2.4});
+  floaters.push({x:p.ax,y:16.5,z:p.az,text:roar?"GHIDORAH HUUTAA!! 🐲💰":"KING GHIDORAH!! 🐲",life:2.6,maxLife:2.6});
   visitors.forEach(function(v){
     if(Math.random()<0.8){ v.bubble="KING GHIDORAH!! 😱🐲"; v.bubbleT=2.6; v.jumpT=0.55; }
   });
-  toast("🐲 KING GHIDORAH nousee kalliolle ja heiluttaa siipiään!!");
+  toast(roar?("🐲💰 KING GHIDORAH HUUTAA kallioltaan — 2x RAHAA 60 sekuntia!!"+
+    (state.muted?" (🔇 äänet ovat pois päältä)":"")):
+    "🐲 KING GHIDORAH nousee kalliolle ja heiluttaa siipiään!!");
   shake=Math.max(shake,4);
   save();
   return true;
 }
+function triggerGhidorahRoar(fromTest){
+  /* 5 minuutin huuto (tai Asetusten testinappi): Ghidorah nousee
+     kalliolle, heiluttaa siipiään ja huutaa Akun Ghidorah Legendary
+     -äänellä. 2x RAHAA alkaa heti ja kestää 60 s. 5 min ajastin
+     nollautuu ja alkaa käydä taas, kun 2x-aika loppuu. */
+  if(typeof mpVisiting==="function"&&mpVisiting()){
+    toast("👀 Olet vierailulla — vain isäntä voi laukaista Ghidorahin huudon.");
+    return false;
+  }
+  var gh=state.placed.filter(function(p){return p.type==="kingGhidorah";});
+  if(!gh.length){
+    toast("🐲 Ei vielä King Ghidorahia! Hanki se BUILDista — se huutaa 5 min välein ja antaa 2x rahaa 60 s 💰");
+    beep(240,0.16,"triangle",0.09);
+    refreshGhidorahHud();
+    return false;
+  }
+  ensureAudio(); loadAllSamples();
+  doubleMoneyT=DOUBLE_MONEY_TIME;
+  ghidorahRoarTimer=GHIDORAH_ROAR_INTERVAL;
+  state.ghidorahRoars=(state.ghidorahRoars||0)+1;
+  var p=gh[0];
+  if(ghidorahShow.t>0){
+    /* näytös on jo käynnissä: huutoääni uudestaan, 2x silti käyntiin */
+    sndGhidorahAt(p.ax,p.az,1.15,true);
+    floaters.push({x:p.ax,y:16.5,z:p.az,text:"GHIDORAH HUUTAA!! 🐲💰",life:2.6,maxLife:2.6});
+    visitors.forEach(function(v){
+      v.bubble="2x RAHAA!! 😱💰"; v.bubbleT=2.6; v.jumpT=0.55;
+    });
+    toast("🐲💰 KING GHIDORAH HUUTAA — 2x RAHAA 60 sekuntia!!"+
+      (state.muted?" (🔇 äänet ovat pois päältä)":""));
+    shake=Math.max(shake,4);
+  }else{
+    ghidorahCooldown=0;
+    triggerGhidorahShow(p,true,true);
+  }
+  floaters.push({x:p.ax,y:13.5,z:p.az,text:"💰 2x RAHAA 60 s!",life:2.8,maxLife:2.8});
+  burst(p.ax,12,p.az,"⭐",12);
+  refreshGhidorahHud();
+  save(); checkGoals();
+  return true;
+}
 function updateGhidorahShow(dt){
   if(ghidorahCooldown>0) ghidorahCooldown-=dt;
-  if(ghidorahShow.t<=0){
-    ghidorahTimer-=dt;
-    if(ghidorahTimer<=0){
-      ghidorahTimer=26+Math.random()*22;
-      var gh=state.placed.filter(function(p){return p.type==="kingGhidorah";});
-      if(gh.length&&ghidorahCooldown<=0) triggerGhidorahShow(gh[0],true);
-    }
-    return;
-  }
+  if(ghidorahShow.t<=0) return;
   var p=ghidorahShow.p;
   if(!p||state.placed.indexOf(p)<0){
     if(p){ p.showY=0; p.wingFlap=0; p.lookAround=0; }
@@ -9538,9 +9734,9 @@ function updateGhidorahShow(dt){
     if(!ghidorahShow.paid){
       ghidorahShow.paid=true;
       state.ghidorahShows=(state.ghidorahShows||0)+1;
-      var bonus=120000+visitors.length*12000;
+      var bonus=(120000+visitors.length*12000)*moneyMult();
       state.coins+=bonus;
-      floaters.push({x:p.ax,y:15,z:p.az,text:"Näytösbonus +"+fmt(bonus)+" 🪙",life:2.6,maxLife:2.6});
+      floaters.push({x:p.ax,y:15,z:p.az,text:"Näytösbonus +"+fmt(bonus)+" 🪙"+(moneyMult()>1?" 💰2x":""),life:2.6,maxLife:2.6});
       burst(p.ax,13,p.az,"⭐",10);
       sndCoin(); updateHUD(); save(); checkGoals();
     }
@@ -9601,9 +9797,9 @@ function updateAtomic(dt){
   if(atomic.t<=3.8 && !atomic.paid){
     atomic.paid=true;
     shake=Math.max(shake,6);
-    var bonus=150000+visitors.length*10000;
+    var bonus=(150000+visitors.length*10000)*moneyMult();
     state.coins+=bonus;
-    floaters.push({x:p.ax,y:15,z:p.az,text:"Näytösbonus +"+fmt(bonus)+" 🪙",life:2.4,maxLife:2.4});
+    floaters.push({x:p.ax,y:15,z:p.az,text:"Näytösbonus +"+fmt(bonus)+" 🪙"+(moneyMult()>1?" 💰2x":""),life:2.4,maxLife:2.4});
     sndCoin(); updateHUD(); save();
   }
   if(atomic.t<=3.8 && atomic.t>0){
@@ -9659,7 +9855,7 @@ function update(dt){
       animalSoundTimer=4.5+Math.random()*5.5;
       if(audioCtx&&!state.muted){
         var nearVisit=animals().filter(function(p){
-          return Math.hypot(p.ax-player.x,p.az-player.z)<27;});
+          return p.type!=="kingGhidorah"&&Math.hypot(p.ax-player.x,p.az-player.z)<27;});
         if(nearVisit.length){
           var nv=nearVisit[Math.floor(Math.random()*nearVisit.length)];
           sndAnimalAt(nv.type,nv.ax,nv.az,0.85);
@@ -9671,7 +9867,7 @@ function update(dt){
     });
     floaters=floaters.filter(function(f){ f.life-=dt; f.y+=dt*1.1; return f.life>0; });
     actionTick-=dt;
-    if(actionTick<=0){ actionTick=0.18; updateAction(); }
+    if(actionTick<=0){ actionTick=0.18; updateAction(); refreshGhidorahHud(); }
     return;
   }
   spawnTimer-=dt;
@@ -9687,7 +9883,7 @@ function update(dt){
     animalSoundTimer=4.5+Math.random()*5.5;
     if(audioCtx&&!state.muted){
       var nearList=animals().filter(function(p){
-        return Math.hypot(p.ax-player.x,p.az-player.z)<27;});
+        return p.type!=="kingGhidorah"&&Math.hypot(p.ax-player.x,p.az-player.z)<27;});
       if(nearList.length){
         var np=nearList[Math.floor(Math.random()*nearList.length)];
         sndAnimalAt(np.type,np.ax,np.az,0.85);
@@ -9702,19 +9898,17 @@ function update(dt){
   }
   updateAtomic(dt);
   updateGhidorahShow(dt);
+  updateGhidorahMoney(dt);
   updateVisitors(dt);
   updateWorkers(dt);
   roarTimer-=dt;
   if(roarTimer<=0){
     roarTimer=16+Math.random()*14;
-    var gz=state.placed.filter(function(p){return p.type==="godzilla"||p.type==="kingGhidorah"||p.type==="mechagodzilla";});
+    var gz=state.placed.filter(function(p){return p.type==="godzilla"||p.type==="mechagodzilla";});
     if(gz.length){
       var g=gz[Math.floor(Math.random()*gz.length)];
       var realGz=state.placed.filter(function(p){return p.type==="godzilla";});
-      var ghList=state.placed.filter(function(p){return p.type==="kingGhidorah";});
-      if(ghList.length && ghidorahCooldown<=0 && ghidorahShow.t<=0 && Math.random()<0.5){
-        triggerGhidorahShow(ghList[0],true);
-      }else if(realGz.length && atomicCooldown<=0 && Math.random()<0.45){
+      if(realGz.length && atomicCooldown<=0 && Math.random()<0.45){
         triggerAtomic(realGz[0],true);
       }else{
         shake=7; sndAnimalAt(g.type,g.ax,g.az,1.2);
@@ -9778,6 +9972,7 @@ function updateHUD(){
   var wbt=$("workersBtnTxt");
   if(wbt) wbt.textContent="Työntekijät"+(state.workers&&state.workers.length?" "+state.workers.length+"/5":"");
   if(typeof refreshDailyBtn==="function") refreshDailyBtn();
+  if(typeof refreshGhidorahHud==="function") refreshGhidorahHud();
   /* ÄLÄ rakenna BUILD-kortteja tässä uudelleen: vierailijan maksu kesken
      sormen painalluksen vaihtaisi napin alta ja napautus katoaisi.
      Kortit päivitetään avattaessa, välilehteä vaihdettaessa ja rakennettaessa. */
@@ -10202,11 +10397,14 @@ function placeGhost(){
   if(target&&size>expandedFrom) burst(ghost.x,3.2,ghost.z,"🏟️",8);
   if(it.cat==="godzilla"){
     shake=8;
-    if(selected==="kingGhidorah"){ sndGhidorahAt(ghost.x,ghost.z,1.1,true); ghidorahTimer=3.5; ghidorahCooldown=0; }
+    if(selected==="kingGhidorah"){ sndGhidorahAt(ghost.x,ghost.z,1.1,true); ghidorahCooldown=0;
+      if(state.placed.filter(function(q){return q.type==="kingGhidorah";}).length<=1&&doubleMoneyT<=0)
+        ghidorahRoarTimer=GHIDORAH_ROAR_INTERVAL;
+      refreshGhidorahHud(); }
     else sndRoar();
     toast(it.emo+" "+it.name+" saapui hienoon kaiju-aitaukseensa kallioineen ja raunioineen!! "+
       (selected==="godzilla"?"Kävele aidalle ja paina 🔵 ATOMIC BREATH!":
-       selected==="kingGhidorah"?"Se nousee kohta kalliolle näytökseen! 🐲":"Vierailijat rakastavat sitä!"));
+       selected==="kingGhidorah"?"Se huutaa 5 min välein ja antaa 2x rahaa 60 s! 🐲💰":"Vierailijat rakastavat sitä!"));
     burst(ghost.x,3,ghost.z,"🎉",12);
   }else if(it.cat==="fnaf"||it.cat==="poppy"){
     shake=5; sndAnimal(selected,1);
@@ -10277,7 +10475,7 @@ function renderCards(){
     b.type="button"; b.setAttribute("data-id",id);
     var giftOwned=!!it.gift&&state.placed.some(function(p){return p.type===id;});
     b.className="card"+(selected===id?" sel":"")+((!it.tool&&state.coins<it.cost)?" poor":"")+
-      (it.gift?" giftCard":"");
+      (it.gift?" giftCard":"")+(id==="kingGhidorah"?" ghCard":"");
     var tag = it.gift ? '<span class="tag" style="background:#e8590c">🎁 LAHJA</span>' :
               id==="godzilla" ? '<span class="tag">DRAGON BREATH 🔊</span>' :
               id==="kingGhidorah" ? '<span class="tag" style="background:#b8860b">LEGENDARY 🔊</span>' :
@@ -10293,7 +10491,8 @@ function renderCards(){
       (it.cost>=100000000?'<span class="sz">hinta '+fmt(it.cost)+' 🪙</span>':"")+
       (it.gift?'<span class="sz">'+(giftOwned?"jo eläintarhassasi 🎁":"Päivitys 8:n lahja — lunasta kerran!")+'</span>':
        it.restaurant?'<span class="sz">rakennus '+it.enc+'×'+it.enc+' m · pöydät sisällä</span>':
-       !it.deco&&!it.tool?'<span class="sz">'+(it.fly?"siipiväli":"koko")+' n. '+it.h+' m · aitaus '+it.enc+' m</span>':"");
+       !it.deco&&!it.tool?'<span class="sz">'+(it.fly?"siipiväli":"koko")+' n. '+it.h+' m · aitaus '+it.enc+' m</span>':"")+
+      (id==="kingGhidorah"?'<span class="sz" style="color:#8a5a00;font-weight:900">🐲 Huutaa 5 min välein → 2x rahaa 60 s 💰</span>':"");
     b.onclick=function(){
       if(typeof mpVisiting==="function"&&mpVisiting()){
         toast("👀 Olet vierailulla — rakentaminen onnistuu vain omassa tarhassa.");
@@ -10546,6 +10745,11 @@ $("settingsDone").onclick=function(){ closeSettings(); beep(660,0.07,"sine",0.08
 $("settingsOverlay").addEventListener("click",function(e){
   if(e.target===this) closeSettings();
 });
+$("ghidorahRoarBtn").onclick=function(){
+  ensureAudio(); loadAllSamples();
+  closeSettings();
+  triggerGhidorahRoar(true);
+};
 /* Laatat, jotka avaavat oman ikkunansa, sulkevat Asetukset ensin.
    Kytkimet (koko näyttö, ääni, grafiikka, HUD-koko) pitävät
    paneelin auki, jotta asetusta voi vaihtaa useasti. */
@@ -10637,10 +10841,13 @@ $("newGameConfirm").onclick=function(){
   state=defaultState();
   state.muted=keepMuted; state.thirdPerson=keepThird; state.lightMode=keepLight;
   state.daily=keepDaily||state.daily;
-  state.gfx=keepGfx; state.hudSize=keepHudSize||"iso"; state.mpName=keepMpName; applyHudSize(state.hudSize); state.tutorialDone=true; state.v4Seen=true; state.v5Seen=true; state.v6Seen=true; state.v7Seen=true; state.v8Seen=true; state.v9Seen=true;
+  state.gfx=keepGfx; state.hudSize=keepHudSize||"iso"; state.mpName=keepMpName; applyHudSize(state.hudSize); state.tutorialDone=true; state.v4Seen=true; state.v5Seen=true; state.v6Seen=true; state.v7Seen=true; state.v8Seen=true; state.v9Seen=true; state.v10Seen=true;
   visitors=[]; particles=[]; floaters=[]; workersRt=[]; syncWorkers();
   selected=null; ghost=null; movePicked=null;
   atomic={t:0,p:null,dirX:0,dirZ:-1,paid:false}; atomicCooldown=0;
+  ghidorahShow={t:0,p:null,phase:"",paid:false,fromX:0,fromZ:0};
+  ghidorahCooldown=0; ghidorahRoarTimer=GHIDORAH_ROAR_INTERVAL; doubleMoneyT=0;
+  ghidorahHudCache=""; refreshGhidorahHud();
   player.x=0; player.z=half()-5; player.yaw=0; player.pitch=0;
   player.heading=Math.PI; lookTargetYaw=0; lookTargetPitch=0;
   $("newGameOverlay").classList.remove("open");
@@ -12030,6 +12237,10 @@ function mpTick(dt){
 
 /* ================= TUTORIAL ================= */
 var TUT=[
+  {emo:"🐲", title:"Versio 10 — Ghidorah huutaa: 2x RAHAA!",
+   text:"King Ghidorah huutaa nyt 5 minuutin välein! Se nousee kalliolleen, heiluttaa siipiään, katsoo ympärilleen kolmella päällään ja HUUTAA Ghidorah Legendary -äänellä 🐲🔊. Huudon jälkeen alkaa 💰 2x RAHAA 60 sekuntia: kaikki vierailijoiden maksut, ravintolamaksut ja näytösbonukset tuplana! Ajastin näkyy vasemmassa yläreunassa: 🐲 Ghidorah huutaa: 4:32. Asetuksista löytyy myös nappi 🐲 Ghidorah huutaa nyt, jos et halua odottaa!"},
+  {emo:"🦁", title:"Aidommat eläimet + korjauksia",
+   text:"Eläimet ovat vielä aidompia: turkki, suomut ja höyhenet näkyvät pinnassa, muodot ovat pehmeämmät, eläimet räpyttävät silmiään, hengittävät, keinuvat kävellessään ja kääntävät päänsä katsomaan sinua, kun tulet aidan viereen 👀. Kaijut, FNaF ja Poppy Playtime on viimeistelty samalla tyylillä. Ihmiset, BUILD, HUD ja äänet on tarkistettu ja korjattu. Rahat, eläimet ja tallennukset säilyvät!"},
   {emo:"👥", title:"Versio 9 — Moninpeli!",
    text:"Nyt voit tulla toisten eläintarhoihin vierailulle! Paina isoa 👥 Moninpeli-nappia. Isäntä painaa 🏠 Luo huone ja saa 4-numeroisen koodin. Kaveri syöttää koodin kohtaan 🚪 Liity koodilla ja spawnaa portille isännän oikeaan tarhaan. Useampi kaveri voi liittyä samaan huoneeseen. Moninpeli toimii nettilinkissä — Muse-versio näyttää ohjeen ja linkin."},
   {emo:"🏟️", title:"Isot eläimet mahtuvat alueisiin!",
@@ -12072,8 +12283,8 @@ function showTut(step){
 }
 function endTut(){
   $("tutorial").classList.remove("open");
-  state.tutorialDone=true; state.v2Seen=true; state.v3Seen=true; state.v4Seen=true; state.v5Seen=true; state.v6Seen=true; state.v7Seen=true; state.v8Seen=true; state.v9Seen=true; save();
-  toast("👥 Versio 9: paina Moninpeli-nappia, luo huone tai liity kaverin 4-numeroisella koodilla!");
+  state.tutorialDone=true; state.v2Seen=true; state.v3Seen=true; state.v4Seen=true; state.v5Seen=true; state.v6Seen=true; state.v7Seen=true; state.v8Seen=true; state.v9Seen=true; state.v10Seen=true; save();
+  toast(hasGhidorah()?"🐲 Versio 10: Ghidorah huutaa 5 min välein ja antaa 2x rahaa 60 s!":"🐲 Versio 10: hanki King Ghidorah — se huutaa 5 min välein ja antaa 2x rahaa!");
   if(!mpVisiting()&&dailyPendingDay()>0) setTimeout(openDaily,650);
 }
 $("tutNext").onclick=function(){
@@ -12096,9 +12307,9 @@ visitors.forEach(function(v,i){ v.z=half()+1.5+i*2.6; v.lastZ=v.z; });
 updateHUD();
 updateAction();
 requestAnimationFrame(loop);
-if(!state.tutorialDone || !state.v9Seen){ showTut(0); $("tutorial").classList.add("open"); }
+if(!state.tutorialDone || !state.v10Seen){ showTut(0); $("tutorial").classList.add("open"); }
 else{
-  toast("Tervetuloa takaisin eläintarhaasi! 🦁 Versio 9 · 👥 Moninpeli");
+  toast("Tervetuloa takaisin eläintarhaasi! 🦁 Versio 10 · 🐲 Ghidorah huutaa 5 min välein → 2x rahaa");
   if(dailyPendingDay()>0) setTimeout(openDaily,800);
 }
 refreshDailyBtn();
@@ -12114,6 +12325,11 @@ window.OmaElaintarha={
     joyShown:joy.classList.contains("active"),
     lookYaw:lookTargetYaw,lookPitch:lookTargetPitch};},
   spawnVisitor:spawnVisitor,triggerGhidorahShow:triggerGhidorahShow,
+  triggerGhidorahRoar:triggerGhidorahRoar,moneyMult:moneyMult,hasGhidorah:hasGhidorah,
+  get ghidorahRoarTimer(){return ghidorahRoarTimer;},
+  set ghidorahRoarTimer(v){ghidorahRoarTimer=v;refreshGhidorahHud();},
+  get doubleMoneyT(){return doubleMoneyT;},
+  set doubleMoneyT(v){doubleMoneyT=v;refreshGhidorahHud();},
   placedEnc:placedEnc,encGroupOf:encGroupOf,isEncHost:isEncHost,
   enclosureAt:enclosureAt,findSpotNear:findSpotNear,spotFree:spotFree,
   setGhostFromTap:setGhostFromTap,placeGhost:placeGhost,

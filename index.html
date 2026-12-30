@@ -849,6 +849,47 @@
     z-index:2;font-size:19px;padding:15px 22px;border-radius:16px}
   @media (prefers-reduced-motion:reduce){
     #xmasScene .xsChar,#xmasScene .xsFlake,#xmasScene .xsLights i,#xmasScene .xsBubble{animation:none}}
+  /* Päivitys 31: UUSI VUOSI 🎆 — lähtölaskenta, juhlabanneri,
+     konfetti ja oma rakettinappi. Kerros ei koskaan estä kosketusta
+     eikä peitä ohjaimia; iso teksti on vain hetken ruudulla. */
+  #nyOverlay{position:fixed;inset:0;z-index:34;display:none;pointer-events:none;
+    align-items:flex-start;justify-content:center;text-align:center;overflow:hidden}
+  #nyOverlay.show{display:flex}
+  #nyBig{margin-top:13vh;padding:0 14px;color:#fff7e6;font-weight:1000;
+    font-size:clamp(88px,26vw,190px);line-height:1;
+    text-shadow:0 0 26px rgba(255,215,106,.95),0 6px 0 #8a4a14,0 14px 44px rgba(0,0,0,.65)}
+  #nyBig.pop{animation:nyPop .55s cubic-bezier(.2,1.7,.4,1)}
+  #nyBig.banner{font-size:clamp(38px,10.5vw,84px);line-height:1.12;
+    text-shadow:0 0 30px rgba(255,215,106,1),0 5px 0 #8a4a14,0 14px 44px rgba(0,0,0,.7)}
+  @keyframes nyPop{0%{transform:scale(1.65);opacity:.25}55%{transform:scale(.94);opacity:1}
+    100%{transform:scale(1)}}
+  #nySub{position:absolute;left:50%;top:calc(13vh + clamp(96px,28vw,205px));
+    transform:translateX(-50%);width:min(94vw,640px);color:#ffe9b8;font-weight:950;
+    font-size:clamp(17px,4.8vw,26px);line-height:1.3;
+    text-shadow:0 2px 12px rgba(0,0,0,.85),0 0 22px rgba(255,190,60,.55)}
+  #nyOverlay.bannerMode #nySub{top:calc(13vh + clamp(110px,24vw,190px))}
+  .nyConfetti{position:absolute;top:-4vh;width:11px;height:16px;border-radius:2px;
+    pointer-events:none;animation:nyConfFall linear forwards}
+  @keyframes nyConfFall{to{transform:translateY(112vh) translateX(6vw) rotate(720deg)}}
+  /* Uudenvuoden nappi alkusivulla: selkeä, koko rivin levyinen */
+  #nyBtn{flex:none;width:100%;min-height:62px;padding:10px 14px;border-radius:20px;
+    display:flex;align-items:center;justify-content:center;gap:11px;text-align:left;
+    background:linear-gradient(135deg,#1b2a6b,#3b1d6e 45%,#8a1d5c);
+    border:2.5px solid #ffd76a;color:#fff7e6;
+    box-shadow:0 0 22px rgba(255,215,106,.45),0 8px 22px rgba(0,0,0,.4)}
+  #nyBtn .eventIcon{font-size:32px;flex:none;filter:drop-shadow(0 0 9px rgba(255,215,106,.9))}
+  #nyBtn b{font-size:clamp(17px,4.6vw,22px);letter-spacing:.2px}
+  #nyBtn small{display:block;font-size:12.5px;font-weight:850;color:#ffe9b8;opacity:.95}
+  #nyBtn.on{background:linear-gradient(135deg,#6e1d1d,#8a4a14)}
+  /* Oma raketti: oikealla TOIMI-napin yläpuolella, ei keskustassa */
+  #nyFireBtn{pointer-events:auto;display:none;min-height:54px;padding:9px 15px;
+    border-radius:999px;font-size:16.5px;font-weight:1000;color:#fff7e6;
+    background:linear-gradient(135deg,#3b1d6e,#8a1d5c);
+    border:2.5px solid #ffd76a;box-shadow:0 0 18px rgba(255,215,106,.55),0 7px 18px rgba(0,0,0,.45)}
+  #nyFireBtn.show{display:block}
+  #nyFireBtn:active{transform:translateY(2px) scale(.98)}
+  @media (prefers-reduced-motion:reduce){
+    #nyBig.pop{animation:none}.nyConfetti{display:none}}
   /* Päivitys 25: koodien lunastus 🎟️ */
   .codeInput{width:100%;box-sizing:border-box;font-size:24px;font-weight:900;
     text-align:center;padding:16px 12px;border-radius:16px;margin:10px 0;
@@ -1372,7 +1413,14 @@
     .homeEventBtn .eventIcon{font-size:19px;line-height:1}
     .homeEventBtn .homeCardText b{font-size:11.5px;white-space:nowrap}
     .homeEventBtn small{display:none}
-    .homeActionGrid{gap:7px}
+    /* Päivitys 31: uudenvuoden nappi tiiviinä + paneeli rullautuu,
+       ettei mikään alkusivun nappi jää piiloon puhelimella */
+    .homePanel.active{gap:8px;overflow-y:auto}
+    #nyBtn{min-height:50px;padding:6px 12px;border-radius:17px}
+    #nyBtn .eventIcon{font-size:25px}
+    #nyBtn b{font-size:15px}
+    #nyBtn small{font-size:11px}
+    .homeActionGrid{gap:7px;flex:1 0 auto}
     .homeAction{min-height:60px;padding:6px 5px;border-radius:16px;gap:2px}
     .homeAction .actionIcon{font-size:23px}
     .homeAction .homeCardText b{font-size:12.5px}
@@ -1388,6 +1436,8 @@
     .homeStat{padding:6px 8px}
     .homeStat .statValue{font-size:16px}.homeXpBar{margin-top:3px}
     #continueBtn{min-height:50px}.homeEventBtn{min-height:38px}
+    #nyBtn{min-height:44px}#nyBtn .eventIcon{font-size:22px}
+    #nyBtn b{font-size:13.5px}#nyBtn small{display:none}
     .homeAction{min-height:50px}.homeAction .actionIcon{font-size:22px}
     .homeAction .homeCardText small{display:none}
     .homeTab{min-height:40px}
@@ -1416,11 +1466,15 @@
     .homeStat .statIcon{font-size:17px}.homeStat .statValue{font-size:16px}.homeStat .statLabel{font-size:10px}
     .menu-card .subtitle{font-size:11.5px;padding:7px 10px;line-height:1.32}
     .homePills{display:none}
-    .homePanel.active{gap:7px}
+    .homePanel.active{gap:7px;overflow-y:auto}
     .homeTop{display:none}
     #continueBtn{min-height:56px;padding:7px 13px;border-radius:18px}
     #continueBtn .playIcon{width:42px;height:42px;font-size:21px}
     #continueBtn .homeCardText b{font-size:23px}#continueBtn .homeCardText small{font-size:11.5px}
+    #nyBtn{min-height:46px;padding:5px 12px;border-radius:16px}
+    #nyBtn .eventIcon{font-size:23px}#nyBtn b{font-size:14.5px}
+    #nyBtn small{font-size:10.5px}
+    .homeActionGrid{flex:1 0 auto}
     .homeEventBtn{min-height:42px;font-size:12.5px;padding:5px 8px}
     .homeEventBtn .eventIcon{font-size:21px}.homeEventBtn small{display:none}
     .homeActionGrid{grid-template-columns:repeat(4,1fr);gap:7px}
@@ -1451,7 +1505,12 @@
   #stage.shortStage .homeStat .statLabel{font-size:10px}
   #stage.shortStage .menu-card .subtitle{display:none}
   #stage.shortStage .homePills{display:none}
-  #stage.shortStage .homePanel.active{gap:7px}
+  #stage.shortStage .homePanel.active{gap:7px;overflow-y:auto}
+  #stage.shortStage #nyBtn{min-height:46px;padding:5px 12px;border-radius:16px}
+  #stage.shortStage #nyBtn .eventIcon{font-size:23px}
+  #stage.shortStage #nyBtn b{font-size:14.5px}
+  #stage.shortStage #nyBtn small{font-size:10.5px}
+  #stage.shortStage .homeActionGrid{flex:1 0 auto}
   #stage.shortStage .homeTop{display:none}
   #stage.shortStage #continueBtn{min-height:56px;padding:7px 13px;border-radius:18px}
   #stage.shortStage #continueBtn .playIcon{width:42px;height:42px;font-size:21px}
@@ -1567,6 +1626,7 @@
       <button id="swapBtn" aria-label="Vaihda asetta">💥 Haulikko</button>
       <button id="fireBtn" aria-label="Ammu">🔥<br>AMMU<span class="ammo" id="ammoLabel">🔫 24</span></button>
     </div>
+    <button id="nyFireBtn" aria-label="Ammu oma ilotulitus (J)">🎇 Ammu ilotulitus</button>
     <div class="sideRow">
       <button id="dropBtn" class="sideBtn" aria-label="Laske paketti maahan" title="Laske paketti">📦</button>
       <button id="flashBtn" class="sideBtn" aria-label="Taskulamppu">🔦</button>
@@ -1584,7 +1644,7 @@
     <aside class="homeHero" aria-label="Kauppasi tiedot">
       <div class="homeLogoWrap">
         <div class="logo">MARKET<br><span class="pros">PROS</span></div>
-        <div class="updateWrap"><span class="update">🌐 NETTI-VERSIO · 4-NUMEROINEN KOODI · PÄIVITYS 30 ✨🏪</span></div>
+        <div class="updateWrap"><span class="update">🌐 NETTI-VERSIO · 4-NUMEROINEN KOODI · PÄIVITYS 31 🎆</span></div>
       </div>
       <div class="homeShowcase" id="homeShowcase" data-model="classic" aria-hidden="true">
         <div class="homeSun"></div><div class="homeMiniCloud">☁️</div>
@@ -1605,8 +1665,8 @@
         <div class="homeStat"><span class="statIcon">🪙</span><span class="statValue" id="homeTokens">0</span><span class="statLabel">TOKENIT</span></div>
         <div class="homeStat"><span class="statIcon">⭐</span><span class="statValue" id="homeLevel">Lv 1</span><span class="statLabel" id="homeLevelSub">TASO · 0/40 XP</span><span class="homeXpBar"><i id="homeXpFill"></i></span></div>
       </div>
-      <p class="subtitle" id="seasonSubtitle">✨ <b>Uusi alkusivu on täällä!</b> Rahat, tokenit, taso ja kauppa näkyvät heti. Antilag ja korjatut seinät säilyvät.</p>
-      <div class="homePills" aria-hidden="true"><span>✨ Uusi alkusivu</span><span>🚀 Antilag</span><span>🧱 Seinät korjattu</span><span>💾 Tallennukset säilyvät</span></div>
+      <p class="subtitle" id="seasonSubtitle">🎆 <b>Uudenvuoden tapahtuma on täällä!</b> Lähtölaskenta, ilotulitukset ja juhlat omassa kaupassasi. Rahat ja tallennukset säilyvät.</p>
+      <div class="homePills" aria-hidden="true"><span>🎆 Uusi vuosi</span><span>🎇 Ammu raketteja</span><span>🚀 Antilag</span><span>💾 Tallennukset säilyvät</span></div>
     </aside>
     <main class="homeMain">
       <div class="homePanels">
@@ -1617,6 +1677,7 @@
           </div>
 
           <button id="continueBtn" class="green"><span class="playIcon">▶</span><span class="homeCardText"><b>PELAA — Jatka peliä</b><small>Kauppasi odottaa sinua</small></span></button>
+          <button id="nyBtn" onclick="toggleNewYear()"><span class="eventIcon">🎆</span><span class="homeCardText"><b>UUSI VUOSI -TAPAHTUMA — ALOITA NYT</b><small>Lähtölaskenta 10 → 1 ja ilotulitukset omassa kaupassasi 🎇</small></span></button>
           <div class="homeEventRow">
             <button id="xmasBtn" class="homeEventBtn" onclick="toggleXmasEvent()"><span class="eventIcon">🎄</span><span class="homeCardText"><b>JOULUTAPAHTUMA</b><small>Aloita tai lopeta</small></span></button>
             <button id="wishBtn" class="homeEventBtn" onclick="openWish()"><span class="eventIcon">🎁</span><span class="homeCardText"><b>TOIVO JOULUPUKILTA</b><small>Yksi toive per joulu</small></span></button>
@@ -1727,6 +1788,7 @@
           <div class="panelHead"><h2>📖 Ohjeet</h2><p>Kaikki pelin ohjeet ja päivitysuutiset yhdessä paikassa.</p></div>
     <details class="howto">
       <summary>📖 Ohjeet — näin pelaat</summary>
+      🎆 <b>Päivitys 31 — UUSI VUOSI:</b> Uudenvuoden tapahtuma käynnistyy <b>itsestään uudenvuodenyönä 1.1. klo 00.00</b>, jos peli on auki (lähtölaskenta alkaa 23.59.50). Voit myös aloittaa heti alkusivun <b>🎆 UUSI VUOSI -TAPAHTUMA — ALOITA NYT</b> -napista jo uudenvuodenaattona ja lopettaa tapahtuman samasta napista tai kesken pelin ☰-valikosta — ja käynnistää sen uudelleen milloin vain. Ensin iso <b>lähtölaskenta 10 → 1</b>, sitten <b>HYVÄÄ UUTTA VUOTTA!</b> -juhla: suuret kirkkaat ilotulitukset näkyvät taivaalla <b>kaupan sisältä ikkunoiden läpi ja ulkoa pihalta</b>, kaupassa ja pihalla on konfettia, ilmapalloja, kultaisia nauhoja ja UUSI VUOSI -kyltit, ja asiakkaat sekä työntekijät juhlivat puhekuplilla. Ammu omia raketteja <b>🎇 Ammu ilotulitus</b> -napilla tai <b>J-näppäimellä</b>. Moninpelissä jokainen juhlii omassa kaupassaan — tapahtuma ei vuoda toisten kauppoihin. Tapahtuma on istuntokohtainen eikä koske rahoja tai tallennusta. Rahat, kaupat ja tallennukset säilyvät 💾<br>
       ✨🏪 <b>Päivitys 30 — UUSI ALKUSIVU:</b> Päävalikko on rakennettu kokonaan uusiksi: iso MARKET PROS -logo, elävä kauppa ja kaupunki taustalla, rahat/tokenit/taso kortteina, iso PELAA-nappi ja selkeät välilehdet Koti / Moninpeli / Asetukset / Ohjeet. Vuodenajan mukaan taustalla kimaltelee tai sataa lunta ❄️ Kaikki vanhat toiminnot säilyvät: uusi peli vahvistuksella, sandbox, koodit, Daily Rewards, kalenteri, moninpeli, grafiikka, HUD-koko, vuodenaika ja äänet. Päivitys 29:n antilag säilyy 🚀 Rahat ja tallennukset säilyvät 💾<br>
       🚀✨ <b>Päivitys 29 — ANTILAG + ISO PARANNUS:</b> Peli piirtää nyt vain näkyvät pinnat, isot seinät ja lattiat rakennetaan kevyemmin, kaukaiset asiakkaat ja kaupunki kevenevät automaattisesti ja BEST PERFORMANCE laskee laatua heti kun FPS putoaa — tavoite vähintään 50 FPS. LOW on oikeasti kevyt. 📈 FPS-laskurin voi laittaa aina näkyviin grafiikka-asetuksista (päävalikko tai ☰-valikko). ✨ Uusi valaistus tekee kaupasta aidomman: iltahämärä on pehmeä ja oranssi, tähdet syttyvät vähitellen ja asiakkaat katselevat ympärilleen. Rahat, kaupat ja tallennukset säilyvät 💾<br>
       🧱🎄 <b>Päivitys 28 — seinät korjattu ja joulu poistuu 26.12.:</b> Kauppojen seinien läpi ei enää pääse mistään: klassinen kauppa, kauppakeskus, crate-kaupat (1-kerroksinen, valmiiksi tehty, 3-kerroksinen, Jättikauppa) ja kaikkien pelaajien kaupat on korjattu, myös yläkerrokset, portaikot, hissi, varasto, lisätila ja etupihan aidat. Sisään pääsee vain oviaukoista ja portista, ja seinää pitkin liukuu siististi jumittumatta. Myös trukilla ei enää ajeta seinän tai aidan läpi. 🎄 <b>Joulukalenteri ja joulutapahtuman jutut</b> (koristeet, joulumusiikki, asiakkaiden tervehdykset ja videokohtaus) <b>poistuvat automaattisesti 26.12. klo 00.00</b>. Jos et ole vielä ottanut kalenteriluukkuja, joululahjaa, toivetta tai joulupukin ruokia, ne <b>jäävät lunastettaviksi 26.12. jälkeenkin</b> kunnes otat ne — ja poistuvat vasta lunastuksen jälkeen. Jo otetut eivät tule uudestaan. Rahat, tokenit, kaupat ja tallennukset säilyvät.<br>
@@ -1802,6 +1864,7 @@
   <div class="xsGifts" aria-hidden="true">🎁🎄🎁🎄🎁</div>
   <button id="xmasSkip" class="gold" onclick="hideXmasScene()">⏭️ Ohita kohtaus</button>
 </div>
+<div id="nyOverlay" role="status" aria-live="polite"><div id="nyBig"></div><div id="nySub"></div></div>
 <div id="modalBack"><div id="modal"></div></div>
 <div class="toast" id="toast"></div>
 <div id="evilPanel">
@@ -3935,6 +3998,363 @@ function buildXmasEvent(t){
   });
 }
 
+/* ===== Päivitys 31: UUSI VUOSI 🎆🎇 =====
+   Julkinen uudenvuoden tapahtuma. Käynnistyy itsestään
+   uudenvuodenyönä 1.1. klo 00.00 paikallista aikaa (lähtölaskenta
+   23.59.50 alkaen), jos peli on auki — tai heti alkusivun napista
+   testiksi jo uudenvuodenaattona. Tapahtuma on istuntokohtainen:
+   sitä EI tallenneta, se ei koske rahoja/kauppoja/tuotteita eikä
+   muuta tallennusavainta marketProsSave_v1. Moninpelissä jokainen
+   juhlii omassa kaupassaan: koristeet ja ilotulitukset piirretään
+   vain oman kaupan (myShopKey) ympärille eikä tapahtumasta lähetetä
+   mitään toisille pelaajille, joten se ei vuoda toisten kauppoihin.
+   Ilotulitukset ovat isoja hehkuvia palloja (ei pieniä pisteitä),
+   räjähtävät oman kaupan etupihan yllä ja näkyvät sekä sisältä
+   ikkunoiden läpi että ulkoa pihalta. Hiukkasmäärä on rajattu
+   grafiikkatason mukaan — BEST PERFORMANCE pysyy kevyenä. */
+const NY={on:false,phase:'off',year:2027,countEnd:0,lastCount:11,
+  partyT:0,bannerT:0,launchT:0,salvo:0,salvoT:0,bubbleT:0,ownCd:0,
+  dark:0,autoYear:0,rockets:[],parts:[],flashes:[]};
+const NY_COLS=['#ffd76a','#ff5252','#57e389','#4db2ff','#ff8ad8',
+  '#c084fc','#ffffff','#ffb03a'];
+function nyPartyYear(d){ d=d||new Date();
+  return d.getMonth()===0?d.getFullYear():d.getFullYear()+1; }
+function nyBudget(){ const tier=gfxTierName();
+  return tier==='low' ?{burst:44,cap:240,confetti:36,dom:40,auto:[1.7,2.8]}
+       : tier==='medium'?{burst:68,cap:400,confetti:70,dom:65,auto:[1.2,2.2]}
+       :                  {burst:92,cap:580,confetti:110,dom:90,auto:[0.9,1.8]}; }
+function refreshNyBtn(){
+  const b=$('nyBtn'); if(!b) return;
+  b.classList.toggle('on',NY.on);
+  b.innerHTML='<span class="eventIcon">🎆</span><span class="homeCardText"><b>'+
+    (NY.on?'UUSI VUOSI -TAPAHTUMA — LOPETA'
+          :'UUSI VUOSI -TAPAHTUMA — ALOITA NYT')+'</b><small>'+
+    (NY.on?'Juhlat käynnissä omassa kaupassasi 🎇'
+          :'Lähtölaskenta 10 → 1 ja ilotulitukset omassa kaupassasi 🎇')+
+    '</small></span>';
+}
+let nyHudShown=null;
+function nySyncHud(){
+  const show=!!(NY.on&&playing);
+  if(show===nyHudShown) return;
+  nyHudShown=show;
+  const b=$('nyFireBtn'); if(b) b.classList.toggle('show',show);
+}
+function nyOverlayShow(big,sub,banner){
+  const el=$('nyOverlay'); if(!el) return;
+  el.classList.add('show');
+  el.classList.toggle('bannerMode',!!banner);
+  const b=$('nyBig');
+  b.textContent=big;
+  b.classList.toggle('banner',!!banner);
+  b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  $('nySub').textContent=sub||'';
+}
+function nyOverlayHide(){
+  const el=$('nyOverlay'); if(el) el.classList.remove('show','bannerMode');
+}
+function nyDomConfetti(){
+  const el=$('nyOverlay'); if(!el) return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)
+    return;
+  const n=nyBudget().dom;
+  for(let i=0;i<n;i++){
+    const p=document.createElement('span');
+    p.className='nyConfetti';
+    p.style.left=(Math.random()*100)+'%';
+    p.style.background=NY_COLS[i%NY_COLS.length];
+    p.style.animationDuration=(2.6+Math.random()*1.7)+'s';
+    p.style.animationDelay=(Math.random()*0.7)+'s';
+    p.style.transform='rotate('+(Math.random()*360)+'deg)';
+    el.appendChild(p);
+  }
+  setTimeout(()=>{ el.querySelectorAll('.nyConfetti')
+    .forEach(p=>p.remove()); },5600);
+}
+function toggleNewYear(fromPause){
+  initAudio();
+  if(NY.on){ stopNewYear(fromPause); return; }
+  startNewYear(false);
+  if(fromPause) closeModal();
+}
+function startNewYear(auto){
+  if(NY.on) return;
+  initAudio();
+  NY.on=true; NY.phase='count'; NY.year=nyPartyYear(); NY.partyT=0;
+  NY.rockets=[]; NY.parts=[]; NY.flashes=[];
+  NY.salvo=0; NY.lastCount=11; NY.bannerT=0; NY.ownCd=0;
+  let enterDelay=0;
+  if(!playing){
+    /* Alkusivun napista suoraan omaan kauppaan juhlimaan */
+    const cb=$('continueBtn');
+    if(load()&&cb&&!cb.disabled){ cb.click(); enterDelay=900; }
+  }
+  const now=performance.now();
+  let target=now+10000+enterDelay;
+  if(auto){
+    /* Lähtölaskenta päättyy täsmälleen keskiyöllä 1.1. klo 00.00 */
+    const d=new Date();
+    const mid=new Date(d.getMonth()===11?d.getFullYear()+1:d.getFullYear(),
+      0,1,0,0,0).getTime();
+    if(mid>Date.now()) target=now+(mid-Date.now());
+  }
+  NY.countEnd=target;
+  nyOverlayShow('🎆','Uudenvuoden tapahtuma alkaa omassa kaupassasi…',false);
+  refreshNyBtn(); nySyncHud();
+  toast(auto?'🎆 Uudenvuoden tapahtuma alkaa — lähtölaskenta käynnissä!'
+    :'🎆 UUSI VUOSI -tapahtuma alkaa omassa kaupassasi — lähtölaskenta 10 → 1!',
+    true);
+}
+function nyInAutoWindow(d){
+  const m=d.getMonth(), day=d.getDate();
+  const mins=d.getHours()*60+d.getMinutes()+d.getSeconds()/60;
+  return (m===11&&day===31&&mins>=23*60+59+50/60)||
+         (m===0&&day===1&&mins<10);
+}
+function stopNewYear(fromPause){
+  NY.on=false; NY.phase='off';
+  NY.rockets=[]; NY.parts=[]; NY.flashes=[]; NY.salvo=0;
+  /* Keskiyön ikkunassa lopetettua tapahtumaa ei käynnistetä
+     automaattisesti uudelleen samana yönä. */
+  if(nyInAutoWindow(new Date())) NY.autoYear=NY.year;
+  nyOverlayHide(); refreshNyBtn(); nySyncHud();
+  toast('🎆 Uudenvuoden tapahtuma loppui omassa kaupassasi. '+
+    'Voit käynnistää sen uudelleen valikosta!',true);
+  if(fromPause&&playing) openPauseMenu(); else if(!playing) updateMenu();
+}
+/* Automaattikäynnistys uudenvuodenyönä, jos peli on auki */
+function nyAutoCheck(){
+  const d=new Date(), y=nyPartyYear(d);
+  if(NY.on||NY.autoYear===y||!nyInAutoWindow(d)) return;
+  NY.autoYear=y;
+  startNewYear(true);
+}
+setInterval(()=>{ try{ nyAutoCheck(); }catch(e){} },400);
+function startNyParty(){
+  NY.phase='party'; NY.partyT=0; NY.bannerT=5.4;
+  NY.salvo=6; NY.salvoT=0; NY.launchT=1.6; NY.bubbleT=0.6;
+  nyOverlayShow('HYVÄÄ UUTTA VUOTTA '+NY.year+'! 🎆',
+    '🎇 Ammu omia raketteja napilla tai J-näppäimellä — '+
+    'ilotulitukset näkyvät ikkunoista ja pihalta!',true);
+  nyDomConfetti();
+  try{ sfx.nyBeep(true); sfx.nyFanfare(); }catch(e){}
+  toast('🎆 HYVÄÄ UUTTA VUOTTA '+NY.year+'! '+
+    'Ilotulitukset näkyvät kaupan ikkunoista ja etupihalta 🎇',true);
+}
+function nyLaunchRocket(own){
+  const key=myShopKey();
+  let lx=rand(-7.5,7.5);
+  if(own&&playing){
+    const pl=worldToLocal(key,player.x,player.z);
+    lx=clamp(pl[0]+rand(-2.5,2.5),-7.5,7.5);
+  }
+  const w=localToWorld(key,lx,rand(11.6,15.0));
+  /* Suurin osa raketeista räjähtää matalalla (n. 5-7 m) lähellä
+     etupihaa, jotta isot ilotulitukset näkyvät varmasti myös kaupan
+     sisältä ikkunoiden ja oven lasin läpi — ei vain pihalta.
+     Loput nousevat korkeammalle taivaalle. */
+  const vy=Math.random()<0.65?rand(7.0,8.4):rand(9.2,11.2);
+  NY.rockets.push({x:w[0],y:0.4,z:w[1],vx:rand(-0.7,0.7),
+    vy:vy,vz:rand(-0.5,0.5),own:!!own,
+    col:pick(NY_COLS),col2:pick(NY_COLS)});
+  if(own){ try{ sfx.nyLaunch(); }catch(e){} }
+}
+function nyExplode(r){
+  const b=nyBudget();
+  const n=Math.round(b.burst*(r.own?1.3:1));
+  NY.flashes.push({x:r.x,y:r.y,z:r.z,r:r.own?1.9:1.5,life:0.38,max:0.38});
+  for(let i=0;i<n;i++){
+    if(NY.parts.length>=b.cap) break;
+    const th=Math.random()*Math.PI*2, ph=Math.acos(rand(-1,1));
+    const sp=rand(3.4,6.9)*(r.own?1.12:1);
+    NY.parts.push({x:r.x,y:r.y,z:r.z,
+      vx:Math.sin(ph)*Math.cos(th)*sp, vy:Math.cos(ph)*sp*0.92+0.7,
+      vz:Math.sin(ph)*Math.sin(th)*sp,
+      life:rand(1.7,2.7),max:2.7,r:rand(0.34,0.52),
+      col:Math.random()<0.72?r.col:(Math.random()<0.6?r.col2:'#ffffff')});
+  }
+  if(playing){ try{ sfx.nyBoom(r.own); }catch(e){} }
+}
+function shootOwnFirework(){
+  initAudio();
+  if(!playing) return;
+  if(!NY.on){
+    toast('🎆 Aloita ensin UUSI VUOSI -tapahtuma alkusivulta tai ☰-valikosta!',true);
+    return;
+  }
+  if(NY.phase==='count'){
+    toast('⏳ Odota lähtölaskenta loppuun — sitten ammutaan! 🎇',true);
+    return;
+  }
+  if(NY.ownCd>0) return;
+  NY.ownCd=0.45;
+  nyLaunchRocket(true);
+}
+function nyCelebrateBubble(){
+  const key=myShopKey();
+  const lines=['Hyvää uutta vuotta! 🎆','Hyvää uutta vuotta kaikille! 🎇',
+    'Uusi vuosi '+NY.year+'! 🥳','Katso ilotulituksia! 🎆✨',
+    'Onnea uudelle vuodelle! 🎉'];
+  const people=[];
+  customers.forEach(c=>{
+    if(c.shop===key&&c.phase!=='gone'&&c.phase!=='down'&&!c.evil&&!c.alien)
+      people.push({who:c.santa?'🎅 Joulupukki':'🧑 Asiakas',
+        anchor:{kind:'customer',id:c.id,shop:key}});
+  });
+  empRuntime.forEach(e=>{
+    if(e.shopKey===key&&!e.onLeave)
+      people.push({who:'👷 '+e.name,
+        anchor:{kind:'employee',id:e.id,shop:key}});
+  });
+  if(!people.length) return;
+  const p=pick(people);
+  showSpeechBubble(pick(lines),p.who,key,p.anchor);
+}
+function updateNewYear(dt){
+  /* Yötaivas häivytetään pehmeästi juhlan ajaksi (vain näkymä) */
+  const darkTarget=NY.on?1:0;
+  if(NY.dark!==darkTarget)
+    NY.dark=clamp(NY.dark+clamp(darkTarget-NY.dark,-dt*0.45,dt*0.3),0,1);
+  NY.ownCd=Math.max(0,NY.ownCd-dt);
+  nySyncHud();
+  if(NY.phase==='count'){
+    const rem=Math.ceil((NY.countEnd-performance.now())/1000);
+    if(rem<=0){ startNyParty(); }
+    else if(rem!==NY.lastCount&&rem<=10){
+      NY.lastCount=rem;
+      nyOverlayShow(String(rem),
+        rem>3?'🎆 Uusi vuosi '+NY.year+' lähestyy…'
+             :'Valmistaudu! Katso ikkunasta ulos tai mene pihalle! 🎇',false);
+      try{ sfx.nyBeep(false); }catch(e){}
+      if(rem<=3) nyLaunchRocket(false); /* ennakkoraketit 3-2-1 */
+    }
+  } else if(NY.phase==='party'){
+    NY.partyT+=dt;
+    if(NY.bannerT>0){ NY.bannerT-=dt;
+      if(NY.bannerT<=0) nyOverlayHide(); }
+    if(NY.salvo>0){
+      NY.salvoT-=dt;
+      if(NY.salvoT<=0){ NY.salvo--; NY.salvoT=rand(0.14,0.34);
+        nyLaunchRocket(false); }
+    } else {
+      NY.launchT-=dt;
+      if(NY.launchT<=0){
+        const a=nyBudget().auto, slow=NY.partyT>75?1.9:1;
+        NY.launchT=rand(a[0],a[1])*slow;
+        nyLaunchRocket(false);
+        if(Math.random()<0.22) nyLaunchRocket(false);
+      }
+    }
+    NY.bubbleT-=dt;
+    if(NY.bubbleT<=0){ NY.bubbleT=rand(6,11); nyCelebrateBubble(); }
+  }
+  /* Rakettien ja hiukkasten fysiikka (rajattu määrä, kevyt) */
+  for(let i=NY.rockets.length-1;i>=0;i--){
+    const r=NY.rockets[i];
+    r.vy-=5.6*dt; r.x+=r.vx*dt; r.y+=r.vy*dt; r.z+=r.vz*dt;
+    if(NY.parts.length<nyBudget().cap)
+      NY.parts.push({x:r.x+rand(-0.09,0.09),y:r.y-0.25,z:r.z+rand(-0.09,0.09),
+        vx:rand(-0.3,0.3),vy:rand(-1.6,-0.7),vz:rand(-0.3,0.3),
+        life:rand(0.35,0.6),max:0.6,r:0.11,col:'#ffd76a'});
+    if(r.vy<1.15){ NY.rockets.splice(i,1); nyExplode(r); }
+  }
+  let pw=0;
+  for(let i=0;i<NY.parts.length;i++){
+    const p=NY.parts[i];
+    p.life-=dt; if(p.life<=0) continue;
+    const drag=Math.exp(-0.55*dt);
+    p.vx*=drag; p.vz*=drag; p.vy=p.vy*drag-2.35*dt;
+    p.x+=p.vx*dt; p.y+=p.vy*dt; p.z+=p.vz*dt;
+    NY.parts[pw++]=p;
+  }
+  NY.parts.length=pw;
+  for(let i=NY.flashes.length-1;i>=0;i--){
+    NY.flashes[i].life-=dt;
+    if(NY.flashes[i].life<=0) NY.flashes.splice(i,1);
+  }
+}
+/* Koristeet + ilotulitukset maailmaan (vain oma kauppa) */
+function buildNewYear(t){
+  if(!NY.on&&!NY.parts.length&&!NY.rockets.length) return;
+  const key=myShopKey(), X=shopXform(key);
+  if(NY.on){
+    const gold='#ffd76a';
+    /* UUSI VUOSI -kyltti sisällä etuseinällä ikkunoiden yläpuolella */
+    X.quad(0,3.62,7.05,5.2,1.0,Math.PI,TILE.nySign,{emissive:true});
+    /* Iso kyltti etupihalla: näkyy pihalta ja ikkunoiden läpi */
+    [-2.6,2.6].forEach(lx=>
+      X.box(lx,1.5,11.8,0.16,3.0,0.16,{tile:TILE.wood}));
+    X.box(0,2.78,11.8,5.6,1.18,0.1,{tile:TILE.plain,color:'#1b2a6b'});
+    X.quad(0,2.78,11.87,5.4,1.05,0,TILE.nySign,{emissive:true});
+    X.quad(0,2.78,11.73,5.4,1.05,Math.PI,TILE.nySign,{emissive:true});
+    /* Kultaiset nauhat: roikkuvat rivit sisällä ja pihalla */
+    for(let i=0;i<=20;i++){
+      const lx=-7+i*0.7, sag=Math.sin(i/20*Math.PI)*0.34;
+      X.sph(lx,3.18-sag,6.85,0.078,TILE.plain,
+        {color:i%3?gold:NY_COLS[i%NY_COLS.length],emissive:true});
+    }
+    for(let i=0;i<=14;i++){
+      const lx=-2.6+i*(5.2/14), sag=Math.sin(i/14*Math.PI)*0.3;
+      X.sph(lx,3.52-sag,11.8,0.08,TILE.plain,
+        {color:i%3?gold:'#ffffff',emissive:true});
+    }
+    for(let i=0;i<10;i++){ /* roikkuvat kultanauhat sisällä */
+      const lx=-6.3+i*1.4;
+      X.box(lx,2.86,6.8,0.07,0.72,0.02,
+        {tile:TILE.plain,color:gold,emissive:true,
+         rot:[0,0,Math.sin(t*2.1+i*1.3)*0.22]});
+    }
+    /* Julkisivun kultavalot */
+    for(let i=0;i<=16;i++){
+      const lx=-8+i, tw=0.5+0.5*Math.sin(t*3.4+i*1.9);
+      X.sph(lx,3.34,7.34,0.07+tw*0.035,TILE.plain,
+        {color:i%2?gold:'#ffffff',emissive:true});
+    }
+    /* Ilmapallokimput ovella, kyltillä ja sisänurkissa */
+    const clusters=[[-2.3,6.35],[2.3,6.35],[-2.6,11.55],[2.6,11.55],
+      [-7.7,5.6],[7.7,5.6]];
+    clusters.forEach((c,ci)=>{
+      X.box(c[0],1.55,c[1],0.025,1.5,0.025,{tile:TILE.dark});
+      for(let j=0;j<3;j++){
+        const a=j/3*Math.PI*2+ci, bob=Math.sin(t*1.7+ci*2+j*2.1)*0.07;
+        X.sph(c[0]+Math.cos(a)*0.3,2.5+j*0.24+bob,c[1]+Math.sin(a)*0.3,
+          0.31,TILE.plain,
+          {color:NY_COLS[(ci*3+j)%NY_COLS.length],emissive:true,sy:1.18});
+      }
+    });
+    /* Konfetti sataa sisällä ja pihalla (deterministinen, kevyt) */
+    const fr=v=>v-Math.floor(v), confN=nyBudget().confetti;
+    for(let i=0;i<confN;i++){
+      const a=fr(Math.sin(i*127.1)*43758.5), b=fr(Math.sin(i*311.7)*12543.8),
+            c=fr(Math.sin(i*74.7)*9876.5);
+      const inside=i%5<3;
+      const fall=fr(t*(0.055+c*0.05)+a);
+      const y=(inside?3.9:4.6)*(1-fall)+0.15;
+      X.box(-8+a*16,y,inside?-5+b*11.6:8+b*5.2,0.09,0.14,0.015,
+        {tile:TILE.plain,color:NY_COLS[i%NY_COLS.length],emissive:true,
+         rot:[t*(1.4+c*2)+i,i*0.7,t*(0.9+c)+i*0.3]});
+    }
+  }
+  /* Raketit, räjähdykset ja välähdykset: isot hehkuvat pallot */
+  NY.rockets.forEach(r=>{
+    addSphere(r.x,r.y,r.z,0.19,TILE.plain,{color:'#fff3b0',emissive:true});
+    addSphere(r.x,r.y-0.34,r.z,0.12,TILE.plain,{color:'#ffb03a',emissive:true});
+  });
+  NY.flashes.forEach(f=>{
+    const k=Math.max(0,f.life/f.max);
+    addSphere(f.x,f.y,f.z,f.r*(0.35+0.65*k),TILE.plain,
+      {color:'#ffffff',emissive:true});
+  });
+  for(let i=0;i<NY.parts.length;i++){
+    const p=NY.parts[i];
+    const lf=clamp(p.life/p.max,0,1);
+    let sc=(0.45+0.55*lf)*Math.min(1,p.life/0.45);
+    if(Math.sin(t*26+i*7.3)>0.72) sc*=0.45; /* kimalle */
+    addSphere(p.x,p.y,p.z,Math.max(0.035,p.r*sc),TILE.plain,
+      {color:p.col,emissive:true});
+  }
+}
+
 /* ===== Päivitys 27: TOIVO JOULUPUKILTA 🎁🎅 =====
    Joulutapahtumassa pelaaja valitsee toiveen listasta tai kirjoittaa
    oman toiveensa. Kirjoitettu toive tunnistetaan avainsanoista;
@@ -5256,7 +5676,7 @@ function outsideQty(pid,shopKey){
 const TILE = {floor:0,wall:1,ceiling:2,wood:3,shelfBack:4,metal:5,glass:6,doorGlass:7,counter:8,pc:9,
   dark:10,foliage:11,carpet:12,sign:13,loppu:14,calendar:15,wreath:16,snow:17,white:18,brick:19,
   fridgeBody:21,fridgeIn:22,belt:23,kassa:24,flake:25,ginger:26,candy:27,poster:28,shadow:29,glow:30,weapons:20,plain:31,stripes:62,
-  cardboard:170,delivery:171,crate:172,empty:173,cat:174,stage:175,expansion:177,rock:190,road:191,peerSign:193,sign2:194,sign3:195,
+  cardboard:170,delivery:171,crate:172,empty:173,cat:174,stage:175,nySign:176,expansion:177,rock:190,road:191,peerSign:193,sign2:194,sign3:195,
   storage:233,thermo:234,tech:235,speaker:236,openSign:237,closedSign:238,
   qty0:239,qtyX:249,pcSign:250,techSign:251,coldSign:252,drinkSign:253,candySign:254,readySign:255};
 function makeAtlas(){
@@ -5473,6 +5893,19 @@ function makeAtlas(){
   tile(TILE.drinkSign,clearSign('🥤','JUOMAT','#2456a6'));
   tile(TILE.candySign,clearSign('🍬','KARKIT','#8f2450'));
   tile(TILE.readySign,clearSign('🍕','VALMISRUOAT','#8a4a14'));
+  /* Päivitys 31: UUSI VUOSI -kyltti (vuosi vaihtuu automaattisesti) */
+  tile(TILE.nySign,()=>{ const gr=g.createLinearGradient(0,0,0,S);
+    gr.addColorStop(0,'#1b2a6b'); gr.addColorStop(1,'#3b1d6e');
+    g.fillStyle=gr; g.fillRect(0,0,S,S);
+    const cols=['#ff5252','#ffd76a','#57e389','#4db2ff','#ff8ad8','#ffffff'];
+    for(let i=0;i<34;i++){ g.fillStyle=cols[i%cols.length];
+      g.beginPath(); g.arc(rnd()*S,rnd()*S,1.6+rnd()*2.2,0,7); g.fill(); }
+    g.strokeStyle='#ffd76a'; g.lineWidth=6; g.strokeRect(6,6,S-12,S-12);
+    g.textAlign='center'; g.font='34px system-ui'; g.fillText('🎆',64,42);
+    g.fillStyle='#ffe9b8'; fitFont('UUSI VUOSI','1000',27,112);
+    g.fillText('UUSI VUOSI',64,76);
+    g.fillStyle='#ffd76a'; g.font='1000 30px system-ui';
+    g.fillText(String(nyPartyYear()),64,108); });
   tile(TILE.rock,()=>{ g.fillStyle='#6e7276'; g.fillRect(0,0,S,S);
     for(let i=0;i<26;i++){ g.fillStyle=['#5d6165','#7d8287','#4c5054','#8a9096'][i%4];
       g.beginPath(); g.ellipse(rnd()*S,rnd()*S,rrand(9,26),rrand(6,16),rrand(0,3),0,7); g.fill(); }
@@ -5707,6 +6140,9 @@ const prog = program(
        c.rgb += tx.rgb * vec3(1.0,0.93,0.78) * cone * att * 2.1 * (1.0 - emissive*0.6);
      }
      float f = smoothstep(uFogNear, uFogFar, vDist);
+     /* Päivitys 31: hehkuvat pinnat (ilotulitukset, valot, kyltit)
+        eivät huku sumuun — muuten raketit eivät näy ikkunasta. */
+     f *= 1.0 - emissive*0.92;
      c.rgb = mix(c.rgb, uFog, f*0.85);
      if(uVig > 0.001){
        vec2 q = gl_FragCoord.xy / uRes - 0.5;
@@ -6595,7 +7031,7 @@ function buildRealisticFacade(shop,key,t){
   const X=shopXform(key), detail=GQ.detail>=0.75;
   const model=currentModel(shop);
   const accent=SHOP_COLORS[key]||'#c62828';
-  const lampsOn=phase==='day'||shop.lightsOn;
+  const lampsOn=(phase==='day'&&NY.dark<0.5)||shop.lightsOn; /* Päivitys 31: juhlan yötaivas näkyy lasin läpi */
   /* Perustus + nurkkapilarit tiilestä koko seinän korkeudelta */
   X.box(0,0.22,7.44,18.7,0.44,0.34,{tile:TILE.plain,color:'#8d7a68'});
   [-9.02,9.02].forEach(lx=>{
@@ -6660,7 +7096,7 @@ function buildRealisticFacade(shop,key,t){
 function buildModelFor(shop,key,t,detail){
   const model=currentModel(shop);
   const X=shopXform(key);
-  const lampsOn=phase==='day'||shop.lightsOn;
+  const lampsOn=(phase==='day'&&NY.dark<0.5)||shop.lightsOn; /* Päivitys 31: juhlan yötaivas näkyy lasin läpi */
   const skin=skinOf(shop);
   const wallCol=shop.wallColor||skin.wall;
   buildRealisticFacade(shop,key,t);
@@ -6795,7 +7231,7 @@ function buildModelFor(shop,key,t,detail){
 }
 function buildThreeFloors(shop,key,t,detail){
   const X=shopXform(key);
-  const lampsOn=phase==='day'||shop.lightsOn;
+  const lampsOn=(phase==='day'&&NY.dark<0.5)||shop.lightsOn; /* Päivitys 31: juhlan yötaivas näkyy lasin läpi */
   const skin=skinOf(shop);
   const wallCol=shop.wallColor||skin.wall;
   /* Lattialaatat 2. ja 3. kerrokseen (aukoilla portaiden kohdalla).
@@ -7398,7 +7834,7 @@ function buildShop(t){
   addBox(8.95,0.14,0,0.1,0.28,14,{tile:TILE.plain,color:'#1e6b45'});
   /* Kattopalkit + lamput */
   [-4.6,0,4.6].forEach(z=> addBox(0,4.12,z,18,0.34,0.4,{tile:TILE.wood}));
-  const lampsOn = phase==='day' || state.lightsOn;
+  const lampsOn = (phase==='day'&&NY.dark<0.5) || state.lightsOn;
   [-6,0,6].forEach(x=>[-3.2,2.4].forEach(z=>{
     addBox(x,4.24,z,1.7,0.08,0.7,{tile:TILE.plain,color:lampsOn?'#fff6da':'#5a6068',emissive:lampsOn});
     addBox(x,4.27,z,1.82,0.05,0.8,{tile:TILE.metal});
@@ -8549,7 +8985,7 @@ function buildAnnex(shop,key,t){
   const wallCol=shop.wallColor||skin.wall, floorCol=shop.floorColor||skin.floor;
   const X=shopXform(key);
   const depth=3*L, zFar=-7-depth;
-  const lampsOn=phase==='day'||shop.lightsOn;
+  const lampsOn=(phase==='day'&&NY.dark<0.5)||shop.lightsOn; /* Päivitys 31: juhlan yötaivas näkyy lasin läpi */
   /* Lattia: sama kiiltävä laatta kuin pääkaupassa, ei saumaa aukossa */
   for(let ix=0;ix<12;ix++)for(let iz=0;iz<L*2;iz++){
     const w=X.W(-8.25+ix*1.5,-7.7-iz*1.5);
@@ -8761,7 +9197,7 @@ function buildNeighborShop(key,t,detail){
   X.box(8.95,0.14,0,0.1,0.28,14,{tile:TILE.plain,color:'#1e6b45'});
   /* Kattopalkit + lamput (tämän kaupan omat valot) */
   [-4.6,0,4.6].forEach(lz=> X.box(0,4.12,lz,18,0.34,0.4,{tile:TILE.wood}));
-  const lampsOn=phase==='day'||shop.lightsOn;
+  const lampsOn=(phase==='day'&&NY.dark<0.5)||shop.lightsOn; /* Päivitys 31: juhlan yötaivas näkyy lasin läpi */
   [-6,0,6].forEach(lx=>[-3.2,2.4].forEach(lz=>{
     X.box(lx,4.24,lz,1.7,0.08,0.7,{tile:TILE.plain,color:lampsOn?'#fff6da':'#5a6068',emissive:lampsOn});
     X.box(lx,4.27,lz,1.82,0.05,0.8,{tile:TILE.metal});
@@ -10460,6 +10896,17 @@ const sfx = {
   hoho(){ playSample('hoho',0.95); },
   alienSpeak(){ playSample('alien',0.95); },
   windowBreak(){ if(!playSample('window',0.95)) sfx.crash(); },
+  /* Päivitys 31: uudenvuoden äänet syntetisoituina 🎆 */
+  nyBeep(last){ tone(last?1568:1046,last?0.5:0.22,'sine',0.14);
+    if(last) bell(2093,0.12,0.05); },
+  nyLaunch(){ sweep(420,1900,0.75,'sine',0.045);
+    noiseBurst(0.7,2600,'bandpass',0.035,0,1.6); },
+  nyBoom(big){ noiseBurst(big?0.85:0.55,420,'lowpass',big?0.34:0.2);
+    tone(big?46:58,big?0.8:0.5,'sine',big?0.3:0.18);
+    noiseBurst(0.4,5200,'highpass',0.06,0.04);
+    for(let i=0;i<5;i++) bell(pick([2637,3136,3520,4186]),0.035,0.12+i*0.09); },
+  nyFanfare(){ [523,659,784,1046,784,1046,1318].forEach((f,i)=>
+    tone(f,0.34,'triangle',0.11,i*0.16)); },
 };
 const MELODY = (()=>{ const N={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99,A:880,B:987.77,C5:1046.5};
   const seq='E1 E1 E2 E1 E1 E2 E1 G1 C1 D1 E4 F1 F1 F1 F1 F1 E1 E1 E1 E1 D1 D1 E1 D2 G2 '+
@@ -13899,6 +14346,11 @@ function commentCandidates(c,moment,sit){
     add('xmas','Hyvää joulua kaikille! 🎁✨',3.5);
     add('xmas','Ihana joulutunnelma täällä! 🎄',3);
   }
+  if(NY.on&&c.shop===myShopKey()){
+    add('newyear','Hyvää uutta vuotta! 🎆',6);
+    add('newyear','Hyvää uutta vuotta kaikille! 🎇',4);
+    add('newyear','Katso ilotulituksia ikkunasta! 🎆✨',3.5);
+  }
   if(phase==='night') add('general','Yöllä kaupassa on jännittävä tunnelma 🌙',1.4);
   if(moment==='enter') add('general','Päivää! Katsotaan mitä löytyy 🛒',1.1);
   if(moment==='exit'&&c.items&&c.items.length) add('general','Kiitos, hyvää joulua! 🎄',1.6);
@@ -13941,6 +14393,8 @@ function employeeComment(e){
   if(doorHeaterActive(shop)&&sit.out<10) cands.push('Oven lämmitin estää vedon 🌬️');
   if(sit.indoor>26) cands.push('Onpa kuuma täällä! 🥵 Jäähdytystä lisää?');
   if(xmasEventOn(shop)) cands.push('Hyvää joulua! 🎄🎅','Joulutapahtuma on ihana! 🎁');
+  if(NY.on&&e.shopKey===myShopKey())
+    cands.push('Hyvää uutta vuotta! 🎆','Uudenvuoden juhlat ovat ihanat! 🎇');
   if(!cands.length) return false;
   e.commentCd=now+rand(35000,70000);
   showSpeechBubble(pick(cands),'👷 '+e.name,e.shopKey,{kind:'employee',id:e.id,shop:e.shopKey});
@@ -14587,7 +15041,7 @@ function buildMallSignFor(shop,key,t){
 function buildMallFor(shop,key,t){
   if(shop.shopModel!=='mall') return;
   const X=shopXform(key);
-  const lampsOn=phase==='day'||shop.lightsOn;
+  const lampsOn=(phase==='day'&&NY.dark<0.5)||shop.lightsOn; /* Päivitys 31: juhlan yötaivas näkyy lasin läpi */
   buildMallSignFor(shop,key,t);
   /* Avara aula: leveä käytävämatto, aukio ja opastelinjat */
   X.box(0,0.035,0.2,3.5,0.03,13.2,{tile:TILE.carpet});
@@ -14722,7 +15176,7 @@ function buildStaffRoom(shop,key,t){
   const X=shopXform(key);
   const skin=skinOf(shop);
   const wallCol=shop.wallColor||skin.wall, floorCol=shop.floorColor||skin.floor;
-  const lampsOn=phase==='day'||shop.lightsOn;
+  const lampsOn=(phase==='day'&&NY.dark<0.5)||shop.lightsOn; /* Päivitys 31: juhlan yötaivas näkyy lasin läpi */
   /* Iso työntekijähuone: varastoalue + tekniikka + tauko (Päivitys 20).
      x 9–15,4 · z 0,35–6,65 — ei enää ahdas koppi. */
   X.box(12.2,-0.03,3.5,6.6,0.06,6.5,{tile:TILE.floor,color:floorCol});
@@ -15752,6 +16206,7 @@ document.addEventListener('keydown',e=>{
   if(k==='l'&&playing) toggleLights();
   if(k==='x'&&playing&&!$('modalBack').classList.contains('show')) shootWeapon();
   if(k==='c'&&playing) swapWeapon();
+  if(k==='j'&&playing) shootOwnFirework(); /* Päivitys 31 🎇 */
   if(k==='escape'){
     if($('modalBack').classList.contains('show')) closeModal();
     else if(moveState) moveCancel();
@@ -15845,6 +16300,7 @@ $('actBtn').addEventListener('click',()=>{
   if(playing) doAction();
 });
 $('fireBtn').addEventListener('pointerdown',e=>{ e.preventDefault(); if(playing) shootWeapon(); });
+$('nyFireBtn').addEventListener('pointerdown',e=>{ e.preventDefault(); shootOwnFirework(); });
 $('swapBtn').addEventListener('click',()=>{ if(playing) swapWeapon(); });
 $('flashBtn').addEventListener('click',toggleFlash);
 $('dropBtn').addEventListener('click',()=>{ if(playing) dropPackage(); });
@@ -16882,6 +17338,9 @@ function openPauseMenu(){
           :mine.xmasWishState==='coming'?'🎅 Joulupukki tuo toivettasi…'
           :wishDoneThisYear(mine)?'🎁 Toive tehty tänä jouluna 🎅'
           :'🎁 TOIVO JOULUPUKILTA')+'</button>')+
+    '<button class="gold" onclick="toggleNewYear(true)">'+
+      (NY.on?'🎆 Uusi vuosi -tapahtuma — LOPETA'
+            :'🎆 UUSI VUOSI -TAPAHTUMA — ALOITA NYT')+'</button>'+
     '<button class="gold" onclick="openDailyRewards(false)">🎁 Daily Rewards'+(dailyInfo().claimable?' — palkinto odottaa! 🔴':'')+'</button>'+
     '<button class="gold" onclick="openQuests()">🎯 Tehtävät &amp; tokenit 🪙 '+(mine.tokens||0)+
       (questClaimableCount(mine)?' — '+questClaimableCount(mine)+' palkintoa odottaa! 🔴':'')+'</button>'+
@@ -17014,7 +17473,8 @@ function updateMenu(){
           .filter(Boolean).join(', ')+' — ne odottavat sinua!'
         : ' 🎄 Joulutapahtuma on päättynyt, kaikki lahjat on otettu.')
       : ' 🎄 Joulutapahtuma poistuu <b>26.12. klo 00.00</b> — ottamattomat lahjat jäävät lunastettaviksi.';
-    seasonSub.innerHTML='✨ <b>Uusi alkusivu!</b> '+seasonText+xmasText+
+    seasonSub.innerHTML='🎆 <b>Päivitys 31 — UUSI VUOSI!</b> Aloita uudenvuoden '+
+      'tapahtuma napista tai odota uudenvuodenyötä klo 00.00. '+seasonText+xmasText+
       ' 🚀 Antilag ja 🧱 korjatut seinät säilyvät. Rahat ja tallennukset säilyvät 💾';
   }
   refreshSeasonUI();
@@ -17024,7 +17484,7 @@ function updateMenu(){
   const modelsBtn=$('modelsBtn');
   if(modelsBtn) modelsBtn.innerHTML='<span class="actionIcon">🏬</span><span class="homeCardText"><b>Kauppamallit</b><small>'+
     SHOP_MODELS[currentModel(mine)].icon+' '+SHOP_MODELS[currentModel(mine)].name+'</small></span>';
-  refreshXmasBtn(); refreshWishBtn(); refreshCalBadge();
+  refreshXmasBtn(); refreshWishBtn(); refreshCalBadge(); refreshNyBtn();
   const codesBtn=$('codesBtn');
   if(codesBtn) codesBtn.innerHTML='<span class="actionIcon">🎟️</span><span class="homeCardText"><b>Lunasta koodi</b><small>'+
     codeRedeemedCount(mine)+'/3 lunastettu</small></span>';
@@ -17243,10 +17703,27 @@ function render(t,dt){
     amb=[lerp(amb[0],1.12,sf),lerp(amb[1],0.72,sf),lerp(amb[2],0.52,sf)];
     fog=[lerp(fog[0],0.85,sf),lerp(fog[1],0.48,sf),lerp(fog[2],0.34,sf)];
   }
-  gl.clearColor(
-    lerp(lerp(0.004,lerp(0.36,0.58,seasonBlend),dayF),0.92,sunset*0.45),
+  let sky=[lerp(lerp(0.004,lerp(0.36,0.58,seasonBlend),dayF),0.92,sunset*0.45),
     lerp(lerp(0.008,lerp(0.66,0.74,seasonBlend),dayF),0.5,sunset*0.45),
-    lerp(lerp(0.025,lerp(0.94,0.90,seasonBlend),dayF),0.36,sunset*0.45),1);
+    lerp(lerp(0.025,lerp(0.94,0.90,seasonBlend),dayF),0.36,sunset*0.45)];
+  if(NY.dark>0.01){
+    /* Päivitys 31: uudenvuodenyön taivas juhlan ajaksi — kauppa
+       pysyy sisältä valoisana, ilotulitukset erottuvat tummasta
+       taivaasta ikkunoiden läpi ja pihalta. Pelin päivä/yö,
+       talous ja yömoodit eivät muutu. */
+    const dk=NY.dark;
+    sky=[lerp(sky[0],0.008,dk),lerp(sky[1],0.014,dk),lerp(sky[2],0.055,dk)];
+    fog=[lerp(fog[0],0.012,dk),lerp(fog[1],0.02,dk),lerp(fog[2],0.05,dk)];
+    if(!insideHere)
+      amb=[lerp(amb[0],0.17,dk),lerp(amb[1],0.2,dk),lerp(amb[2],0.36,dk)];
+    else { /* sisältäkin ulkona näkyy yö: juhlahämärä, mutta kaupan
+              valot 💡 kirkastavat sisätilan heti kun ne sytyttää */
+      const tgt=lightsHere?[0.92,0.87,0.8]:[0.46,0.43,0.54];
+      amb=[lerp(amb[0],tgt[0],dk),lerp(amb[1],tgt[1],dk),lerp(amb[2],tgt[2],dk)];
+    }
+    starFade=Math.max(starFade,dk);
+  }
+  gl.clearColor(sky[0],sky[1],sky[2],1);
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND);
   gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
@@ -17309,6 +17786,7 @@ function render(t,dt){
   buildEmployees(t);
   buildSantaGiftVisits(t);
   buildXmasEvent(t); /* Päivitys 27: koristeet + lahjapaketti */
+  buildNewYear(t); /* Päivitys 31: uudenvuoden koristeet + ilotulitukset */
   if(playing) buildPeerAvatar(t);
   buildStoneMonster(t);
   if(phase==='night'&&evil.mode!=='idle') buildEvil(evil,t);
@@ -17694,6 +18172,7 @@ function frame(now){
   } else sleigh.active=false;
   mpTick(dt);
   if(playing&&!sleeping) updateTech(dt);
+  updateNewYear(dt); /* Päivitys 31: lähtölaskenta + ilotulitukset */
   updateAmbientAudio();
   render(t,dt);
 }

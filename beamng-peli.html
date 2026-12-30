@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>BeamNG-peli — Versio 7</title>
+<title>BeamNG-peli — Versio 8</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overflow:hidden;background:#0b0f14;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f2f5f8;user-select:none;-webkit-user-select:none}
@@ -102,6 +102,7 @@
   #insideBtn{font-size:14px!important;letter-spacing:.5px}
   #fps{position:absolute;right:12px;top:64px;font-size:11px;color:rgba(255,255,255,.75);font-weight:700;text-shadow:0 1px 3px #000}
   #toast{z-index:14;position:absolute;left:50%;top:74px;transform:translateX(-50%);max-width:92vw;text-align:center;background:rgba(10,15,21,.78);border:1px solid rgba(255,177,102,.5);color:#ffe1c2;font-weight:800;font-size:16px;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none}
+  #dmgZone{font-size:11px;font-weight:800;color:#ffd166;margin-top:2px;text-shadow:0 1px 4px #000;white-space:nowrap}
   #slowTag{position:absolute;left:50%;top:66px;transform:translateX(-50%);font-weight:900;letter-spacing:2px;color:#8fd8ff;text-shadow:0 2px 8px #000;font-size:15px}
   #speedo{position:absolute;left:50%;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);text-align:center;background:rgba(10,15,21,.6);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:5px 16px 7px;min-width:118px}
   #speedNum{font-size:34px;display:inline-block;min-width:52px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
@@ -555,7 +556,8 @@
       <div class="bar">Moottori<div class="track"><div class="fill" id="barEngine"></div></div></div>
       <div class="bar">Renkaat &amp; ohjaus<div class="track"><div class="fill" id="barTires"></div></div></div>
       <div id="score">★ 0 pistettä</div>
-      <div id="verTag">VERSIO 7</div>
+      <div id="dmgZone">Auto ehjä ✨</div>
+      <div id="verTag">VERSIO 8</div>
     </div>
     <div id="topBtns">
       <button id="insideBtn" title="Sisäkuva ohjaamosta (V)">👀 SISÄ</button>
@@ -641,9 +643,9 @@
       <header class="heroTop">
         <div class="titleWrap">
           <h1>BEAM<span class="o">NG</span>-PELI</h1>
-          <span class="verBadge"><i aria-hidden="true"></i>VERSIO 7 · SISÄKULMA + AIDOMMAT AUTOT 👀</span>
+          <span class="verBadge"><i aria-hidden="true"></i>VERSIO 8 · AIDOMMAT AUTOT + 3D CRASH PHYSICS 💥</span>
         </div>
-        <div class="heroChips" aria-hidden="true"><span>🚗 18 autoa</span><span>👀 Sisäkulma joka autossa</span><span>💥 Aito romutus</span></div>
+        <div class="heroChips" aria-hidden="true"><span>🚗 18 autoa</span><span>👀 Sisäkulma joka autossa</span><span>💥 3D crash physics</span></div>
       </header>
 
       <div class="heroBottom">
@@ -677,8 +679,8 @@
     </section>
 
     <div class="sheet">
-    <p class="sub"><b>VERSIO 7 — SISÄKULMA KORJATTU + AIDOMMAT AUTOT! 👀🚗</b> Nyt <b>👀 SISÄ</b>-nappi toimii <b>jokaisella 18 autolla</b> — myös isoilla: 🚌 bussi, 🚚 kuorma-auto, 🚒 paloauto, 🚑 ambulanssi, 🚐 pakettiauto, 🎩 limusiini, 👹 monsteriauto, 🚙 SUV ja 🛻 lava-auto. Kuljettaja istuu oikealla paikalla, ratti, kojelauta ja penkki näkyvät eikä näkymä ole enää seinän sisällä. Autot ovat myös aidompia: oikeammat korimuodot ja ikkunat, takaovet kahvoineen, puskurien heijastimet, askelmat isoihin autoihin, bussin ja kuorma-auton yksityiskohdat ja hienommat vanteet. Sisältä jättipalikat on poistettu — tilalla on oikea sisusta: muotoillut penkit, kojelauta, keskikonsoli, ovipaneelit ja kattoverhoilu, bussissa penkkirivit. Pysähtyneenä <b>🚶 ULOS AUTOSTA</b> on oikeassa reunassa eikä peitä näkymää, ja kamera kääntyy suoraan sormella vetämällä. Mukana edelleen Versio 6:n hieno aloitus-HUD ja Versio 5:n <b>200x aidompi</b> peli. <b>Kevyt-grafiikka oletuksena</b> — ei lagia! ⛶ KOKONÄYTTÖ + sivuttain, 🛞 kosketusratti, 🚶 ULOS AUTOSTA, 🏙️ kaupunki, 🚂 juna ja 🔧 CUSTOM MOD.</p>
-    <div class="featRow"><span>👀 Sisäkulma joka autossa</span><span>🚗 Aidommat autot</span><span>✨ Heijastava maali</span><span>💡 Aidot valot</span><span>🏙️ Aidompi kaupunki</span><span>💥 Kipinät &amp; savu</span></div>
+    <p class="sub"><b>VERSIO 8 — AIDOMMAT AUTOT, AIDOMPI SISÄKULMA + KUNNON 3D CRASH PHYSICS! 💥🚗</b> Autot eivät ole enää laatikoita: <b>pyöristetyt korit</b>, kaareva katto ja konepelti, lokasuojien pullistumat, kaarevat puskurit, ikkunakehykset, valopalkit ja pyöreät renkaat — jokainen 18 autoa omalla tyylillään. <b>👀 Sisäkulmassa</b> taustapeili ja sivupeilit näyttävät oikeasti taakse, kojelaudassa on mittarit, näyttö, aurinkolipat ja ratin napit. <b>💥 Crash physics kuin BeamNG:ssä:</b> pelti rutistuu ja taittuu aalloille iskun suunnan ja voiman mukaan, keula painuu ja runko vääntyy, ovet roikkuvat saranoillaan, renkaat vääntyvät, puhkeavat ja irtoavat, lasit särkyvät ja sitten hajoavat, auto pyörii ja kaatuu fysiikan mukaan — ja kova isku käynnistää <b>🐌 hidastuksen</b> itse, että näet rutistumisen. 🔧 Korjaus palauttaa kaiken. Mukana edelleen Versio 7:n sisäkulma joka autossa, Versio 6:n hieno aloitus-HUD ja Versio 5:n <b>200x aidompi</b> peli. <b>Kevyt-grafiikka oletuksena</b> — ei lagia! ⛶ KOKONÄYTTÖ + sivuttain, 🛞 kosketusratti, 🚶 ULOS AUTOSTA, 🏙️ kaupunki, 🚂 juna ja 🔧 CUSTOM MOD.</p>
+    <div class="featRow"><span>💥 3D crash physics</span><span>🚗 Pyöristetyt autot</span><span>👀 Peilit näyttävät taakse</span><span>🐌 Auto-hidastus kovassa iskussa</span><span>🛞 Renkaat vääntyvät &amp; puhkeavat</span><span>🏙️ Kaupunki &amp; juna</span></div>
 
     <div class="lbl" id="carLbl">VALITSE AUTO · 18 AUTOA 🚗</div>
     <div class="rowbtns" id="carFilterRow" style="margin:0 0 8px"></div>
@@ -709,6 +711,7 @@
       <button id="helpBtn">❓ Ohjeet</button>
     </div>
     <div id="helpBox" class="hidden">
+      <b>💥 VERSIO 8:</b> autot aidommiksi — pyöristetyt korimuodot, kaareva katto/konepelti/puskurit, lokasuojat, ikkunakehykset, valopalkki ja pyöreät renkaat jokaiseen 18 autoon. Sisäkulma aidommaksi — taustapeili ja sivupeilit näyttävät oikeasti taakse (myös takana tuleva auto näkyy!), aurinkolipat, ratin napit ja kahvat. Kunnon 3D crash physics: pelti rutistuu aalloille iskun suunnan ja voiman mukaan, runko vääntyy, keula painuu, ovet roikkuvat, renkaat vääntyvät/puhkeavat/irtoavat ja auto vatkaa, lasit särkyvät kahdessa vaiheessa, katto hankaa maahan kaatuessa ja kova isku (yli ~45 km/h seinään) käynnistää 🐌 hidastuksen itse. Vauriopaneeli kertoo mikä osa on rutussa. 🔧 korjaa kaiken.<br>
       <b>👀 VERSIO 7:</b> sisäkulma korjattu kaikille autoille — isoillakin autoilla (bussi, kuorma-auto, paloauto, ambulanssi, pakettiauto, limusiini, monsteriauto, SUV, lava-auto) kuljettaja istuu oikein ratin takana. Autot aidompia: korimuodot, ikkunat, takaovet, askelmat, heijastimet ja vanteet. Sisältä jättipalikat pois — oikea sisusta penkkeineen, kojelautoineen, ovipaneeleineen ja kattoineen näkyy sisäkulmassa, ikkunoiden läpi ja ovien ollessa auki.<br>
       <b>✨ VERSIO 6:</b> uusi aloitus-HUD — valittu auto pyörii taustalla, PELAA + KOKONÄYTTÖ + CUSTOM MOD + grafiikka heti aloitusruudussa, autot kortteina nopeuksineen. Vieritä alas valitaksesi auton, värin, modit ja aloituspaikan.<br>
       <b>✨ VERSIO 5 AIDOMPI:</b> maali heijastaa, jarruvalot syttyvät jarruttaessa, peruutusvalo pakittaessa, kori kallistuu mutkissa, nurmikolla pölyää ja tärisee, tuuli humisee vauhdissa. <b>Grafiikka</b>-napista: Kevyt ⚡ (nopein, oletus) → Normaali (varjot) → Aidompi ✨ (isot varjot + heijastukset).<br>
@@ -733,7 +736,7 @@
       <b>🖐️ Ratti:</b> sisäkuvassa pyöritä rattia sormella ympyrää vetämällä. <b>🗺️ Minimap</b> näyttää sinut, AI-auton ja junan. <b>↺ RESET</b> palauttaa aloitukseen, <b>🎥 kamera</b> kiertää myös konepeltikameran ja vapaan kameran.<br>
       <b>🔄 Pysähdyksissä:</b> vedä sormea ruudulla — kamera kiertää vapaasti auton ympäri joka puolelta (ei erillistä kameranappia). <b>🚶 ULOS AUTOSTA</b> -nappi on oikeassa reunassa poljinten yläpuolella.<br>
       <b>🚗 18 erilaista autoa:</b> yksi jokaisesta mallista, suodata kategorioilla (henkilö, urheilu, SUV &amp; lava, paketti &amp; bussi, erikois). Jokaisella on oma koko, teho, paino ja huippunopeus — värit vaihdat itse.<br>
-      <b>👀 Sisäkulma (V):</b> ratti kääntyy synkassa kosketusratin ja eturenkaiden kanssa, mittarien neulat liikkuvat, 📻 radio ja vilkut näkyvät kojelaudassa, peilit näyttävät sivuille.<br>
+      <b>👀 Sisäkulma (V):</b> ratti kääntyy synkassa kosketusratin ja eturenkaiden kanssa, mittarien neulat liikkuvat, 📻 radio ja vilkut näkyvät kojelaudassa, taustapeili ja sivupeilit näyttävät oikeasti taakse.<br>
       <b>🚶 ULOS AUTOSTA:</b> kun auto on pysähtynyt, iso nappi tuo sinut ulos hahmona. Kävele joystickillä, käännä kameraa toisella sormella vetämällä, avaa ovet/konepelti/takakontti ulkoa napeilla ja mene takaisin <b>🚗 SISÄÄN AUTOON</b> -napilla auton vieressä. Näppäin <b>B</b> tai <b>Enter</b> tekee saman, WASD kävelee ja Shift juoksee.<br>
       Törmää tiiliseinään, hyppää hyppyrimäestä tynnyreihin ja romuta pysäköityjä autoja!
     </div>
@@ -1080,6 +1083,56 @@ var arrowTex=canvasTex(128,192,function(g){
   g.fillRect(52,74,24,104);
   g.beginPath();g.moveTo(64,6);g.lineTo(116,80);g.lineTo(12,80);g.fill();
 });
+/* Versio 8: taustapeili + sivupeilit näyttävät oikeasti taakse.
+   Pieni canvas piirretään uudelleen ~8x/s vain sisäkuvassa: tie,
+   maisema ja takana tuleva auto liikkuvat auton mukana. Ei lagia. */
+var mirrorCanvas=document.createElement("canvas");mirrorCanvas.width=256;mirrorCanvas.height=96;
+var mirrorTex=new THREE.CanvasTexture(mirrorCanvas);
+mirrorTex.colorSpace=THREE.SRGBColorSpace;
+var mirrorMat=new THREE.MeshBasicMaterial({map:mirrorTex});
+var mirrorT=0;
+function drawMirror(){
+  var g=mirrorCanvas.getContext("2d");
+  var sky=g.createLinearGradient(0,0,0,58);
+  sky.addColorStop(0,"#7fb6e8");sky.addColorStop(1,"#dceef7");
+  g.fillStyle=sky;g.fillRect(0,0,256,58);
+  var shift=((typeof P!=="undefined"?P.yaw:0)*90)%256;
+  g.fillStyle="#5d7488"; // kaupungin/puuston siluetti liikkuu kääntyessä
+  for(var b=0;b<10;b++){
+    var bx=((b*37-shift)%300+300)%300-22,bh=14+((b*53)%26);
+    g.fillRect(bx,58-bh,20,bh);
+  }
+  g.fillStyle="#4e7d3a";g.fillRect(0,58,256,38);
+  g.fillStyle="#3a3e44"; // tie kapenee horisonttiin
+  g.beginPath();g.moveTo(104,58);g.lineTo(152,58);g.lineTo(216,96);g.lineTo(40,96);g.fill();
+  g.strokeStyle="#f4f6f8";g.lineWidth=3;
+  var dash=(typeof P!=="undefined"?(P.pos.x+P.pos.z)*6:0)%26;
+  for(var dI=0;dI<4;dI++){var dy=60+((dI*13+dash)%38),dw=1+dy/22;
+    g.beginPath();g.moveTo(128-dw,dy);g.lineTo(128+dw,dy+5);g.stroke();}
+  // takana tuleva auto (pysäköity tai AI) näkyy peilissä
+  if(typeof P!=="undefined"&&typeof parkedCars!=="undefined"){
+    var f=forwardVec(),r=rightVec(),best=null;
+    var all=parkedCars.concat(typeof aiCar!=="undefined"&&aiCar?[aiCar]:[]);
+    all.forEach(function(o){
+      var dx=o.x-P.pos.x,dz=o.z-P.pos.z;
+      var behind=-(dx*f.x+dz*f.z),lat=dx*r.x+dz*r.z;
+      if(behind>2&&behind<42&&Math.abs(lat)<7&&(!best||behind<best.behind))
+        best={behind:behind,lat:lat,spec:o.spec};
+    });
+    if(best){
+      var sc=clamp(30/best.behind,0.35,2.6),cw=34*sc,ch=20*sc;
+      var cx=128+best.lat*9*sc,cy=88-ch;
+      g.fillStyle="rgba(20,24,30,.92)";
+      if(g.roundRect){g.beginPath();g.roundRect(cx-cw/2,cy,cw,ch,4*sc);g.fill();}else g.fillRect(cx-cw/2,cy,cw,ch);
+      g.fillStyle="#9fc6d8";g.fillRect(cx-cw*0.34,cy+ch*0.12,cw*0.68,ch*0.30);
+      g.fillStyle="#ffe9a8";
+      g.beginPath();g.arc(cx-cw*0.36,cy+ch*0.68,2.6*sc,0,7);g.arc(cx+cw*0.36,cy+ch*0.68,2.6*sc,0,7);g.fill();
+    }
+  }
+  g.fillStyle="rgba(255,255,255,.16)"; // lasin heijastus
+  g.beginPath();g.moveTo(0,96);g.lineTo(70,0);g.lineTo(120,0);g.lineTo(50,96);g.fill();
+  mirrorTex.needsUpdate=true;
+}
 var busSignTex=canvasTex(512,80,function(g){
   g.fillStyle="#101216";g.fillRect(0,0,512,80);
   g.fillStyle="#ffb020";g.font="900 52px system-ui,sans-serif";g.textAlign="center";
@@ -1659,18 +1712,46 @@ function shapeBody(geo,spec,isCabin){
     if(isCabin){
       var topT=clamp(y/(spec.cabinH)+0.5,0,1);
       x*=1-topTaper*Math.pow(topT,1.4);                      // katto kapenee pehmeästi
+      x*=1+0.050*Math.sin(topT*Math.PI);                     // Versio 8: lasipinta pullistuu keskeltä kuin oikeassa autossa
       if(tz>0.62)z-=Math.pow(tz-0.62,1.35)*spec.cabinLen*frontSlope*topT;  // tuulilasin kaari
       if(tz<0.38)z+=Math.pow(0.38-tz,1.35)*spec.cabinLen*rearSlope*topT;   // takalasin kaari
-      if(topT>0.86)y-=(topT-0.86)*(Math.abs(x)/(spec.wid*0.43))*spec.cabinH*0.16; // katon reunat pyöristyvät
+      if(topT>0.72){ // Versio 8: katon kaari — keskeltä korkeampi, reunat pyöristyvät
+        var roofU=clamp(x/(spec.wid*0.43),-1,1);
+        y+=((topT-0.72)/0.28)*Math.max(0,1-roofU*roofU)*spec.cabinH*0.13;
+        y-=(topT-0.72)*Math.abs(roofU)*spec.cabinH*0.10;
+      }
+      // Versio 8: ohjaamon etu- ja takakulmat pyöristyvät myös sivusuunnassa
+      var endT=Math.max(0,(Math.abs(tz-0.5)-0.34)/0.16);
+      x*=1-endT*endT*0.10*topT;
     }else if((spec.body||spec.id)!=="bus"){
       var yT=clamp(y/(spec.bodyH)+0.5,0,1);
       x*=1-0.07*Math.pow(yT,2);                              // kyljet kapenevat ylöspäin (tumblehome)
+      x*=1+0.035*Math.sin(yT*Math.PI);                       // Versio 8: kylki pullistuu keskeltä, ei suora seinä
       var crease=(yT-0.58)/0.07;                             // kyljen muotoviiva (shoulder crease)
       x*=1-0.020*Math.exp(-crease*crease);
+      var crease2=(yT-0.24)/0.06;                            // Versio 8: toinen muotoviiva helman yläpuolella
+      x*=1-0.016*Math.exp(-crease2*crease2);
+      // Versio 8: lokasuojien pullistumat pyörien kohdalla
+      if(Math.abs(x)>spec.wid*0.28){
+        [0.33,-0.33].forEach(function(wz){
+          var gz=(z-wz*spec.len)/(spec.wheelR*1.7), gy=(yT-0.42)/0.38;
+          x*=1+0.060*Math.exp(-gz*gz)*Math.exp(-gy*gy);
+        });
+      }
+      // Versio 8: konepellin ja takakannen kaari poikkisuunnassa
+      if(yT>0.82){
+        var crownU=clamp(x/(spec.wid/2),-1,1);
+        var crownZone=tz>0.55?(tz-0.55)/0.45:(tz<0.30?(0.30-tz)/0.30:0);
+        y+=((yT-0.82)/0.18)*Math.max(0,1-crownU*crownU)*spec.bodyH*0.055*crownZone;
+      }
       if(tz>0.72){var nf=(tz-0.72)/0.28;
         x*=1-nf*nf*0.20;                                     // keula kapenee
         if(y>0)y-=nf*nf*spec.bodyH*noseDrop;}                // konepellin etureuna laskee
+      if(tz>0.90){var nf2=(tz-0.90)/0.10;                    // Versio 8: keulan pystykulmat pyöristyvät
+        y-=Math.sign(y)*nf2*nf2*spec.bodyH*0.10;}
       if(tz<0.14){var rf=(0.14-tz)/0.14;x*=1-rf*rf*0.13;}    // perä kapenee
+      if(tz<0.10){var rf2=(0.10-tz)/0.10;                    // Versio 8: perän pystykulmat pyöristyvät
+        y-=Math.sign(y)*rf2*rf2*spec.bodyH*0.08;}
       if(yT<0.16)x*=1-(0.16-yT)*0.55;                        // alahelma sisään
     }
     p.setXYZ(i,x,y,z);
@@ -1719,6 +1800,18 @@ function buildCarVisual(spec,color,detail){
     panels.push({mesh:m,orig:m.geometry.attributes.position.array.slice(),off:off.clone()});
     return m;
   }
+  // Versio 8: taivuta paneeli kaarevaksi ENNEN kuin sen alkumuoto tallennetaan
+  // vaurioiden pohjaksi — katto, konepelti, ovet ja puskurit eivät ole laattoja.
+  function shapePanel(mesh,fn){
+    var pos=mesh.geometry.attributes.position;
+    for(var i=0;i<pos.count;i++){
+      var r=fn(pos.getX(i),pos.getY(i),pos.getZ(i));
+      pos.setXYZ(i,r[0],r[1],r[2]);
+    }
+    pos.needsUpdate=true;mesh.geometry.computeVertexNormals();
+    panels.forEach(function(pn){if(pn.mesh===mesh)pn.orig=pos.array.slice();});
+    return mesh;
+  }
   var bodyY=spec.wheelR+spec.bodyH/2-0.06;
   var isBusBody=(spec.body||spec.id)==="bus";
   if(isBusBody){
@@ -1737,10 +1830,12 @@ function buildCarVisual(spec,color,detail){
     var busFloorY=bodyY-spec.bodyH*0.20;
     box(g,0,busFloorY-0.04,0,spec.wid*0.94,0.08,spec.len*0.97,dark,false); // lattia
     var roofBandY=bodyY+spec.bodyH/2-spec.bodyH*0.07;
-    panelBox(g,0,roofBandY,0,spec.wid,spec.bodyH*0.14,spec.len*0.99,paint,
+    var busRoof=panelBox(g,0,roofBandY,0,spec.wid,spec.bodyH*0.14,spec.len*0.99,paint,
       new THREE.Vector3(0,roofBandY,0),[8,1,20]);
+    shapePanel(busRoof,function(x,y,z){var u=x/(spec.wid/2);
+      return [x,y+Math.max(0,1-u*u)*0.10,z];}); // Versio 8: bussin katto kaareva
   }else{
-    var bodyGeo=shapeBody(new THREE.BoxGeometry(spec.wid,spec.bodyH,spec.len,10,5,24),spec,false);
+    var bodyGeo=shapeBody(new THREE.BoxGeometry(spec.wid,spec.bodyH,spec.len,12,6,28),spec,false);
     var body=new THREE.Mesh(bodyGeo,paint);body.position.y=bodyY;body.castShadow=true;body.receiveShadow=true;g.add(body);
     panels.push({mesh:body,orig:bodyGeo.attributes.position.array.slice(),off:new THREE.Vector3(0,bodyY,0)});
   }
@@ -1821,8 +1916,7 @@ function buildCarVisual(spec,color,detail){
       box(g,sd*0.95,bFloor+0.17,spec.len*0.33,0.48,0.34,1.15,bTrim,false);            // etupyörän kotelo
     });
     box(g,0,bodyY+spec.bodyH*0.325,spec.len/2-0.42,0.62,0.14,0.04,dark,false);        // rear-view mirror
-    box(g,0,bodyY+spec.bodyH*0.325,spec.len/2-0.45,0.56,0.10,0.012,
-      new THREE.MeshStandardMaterial({color:0xbfe0f2,emissive:0x5f96b8,emissiveIntensity:0.28,roughness:0.15,metalness:0.1}),false);
+    box(g,0,bodyY+spec.bodyH*0.325,spec.len/2-0.45,0.56,0.10,0.012,mirrorMat,false); // Versio 8: elävä peili
     g.userData.wipers=[1,-1].map(function(side){
       var pivot=new THREE.Group();
       pivot.position.set(side*0.55,bDashTop+0.06,spec.len/2-0.20);
@@ -1853,7 +1947,7 @@ function buildCarVisual(spec,color,detail){
         new THREE.MeshStandardMaterial({color:0xfff6cf,emissive:0xffedb5,emissiveIntensity:0.9,roughness:0.4}),false);
     } // end DETAIL bus interior
   }else{
-    var cabGeo=shapeBody(new THREE.BoxGeometry(spec.wid*0.86,spec.cabinH,spec.cabinLen,8,5,16),spec,true);
+    var cabGeo=shapeBody(new THREE.BoxGeometry(spec.wid*0.86,spec.cabinH,spec.cabinLen,10,6,20),spec,true);
     cabin=new THREE.Mesh(cabGeo,glass);
     cabin.position.set(0,bodyY+spec.bodyH/2+spec.cabinH/2-0.04,spec.cabinZ);
     cabin.castShadow=true;cabin.renderOrder=4;g.add(cabin);
@@ -1861,7 +1955,11 @@ function buildCarVisual(spec,color,detail){
     var roofF=(BODY==="wagon"||BODY==="suv"||BODY==="hatch")?0.80:(BODY==="limo"?0.72:0.52);
     var roofY2=cabin.position.y+spec.cabinH/2+0.03;
     roof=panelBox(g,0,roofY2,spec.cabinZ-0.05,spec.wid*0.68,0.09,spec.cabinLen*roofF,paint,
-      new THREE.Vector3(0,roofY2,spec.cabinZ-0.05),[6,1,8]);
+      new THREE.Vector3(0,roofY2,spec.cabinZ-0.05),[8,1,10]);
+    shapePanel(roof,function(x,y,z){var u=x/(spec.wid*0.34);
+      var v=z/(spec.cabinLen*roofF/2);
+      return [x*(1-Math.pow(Math.abs(v),3)*0.10),
+              y+Math.max(0,1-u*u)*0.06-Math.pow(Math.abs(v),2)*0.035,z];}); // Versio 8: kaareva katto
     parts.push({mesh:roof,name:"Katto",zone:"top",attached:true,home:roof.position.clone(),vel:new THREE.Vector3(),angVel:new THREE.Vector3(),bend:0});
     [1,-1].forEach(function(sd){ // B- ja C-pilarit rikkovat lasipinnan aidosti
       box(g,sd*(spec.wid*0.415),cabin.position.y,spec.cabinZ-spec.cabinLen*0.06,
@@ -2162,8 +2260,7 @@ function buildCarVisual(spec,color,detail){
     var mirZ=cabFront-clamp(spec.cabinLen*0.20,0.30,0.50);
     box(g,seatX-0.20,roofInY-0.03,mirZ,0.05,0.07,0.05,dark,false);
     box(g,seatX-0.20,roofInY-0.11,mirZ,0.32,0.11,0.035,dark,false);
-    box(g,seatX-0.20,roofInY-0.11,mirZ-0.022,0.28,0.085,0.012,
-      new THREE.MeshStandardMaterial({color:0xbfe0f2,emissive:0x5f96b8,emissiveIntensity:0.28,roughness:0.15,metalness:0.1}),false);
+    box(g,seatX-0.20,roofInY-0.11,mirZ-0.022,0.28,0.085,0.012,mirrorMat,false); // Versio 8: elävä taustapeili
     // windshield wipers resting at the base of the windshield
     g.userData.wipers=[1,-1].map(function(side){
       var pivot=new THREE.Group();
@@ -2202,6 +2299,33 @@ function buildCarVisual(spec,color,detail){
       var pp=box(g,seatX+off,floorY+0.115,dashZ-0.275,0.07,0.15,0.012,chromeM,false);
       pp.rotation.x=-0.5;
     });
+    /* ===== Versio 8: sisäkulma aidommaksi ===== */
+    [seatX,-seatX].forEach(function(vx){ // aurinkolipat tuulilasin yläreunassa (ei peitä näkymää)
+      var visor=box(g,vx,roofInY-0.055,cabFront-clamp(spec.cabinLen*0.17,0.26,0.44),
+        seatW*0.92,0.025,0.24,headM,false);
+      visor.rotation.x=0.38;
+      box(g,vx,roofInY-0.085,cabFront-clamp(spec.cabinLen*0.17,0.26,0.44)+0.02,
+        seatW*0.5,0.012,0.13,mirrorMat,false); // meikkipeili
+    });
+    [1,-1].forEach(function(sd){ // kattokahvat ovien yläpuolelle joka autoon
+      var grab8=new THREE.Mesh(new THREE.TorusGeometry(0.10,0.02,6,14,Math.PI),trimM);
+      grab8.position.set(sd*spec.wid*0.36,roofInY-0.025,seatZ+0.18);
+      grab8.rotation.y=Math.PI/2;grab8.rotation.z=Math.PI;g.add(grab8);
+      // B-pilarin verhoilu + turvavyön yläkiinnike
+      box(g,sd*spec.wid*0.40,floorY+spec.cabinH*0.48,seatZ-0.42,0.045,spec.cabinH*0.9,0.09,headM,false);
+      box(g,sd*spec.wid*0.385,floorY+spec.cabinH*0.72,seatZ-0.42,0.05,0.09,0.06,dark,false);
+    });
+    [1,-1].forEach(function(sd){ // ratin monitoiminapit puolissa
+      box(sw,sd*wheelR2*0.62,0.005,0.032,0.085,0.045,0.018,dark,false);
+      box(sw,sd*wheelR2*0.62,0.005,0.045,0.05,0.02,0.01,accentM,false);
+    });
+    box(g,0,dashTop-0.028,dashZ-0.19,spec.wid*0.80,0.016,0.015,accentM,false); // kojelaudan tikkaus
+    box(g,-seatX,floorY+spec.cabinH*0.30,dashZ-0.192,seatW*0.86,0.018,0.012,trimM,false); // turvatyynyn sauma
+    [seatX,-seatX].forEach(function(sx){ // niskatukien tikkaukset
+      box(g,sx,floorY+spec.cabinH*0.80,seatZ-0.325,seatW*0.5,0.02,0.015,accentM,false);
+    });
+    var dome8=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.11,0.035,14),trimM); // kattovalon kupu
+    dome8.position.set(0,roofInY-0.02,seatZ-0.55);g.add(dome8);
     } // end DETAIL interior
     if(BODY==="pickup"){
       // bed walls behind cabin
@@ -2242,7 +2366,9 @@ function buildCarVisual(spec,color,detail){
     hoodPivot.position.set(0,bodyY+spec.bodyH/2+0.035,spec.cabinZ+spec.cabinLen/2);
     g.add(hoodPivot);
     var hood=panelBox(hoodPivot,0,0,hoodLen/2,spec.wid*0.82,0.07,hoodLen,paint,
-      hoodPivot.position.clone().add(new THREE.Vector3(0,0,hoodLen/2)),[6,1,8]);
+      hoodPivot.position.clone().add(new THREE.Vector3(0,0,hoodLen/2)),[8,1,10]);
+    shapePanel(hood,function(x,y,z){var u=x/(spec.wid*0.41),v=z/hoodLen+0.5;
+      return [x*(1-v*v*0.12),y+Math.max(0,1-u*u)*0.05-v*v*0.11,z];}); // Versio 8: kaareva konepelti, keula laskee
     if(spec.id==="gtr"){ // GT-R hood vents
       [1,-1].forEach(function(sd){box(hood,sd*spec.wid*0.22,0.045,hoodLen*0.18,0.34,0.03,0.5,dark,false);});
     }
@@ -2258,7 +2384,9 @@ function buildCarVisual(spec,color,detail){
       trunkPivot.position.set(0,bodyY+spec.bodyH/2+0.035,spec.cabinZ-spec.cabinLen/2);
       g.add(trunkPivot);
       var trunk=panelBox(trunkPivot,0,0,-trunkLen/2,spec.wid*0.82,0.07,trunkLen,paint,
-        trunkPivot.position.clone().add(new THREE.Vector3(0,0,-trunkLen/2)),[6,1,6]);
+        trunkPivot.position.clone().add(new THREE.Vector3(0,0,-trunkLen/2)),[8,1,8]);
+      shapePanel(trunk,function(x,y,z){var u=x/(spec.wid*0.41),v=-z/trunkLen+0.5;
+        return [x*(1-v*v*0.10),y+Math.max(0,1-u*u)*0.045-v*v*0.07,z];}); // Versio 8: kaareva takaluukku
       if(spec.id==="gtr"||spec.id==="sport"){
         box(trunk,0,0.30,-trunkLen+0.28,spec.wid*0.94,0.07,0.42,dark);
         [1,-1].forEach(function(sd){box(trunk,sd*spec.wid*0.36,0.14,-trunkLen+0.28,0.09,0.3,0.3,dark);});
@@ -2278,7 +2406,10 @@ function buildCarVisual(spec,color,detail){
       doorPivot.position.set(side*(spec.wid/2+0.015),bodyY+0.05,doorCZ+doorLen/2);
       g.add(doorPivot);
       var door=panelBox(doorPivot,0,0,-doorLen/2,0.06,spec.bodyH*0.92,doorLen,paint,
-        doorPivot.position.clone().add(new THREE.Vector3(0,0,-doorLen/2)),[1,4,8]);
+        doorPivot.position.clone().add(new THREE.Vector3(0,0,-doorLen/2)),[1,5,10]);
+      shapePanel(door,function(x,y,z){ // Versio 8: ovi pullistuu ulospäin kuin oikea pelti
+        var uz=clamp(z/(doorLen/2),-1,1),uy=clamp(y/(spec.bodyH*0.46),-1,1);
+        return [x+side*0.045*Math.max(0,1-uz*uz)*Math.max(0,1-uy*uy),y,z];});
       if(DETAIL){ // inner door panel + armrest ride WITH the door when it opens
         box(door,-side*0.05,0,0,0.035,spec.bodyH*0.80,doorLen*0.92,mat(0x232830,0.9),false);
         box(door,-side*0.072,spec.bodyH*0.10,0,0.02,spec.bodyH*0.34,doorLen*0.80,mat(0x4a5058,0.95),false); // paneelin sisäosa
@@ -2304,17 +2435,21 @@ function buildCarVisual(spec,color,detail){
       parts.push(doorPart);
       openables[side>0?"doorL":"doorR"]={pivot:doorPivot,part:doorPart};
       var mir=box(g,side*(spec.wid/2+0.14),bodyY+spec.bodyH/2+0.28,spec.cabinZ+spec.cabinLen*0.36,0.2,0.14,0.1,paint);
-      box(mir,0,0,-0.055,0.16,0.11,0.012,new THREE.MeshStandardMaterial({color:0xbfe0f2,emissive:0x5f96b8,emissiveIntensity:0.28,roughness:0.15,metalness:0.1}),false);
+      box(mir,0,0,-0.055,0.16,0.11,0.012,mirrorMat,false); // Versio 8: sivupeili näyttää taakse
       box(g,side*(spec.wid/2+0.05),bodyY+spec.bodyH/2+0.24,spec.cabinZ+spec.cabinLen*0.36,0.12,0.05,0.05,dark,false);
       parts.push({mesh:mir,name:"Peili",zone:side>0?"left":"right",attached:true,home:mir.position.clone(),vel:new THREE.Vector3(),angVel:new THREE.Vector3(),bend:0});
     });
   }
   // bumpers
   var bf=panelBox(g,0,spec.wheelR+0.12,spec.len/2+0.08,spec.wid*0.98,0.34,0.22,dark,
-    new THREE.Vector3(0,spec.wheelR+0.12,spec.len/2+0.08),[10,2,1]);
+    new THREE.Vector3(0,spec.wheelR+0.12,spec.len/2+0.08),[12,2,1]);
+  shapePanel(bf,function(x,y,z){var u=x/(spec.wid*0.49);
+    return [x,y,z-u*u*0.22];}); // Versio 8: etupuskuri kiertyy kulmien ympäri
   parts.push({mesh:bf,name:"Etupuskuri",zone:"front",attached:true,home:bf.position.clone(),vel:new THREE.Vector3(),angVel:new THREE.Vector3(),bend:0});
   var bb=panelBox(g,0,spec.wheelR+0.12,-spec.len/2-0.08,spec.wid*0.98,0.34,0.22,dark,
-    new THREE.Vector3(0,spec.wheelR+0.12,-spec.len/2-0.08),[10,2,1]);
+    new THREE.Vector3(0,spec.wheelR+0.12,-spec.len/2-0.08),[12,2,1]);
+  shapePanel(bb,function(x,y,z){var u=x/(spec.wid*0.49);
+    return [x,y,z+u*u*0.22];}); // Versio 8: takapuskuri kiertyy kulmien ympäri
   parts.push({mesh:bb,name:"Takapuskuri",zone:"rear",attached:true,home:bb.position.clone(),vel:new THREE.Vector3(),angVel:new THREE.Vector3(),bend:0});
   // grille + lights
   box(g,0,bodyY+0.02,spec.len/2+0.01,spec.wid*0.5,0.26,0.06,dark,false);
@@ -2456,6 +2591,9 @@ function buildCarVisual(spec,color,detail){
     var cargoLen=cargoFront-(-spec.len/2+0.05), cargoZ=-spec.len/2+0.05+cargoLen/2, cargoH=spec.bodyH+0.62;
     var cargo=panelBox(g,0,bodyY+0.42,cargoZ,spec.wid*0.98,cargoH,cargoLen,paint,
       new THREE.Vector3(0,bodyY+0.42,cargoZ),[8,4,10]);
+    shapePanel(cargo,function(x,y,z){var u=x/(spec.wid*0.49),topT=clamp(y/cargoH+0.5,0,1);
+      return [x*(1+0.02*Math.sin(topT*Math.PI)),
+              y+(topT>0.8?Math.max(0,1-u*u)*0.07*(topT-0.8)/0.2:0),z];}); // Versio 8: kopin katto kaareva
     if(BODY==="van"){var vanGlass=box(g,0,bodyY+0.95,cargoZ,spec.wid*0.99,0.34,cargoLen+0.01,glass,false);vanGlass.renderOrder=4;}
     box(g,0,bodyY+0.42,-spec.len/2+0.03,spec.wid*0.9,cargoH*0.92,0.05,paint,false);
     box(g,0,bodyY+0.42,-spec.len/2+0.01,0.05,cargoH*0.92,0.03,dark,false); // rear door split
@@ -2557,8 +2695,7 @@ function buildCarVisual(spec,color,detail){
         var arm7=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.42,8),dark);
         arm7.rotation.z=Math.PI/2;arm7.position.set(sd*(spec.wid/2+0.16),mirY+0.22,mirZ);g.add(arm7);
         box(g,sd*(spec.wid/2+0.34),mirY,mirZ,0.09,0.52,0.24,dark,false);
-        box(g,sd*(spec.wid/2+0.34),mirY,mirZ-0.13,0.07,0.44,0.02,
-          new THREE.MeshStandardMaterial({color:0xbfe0f2,emissive:0x5f96b8,emissiveIntensity:0.28,roughness:0.15,metalness:0.1}),false);
+        box(g,sd*(spec.wid/2+0.34),mirY,mirZ-0.13,0.07,0.44,0.02,mirrorMat,false); // Versio 8: iso peili näyttää taakse
       });
     }
     if(BODY==="bus"){
@@ -2722,6 +2859,65 @@ function buildCarVisual(spec,color,detail){
       box(g,0,spec.wheelR+0.12,-spec.len/2-0.20,spec.wid*0.9,0.10,0.04,chrome7,false);
     }
   }
+  /* ===== Versio 8: autot aidommiksi (vain pelaajan auto, Kevyt ei lagi) ===== */
+  if(DETAIL){
+    var seam8=mat(0x14171b,0.85), chrome8=mat(0xc7ced6,0.28,0.9);
+    if(["bus","monster","van","truck","fire","ambulance"].indexOf(BODY)<0){
+      [1,-1].forEach(function(sd){[0.33,-0.33].forEach(function(wz){
+        // lokasuojan pullistuma: litistetty pallo korin kyljessä pyörän yllä
+        var haunch=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),paint);
+        haunch.scale.set(0.15,spec.wheelR*0.92,spec.wheelR*1.65);
+        haunch.position.set(sd*(spec.wid/2-0.055),bodyY+spec.bodyH*0.16,wz*spec.len);
+        haunch.castShadow=true;g.add(haunch);
+      });});
+    }
+    if(BODY!=="bus"){
+      // A-pilarit maalattuina lasipinnan etukulmiin + ikkunakehyksen musta reunus
+      [1,-1].forEach(function(sd){
+        var apil=box(g,sd*spec.wid*0.435,bodyY+spec.bodyH/2+spec.cabinH*0.46,
+          spec.cabinZ+spec.cabinLen*0.37,0.04,spec.cabinH*1.02,0.07,paint,false);
+        apil.rotation.x=-0.46;
+        box(g,sd*spec.wid*0.425,bodyY+spec.bodyH/2+spec.cabinH*0.97,spec.cabinZ-0.04,
+          0.035,0.05,spec.cabinLen*0.80,seam8,false); // ikkunan yläreunus
+      });
+      // konepellin muotoviivat liikkuvat pellin mukana (aukeaa/taitttuu)
+      if(openables.hood){
+        var hoodMesh8=openables.hood.pivot.children[0];
+        [1,-1].forEach(function(sd){
+          var crease8=box(hoodMesh8,sd*spec.wid*0.27,0.055,0,0.035,0.025,
+            Math.max(0.4,spec.len/2-(spec.cabinZ+spec.cabinLen/2))*0.82,paint,false);
+          crease8.rotation.x=0.10;
+        });
+      }
+      if(openables.trunk){ // takaluukun huuli/spoilerilista
+        var trunkMesh8=openables.trunk.pivot.children[0];
+        var lip8=box(trunkMesh8,0,0.075,-Math.max(0.4,(spec.cabinZ-spec.cabinLen/2)+spec.len/2)*0.44,
+          spec.wid*0.78,0.05,0.16,paint,false);
+        lip8.rotation.x=-0.22;
+      }
+    }
+    // koko perän valopalkki henkilöautoihin (moderni ilme)
+    if(["sedan","police","taxi","hatch","wagon","suv","limo","micro","sport"].indexOf(BODY)>=0||spec.id==="gtr"){
+      box(g,0,bodyY+0.10,-spec.len/2-0.045,spec.wid*0.62,0.075,0.035,
+        new THREE.MeshStandardMaterial({color:0x8f1016,emissive:0xd81f26,emissiveIntensity:1.1,roughness:0.3}),false);
+    }
+    // etusäleikön kromikehys + ilmanoton pystysäleät
+    box(g,0,bodyY+0.155,spec.len/2+0.05,spec.wid*0.54,0.035,0.03,chrome8,false);
+    box(g,0,bodyY-0.115,spec.len/2+0.05,spec.wid*0.54,0.035,0.03,chrome8,false);
+    for(var fin8=-4;fin8<=4;fin8++)
+      box(g,fin8*spec.wid*0.055,bodyY-0.20,spec.len/2+0.065,0.025,0.17,0.02,seam8,false);
+    // kyljen alahelman maalaus + oven alareunan kromi
+    [1,-1].forEach(function(sd){
+      box(g,sd*(spec.wid/2+0.018),spec.wheelR*0.62,spec.cabinZ,0.03,0.05,spec.cabinLen*0.96,chrome8,false);
+      // peilin runko pyöristetty
+      if(BODY!=="bus"){
+        var mirCap=new THREE.Mesh(new THREE.SphereGeometry(1,12,10),paint);
+        mirCap.scale.set(0.11,0.085,0.065);
+        mirCap.position.set(sd*(spec.wid/2+0.14),bodyY+spec.bodyH/2+0.28,spec.cabinZ+spec.cabinLen*0.36+0.01);
+        g.add(mirCap);
+      }
+    });
+  }
   // headlight beams + road glow (shown when lights are on)
   var lightFx=new THREE.Group();lightFx.visible=false;g.add(lightFx);
   var beamM=new THREE.MeshBasicMaterial({color:0xffe9a8,transparent:true,opacity:0.07,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
@@ -2776,6 +2972,14 @@ function buildCarVisual(spec,color,detail){
     }
     var capDot=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.32,10),mat(0xf06400,0.5));
     capDot.rotation.z=Math.PI/2;spin.add(capDot);
+    if(DETAIL){ // Versio 8: renkaan olkapäät pyöristyvät (ei terävää sylinteriä)
+      [1,-1].forEach(function(sd8){
+        var shoulder=new THREE.Mesh(new THREE.TorusGeometry(spec.wheelR*0.90,spec.wheelR*0.11,8,26),mat(0x1a1d21,0.96));
+        shoulder.rotation.y=Math.PI/2;
+        shoulder.position.x=sd8*(tireW/2-spec.wheelR*0.05);
+        spin.add(shoulder);
+      });
+    }
     if(DETAIL){ // Versio 7: vanteet auton tyypin mukaan
       if(["truck","bus","fire","van","ambulance"].indexOf(BODY)>=0){ // teräsvanne + pyöränmutterit
         var steel=new THREE.Mesh(new THREE.CylinderGeometry(spec.wheelR*0.62,spec.wheelR*0.62,0.06,20),mat(0x9aa2ac,0.45,0.7));
@@ -2805,12 +3009,22 @@ function buildCarVisual(spec,color,detail){
     g.add(wg);
     wheels.push({group:wg,spin:spin,tire:tire,baseScale:1,front:wp[1]>0,side:wp[0],attached:true,bent:0,home:wg.position.clone(),vel:new THREE.Vector3(),angVel:new THREE.Vector3()});
   });
-  return {group:g,panels:panels,parts:parts,wheels:wheels,openables:openables,busGlass:busGlass,layout:driverLayout(spec),fold:{hood:0,trunk:0,doorL:0,doorR:0},rebound:null,paint:paint,cabin:cabin,roof:roof,bodyY:bodyY,glassMat:glass,cracked:false,headMat:headM,tailMat:tailM,revMat:revM,lightFx:lightFx,rimMat:hubM,indMats:indMats,screenMat:(typeof screen!=="undefined"&&screen?screen.material:(typeof bScreen!=="undefined"&&bScreen?bScreen.material:null))};
+  return {group:g,panels:panels,parts:parts,wheels:wheels,openables:openables,busGlass:busGlass,layout:driverLayout(spec),fold:{hood:0,trunk:0,doorL:0,doorR:0},foldTwist:{hood:0,trunk:0,doorL:0,doorR:0},spec:spec,rebound:null,paint:paint,cabin:cabin,roof:roof,bodyY:bodyY,glassMat:glass,cracked:false,headMat:headM,tailMat:tailM,revMat:revM,lightFx:lightFx,rimMat:hubM,indMats:indMats,screenMat:(typeof screen!=="undefined"&&screen?screen.material:(typeof bScreen!=="undefined"&&bScreen?bScreen.material:null))};
 }
 function deformPanels(visual,localPoint,localNormal,strength){
-  // TAITTUMINEN: vertices near the hit fold inward along the impact direction
-  // with a buckle ridge (pelti nousee taitteelle), capped from original shape
-  var radius=2.2;
+  /* Versio 8 — KUNNON 3D CRASH PHYSICS (BeamNG-tyylinen soft-body):
+     pelti rutistuu iskun suuntaan aaltoilevalla taitteella (harmonikka),
+     leikkautuu sivusuunnassa, ja kovassa iskussa koko runko vääntyy:
+     keula painuu alas ja kääntyy sivuun, perä painuu, pilarit kallistuvat.
+     Jo rutussa oleva kohta rutistuu helpommin lisää. Kaikki kärjet
+     lasketaan alkumuodosta ja rajataan, joten muoto ei räjähdä. */
+  var sp=visual.spec||spec;
+  var radius=1.7+strength*1.7;                       // kova isku rutistaa laajemmalta
+  var frameAmt=Math.max(0,strength-0.32)*0.85;       // rungon vääntyminen vain kovissa
+  var hitSide=localPoint.x>=0?1:-1;
+  var frontHit=localPoint.z>sp.len*0.22, rearHit=localPoint.z<-sp.len*0.22;
+  var sideHit=Math.abs(localPoint.x)>sp.wid*0.30&&!frontHit&&!rearHit;
+  var tx=localNormal.z,tz=-localNormal.x;             // leikkaussuunta iskun tangentilla
   visual.panels.forEach(function(panel){
     var pos=panel.mesh.geometry.attributes.position, orig=panel.orig;
     var mp=panel.off||panel.mesh.position;
@@ -2820,21 +3034,50 @@ function deformPanels(visual,localPoint,localNormal,strength){
       var vx=ox+mp.x,vy=oy+mp.y,vz=oz+mp.z;
       var dx=vx-localPoint.x,dy=vy-localPoint.y,dz=vz-localPoint.z;
       var d=Math.sqrt(dx*dx+dy*dy+dz*dz);
-      if(d>radius)continue;
-      var fall=Math.pow(1-d/radius,1.6);
-      var push=strength*fall;
-      var buckle=Math.sin(fall*Math.PI)*push*0.72;   // fold ridge rises mid-panel
-      var crumple=Math.sin(i*12.9898)*0.30*push;
-      var nx=pos.getX(i)-localNormal.x*push+crumple
-             +(Math.abs(localNormal.z)>0.5?buckle*0.30*(ox>=0?1:-1):0);
-      var ny=pos.getY(i)-localNormal.y*push*0.85+Math.abs(crumple)*0.4
-             +(Math.abs(localNormal.y)<0.5?buckle*0.65:0);
-      var nz=pos.getZ(i)-localNormal.z*push+crumple*0.6
-             +(Math.abs(localNormal.x)>0.5?buckle*0.30*(oz>=0?1:-1):0);
+      var nx=pos.getX(i),ny=pos.getY(i),nz=pos.getZ(i);
+      if(d<=radius){
+        var fall=Math.pow(1-d/radius,1.5);
+        var push=strength*fall;
+        var along=dx*localNormal.x+dy*localNormal.y+dz*localNormal.z;
+        // harmonikkatate: pelti nousee ja laskee aalloilla iskun akselilla
+        var wave=Math.sin(along*6.5+fall*4.0)*0.20*push;
+        var buckle=Math.sin(fall*Math.PI)*push*0.85;   // taitteen harja nousee
+        var crumple=Math.sin(i*12.9898)*0.34*push;     // epäsäännöllinen rypistys
+        var shear=Math.sin(fall*3.4)*push*0.38*hitSide; // pelti leikkautuu sivulle
+        nx=nx-localNormal.x*(push+wave)+crumple+tx*shear
+           +(Math.abs(localNormal.z)>0.5?buckle*0.34*(ox>=0?1:-1):0);
+        ny=ny-localNormal.y*(push+wave)*0.85+Math.abs(crumple)*0.45
+           +(Math.abs(localNormal.y)<0.5?buckle*0.70:0);
+        nz=nz-localNormal.z*(push+wave)+crumple*0.6+tz*shear
+           +(Math.abs(localNormal.x)>0.5?buckle*0.34*(oz>=0?1:-1):0);
+        changed=true;
+      }
+      if(frameAmt>0.02){
+        // rungon vääntyminen alkumuodosta: keula/perä painuu ja kääntyy,
+        // sivuosumassa katto ja pilarit kallistuvat iskun suuntaan
+        var fx=0,fy=0;
+        if(frontHit){
+          var ff=clamp(vz/(sp.len/2),0,1);
+          fy-=frameAmt*ff*ff*0.55;
+          fx+=frameAmt*ff*hitSide*0.42;
+        }else if(rearHit){
+          var rf=clamp(-vz/(sp.len/2),0,1);
+          fy-=frameAmt*rf*rf*0.48;
+          fx+=frameAmt*rf*hitSide*0.36;
+        }
+        if(sideHit||Math.abs(localPoint.x)>sp.wid*0.30){
+          var roofBase=visual.bodyY+sp.bodyH/2;
+          var roofT=clamp((vy-roofBase)/Math.max(0.3,sp.cabinH),0,1);
+          fx-=hitSide*frameAmt*roofT*0.45;
+          fy-=frameAmt*roofT*0.16;
+        }
+        if(fx||fy){nx+=fx;ny+=fy;changed=true;}
+      }
+      if(!changed&&d>radius)continue;
       var ddx=nx-ox,ddy=ny-oy,ddz=nz-oz;
-      var dl=Math.sqrt(ddx*ddx+ddy*ddy+ddz*ddz), cap=1.05;
+      var dl=Math.sqrt(ddx*ddx+ddy*ddy+ddz*ddz), cap=1.5;
       if(dl>cap){nx=ox+ddx/dl*cap;ny=oy+ddy/dl*cap;nz=oz+ddz/dl*cap;}
-      pos.setXYZ(i,nx,ny,nz);changed=true;
+      pos.setXYZ(i,nx,ny,nz);
     }
     if(changed){pos.needsUpdate=true;panel.mesh.geometry.computeVertexNormals();}
   });
@@ -2843,10 +3086,10 @@ function deformPanels(visual,localPoint,localNormal,strength){
     visual.rebound=visual.panels.map(function(panel){
       var pos=panel.mesh.geometry.attributes.position,orig=panel.orig;
       var target=new Float32Array(pos.count*3);
-      for(var i=0;i<pos.count*3;i++)target[i]=orig[i]+(pos.array[i]-orig[i])*0.68;
+      for(var i=0;i<pos.count*3;i++)target[i]=orig[i]+(pos.array[i]-orig[i])*0.74;
       return {panel:panel,target:target};
     });
-    visual.reboundT=0.6;
+    visual.reboundT=0.7;
   }
 }
 function restorePanels(visual){
@@ -2963,6 +3206,7 @@ function applyMods(visual){
 }
 var pulses={};window.__rawInputs=inputs;
 var playing=false, slowmo=false, camMode=0, menuAngle=0;
+var autoSlowUntil=0; // Versio 8: kova isku hidastaa hetkeksi itse
 /* Pysähdys: orbit-kamera + ulos autosta kävelemään */
 var onFoot=false, stoppedUI=false, orbitActive=false;
 var orbitYaw=0, orbitPitch=0.38, orbitDist=11;
@@ -3003,14 +3247,17 @@ function makePlayer(){
   resetDamage();
   placeAtSpawn(false);
 }
-function crackGlass(visual,worldPos){
-  if(!visual||visual.cracked)return;
-  visual.cracked=true;
+function crackGlass(visual,worldPos,hard){
+  // Versio 8: vaihe 1 lasi särkyy, vaihe 2 se hajoaa lähes kokonaan
+  if(!visual)return;
+  var stage=hard?2:1;
+  if((visual.cracked||0)>=stage)return;
+  visual.cracked=stage;
   visual.glassMat.map=crackTex;
-  visual.glassMat.color.setHex(0xd6ecf6);
-  visual.glassMat.opacity=0.94;
+  visual.glassMat.color.setHex(stage>=2?0xeaf7fd:0xd6ecf6);
+  visual.glassMat.opacity=stage>=2?0.34:0.94;
   visual.glassMat.needsUpdate=true;
-  if(worldPos)burst(worldPos,new THREE.Vector3(0,1,0),22,0xbfe6ff,7);
+  if(worldPos)burst(worldPos,new THREE.Vector3(0,1,0),stage>=2?38:22,0xbfe6ff,stage>=2?9:7);
 }
 function restoreVisual(visual){
   restorePanels(visual);
@@ -3021,14 +3268,14 @@ function restoreVisual(visual){
     if(p.homeRot)p.mesh.rotation.copy(p.homeRot);else p.mesh.rotation.set(0,0,0);
     p.mesh.scale.set(1,1,1);p.mesh.visible=true;
   });
-  visual.fold={hood:0,trunk:0,doorL:0,doorR:0};visual.rebound=null;visual.foldToasted=false;
+  visual.fold={hood:0,trunk:0,doorL:0,doorR:0};visual.foldTwist={hood:0,trunk:0,doorL:0,doorR:0};visual.rebound=null;visual.foldToasted=false;
   if(visual===player){openState={doors:false,hood:false,trunk:false};syncOpenBtns();}
   visual.wheels.forEach(function(w){
     if(!w.attached)visual.group.add(w.group);
-    w.attached=true;w.bent=0;w.group.position.copy(w.home);w.group.rotation.set(0,0,0);w.group.visible=true;
+    w.attached=true;w.bent=0;w.flat=false;w.group.position.copy(w.home);w.group.rotation.set(0,0,0);w.group.visible=true;
   });
   if(visual.cracked){
-    visual.cracked=false;
+    visual.cracked=0;
     visual.glassMat.map=null;
     visual.glassMat.color.setHex(0x39586b);
     visual.glassMat.opacity=0.42;
@@ -3062,13 +3309,14 @@ function syncPlayerMesh(dt){
   player.wheels.forEach(function(w){
     if(!w.attached)return;
     w.spin.rotation.x+=fwdSpeed*dt/spec.wheelR;
-    w.group.rotation.y=w.front?P.steer*0.55:0;
+    w.group.rotation.y=(w.front?P.steer*0.55:0)+(w.bent?w.bent*0.38:0); // Versio 8: vääntynyt rengas harittaa
     w.group.rotation.z=w.bent;
+    w.group.rotation.x=w.bent?Math.sin(w.spin.rotation.x)*w.bent*0.5:0;  // Versio 8: rengas vatkaa ajaessa
     // jousituksen liike kulmissa: kori keinuu, pyörät seuraavat tietä
     var travel=clamp(-P.susp*0.55+(w.front?-P.pitch:P.pitch)*spec.len*0.16
       +(w.side>0?P.roll:-P.roll)*spec.wid*0.14,-0.17,0.17);
     w.group.position.y=w.home.y+travel;
-    var squash=clamp(0.016+Math.max(0,-P.susp)*0.20+Math.abs(travel)*0.10,0.01,0.07);
+    var squash=clamp(0.016+Math.max(0,-P.susp)*0.20+Math.abs(travel)*0.10,0.01,0.07)+(w.flat?0.20:0); // puhjennut rengas litteänä
     var bs=w.baseScale||1;
     w.group.scale.set(bs,bs*(1-squash),bs); // rengas litistyy kuorman alla
   });
@@ -3153,18 +3401,22 @@ function syncPlayerMesh(dt){
     if(ob.hood&&ob.hood.part.attached){
       var hoodTarget=-(openState.hood?0.88:0)-player.fold.hood;
       ob.hood.pivot.rotation.x+=(hoodTarget-ob.hood.pivot.rotation.x)*kOpen;
+      ob.hood.pivot.rotation.z=(player.foldTwist?player.foldTwist.hood:0); // Versio 8: pelti kierossa
     }
     if(ob.trunk&&ob.trunk.part.attached){
       var trunkTarget=(openState.trunk?0.82:0)+player.fold.trunk;
       ob.trunk.pivot.rotation.x+=(trunkTarget-ob.trunk.pivot.rotation.x)*kOpen;
+      ob.trunk.pivot.rotation.z=(player.foldTwist?player.foldTwist.trunk:0);
     }
     if(ob.doorL&&ob.doorL.part.attached){
       var dlTarget=-(openState.doors?0.98:0)-player.fold.doorL;
       ob.doorL.pivot.rotation.y+=(dlTarget-ob.doorL.pivot.rotation.y)*kOpen;
+      ob.doorL.pivot.rotation.z=player.fold.doorL*0.20+(player.foldTwist?player.foldTwist.doorL*0.3:0); // ovi roikkuu
     }
     if(ob.doorR&&ob.doorR.part.attached){
       var drTarget=(openState.doors?0.98:0)+player.fold.doorR;
       ob.doorR.pivot.rotation.y+=(drTarget-ob.doorR.pivot.rotation.y)*kOpen;
+      ob.doorR.pivot.rotation.z=-player.fold.doorR*0.20-(player.foldTwist?player.foldTwist.doorR*0.3:0);
     }
   }
   player.parts.forEach(function(pt){
@@ -3209,6 +3461,9 @@ function syncPlayerMesh(dt){
     P.flex=clamp(P.flex+P.flexVel*adt,-0.05,0.05);
     player.group.scale.set(1+P.flex*0.7,1-P.flex,1+P.flex*0.4);
   }
+  // Versio 8: elävä taustapeili päivittyy sisäkuvassa ~8 kertaa sekunnissa
+  mirrorT-=adt;
+  if(mirrorT<=0){mirrorT=(camMode===1&&playing)?0.12:0.3;drawMirror();}
   sunLight.position.set(P.pos.x+60,90,P.pos.z+30);
   sunLight.target.position.copy(P.pos);
 }
@@ -3682,6 +3937,14 @@ function updateDmgUI(){
   [["barBody",dmg.body],["barEngine",dmg.engine],["barTires",dmg.tires]].forEach(function(b){
     var el=$(b[0]);el.style.width=clamp(b[1],0,100)+"%";el.style.background=barColor(b[1]);
   });
+  var dz=$("dmgZone");
+  if(dz){
+    var zones=[["Etupää",zoneDmg.front],["Perä",zoneDmg.rear],
+      ["Vasen kylki",zoneDmg.left],["Oikea kylki",zoneDmg.right],
+      ["Katto",zoneDmg.top]];
+    zones.sort(function(a,b){return b[1]-a[1];});
+    dz.textContent=tot<3?"Auto ehjä ✨":(zones[0][1]>18?"💥 "+zones[0][0]+" rutussa "+Math.round(zones[0][1])+"%":"💥 Pientä naarmua");
+  }
   if(tot>=70)completeTask("total");
   return tot;
 }
@@ -3726,9 +3989,18 @@ function applyDamage(localPoint,localNormal,impact,normalWorld){
   });
   if(nearWheel||zone==="front"){
     dmg.tires=clamp(dmg.tires+amount*0.9,0,100);
-    if(nearWheel&&impact>7&&nearWheel.attached){
-      if(impact>11.5)detachWheel(nearWheel,normalWorld,1);
-      else if(nearWheel.bent===0){nearWheel.bent=rand(0.22,0.4)*(nearWheel.side>0?1:-1);toast("🛞 Rengas vääntyi — ohjaus vetää!");}
+    if(nearWheel&&impact>5.5&&nearWheel.attached){
+      // Versio 8: rengas vääntyy vaiheittain, puhkeaa ja irtoaa
+      var wasBent=Math.abs(nearWheel.bent||0);
+      if(impact>11.5||(wasBent>0.42&&impact>8))detachWheel(nearWheel,normalWorld,1);
+      else{
+        nearWheel.bent=clamp((nearWheel.bent||0)+rand(0.16,0.30)*(nearWheel.side>0?1:-1),-0.58,0.58);
+        if(impact>8.8&&!nearWheel.flat){
+          nearWheel.flat=true;
+          toast("🛞💨 Rengas puhkesi! Auto vatkaa ja kipinöi — korjaa 🔧");
+          addScore(70,"Rengas puhkesi!");
+        }else if(wasBent===0)toast("🛞 Rengas vääntyi — ohjaus vetää ja auto vatkaa!");
+      }
     }
   }
   // parts FOLD first; they only tear off on really hard, repeated hits
@@ -3739,8 +4011,12 @@ function applyDamage(localPoint,localNormal,impact,normalWorld){
     var roofPart=player.parts.filter(function(p){return p.zone==="top"&&p.attached;})[0];
     if(roofPart)detachPart(roofPart,normalWorld,1.1);
   }
-  if(impact>8.5&&!player.cracked){
-    crackGlass(player,new THREE.Vector3(P.pos.x,P.pos.y+1.1,P.pos.z));
+  if(impact>13.5&&(player.cracked||0)<2){
+    crackGlass(player,new THREE.Vector3(P.pos.x,P.pos.y+1.1,P.pos.z),true);
+    toast("🪟💥 Lasit hajosivat kokonaan!");
+    addScore(80,"Lasit hajalla!");
+  }else if(impact>8.5&&(player.cracked||0)<1){
+    crackGlass(player,new THREE.Vector3(P.pos.x,P.pos.y+1.1,P.pos.z),false);
     toast("🪟 Lasit särkyivät!");
     addScore(50,"Lasit säpäleinä!");
   }
@@ -3778,12 +4054,24 @@ function applyDamage(localPoint,localNormal,impact,normalWorld){
       pt.bend=clamp(pt.bend+foldAmt*(zone==="top"?0.9:0.45),0,0.85);
     }
   });
+  // Versio 8: luukut vääntyvät kieroon iskun puolen mukaan
+  var twistSign=localPoint.x>=0?1:-1;
+  if(zone==="front")player.foldTwist.hood=clamp(player.foldTwist.hood+twistSign*foldAmt*0.55,-0.6,0.6);
+  if(zone==="rear")player.foldTwist.trunk=clamp(player.foldTwist.trunk+twistSign*foldAmt*0.55,-0.6,0.6);
+  if(zone==="left")player.foldTwist.doorL=clamp(player.foldTwist.doorL+foldAmt*0.4,0,0.5);
+  if(zone==="right")player.foldTwist.doorR=clamp(player.foldTwist.doorR+foldAmt*0.4,0,0.5);
+  // Versio 8: kova isku käynnistää hidastuksen itse — näet pellin rutistuvan
+  if(impact>=12.5&&!slowmo&&playing){
+    autoSlowUntil=performance.now()+1400;
+    toast("🐌 HIDASTUS — katso pelti rutistua kuin BeamNG:ssä!",1600);
+  }
+  if(impact>9)setTimeout(function(){crashSound(impact*0.32);},300); // pelti narisee vielä iskun jälkeen
   if(foldAmt>0.4&&!player.foldToasted){
     player.foldToasted=true;
     toast("🫠 Pelti taittuu kuin oikeassa BeamNG:ssä! Korjaa 🔧-napilla",2200);
   }
   P.flexVel+=clamp(impact*0.012,0,0.35);
-  deformPanels(player,localPoint,localNormal,clamp((impact-1.2)*0.09,0.08,1.0));
+  deformPanels(player,localPoint,localNormal,clamp((impact-1.2)*0.105,0.08,1.35));
   var hitPos=new THREE.Vector3(P.pos.x+localPoint.x*Math.cos(P.yaw)+localPoint.z*Math.sin(P.yaw),
         P.pos.y+localPoint.y,P.pos.z-localPoint.x*Math.sin(P.yaw)+localPoint.z*Math.cos(P.yaw));
   burst(hitPos,normalWorld,Math.round(clamp(impact*2.2,5,34)),impact>9?0xffa63d:0xd8dee6,impact);
@@ -3937,7 +4225,7 @@ function collide(dt){
           var lp=new THREE.Vector3((pt.x-o.x)*pr.x+(pt.z-o.z)*pr.z,0.65,(pt.x-o.x)*pf.x+(pt.z-o.z)*pf.z);
           lp.x=clamp(lp.x,-o.spec.wid/2,o.spec.wid/2);lp.z=clamp(lp.z,-o.spec.len/2,o.spec.len/2);
           var ln=new THREE.Vector3(-nx*pr.x-nz*pr.z,0,-nx*pf.x-nz*pf.z).normalize();
-          if(relImpact>8.5)crackGlass(o.visual,new THREE.Vector3(o.x,1.1,o.z));
+          if(relImpact>8.5)crackGlass(o.visual,new THREE.Vector3(o.x,1.1,o.z),relImpact>12.5);
           deformPanels(o.visual,lp,ln,clamp((relImpact-1.2)*0.08,0.06,0.9));
           o.dmg=clamp(o.dmg+(relImpact-1.6)*3.2/o.spec.strength,0,100);
           addScore(Math.round(relImpact*6),"Romutus!");
@@ -3962,9 +4250,15 @@ function collide(dt){
         var restitution=impact<2.5?0.16:0.03;
         P.vel.addScaledVector(normal,impact*(1+restitution));
         if(impact>2.5)dampTangent(normal,impact>9?0.30:0.16);
-        P.yawVel+=clamp((relz*nx-relx*nz)*impact*0.032/effMass(),-1.0,1.0);
-        P.rollVel+=localNormal.x*impact*0.013;
-        P.pitchVel+=-localNormal.z*impact*0.010;
+        P.yawVel+=clamp((relz*nx-relx*nz)*impact*0.040/effMass(),-1.3,1.3);
+        P.rollVel+=localNormal.x*impact*0.020;
+        P.pitchVel+=-localNormal.z*impact*0.016;
+        // Versio 8: seinää vasten raapiminen kipinöi ja kirskuu
+        var tangSpd=Math.hypot(P.vel.x-normal.x*P.vel.dot(normal),P.vel.z-normal.z*P.vel.dot(normal));
+        if(tangSpd>6&&sndReady){
+          o.lastSndT=simTime;crashSound(2.6);
+          burst(new THREE.Vector3(pt.x,0.7,pt.z),normal,10,0xffd166,5);
+        }
         if(impact>2.2&&dmgReady){
           o.lastDmgT=simTime;
           applyDamage(localPoint,localNormal,impact,normal);
@@ -4193,6 +4487,36 @@ function stepPhysics(dt){
     if(Math.abs(fwdSpeed)<1.5&&!stepPhysics._flipHint){stepPhysics._flipHint=true;toast("🙃 Auto on kyljellään! Paina F tai 🔧 korjataksesi.",3400);}
   }else stepPhysics._flipHint=false;
 
+  // Versio 8: katto/kylki hankaa maahan — kipinät, kitka ja kattovaurio
+  if(P.grounded&&(onSide||flipped)){
+    var slideSpd=Math.hypot(P.vel.x,P.vel.z);
+    if(slideSpd>2.5){
+      P.vel.x*=Math.pow(0.35,dt);P.vel.z*=Math.pow(0.35,dt);
+      stepPhysics._roofT=(stepPhysics._roofT||0)-dt;
+      if(stepPhysics._roofT<=0){
+        stepPhysics._roofT=0.16;
+        burst(new THREE.Vector3(P.pos.x,0.5,P.pos.z),new THREE.Vector3(0,1,0),12,0xffd166,6);
+        crashSound(3.2);
+        zoneDmg.top=clamp(zoneDmg.top+4,0,100);
+        dmg.body=clamp(dmg.body+1.6,0,100);
+        deformPanels(player,new THREE.Vector3(0,spec.bodyH+spec.cabinH,0),
+          new THREE.Vector3(0,1,0),0.22);
+        updateDmgUI();
+      }
+    }
+  }
+  // Versio 8: puhjennut/vääntynyt rengas kipinöi vauhdissa
+  stepPhysics._flatT=(stepPhysics._flatT||0)-dt;
+  if(P.grounded&&Math.abs(fwdSpeed)>6&&stepPhysics._flatT<=0){
+    var badWheel=player.wheels.filter(function(w){return w.attached&&(w.flat||Math.abs(w.bent||0)>0.4);})[0];
+    if(badWheel){
+      stepPhysics._flatT=0.14;
+      burst(new THREE.Vector3(P.pos.x+r.x*badWheel.home.x+f.x*badWheel.home.z,0.25,
+        P.pos.z+r.z*badWheel.home.x+f.z*badWheel.home.z),
+        new THREE.Vector3(0,1,0),7,0xffd166,4.5);
+      P.shake=Math.min(0.6,P.shake+0.05);
+    }
+  }
   // suspension bounce
   P.suspVel+=(-P.susp*90-P.suspVel*11)*dt;
   P.susp=clamp(P.susp+P.suspVel*dt,-0.22,0.12);
@@ -4643,8 +4967,7 @@ function setCam(mode){
 function cycleCam(){setCam((camMode+1)%5);}
 function toggleSlow(){
   slowmo=!slowmo;
-  $("slowBtn").classList.toggle("on",slowmo);
-  $("slowTag").classList.toggle("hidden",!slowmo);
+  if(!slowmo)autoSlowUntil=0;
   if(slowmo)toast("🐌 Hidastus päällä — katso pelti rypistyä!",1800);
 }
 /* ---- Versio 3: vilkut, luukut, minimap, nappikoko ---- */
@@ -5152,7 +5475,13 @@ function frame(now){
     var dtReal=Math.min(0.05,(now-lastT)/1000);lastT=now;
     fpsCount++;fpsT+=dtReal;
     if(fpsT>=0.5){$("fps").textContent=Math.round(fpsCount/fpsT)+" FPS";fpsCount=0;fpsT=0;}
-    var scale=slowmo?0.22:1;
+    var autoSlow=now<autoSlowUntil; // Versio 8: auto-hidastus kovassa iskussa
+    var scale=(slowmo||autoSlow)?0.18:1;
+    if(frame._slowShown!==(slowmo||autoSlow)){
+      frame._slowShown=(slowmo||autoSlow);
+      $("slowTag").classList.toggle("hidden",!(slowmo||autoSlow));
+      $("slowBtn").classList.toggle("on",slowmo||autoSlow);
+    }
     var dt=dtReal*scale;
     var info={fwdSpeed:0,latSpeed:0,drifting:false};
     if(playing){
@@ -5234,6 +5563,9 @@ window.BEAM={P:P,inputs:inputs,start:startPlay,setCam:setCam,getCam:function(){r
   cars:CARS,camera:camera,
   getSpec:function(){return spec;},
   getLayout:function(){return driverLayout(spec);},
+  getZone:function(){return zoneDmg;},
+  crash:function(impact,side){applyDamage(new THREE.Vector3(side||0.4,0.7,spec.len/2),new THREE.Vector3(0,0,-1),impact||16,new THREE.Vector3(0,0,-1));return dmg;},
+  repair:repairCar,
   selectCar:function(id){for(var i=0;i<CARS.length;i++)if(CARS[i].id===id){spec=CARS[i];carColor=CARS[i].color;makePlayer();return spec.name;}return null;}};
 </script>
 </body>

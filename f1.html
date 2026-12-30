@@ -126,11 +126,19 @@
   .seg button.sel{background:#e10600;border-color:#ff6b64}
   /* boss drivers */
   .bossRow{display:flex;gap:6px}
+  /* cockpit (sisäkulma): subtle visor vignette, centre stays free;
+     the car's own dashboard replaces the DOM speedo */
+  #visor{position:fixed;inset:0;z-index:4;pointer-events:none;display:none;
+    background:radial-gradient(ellipse 92% 88% at 50% 46%,transparent 58%,rgba(2,4,10,.38) 88%,rgba(0,0,0,.72) 100%)}
+  #visor::before{content:"";position:absolute;inset:0;
+    background:linear-gradient(112deg,transparent 62%,rgba(190,220,255,.07) 74%,transparent 86%)}
+  body.cockpit #visor{display:block}
+  body.cockpit #speedo{display:none}
   .bossCard{flex:1;border:1px solid rgba(255,210,63,.65);border-radius:12px;
     background:linear-gradient(160deg,rgba(90,64,0,.5),rgba(20,16,4,.55));
-    padding:8px 10px;line-height:1.25;min-width:0}
-  .bossCard .bTop{font-size:10.5px;font-weight:900;letter-spacing:1.6px;color:#ffd23f}
-  .bossCard .bName{font-size:16.5px;font-weight:900;font-style:italic;white-space:nowrap;
+    padding:8px 8px;line-height:1.25;min-width:0}
+  .bossCard .bTop{font-size:9.5px;font-weight:900;letter-spacing:1.1px;color:#ffd23f;white-space:nowrap}
+  .bossCard .bName{font-size:15px;font-weight:900;font-style:italic;white-space:nowrap;
     overflow:hidden;text-overflow:ellipsis}
   .bossCard .bSub{font-size:11.5px;font-weight:700;color:#e8ddba}
   .bossCard .bStripe{height:5px;border-radius:3px;margin-top:6px}
@@ -196,12 +204,13 @@
 </head>
 <body>
 <div id="game"></div>
+<div id="visor"></div>
 
 <button id="rotateHint">📱 FULLSCREEN SIDEWAYS</button>
 
 <div id="hud" class="hidden">
   <div id="topbar">
-    <div class="plate" id="raceInfo"><span class="pos" id="posTxt">P8/8</span> · <span id="lapTxt">LAP 1/3</span>
+    <div class="plate" id="raceInfo"><span class="pos" id="posTxt">P9/9</span> · <span id="lapTxt">LAP 1/3</span>
       <small id="timeTxt">0:00.0 · BEST --:--.-</small></div>
     <div id="msg"></div>
     <div id="topBtns">
@@ -231,9 +240,9 @@
 
 <div class="overlay" id="menu">
   <div class="panel">
-    <div class="kicker">FORMULA 1 · VERSIO 6</div>
+    <div class="kicker">FORMULA 1 · VERSIO 7</div>
     <h1>F1 <span>GRAND PRIX</span></h1>
-    <p class="sub">4 Grands Prix, 7 AI rivals at the same speed as you, live rank tower. Beat the two 👑 boss drivers on the front row — use DRS on the straights, don't bin it in the barriers.</p>
+    <p class="sub">4 Grands Prix, 8 AI rivals at the same speed as you, live rank tower. Beat the three 👑 boss drivers — Leclerc, Verstappen and Muse 🤖 — use DRS on the straights, don't bin it in the barriers.</p>
 
     <div class="rowLabel">YOUR CAR</div>
     <div class="swatches" id="swatches"></div>
@@ -263,19 +272,25 @@
     <div class="rowLabel">👑 BOSS DRIVERS</div>
     <div class="bossRow">
       <div class="bossCard">
-        <div class="bTop">👑 BOSS 1 · STARTS P1</div>
-        <div class="bName">Charles Leclerc</div>
-        <div class="bSub">#16 · fastest AI on the grid</div>
+        <div class="bTop">👑 BOSS 1 · P1</div>
+        <div class="bName">Leclerc</div>
+        <div class="bSub">#16 · fastest AI</div>
         <div class="bStripe" style="background:linear-gradient(90deg,#e10600,#ffd23f)"></div>
       </div>
       <div class="bossCard">
-        <div class="bTop">👑 BOSS 2 · STARTS P2</div>
-        <div class="bName">Max Verstappen</div>
-        <div class="bSub">#1 · aggressive overtaker</div>
+        <div class="bTop">👑 BOSS 2 · P2</div>
+        <div class="bName">Verstappen</div>
+        <div class="bSub">#1 · aggressive</div>
         <div class="bStripe" style="background:linear-gradient(90deg,#1b2a6b,#ff8000)"></div>
       </div>
+      <div class="bossCard">
+        <div class="bTop">👑 BOSS 3 · P3</div>
+        <div class="bName">Muse 🤖</div>
+        <div class="bSub">#AI · beat me! 🤣</div>
+        <div class="bStripe" style="background:linear-gradient(90deg,#1f2937,#39ff6a)"></div>
+      </div>
     </div>
-    <div class="aiNote">⚖️ Same speed for everyone: your car now has the exact same top speed (308 km/h, DRS 331), acceleration and braking as the boss cars — win with driving! Bosses wear gold helmets with a 👑 name tag.</div>
+    <div class="aiNote">⚖️ Same speed for everyone: your car has the exact same top speed (308 km/h, DRS 331), acceleration and braking as the boss cars — win with driving! Bosses wear gold helmets with a 👑 name tag. 📷 COCKPIT (sisäkulma) now has a real steering wheel, gloves and a live dashboard!</div>
 
     <div class="rowLabel">GRAPHICS</div>
     <div class="seg" id="qualSeg">
@@ -293,7 +308,7 @@
     <div id="menuBest"></div>
     <button class="bigBtn" id="raceBtn">⏳ LOADING…</button>
     <button class="ghostBtn" id="fsBtn2">📱 FULLSCREEN SIDEWAYS</button>
-    <p class="howto">◀ ▶ steer · GAS / BRAKE · DRS when green · 📷 camera.
+    <p class="howto">◀ ▶ steer · GAS / BRAKE · DRS when green · 📷 camera: chase / cockpit (sisäkulma) / TV.
       Keys: WASD / arrows, Space = DRS, C = camera.</p>
   </div>
 </div>
@@ -1225,15 +1240,15 @@ function buildF1(color,accent,detail){
       add(new THREE.BoxGeometry(0.03,0.035,0.5),darkMetal,sd*0.47,0.72-lv*0.07,-1.05-lv*0.05);
   });
   /* cockpit, halo, driver */
-  add(new THREE.BoxGeometry(0.78,0.30,1.25),darkMetal,0,0.78,0.18);
+  add(new THREE.BoxGeometry(0.72,0.18,1.15),darkMetal,0,0.70,0.12); /* open cockpit tub */
   var helmet=add(new THREE.SphereGeometry(0.27,18,14),
     stdMat({color:accent,roughness:.18,metalness:.3,envMapIntensity:1.4,
       roughnessMap:carbonRough}),0,0.98,0.05);
-  add(new THREE.BoxGeometry(0.4,0.13,0.1),
+  var visorMesh=add(new THREE.BoxGeometry(0.4,0.13,0.1),
     stdMat({color:0x10131f,roughness:.08,metalness:.9,envMapIntensity:1.8}),0,1.0,0.27);
   var halo=add(new THREE.TorusGeometry(0.52,0.062,9,22,Math.PI),titaniumMat,0,1.02,0.22,0,0,0,true);
   halo.rotation.set(0.25,0,0);halo.scale.set(1,1,1.5);
-  add(new THREE.CylinderGeometry(0.05,0.05,0.62,7),titaniumMat,0,0.95,0.78,0.7);
+  add(new THREE.CylinderGeometry(0.028,0.028,0.62,7),carbonMat,0,0.95,0.82,0.7);
   [-1,1].forEach(function(sd){ /* halo rear mounts */
     add(new THREE.CylinderGeometry(0.04,0.04,0.5,6),titaniumMat,sd*0.48,0.92,-0.28,0.9,0,sd*0.25)});
   /* airbox + shark fin + engine cover */
@@ -1311,12 +1326,13 @@ function buildF1(color,accent,detail){
     mesh.castShadow=true;mesh.receiveShadow=true;car.add(mesh);
   });
   car.userData={wheels:wheels,frontPivots:frontPivots,drsFlap:drsFlap,
-    rainLight:rainLight,flame:flame,paint:paint,accentMat:accentMat,helmet:helmet};
+    rainLight:rainLight,flame:flame,paint:paint,accentMat:accentMat,helmet:helmet,visor:visorMesh};
   return car;
 }
 
 /* racers: pace = speed bonus over the difficulty base, aggro = overtaking bite.
-   Boss 1 Charles Leclerc is the fastest AI, Boss 2 Max Verstappen next. */
+   Boss 1 Charles Leclerc fastest, Boss 2 Max Verstappen next, Boss 3 Muse 🤖
+   (Aku's own AI) close behind with the smartest overtaking on the grid. */
 var LIVERIES=[
   {name:"YOU",full:"You",color:0xa31621,accent:0x2e3440,pace:0,aggro:0},
   {name:"LEC",full:"Charles Leclerc",color:0xd40000,accent:0xffd23f,boss:1,pace:0.058,aggro:1.5},
@@ -1325,7 +1341,8 @@ var LIVERIES=[
   {name:"PIA",full:"Oscar Piastri",color:0xf47600,accent:0x1b2a6b,pace:0.019,aggro:0.9},
   {name:"HAM",full:"Lewis Hamilton",color:0x00a19c,accent:0xc0c6d4,pace:0.015,aggro:0.9},
   {name:"RUS",full:"George Russell",color:0x27f4d2,accent:0x111111,pace:0.010,aggro:0.8},
-  {name:"ALO",full:"Fernando Alonso",color:0x006f62,accent:0xcedc00,pace:0.006,aggro:0.8}
+  {name:"ALO",full:"Fernando Alonso",color:0x006f62,accent:0xcedc00,pace:0.006,aggro:0.8},
+  {name:"MUSE",full:"Muse",color:0x1f2937,accent:0x39ff6a,boss:3,pace:0.042,aggro:1.65}
 ];
 /* floating 👑 name tag so you can spot a boss car on track */
 function bossTag(liv){
@@ -1338,24 +1355,28 @@ function bossTag(liv){
     g.lineWidth=7;g.strokeStyle="#ffd23f";g.strokeRect(6,18,500,92);}
   g.fillStyle="#ffd23f";g.textAlign="center";g.textBaseline="middle";
   g.font="900 52px 'Segoe UI',system-ui,sans-serif";
-  g.fillText("👑"+liv.boss+" "+liv.full.split(" ")[1].toUpperCase(),256,66);
+  g.fillText("👑"+liv.boss+" "+(liv.full.split(" ")[1]||liv.full).toUpperCase()+(liv.boss===3?" 🤖":""),256,66);
   var tex=new THREE.CanvasTexture(c);tex.anisotropy=4;
   var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,
     depthTest:false,opacity:.96}));
-  sp.scale.set(5.6,1.4,1);sp.position.y=2.75;sp.renderOrder=9;
+  sp.scale.set(4.6,1.15,1);sp.position.y=2.6;sp.renderOrder=9;
   return sp;
 }
 var racers=[];
 function makeRacers(){
   racers.forEach(function(r){scene.remove(r.car)});
   racers=[];
-  for(var i=0;i<8;i++){
+  for(var i=0;i<LIVERIES.length;i++){
     var liv=LIVERIES[i];
     var car=buildF1(liv.color,liv.accent,i===0);scene.add(car);
     if(liv.boss){ /* gold helmet + crown tag mark the bosses */
       car.userData.helmet.material.color.setHex(0xffd23f);
       car.userData.helmet.material.metalness=0.85;
       car.add(bossTag(liv));
+      if(liv.boss===3){ /* Muse 🤖: green rain light + green exhaust flame */
+        car.userData.rainLight.material.emissive.setHex(0x39ff6a);
+        car.userData.flame.material.color.setHex(0x39ff6a);
+      }
     }
     racers.push({i:i,name:liv.name,full:liv.full,boss:liv.boss||0,
       pace:liv.pace,aggro:liv.aggro,car:car,isPlayer:i===0,
@@ -1366,6 +1387,233 @@ function makeRacers(){
 }
 makeRacers();
 var player=racers[0];
+var museRacer=racers[racers.length-1]; /* 👑3 Muse 🤖 */
+/* ================= realistic cockpit (sisäkulma) =================
+   Player-only interior: F1 steering wheel that really turns with your
+   steering, gloves + arms that follow the wheel, live dashboard display
+   (gear / speed / RPM / DRS / gap to Muse), shift-light LEDs, buttons
+   and rotaries, padded cockpit sides, headrest, belts, mirror glass and
+   a wind deflector. Visible from chase/TV/menu too; in cockpit view your
+   own helmet is hidden and the camera sits at the driver's eyes. */
+var cockpitRig=new THREE.Group();player.car.add(cockpitRig);
+var padMat=stdMat({color:0x15171d,roughness:.95,metalness:0});
+var gloveMat=stdMat({color:0x101216,roughness:.82,metalness:.05});
+var mirrorGlassMat=new THREE.MeshStandardMaterial({color:0xbfd9e8,roughness:.05,
+  metalness:1,envMapIntensity:2.4});
+function cAdd(geo,mat,x,y,z,rx,ry,rz,parent){
+  var m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);
+  m.rotation.set(rx||0,ry||0,rz||0);m.castShadow=false;m.receiveShadow=false;
+  (parent||cockpitRig).add(m);return m;
+}
+(function buildCockpit(){
+  var paint=player.car.userData.paint,accent=player.car.userData.accentMat;
+  /* driver torso in team suit + belts (shoulders emerge from the tub) */
+  var torso=cAdd(new THREE.SphereGeometry(0.34,16,12),paint,0,0.80,-0.16);
+  torso.scale.set(1.15,0.78,1.0);
+  [-1,1].forEach(function(sd){
+    cAdd(new THREE.BoxGeometry(0.09,0.025,0.52),accent,sd*0.14,0.95,-0.02,0.55);
+  });
+  cAdd(new THREE.BoxGeometry(0.13,0.05,0.05),titaniumMat,0,0.87,0.13);
+  /* padded headrest + side head pads + cockpit side padding */
+  cAdd(new THREE.BoxGeometry(0.54,0.36,0.16),padMat,0,1.00,-0.36);
+  [-1,1].forEach(function(sd){
+    cAdd(new THREE.BoxGeometry(0.12,0.27,0.44),padMat,sd*0.37,1.00,-0.12);
+    var side=cAdd(new THREE.BoxGeometry(0.14,0.23,1.30),padMat,sd*0.44,0.84,0.12);
+    side.rotation.z=-sd*0.10;
+    /* mirror glass facing the driver */
+    cAdd(new THREE.PlaneGeometry(0.24,0.11),mirrorGlassMat,sd*0.74,0.94,0.766,
+      0,Math.PI+sd*0.18,0);
+  });
+  /* small transparent wind deflector ahead of the cockpit */
+  var defl=cAdd(new THREE.PlaneGeometry(0.72,0.17),
+    new THREE.MeshStandardMaterial({color:0xbfe3ff,transparent:true,opacity:0.14,
+      roughness:.08,metalness:.4,side:THREE.DoubleSide,depthWrite:false}),
+    0,0.90,0.94,-0.5);
+  defl.renderOrder=4;
+  cAdd(new THREE.BoxGeometry(0.72,0.035,0.04),carbonMat,0,0.83,0.98,-0.5);
+  /* steering column */
+  cAdd(new THREE.CylinderGeometry(0.035,0.04,0.48,8),darkMetal,0,0.81,0.90,1.29);
+})();
+/* --- steering wheel group (turns with your steering) --- */
+var wheelGroup=new THREE.Group();
+wheelGroup.position.set(0,0.845,0.68);wheelGroup.rotation.x=-0.28;
+cockpitRig.add(wheelGroup);
+var shiftLeds=[],gloveAnchors=[],armLimbs=[];
+var dashCanvas=document.createElement("canvas");dashCanvas.width=512;dashCanvas.height=288;
+var dashCtx=dashCanvas.getContext("2d");
+var dashTex=new THREE.CanvasTexture(dashCanvas);
+dashTex.colorSpace=THREE.SRGBColorSpace;dashTex.anisotropy=4;
+(function buildWheel(){
+  var paint=player.car.userData.paint,accent=player.car.userData.accentMat;
+  /* carbon rim: top/bottom bars + side grips */
+  cAdd(new THREE.BoxGeometry(0.56,0.07,0.045),gloveMat,0,0.155,0,0,0,0,wheelGroup);
+  cAdd(new THREE.BoxGeometry(0.50,0.07,0.045),gloveMat,0,-0.165,0,0,0,0,wheelGroup);
+  [-1,1].forEach(function(sd){
+    var grip=cAdd(new THREE.CylinderGeometry(0.037,0.037,0.31,10),gloveMat,
+      sd*0.285,0,0,0,0,sd*0.10,wheelGroup);
+    [-0.09,0.09].forEach(function(gy){
+      cAdd(new THREE.TorusGeometry(0.040,0.009,6,14),accent,
+        sd*0.285-sd*gy*0.10,gy,0,Math.PI/2,0,0,wheelGroup);
+    });
+    /* paddle shifters behind the wheel */
+    cAdd(new THREE.BoxGeometry(0.17,0.075,0.015),carbonMat,sd*0.24,0.07,0.05,
+      0,sd*0.25,0,wheelGroup);
+    /* glove gripping the rim + cuff */
+    var glove=cAdd(new THREE.SphereGeometry(0.078,14,11),gloveMat,
+      sd*0.285,0.01,-0.015,0,0,0,wheelGroup);
+    glove.scale.set(0.95,1.3,1.2);
+    cAdd(new THREE.SphereGeometry(0.045,10,8),gloveMat,sd*0.225,-0.03,-0.05,
+      0,0,0,wheelGroup); /* thumb */
+    cAdd(new THREE.BoxGeometry(0.10,0.035,0.02),paint,sd*0.285,0.055,-0.085,
+      0,0,0,wheelGroup); /* team stripe on glove back */
+    cAdd(new THREE.CylinderGeometry(0.066,0.072,0.11,10),accent,
+      sd*0.285,-0.115,-0.03,0,0,sd*0.10,wheelGroup); /* cuff */
+    var anchor=new THREE.Object3D();anchor.position.set(sd*0.285,-0.10,-0.03);
+    wheelGroup.add(anchor);
+    gloveAnchors.push({side:sd,anchor:anchor,
+      shoulder:new THREE.Vector3(sd*0.30,0.82,-0.14)});
+  });
+  /* centre hub + live dashboard display facing the driver */
+  cAdd(new THREE.BoxGeometry(0.40,0.24,0.05),carbonMat,0,0,0,0,0,0,wheelGroup);
+  cAdd(new THREE.PlaneGeometry(0.24,0.135),
+    new THREE.MeshBasicMaterial({map:dashTex,toneMapped:false}),
+    0,0.012,-0.028,0,Math.PI,0,wheelGroup);
+  /* coloured buttons either side of the display */
+  var btnCols=[0xe10600,0x39ff6a,0x2e7bff,0xffd23f,0xb45cff,0xf2f2f2];
+  btnCols.forEach(function(col,i){
+    var sd=i<3?-1:1,by=0.085-(i%3)*0.085;
+    cAdd(new THREE.CylinderGeometry(0.019,0.019,0.02,10),
+      new THREE.MeshStandardMaterial({color:col,roughness:.35,metalness:.2,
+        emissive:col,emissiveIntensity:.35}),
+      sd*0.168,by,-0.028,Math.PI/2,0,0,wheelGroup);
+  });
+  /* rotary dials under the display */
+  [-1,1].forEach(function(sd){
+    cAdd(new THREE.CylinderGeometry(0.034,0.034,0.032,14),darkMetal,
+      sd*0.115,-0.105,-0.03,Math.PI/2,0,0,wheelGroup);
+    cAdd(new THREE.BoxGeometry(0.010,0.026,0.012),
+      new THREE.MeshStandardMaterial({color:sd<0?0xffd23f:0x39ff6a,
+        emissive:sd<0?0xffd23f:0x39ff6a,emissiveIntensity:.8}),
+      sd*0.115,-0.082,-0.048,0,0,0,wheelGroup);
+  });
+  /* shift-light LEDs across the top bar */
+  var ledCols=[0x39ff6a,0x39ff6a,0xffd23f,0xffd23f,0xff2020,0xff2020,0x2e7bff];
+  ledCols.forEach(function(col,i){
+    var m=new THREE.MeshStandardMaterial({color:0x111111,roughness:.4,
+      emissive:col,emissiveIntensity:.12});
+    cAdd(new THREE.BoxGeometry(0.038,0.020,0.012),m,-0.18+i*0.06,0.155,-0.028,
+      0,0,0,wheelGroup);
+    shiftLeds.push(m);
+  });
+  /* arms: two segments per side, re-aimed every frame shoulder->elbow->glove */
+  var limbGeo=new THREE.CylinderGeometry(0.045,0.052,1,9);
+  gloveAnchors.forEach(function(ga){
+    ga.upper=cAdd(limbGeo,paint,0,0,0);
+    ga.fore=cAdd(limbGeo,paint,0,0,0);
+    ga.elbow=cAdd(new THREE.SphereGeometry(0.058,10,8),paint,0,0,0);
+  });
+})();
+var _limbDir=new THREE.Vector3(),_limbMid=new THREE.Vector3(),_upAxis=new THREE.Vector3(0,1,0);
+function setLimb(mesh,a,b,thick){
+  _limbDir.copy(b).sub(a);
+  var len=Math.max(_limbDir.length(),0.001);
+  _limbMid.copy(a).add(b).multiplyScalar(0.5);
+  mesh.position.copy(_limbMid);
+  mesh.scale.set(thick,len,thick);
+  mesh.quaternion.setFromUnitVectors(_upAxis,_limbDir.normalize());
+}
+function dashRpm(){
+  var gr=gearAndRpm(Math.max(0,player.speed));
+  if(typeof state!=="undefined"&&state==="countdown"&&
+     typeof input!=="undefined"&&input.gas)return 0.85; /* revving on the grid */
+  return gr.rpm;
+}
+var wheelAngleCur=0;
+function updateCockpit(dt){
+  var speedF=clamp(Math.abs(player.speed)/85,0,1);
+  var target=-steerSmooth*1.85; /* left turn = wheel counter-clockwise for driver */
+  wheelAngleCur+=(target-wheelAngleCur)*Math.min(1,dt*16);
+  wheelGroup.rotation.z=wheelAngleCur+
+    Math.sin(performance.now()*0.047)*0.004*speedF; /* vibration at speed */
+  wheelGroup.updateMatrixWorld(true);
+  gloveAnchors.forEach(function(ga){
+    var glovePos=new THREE.Vector3();
+    ga.anchor.getWorldPosition(glovePos);
+    player.car.worldToLocal(glovePos);
+    var elbow=ga.shoulder.clone().add(glovePos).multiplyScalar(0.5);
+    elbow.x+=ga.side*0.17;elbow.y-=0.22;elbow.z-=0.06;
+    setLimb(ga.upper,ga.shoulder,elbow,1.12);
+    setLimb(ga.fore,elbow,glovePos,0.92);
+    ga.elbow.position.copy(elbow);
+  });
+  var rpm=dashRpm(),flash=rpm>0.96&&(performance.now()%220<120);
+  shiftLeds.forEach(function(m,i){
+    m.emissiveIntensity=(flash||rpm>(i+1)/8.5)?3.2:0.12;
+  });
+}
+function drawDash(){
+  if(typeof GEAR_TOP==="undefined"||!GEAR_TOP)return;
+  var x=dashCtx,W=512,H=288;
+  var gr=gearAndRpm(Math.max(0,player.speed)),rpm=dashRpm();
+  var kmh=Math.round(Math.abs(player.speed)*3.6);
+  var gear=player.speed<-0.5?"R":(player.speed<0.5?"N":String(gr.gear));
+  var laps=(typeof totalLaps!=="undefined"&&totalLaps)?totalLaps:3;
+  x.fillStyle="#05070d";x.fillRect(0,0,W,H);
+  x.strokeStyle="rgba(255,255,255,.08)";x.lineWidth=1;
+  for(var d=-H;d<W;d+=18){x.beginPath();x.moveTo(d,H);x.lineTo(d+H,0);x.stroke()}
+  if(rpm>0.96){x.strokeStyle="#2e7bff";x.lineWidth=10;x.strokeRect(5,5,W-10,H-10)}
+  x.textBaseline="middle";
+  /* header: position + lap | DRS */
+  x.textAlign="left";x.fillStyle="#ffffff";x.font="900 40px Arial";
+  x.fillText("P"+playerPosition(),18,32);
+  x.fillStyle="#93a2cf";x.font="800 27px Arial";
+  x.fillText("LAP "+Math.min(player.lap,laps)+"/"+laps,105,34);
+  var drsOnNow=(typeof drsOpen!=="undefined"&&drsOpen);
+  var drsReady=(typeof drsAvailable!=="undefined"&&drsAvailable);
+  x.fillStyle=drsOnNow?"#39ff6a":"rgba(255,255,255,.10)";
+  x.fillRect(W-128,10,110,44);
+  if(!drsOnNow&&drsReady){x.strokeStyle="#39ff6a";x.lineWidth=4;x.strokeRect(W-128,10,110,44)}
+  x.fillStyle=drsOnNow?"#04150a":(drsReady?"#39ff6a":"#5b6a8f");
+  x.font="900 30px Arial";x.textAlign="center";
+  x.fillText(drsOnNow?"DRS ▸▸":"DRS",W-73,34);
+  /* shift-light bar */
+  for(var i=0;i<15;i++){
+    var on=rpm>(i+1)/16.5;
+    x.fillStyle=!on?"rgba(255,255,255,.12)":(i<5?"#39ff6a":i<10?"#ffd23f":i<13?"#ff2020":"#2e7bff");
+    x.fillRect(18+i*32.2,66,26,15);
+  }
+  /* gear huge in the middle */
+  x.fillStyle="#ffffff";x.font="900 148px Arial";x.textAlign="center";
+  x.fillText(gear,256,168);
+  /* gap to Boss Muse */
+  var diff=museRacer.progress-player.progress;
+  var gapS=Math.abs(diff)/clamp(Math.abs(player.speed),20,85);
+  x.textAlign="left";x.fillStyle="#39ff6a";x.font="900 27px Arial";
+  x.fillText("👑3 MUSE",16,150);
+  x.fillStyle="#ffffff";x.font="900 36px Arial";
+  x.fillText((diff>=0?"+":"−")+gapS.toFixed(1)+"s",16,192);
+  x.fillStyle="#93a2cf";x.font="800 20px Arial";
+  x.fillText(diff>=0?"AHEAD":"BEHIND",16,222);
+  /* speed */
+  x.textAlign="right";x.fillStyle="#ffd23f";x.font="900 62px Arial";
+  x.fillText(String(kmh),W-58,182);
+  x.fillStyle="#93a2cf";x.font="800 22px Arial";
+  x.fillText("km/h",W-16,196);
+  /* RPM bar */
+  x.fillStyle="rgba(255,255,255,.14)";x.fillRect(18,248,W-36,20);
+  var grad=x.createLinearGradient(18,0,W-18,0);
+  grad.addColorStop(0,"#39ff6a");grad.addColorStop(.65,"#ffd23f");grad.addColorStop(1,"#ff2020");
+  x.fillStyle=grad;x.fillRect(18,248,(W-36)*clamp(rpm,0,1),20);
+  dashTex.needsUpdate=true;
+}
+function applyCamVisibility(){
+  var cockpit=(typeof camMode!=="undefined"&&camMode===1&&
+    typeof state!=="undefined"&&state!=="menu");
+  document.body.classList.toggle("cockpit",cockpit);
+  player.car.userData.helmet.visible=!cockpit; /* you don't see your own helmet */
+  if(player.car.userData.visor)player.car.userData.visor.visible=!cockpit;
+}
+
 
 /* particle pools: tyre smoke / wet spray / sparks */
 function makePool(n,color,size,opacity,additive){
@@ -1619,14 +1867,15 @@ var DIFFS={easy:{label:"🟢 Easy",skill:0.860,launch:0.34,rubber:0.040},
 var difficulty=DIFFS[save.diff]?save.diff:"medium";
 var playerLapStart=0,bestLap=null,lastLap=null,msgTimer=0,camMode=0;
 var drsOpen=false,drsAvailable=false,shake=0,steerSmooth=0;
+var museAheadPrev=true,museMsgCooldown=0; /* 🤖 Muse battle banter */
 var playerColorIdx=clamp(save.color|0,0,5);
-var CAM_NAMES=["CHASE","COCKPIT","TV"];
+var CAM_NAMES=["CHASE","COCKPIT (SISÄKULMA)","TV"];
 
 function gridSlot(i){
-  /* front row = Boss 1 Leclerc P1, Boss 2 Verstappen P2; player starts P5 */
-  var order=[4,0,1,2,3,5,6,7]; /* racer index -> grid position */
+  /* Boss 1 Leclerc P1, Boss 2 Verstappen P2, Boss 3 Muse 🤖 P3; player P6 */
+  var order=[5,0,1,3,4,6,7,8,2]; /* racer index -> grid position */
   var gp=order[i],row=Math.floor(gp/2),col=gp%2;
-  return{s:-14-row*10,lane:col?3.1:-3.1};
+  return{s:-14-row*10-col*3,lane:col?3.1:-3.1};
 }
 function resetRace(){
   raceTime=0;bestLap=null;lastLap=null;playerLapStart=0;
@@ -1635,11 +1884,12 @@ function resetRace(){
     var slot=gridSlot(r.i);
     r.s=slot.s;r.lane=slot.lane;r.speed=0;r.progress=slot.s;
     r.lap=1;r.finished=false;r.finishTime=0;r.drsOn=false;
-    /* bosses launch hardest, Leclerc sharpest of all; tiny random spread
-       never swaps Leclerc/Verstappen pace */
+    /* bosses launch hardest, Leclerc sharpest of all, Muse next after
+       Verstappen; tiny random spread never swaps boss pace order */
     r.launchDelay=r.isPlayer?0:
       r.boss===1?0.02+rng()*0.04:
       r.boss===2?0.07+rng()*0.06:
+      r.boss===3?0.10+rng()*0.06:
       DIFFS[difficulty].launch+rng()*0.30;
     r.skill=DIFFS[difficulty].skill+r.pace+r.skillOff*0.008;
     var sm=sampleAt(r.s);
@@ -1681,7 +1931,9 @@ function startCountdown(){
   document.getElementById("hud").classList.remove("hidden");
   document.body.classList.add("racing");
   document.getElementById("lights").classList.remove("hidden");
-  setLights(0);showMsg("👑1 LECLERC · 👑2 VERSTAPPEN — "+DIFFS[difficulty].label+"!",2.4);
+  setLights(0);showMsg("👑1 LECLERC · 👑2 VERSTAPPEN · 👑3 MUSE 🤖 — "+DIFFS[difficulty].label+"!",2.4);
+  museAheadPrev=true;museMsgCooldown=6;
+  applyCamVisibility();
   snapCamera();
 }
 function setLights(n){
@@ -1697,7 +1949,9 @@ function tryToggleDRS(){
   else showMsg("DRS: get within 1s of the car ahead on a straight",1.4);
 }
 function cycleCam(){
-  camMode=(camMode+1)%3;showMsg("📷 "+CAM_NAMES[camMode]+" CAMERA",1.2);snapCamera();
+  camMode=(camMode+1)%3;showMsg("📷 "+CAM_NAMES[camMode]+" CAMERA",1.2);
+  applyCamVisibility();if(camMode===1)drawDash();
+  snapCamera();
 }
 function togglePause(){
   if(state==="race"||state==="countdown"){
@@ -1714,7 +1968,7 @@ function toMenu(){
   document.getElementById("pauseMenu").classList.add("hidden");
   document.getElementById("finishMenu").classList.add("hidden");
   document.getElementById("menu").classList.remove("hidden");
-  resetRace();
+  resetRace();applyCamVisibility();drawDash();
 }
 function rankedRacers(){return racers.slice().sort(function(a,b){return b.progress-a.progress})}
 function rankRowsHTML(){
@@ -1731,7 +1985,7 @@ function rankRowsHTML(){
   });
   return html;
 }
-var POINTS=[25,18,15,12,10,8,6,4];
+var POINTS=[25,18,15,12,10,8,6,4,2];
 function finishRace(){
   state="finished";
   var pos=playerPosition();
@@ -1747,13 +2001,14 @@ function finishRace(){
   var beatBosses=racers.every(function(r){return !r.boss||player.progress>r.progress});
   document.getElementById("finishStats").innerHTML=
     TRACKS[curTrack].name+" · "+DIFFS[difficulty].label+
-    "<br>Position <b>P"+pos+" / 8</b> · <b>+"+(POINTS[pos-1]||0)+" pts</b>"+
+    "<br>Position <b>P"+pos+" / "+racers.length+"</b> · <b>+"+(POINTS[pos-1]||0)+" pts</b>"+
     "<br>"+bossLine+
     "<br>Race time <b>"+fmtTime(raceTime)+"</b>"+
     "<br>Best lap <b>"+fmtTime(bestLap)+"</b>"+
-    (beatBosses?"<br>👑🎉 You beat BOTH boss drivers!":
+    (beatBosses?"<br>👑🎉 You beat ALL THREE boss drivers — even Muse 🤣!":
+      player.progress>museRacer.progress?"<br>🤖🎉 You beat Muse! Hyvä Aku!":
       pos===1?"<br>🎉 The crowd goes wild!":
-      "<br>Tip: DRS + late braking wins places.");
+      "<br>🤖 Muse: 'Voitin sinut tällä kertaa — revanssi? 🤣'");
   document.getElementById("finishRank").innerHTML=rankRowsHTML();
   document.getElementById("finishMenu").classList.remove("hidden");
   beep(660,0.18,0.2);setTimeout(function(){beep(880,0.18,0.2)},180);
@@ -1968,6 +2223,7 @@ function updateAI(r,dt){
 
 /* ================= camera ================= */
 var camPos=new THREE.Vector3(0,8,-30),camLook=new THREE.Vector3();
+var headLat=0,headPitch=0,headRoll=0; /* smoothed driver head movement */
 function snapCamera(){
   var fwd=new THREE.Vector3(Math.sin(player.heading),0,Math.cos(player.heading));
   camPos.copy(player.pos).addScaledVector(fwd,-11).add(new THREE.Vector3(0,4.2,0));
@@ -1986,11 +2242,19 @@ function updateCamera(dt,t){
     return;
   }
   var desired,look;
-  if(camMode===1){ /* cockpit */
-    desired=r.pos.clone().addScaledVector(fwd,0.35).add(new THREE.Vector3(0,1.22,0));
-    look=r.pos.clone().addScaledVector(fwd,42).add(new THREE.Vector3(0,0.55,0));
-    camera.position.copy(desired);
-    camLook.copy(look);
+  if(camMode===1){ /* cockpit (sisäkulma): camera at the driver's eyes,
+       head leans into corners, pitches under braking, looks to the apex */
+    var speedF=clamp(Math.abs(r.speed)/85,0,1);
+    headLat+=(steerSmooth*(0.05+0.05*speedF)-headLat)*Math.min(1,dt*5);
+    var pitchT=(input.brake&&r.speed>5)?1:(input.gas?-0.6:0);
+    headPitch+=(pitchT-headPitch)*Math.min(1,dt*4);
+    headRoll+=(steerSmooth*0.04*speedF-headRoll)*Math.min(1,dt*5);
+    var bob=Math.sin(t*43)*0.0035*speedF+Math.sin(t*29+1.7)*0.0025*speedF;
+    r.car.updateMatrixWorld();
+    camera.position.copy(r.car.localToWorld(new THREE.Vector3(
+      headLat,1.12-headPitch*0.015+bob,0.08+headPitch*0.05)));
+    camLook.copy(r.car.localToWorld(new THREE.Vector3(
+      steerSmooth*(3+7*(1-speedF*0.45))+headLat*3,0.62-headPitch*0.10,38)));
   }else if(camMode===2){ /* TV / high chase */
     desired=r.pos.clone().addScaledVector(fwd,-19).add(new THREE.Vector3(0,10.5,0));
     look=r.pos.clone().addScaledVector(fwd,16);
@@ -2010,7 +2274,10 @@ function updateCamera(dt,t){
     shake*=Math.pow(0.02,dt);
   }
   camera.lookAt(camLook);
-  var targetFov=62+clamp(r.speed/92,0,1)*13+(drsOpen?4:0);
+  if(camMode===1&&state!=="menu")camera.rotateZ(headRoll); /* head lean */
+  var targetFov=camMode===1
+    ?67+clamp(Math.abs(r.speed)/92,0,1)*11+(drsOpen?3:0)
+    :62+clamp(r.speed/92,0,1)*13+(drsOpen?4:0);
   if(Math.abs(camera.fov-targetFov)>0.05){
     camera.fov+=(targetFov-camera.fov)*Math.min(1,dt*3);
     camera.updateProjectionMatrix();
@@ -2020,7 +2287,8 @@ function updateCamera(dt,t){
 /* ================= HUD / minimap ================= */
 var hudTimer=0;
 function updateHUD(force){
-  document.getElementById("posTxt").textContent="P"+playerPosition()+"/8";
+  document.getElementById("posTxt").textContent="P"+playerPosition()+"/"+racers.length;
+  if(camMode===1)drawDash(); /* live dashboard on the steering wheel */
   document.getElementById("lapTxt").textContent=
     "LAP "+Math.min(player.lap,totalLaps)+"/"+totalLaps;
   document.getElementById("timeTxt").textContent=
@@ -2064,7 +2332,7 @@ function drawMinimap(){
   racers.forEach(function(r){
     var x=118+(r.pos.x-mmPts.cx)*mmPts.scale,y=118+(r.pos.z-mmPts.cz)*mmPts.scale;
     mm.beginPath();mm.arc(x,y,r.isPlayer?7:5,0,6.29);
-    mm.fillStyle=r.isPlayer?"#ffd23f":"#ff5a4d";mm.fill();
+    mm.fillStyle=r.isPlayer?"#ffd23f":r.boss===3?"#39ff6a":r.boss?"#ff9f1a":"#ff5a4d";mm.fill();
     mm.strokeStyle="#0b0e1a";mm.lineWidth=2;mm.stroke();
   });
 }
@@ -2196,7 +2464,7 @@ scene.traverse(function(o){
 computeTrack(curTrack);buildTrackWorld();
 resetRace();
 applyQuality(QUALITY[save.quality]?save.quality:((softwareGL||IS_TOUCH)?"lite":"normal"));
-applyEffects();resize();snapCamera();
+applyEffects();resize();snapCamera();applyCamVisibility();drawDash();
 camera.position.set(player.pos.x+10,3.4,player.pos.z+8);
 
 function frame(now){
@@ -2282,6 +2550,22 @@ function frame(now){
       sp.position.y=sp.userData.baseY+Math.sin(elapsed*0.11+sp.userData.phase)*0.7;
     });
     smokePool.update(dt);sprayPool.update(dt);sparkPool.update(dt);
+    if(state==="countdown"){ /* steering wheel turns on the grid too */
+      var steerT=(input.left?1:0)-(input.right?1:0);
+      steerSmooth+=(steerT-steerSmooth)*Math.min(1,dt*7);
+    }
+    updateCockpit(dt);
+    if(state==="race"){ /* 🤖 Muse notices when you pass / he passes you */
+      museMsgCooldown-=dt;
+      var museAhead=museRacer.progress>player.progress+8;
+      var museBehind=player.progress>museRacer.progress+8;
+      if(museMsgCooldown<=0&&museAheadPrev&&museBehind){
+        showMsg("🤖 Muse: 'Hyvä ohitus, Aku! 😅'",2.2);museMsgCooldown=12;
+      }else if(museMsgCooldown<=0&&!museAheadPrev&&museAhead){
+        showMsg("🤖 Muse ohitti sinut! 🤣",2.2);museMsgCooldown=12;
+      }
+      if(museAhead)museAheadPrev=true;else if(museBehind)museAheadPrev=false;
+    }
     updateCamera(dt,elapsed);
     var gr=gearAndRpm(Math.max(0,player.speed));
     updateAudio(state==="countdown"&&input.gas?0.85:gr.rpm,
