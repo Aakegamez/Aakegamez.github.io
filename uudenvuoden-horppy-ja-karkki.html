@@ -80,9 +80,12 @@ h1{margin:8px 0 2px;text-align:center;font-size:clamp(30px,7vw,52px);line-height
 .chip{background:rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.3);border-radius:999px;
   padding:5px 14px;font-weight:900;font-size:15px}
 .chip.lvl{border-color:var(--pink);color:#ffb3c9}
-.timerWrap{height:16px;background:rgba(0,0,0,.55);border-radius:999px;overflow:hidden;border:2px solid rgba(255,255,255,.25);margin-bottom:12px}
-#timerBar{height:100%;width:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:999px}
-#timerBar.low{background:linear-gradient(90deg,var(--red),#ff8a3d)}
+.chip.cat{border-color:var(--gold);color:var(--gold)}
+.speechRow{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;margin-bottom:12px}
+.readBtn{background:linear-gradient(180deg,#ffd23f,#ffb03a);color:#2b1400;font-size:clamp(16px,4.4vw,20px);padding:12px 8px;box-shadow:0 6px 0 #a34a00;line-height:1.25}
+.readToggle{background:var(--panel2);border:3px solid rgba(255,255,255,.3);font-size:clamp(15px,4.2vw,19px);padding:12px 8px;line-height:1.25}
+.readToggle.off{opacity:.75;border-color:rgba(255,255,255,.18)}
+.speechNote{text-align:center;color:#ffb3c9;font-weight:800;font-size:16px;margin:-4px 0 10px;line-height:1.4}
 .qtext{font-size:clamp(21px,5.6vw,30px);font-weight:900;line-height:1.3;text-align:center;margin:6px 0 16px;min-height:2.2em;
   display:flex;align-items:center;justify-content:center}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -150,14 +153,14 @@ tr.winner td{color:var(--gold)}
 <canvas id="sky"></canvas>
 <div class="wrap">
   <div class="topbar">
-    <span class="badge">VERSIO 3</span>
+    <span class="badge">VERSIO 5</span>
     <div class="iconbtns">
       <button class="iconbtn" id="soundBtn" aria-label="Ääni päälle tai pois">🔊</button>
       <button class="iconbtn" id="fsBtn" aria-label="Koko näyttö">📱</button>
     </div>
   </div>
   <h1>🎆 Hyvää uutta vuotta! 🎆</h1>
-  <p class="sub">🍬 Oikein = karkki &nbsp;•&nbsp; 🥤 Väärin = hörppy<br>Juo lasisi tyhjäksi ensimmäisenä ja voita! 🧠 Nero: oikein = 2 pistettä!</p>
+  <p class="sub">🍬 Oikein = karkki &nbsp;•&nbsp; 🥤 Väärin = hörppy<br>Ei aikarajaa — mieti rauhassa! 🔊 Kysymykset luetaan ääneen.<br>🎲 Kategoria vaihtuu joka kysymyksessä: eläimiä, avaruutta, ruokaa, arvoituksia…<br>Juo lasisi tyhjäksi ensimmäisenä ja voita! 🧠 Nero: oikein = 2 pistettä!</p>
 
   <!-- ETUSIVU -->
   <section id="menuScr" class="panel">
@@ -199,8 +202,11 @@ tr.winner td{color:var(--gold)}
         <li>Valitse pelaajat neljästä tyypistä (yhteensä 1–8 pelaajaa): <b>🧒 Lapsi</b> saa lasten kysymyksiä, <b>🧠 Lapsi Nero</b> vaikeita lasten nerokysymyksiä, <b>🧑 Aikuinen</b> aikuisten kysymyksiä ja <b>🧠 Aikuinen Nero</b> tosi vaikeita nerokysymyksiä. Jos pelaajia on vain yksi, Muse 🤖 tulee mukaan vastustajaksi (aikuisten kysymykset).</li>
         <li>Jokaisella on lasi, jossa on <b>12 hörppyä</b> mehua tai limua 🥤. Se voittaa, kuka juo lasinsa <b>tyhjäksi ensimmäisenä</b>!</li>
         <li><b>Oikein</b> = saat ottaa <b>karkin 🍬 heti</b> (+1 karkki ja +1 piste — <b>🧠 Nero-pelaaja saa +2 pistettä</b> vaikeammista kysymyksistään). Sen jälkeen saat halutessasi yrittää nopalla <b>lisäkarkkia</b>: <b>4, 5 tai 6 = toinen karkki</b> (+2 pistettä), 1–3 = ei lisäkarkkia.</li>
-        <li><b>Väärin</b> (tai aika loppuu) = joudut ottamaan <b>ison hörpyn</b> eli 2 hörppyä 🥤🥤 — ei karkkia eikä pistettä. Oikea vastaus näytetään.</li>
-        <li>Peli <b>vaikeenee</b>: tasot 1–5, kysymykset kovenevat ja vastausaika lyhenee 30 sekunnista 12 sekuntiin.</li>
+        <li><b>Väärin</b> = joudut ottamaan <b>ison hörpyn</b> eli 2 hörppyä 🥤🥤 — ei karkkia eikä pistettä. Oikea vastaus näytetään.</li>
+        <li><b>Ei aikarajaa!</b> Saat miettiä jokaista kysymystä niin kauan kuin haluat — aika ei lopu kesken.</li>
+        <li>🔊 Kysymys ja vastausvaihtoehdot <b>luetaan ääneen</b>. <b>Lue kysymys</b> -nappi toistaa lukemisen, ja ääneen lukemisen voi kytkeä pois päältä kysymysruudusta.</li>
+        <li>Peli <b>vaikeenee</b>: tasot 1–5, kysymykset kovenevat kierrosten myötä.</li>
+        <li>Jokaisella kysymyksellä on <b>kategoria</b> (🐾 Eläimet, 🚀 Avaruus, ⚽ Urheilu, 🍕 Ruoka, 🎵 Musiikki, 🎬 Elokuvat ja sarjat, 🌍 Maantieto, 🏰 Historia, 🌲 Luonto, 🎮 Pelit ja tekniikka, 🎆 Uusivuosi ja juhlat, 🧩 Arvoitukset, 🔢 Matematiikka, 🚗 Autot ja liikenne, ❤️ Keho ja terveys, 🔬 Tiede ja keksinnöt) — kategoria näkyy kysymysruudussa ja luetaan ääneen. Peräkkäiset kysymykset ovat <b>eri kategoriasta</b>, eikä sama kysymys toistu samassa pelissä ennen kuin pankki loppuu. Jokaisessa pankissa on yli 100 erilaista kysymystä!</li>
       </ul>
     </div>
   </section>
@@ -213,9 +219,13 @@ tr.winner td{color:var(--gold)}
       <div class="metaRow">
         <span class="chip" id="roundChip"></span>
         <span class="chip lvl" id="levelChip"></span>
-        <span class="chip" id="timeChip"></span>
+        <span class="chip cat" id="catChip"></span>
       </div>
-      <div class="timerWrap"><div id="timerBar"></div></div>
+      <div class="speechRow">
+        <button class="readBtn" id="readBtn">🔊 Lue kysymys</button>
+        <button class="readToggle" id="readToggleBtn" aria-pressed="true">🗣️ Ääneen luku: PÄÄLLÄ</button>
+      </div>
+      <div class="speechNote hidden" id="speechNote"></div>
       <div class="qtext" id="qText"></div>
       <div class="opts" id="opts"></div>
       <div class="feedback hidden" id="feedback"></div>
@@ -250,267 +260,478 @@ tr.winner td{color:var(--gold)}
 
 <script>
 "use strict";
-/* ============ KYSYMYSPANKIT: [taso, kysymys, oikea, väärä1, väärä2, väärä3] ============ */
+/* ============ KYSYMYSPANKIT: [taso, kysymys, oikea, väärä1, väärä2, väärä3, kategoria] ============ */
+/* Kategoriat vaihtuvat joka kysymyksessä, sama kysymys ei toistu samassa pelissä ennen kuin pankki loppuu. */
+var CATEGORIES={
+  elaimet:{icon:"🐾",label:"Eläimet"},
+  avaruus:{icon:"🚀",label:"Avaruus"},
+  urheilu:{icon:"⚽",label:"Urheilu"},
+  ruoka:{icon:"🍕",label:"Ruoka"},
+  musiikki:{icon:"🎵",label:"Musiikki"},
+  elokuvat:{icon:"🎬",label:"Elokuvat ja sarjat"},
+  maantieto:{icon:"🌍",label:"Maantieto"},
+  historia:{icon:"🏰",label:"Historia"},
+  luonto:{icon:"🌲",label:"Luonto"},
+  pelit:{icon:"🎮",label:"Pelit ja tekniikka"},
+  uusivuosi:{icon:"🎆",label:"Uusivuosi ja juhlat"},
+  arvoitukset:{icon:"🧩",label:"Arvoitukset"},
+  matematiikka:{icon:"🔢",label:"Matematiikka"},
+  autot:{icon:"🚗",label:"Autot ja liikenne"},
+  keho:{icon:"❤️",label:"Keho ja terveys"},
+  tiede:{icon:"🔬",label:"Tiede ja keksinnöt"}
+};
+function categoryOf(q){return CATEGORIES[q&&q[6]]||CATEGORIES.matematiikka;}
 /* --- 🧒 LAPSI (vaikeutettu Versio 2:sta) --- */
 var KID_Q=[
-[1,"Kuinka monta päivää on kahdessa viikossa?","14","12","10","16"],
-[1,"Mikä kuukausi on vuoden kuudes kuukausi?","Kesäkuu","Toukokuu","Heinäkuu","Elokuu"],
-[1,"Paljonko on 8 + 7?","15","14","16","13"],
-[1,"Mistä suunnasta aurinko nousee?","Idästä","Lännestä","Pohjoisesta","Etelästä"],
-[1,"Mikä on Suomen suurin järvi?","Saimaa","Päijänne","Inarijärvi","Oulujärvi"],
-[1,"Kuinka monta tuntia on vuorokaudessa?","24","12","20","48"],
-[1,"Mikä lintu ei osaa lentää, mutta ui erinomaisesti?","Pingviini","Varpunen","Pöllö","Lokki"],
-[1,"Missä maassa kengurut elävät luonnossa?","Australiassa","Afrikassa","Brasiliassa","Intiassa"],
-[1,"Mikä on aurinkokunnan suurin planeetta?","Jupiter","Mars","Venus","Maa"],
-[1,"Kuinka monta senttimetriä on yhdessä metrissä?","100","10","1 000","50"],
-[1,"Mikä vuodenaika tulee syksyn jälkeen?","Talvi","Kevät","Kesä","Syksy uudestaan"],
-[1,"Kuinka monta minuuttia on puolessa tunnissa?","30","15","45","60"],
-[2,"Paljonko on 9 × 4?","36","32","40","27"],
-[2,"Mikä on Ranskan pääkaupunki?","Pariisi","Lontoo","Rooma","Madrid"],
-[2,"Mikä planeetta tunnetaan punaisena planeettana?","Mars","Venus","Jupiter","Saturnus"],
-[2,"Mikä on nopein maaeläin?","Gepardi","Leijona","Hevonen","Susi"],
-[2,"Mikä elin pumppaa verta kehossa?","Sydän","Keuhkot","Maksa","Aivot"],
-[2,"Mistä aineesta H2O on kemiallinen merkki?","Vedestä","Hapesta","Kullasta","Raudasta"],
-[2,"Kuinka monta pelaajaa jalkapallojoukkueessa on kentällä yhtä aikaa?","11","10","9","12"],
-[2,"Milloin on Suomen itsenäisyyspäivä?","6. joulukuuta","6. marraskuuta","1. toukokuuta","24. joulukuuta"],
-[2,"Kuinka monta nollaa on miljoonassa?","6","5","7","9"],
-[2,"Kuinka usein on karkausvuosi?","Joka 4. vuosi","Joka vuosi","Joka 10. vuosi","Joka 2. vuosi"],
-[2,"Kuinka monta päivää on tammikuussa?","31","30","28","29"],
-[2,"Mikä on maailman suurin valtameri?","Tyynimeri","Atlantti","Intian valtameri","Jäämeri"],
-[3,"Kuinka monta päivää on karkausvuodessa?","366","365","364","360"],
-[3,"Mikä on Maata lähin tähti?","Aurinko","Pohjantähti","Sirius","Kuu"],
-[3,"Kuinka monta sydäntä mustekalalla on?","3","1","2","8"],
-[3,"Paljonko on 12 × 12?","144","124","132","156"],
-[3,"Missä lämpötilassa vesi kiehuu merenpinnan tasolla?","100 °C","80 °C","90 °C","120 °C"],
-[3,"Mikä on maailman suurin nisäkäs?","Sinivalas","Afrikannorsu","Kirahvi","Virtahepo"],
-[3,"Mikä on Italian pääkaupunki?","Rooma","Venetsia","Milano","Napoli"],
-[3,"Kuinka monta astetta on suorakulma?","90","45","180","60"],
-[3,"Mikä on Suomen korkein tunturi?","Halti","Ylläs","Levi","Saana"],
-[3,"Missä maassa ovat Gizan pyramidit?","Egyptissä","Meksikossa","Kreikassa","Perussa"],
-[3,"Kuka kokosi Kalevalan?","Elias Lönnrot","Aleksis Kivi","Jean Sibelius","Mikael Agricola"],
-[3,"Paljonko on 15 % luvusta 200?","30","15","45","20"],
-[3,"Minkä alkuaineen merkki on Au?","Kullan","Hopean","Alumiinin","Kuparin"],
-[4,"Kuinka monta sekuntia on tunnissa?","3 600","600","360","6 000"],
-[4,"Minä vuonna ihminen käveli ensimmäisen kerran Kuussa?","1969","1959","1979","1989"],
-[4,"Mikä on maailman korkein vuori?","Mount Everest","K2","Kilimanjaro","Mont Blanc"],
-[4,"Kuinka monta luuta aikuisessa ihmisessä on noin?","206","106","306","86"],
-[4,"Mikä planeetta on lähimpänä Aurinkoa?","Merkurius","Venus","Mars","Maa"],
-[4,"Mikä lintu osaa lentää myös taaksepäin?","Kolibri","Pääsky","Kiuru","Tikka"],
-[4,"Millä planeetalla on näyttävimmät renkaat?","Saturnuksella","Jupiterilla","Uranuksella","Neptunuksella"],
-[4,"Mikä on maailman pienin maa?","Vatikaani","Monaco","Malta","Liechtenstein"],
-[4,"Paljonko on 17 × 6?","102","96","112","92"],
-[4,"Mikä on Australian pääkaupunki?","Canberra","Sydney","Melbourne","Perth"],
-[4,"Kuinka monta pelaajaa koripallojoukkueessa on kentällä yhtä aikaa?","5","6","7","4"],
-[4,"Mitä kieltä Brasiliassa puhutaan eniten?","Portugalia","Espanjaa","Ranskaa","Italiaa"],
-[4,"Kuinka monta kirjainta on sanassa uudenvuodenaatto?","16","15","17","14"],
-[5,"Paljonko on 156 ÷ 12?","13","12","14","11"],
-[5,"Mikä on Espanjan pääkaupunki?","Madrid","Barcelona","Valencia","Sevilla"],
-[5,"Mitä kaasua kasvit ottavat ilmasta yhteyttämiseen?","Hiilidioksidia","Happea","Typpeä","Heliumia"],
-[5,"Mikä on Suomen toiseksi suurin kaupunki asukasluvulla?","Espoo","Tampere","Vantaa","Oulu"],
-[5,"Kuinka monta astetta on kolmion kulmien summa?","180","90","270","360"],
-[5,"Mikä on maailman suurin maaeläin?","Afrikannorsu","Sinivalas","Kirahvi","Virtahepo"],
-[5,"Missä kaupungissa on Big Ben -kellotorni?","Lontoossa","Pariisissa","Dublinissa","Edinburghissa"],
-[5,"Paljonko on 25 % luvusta 80?","20","25","15","40"],
-[5,"Mikä planeetta tunnetaan myös aamutähtenä?","Venus","Mars","Merkurius","Jupiter"],
-[5,"Minkä värinen on jääkarhun iho paksun turkin alla?","Musta","Valkoinen","Vaaleanpunainen","Harmaa"],
-[5,"Kuinka monta minuuttia on kahdessa ja puolessa tunnissa?","150","120","140","180"],
-[5,"Mikä on Norjan pääkaupunki?","Oslo","Bergen","Trondheim","Tromssa"]
+[1,"Kuinka monta päivää on kahdessa viikossa?","14","12","10","16","matematiikka"],
+[1,"Mikä kuukausi on vuoden kuudes kuukausi?","Kesäkuu","Toukokuu","Heinäkuu","Elokuu","uusivuosi"],
+[1,"Paljonko on 8 + 7?","15","14","16","13","matematiikka"],
+[1,"Mistä suunnasta aurinko nousee?","Idästä","Lännestä","Pohjoisesta","Etelästä","luonto"],
+[1,"Mikä on Suomen suurin järvi?","Saimaa","Päijänne","Inarijärvi","Oulujärvi","maantieto"],
+[1,"Kuinka monta tuntia on vuorokaudessa?","24","12","20","48","matematiikka"],
+[1,"Mikä lintu ei osaa lentää, mutta ui erinomaisesti?","Pingviini","Varpunen","Pöllö","Lokki","elaimet"],
+[1,"Missä maassa kengurut elävät luonnossa?","Australiassa","Afrikassa","Brasiliassa","Intiassa","elaimet"],
+[1,"Mikä on aurinkokunnan suurin planeetta?","Jupiter","Mars","Venus","Maa","avaruus"],
+[1,"Kuinka monta senttimetriä on yhdessä metrissä?","100","10","1 000","50","matematiikka"],
+[1,"Mikä vuodenaika tulee syksyn jälkeen?","Talvi","Kevät","Kesä","Syksy uudestaan","luonto"],
+[1,"Kuinka monta minuuttia on puolessa tunnissa?","30","15","45","60","matematiikka"],
+[2,"Paljonko on 9 × 4?","36","32","40","27","matematiikka"],
+[2,"Mikä on Ranskan pääkaupunki?","Pariisi","Lontoo","Rooma","Madrid","maantieto"],
+[2,"Mikä planeetta tunnetaan punaisena planeettana?","Mars","Venus","Jupiter","Saturnus","avaruus"],
+[2,"Mikä on nopein maaeläin?","Gepardi","Leijona","Hevonen","Susi","elaimet"],
+[2,"Mikä elin pumppaa verta kehossa?","Sydän","Keuhkot","Maksa","Aivot","keho"],
+[2,"Mistä aineesta H2O on kemiallinen merkki?","Vedestä","Hapesta","Kullasta","Raudasta","tiede"],
+[2,"Kuinka monta pelaajaa jalkapallojoukkueessa on kentällä yhtä aikaa?","11","10","9","12","urheilu"],
+[2,"Milloin on Suomen itsenäisyyspäivä?","6. joulukuuta","6. marraskuuta","1. toukokuuta","24. joulukuuta","historia"],
+[2,"Kuinka monta nollaa on miljoonassa?","6","5","7","9","matematiikka"],
+[2,"Kuinka usein on karkausvuosi?","Joka 4. vuosi","Joka vuosi","Joka 10. vuosi","Joka 2. vuosi","uusivuosi"],
+[2,"Kuinka monta päivää on tammikuussa?","31","30","28","29","uusivuosi"],
+[2,"Mikä on maailman suurin valtameri?","Tyynimeri","Atlantti","Intian valtameri","Jäämeri","maantieto"],
+[3,"Kuinka monta päivää on karkausvuodessa?","366","365","364","360","uusivuosi"],
+[3,"Mikä on Maata lähin tähti?","Aurinko","Pohjantähti","Sirius","Kuu","avaruus"],
+[3,"Kuinka monta sydäntä mustekalalla on?","3","1","2","8","elaimet"],
+[3,"Paljonko on 12 × 12?","144","124","132","156","matematiikka"],
+[3,"Missä lämpötilassa vesi kiehuu merenpinnan tasolla?","100 °C","80 °C","90 °C","120 °C","tiede"],
+[3,"Mikä on maailman suurin nisäkäs?","Sinivalas","Afrikannorsu","Kirahvi","Virtahepo","elaimet"],
+[3,"Mikä on Italian pääkaupunki?","Rooma","Venetsia","Milano","Napoli","maantieto"],
+[3,"Kuinka monta astetta on suorakulma?","90","45","180","60","matematiikka"],
+[3,"Mikä on Suomen korkein tunturi?","Halti","Ylläs","Levi","Saana","maantieto"],
+[3,"Missä maassa ovat Gizan pyramidit?","Egyptissä","Meksikossa","Kreikassa","Perussa","historia"],
+[3,"Kuka kokosi Kalevalan?","Elias Lönnrot","Aleksis Kivi","Jean Sibelius","Mikael Agricola","historia"],
+[3,"Paljonko on 15 % luvusta 200?","30","15","45","20","matematiikka"],
+[3,"Minkä alkuaineen merkki on Au?","Kullan","Hopean","Alumiinin","Kuparin","tiede"],
+[4,"Kuinka monta sekuntia on tunnissa?","3 600","600","360","6 000","matematiikka"],
+[4,"Minä vuonna ihminen käveli ensimmäisen kerran Kuussa?","1969","1959","1979","1989","avaruus"],
+[4,"Mikä on maailman korkein vuori?","Mount Everest","K2","Kilimanjaro","Mont Blanc","maantieto"],
+[4,"Kuinka monta luuta aikuisessa ihmisessä on noin?","206","106","306","86","keho"],
+[4,"Mikä planeetta on lähimpänä Aurinkoa?","Merkurius","Venus","Mars","Maa","avaruus"],
+[4,"Mikä lintu osaa lentää myös taaksepäin?","Kolibri","Pääsky","Kiuru","Tikka","elaimet"],
+[4,"Millä planeetalla on näyttävimmät renkaat?","Saturnuksella","Jupiterilla","Uranuksella","Neptunuksella","avaruus"],
+[4,"Mikä on maailman pienin maa?","Vatikaani","Monaco","Malta","Liechtenstein","maantieto"],
+[4,"Paljonko on 17 × 6?","102","96","112","92","matematiikka"],
+[4,"Mikä on Australian pääkaupunki?","Canberra","Sydney","Melbourne","Perth","maantieto"],
+[4,"Kuinka monta pelaajaa koripallojoukkueessa on kentällä yhtä aikaa?","5","6","7","4","urheilu"],
+[4,"Mitä kieltä Brasiliassa puhutaan eniten?","Portugalia","Espanjaa","Ranskaa","Italiaa","maantieto"],
+[4,"Kuinka monta kirjainta on sanassa uudenvuodenaatto?","16","15","17","14","arvoitukset"],
+[5,"Paljonko on 156 ÷ 12?","13","12","14","11","matematiikka"],
+[5,"Mikä on Espanjan pääkaupunki?","Madrid","Barcelona","Valencia","Sevilla","maantieto"],
+[5,"Mitä kaasua kasvit ottavat ilmasta yhteyttämiseen?","Hiilidioksidia","Happea","Typpeä","Heliumia","luonto"],
+[5,"Mikä on Suomen toiseksi suurin kaupunki asukasluvulla?","Espoo","Tampere","Vantaa","Oulu","maantieto"],
+[5,"Kuinka monta astetta on kolmion kulmien summa?","180","90","270","360","matematiikka"],
+[5,"Mikä on maailman suurin maaeläin?","Afrikannorsu","Sinivalas","Kirahvi","Virtahepo","elaimet"],
+[5,"Missä kaupungissa on Big Ben -kellotorni?","Lontoossa","Pariisissa","Dublinissa","Edinburghissa","maantieto"],
+[5,"Paljonko on 25 % luvusta 80?","20","25","15","40","matematiikka"],
+[5,"Mikä planeetta tunnetaan myös aamutähtenä?","Venus","Mars","Merkurius","Jupiter","avaruus"],
+[5,"Minkä värinen on jääkarhun iho paksun turkin alla?","Musta","Valkoinen","Vaaleanpunainen","Harmaa","elaimet"],
+[5,"Kuinka monta minuuttia on kahdessa ja puolessa tunnissa?","150","120","140","180","matematiikka"],
+[5,"Mikä on Norjan pääkaupunki?","Oslo","Bergen","Trondheim","Tromssa","maantieto"],
+[1,"Mikä eläin sanoo “ammuu”?","Lehmä","Hevonen","Lammas","Sika","elaimet"],
+[3,"Millä eläimellä on pitkä kaula ja täpliä turkissa?","Kirahvi","Seepra","Norsu","Virtahepo","elaimet"],
+[5,"Mikä yöeläin nukkuu päivällä pää alaspäin roikkuen?","Lepakko","Orava","Kettu","Jänis","elaimet"],
+[2,"Kuinka monta Kuuta Maalla on?","1","2","3","Ei yhtään","avaruus"],
+[3,"Mistä Aurinko koostuu enimmäkseen?","Kuumasta kaasusta","Jäästä","Kivestä","Vedestä","avaruus"],
+[4,"Mikä avaruuden luonnollinen kivi palaa ilmakehässä tähdenlentona?","Meteori","Planeetta","Kuu","Satelliitti","avaruus"],
+[1,"Missä urheilussa palloa potkitaan maaliin?","Jalkapallossa","Koripallossa","Tenniksessä","Uinnissa","urheilu"],
+[2,"Kuinka monta rengasta olympialipussa on?","5","4","6","3","urheilu"],
+[4,"Missä lajissa lyödään mailalla kiekkoa jäällä?","Jääkiekossa","Salibandyssä","Pesäpallossa","Golfissa","urheilu"],
+[2,"Mikä hedelmä on keltainen ja kaareva?","Banaani","Omena","Päärynä","Luumu","ruoka"],
+[4,"Mistä maassa kasvavasta kasvista tehdään ranskalaisia perunoita?","Perunasta","Porkkanasta","Sipulista","Kaalista","ruoka"],
+[5,"Mikä punainen mauste tehdään kuivatuista paprikoista?","Paprikajauhe","Kaneli","Kurkuma","Mustapippuri","ruoka"],
+[1,"Millä soittimella on mustat ja valkoiset koskettimet?","Pianolla","Kitaralla","Rummuilla","Huilulla","musiikki"],
+[2,"Kuinka monta kieltä tavallisessa kitarassa on?","6","4","5","8","musiikki"],
+[3,"Mikä kultainen puhallinsoitin soi usein orkesterissa ja siinä on venttiilejä?","Trumpetti","Viulu","Sello","Harppu","musiikki"],
+[3,"Kuka on lumiukko elokuvassa Frozen?","Olaf","Sven","Kristoff","Hans","elokuvat"],
+[4,"Mikä eläin Simba on Leijonakuninkaassa?","Leijona","Tiikeri","Gepardi","Pantteri","elokuvat"],
+[5,"Missä elokuvassa seikkailevat Woody ja Buzz Lightyear?","Toy Storyssa","Nemoa etsimässä -elokuvassa","Autoissa","Shrekissä","elokuvat"],
+[1,"Mikä maa on kyseessä, jos sen pääkaupunki on Helsinki?","Suomi","Ruotsi","Norja","Viro","maantieto"],
+[3,"Mikä on maailman suurin manner?","Aasia","Afrikka","Eurooppa","Pohjois-Amerikka","maantieto"],
+[4,"Minkä maan lipussa on punainen ympyrä valkoisella pohjalla?","Japanin","Kanadan","Turkin","Sveitsin","maantieto"],
+[2,"Mitä muinaiset egyptiläiset rakensivat faaraoiden haudoiksi?","Pyramideja","Linnoja","Majakoita","Siltoja","historia"],
+[3,"Millä kuljettiin pitkiä matkoja ennen autoja ja junia?","Hevosvaunuilla","Lentokoneella","Sukellusveneellä","Avaruusraketilla","historia"],
+[5,"Kuka kehitti käytännöllisen hehkulampun?","Thomas Edison","Albert Einstein","Isaac Newton","Leonardo da Vinci","historia"],
+[1,"Minä vuodenaikana lehdet putoavat puista?","Syksyllä","Keväällä","Kesällä","Ei koskaan","luonto"],
+[3,"Mitä kasvit tarvitsevat valon lisäksi kasvaakseen?","Vettä","Hiekkaa","Lunta","Tulta","luonto"],
+[5,"Mikä on Suomen kansallispuu?","Rauduskoivu","Mänty","Kuusi","Haapa","luonto"],
+[2,"Missä pelissä rakennetaan palikoista ja vältetään creeperiä?","Minecraftissa","Tetriksessä","Pac-Manissa","Angry Birdsissä","pelit"],
+[3,"Kuinka monta ruutua shakkilaudassa on yhteensä?","64","48","81","100","pelit"],
+[4,"Missä lautapelissä heitetään noppaa ja ostetaan katuja?","Monopolyssa","Shakissa","Aliaksessa","Muistipelissä","pelit"],
+[1,"Mitä taivaalla räjähtää värikkäästi uudenvuodenaattona?","Ilotulitteet","Sateenkaaret","Kuut","Pilvet","uusivuosi"],
+[2,"Mikä päivä on uudenvuodenaatto?","31. joulukuuta","1. tammikuuta","24. joulukuuta","6. joulukuuta","uusivuosi"],
+[4,"Mihin sula onnentina kaadetaan, jotta se jähmettyy kuvaksi?","Kylmään veteen","Maitoon","Hiekkaan","Öljyyn","uusivuosi"],
+[2,"Arvoitus: mikä juoksee mutta ei kävele, ja sillä on suu mutta se ei puhu?","Joki","Tuuli","Kello","Tie","arvoitukset"],
+[4,"Arvoitus: mikä on täynnä reikiä mutta pitää silti vettä?","Sieni","Ämpäri","Seula","Lasipullo","arvoitukset"],
+[5,"Arvoitus: mikä tulee alas mutta ei koskaan mene ylös?","Sade","Aurinko","Kuu","Hissi","arvoitukset"],
+[1,"Kumpi on suurempi, 47 vai 74?","74","47","Ne ovat yhtä suuret","Ei voi tietää","matematiikka"],
+[2,"Mikä luku on 10 enemmän kuin 35?","45","25","40","55","matematiikka"],
+[3,"Sinulla on 3 pussia ja jokaisessa 6 karkkia. Montako karkkia yhteensä?","18","9","12","24","matematiikka"],
+[3,"Minkä värinen liikennevalo tarkoittaa “pysähdy”?","Punainen","Vihreä","Keltainen","Sininen","autot"],
+[4,"Mitä auton rattia kääntämällä ohjataan tavallisessa autossa?","Etupyöriä","Takapyöriä","Kaikkia pyöriä yhtä aikaa","Moottoria","autot"],
+[5,"Mikä polttoaine sopii dieselautoon?","Diesel","Bensiini","Vesi","Maito","autot"],
+[1,"Millä haistat kukkien tuoksun?","Nenällä","Korvilla","Silmillä","Kielellä","keho"],
+[3,"Mikä aisti kertoo, onko ruoka makeaa vai suolaista?","Maku","Kuulo","Näkö","Tunto","keho"],
+[4,"Kuinka monta varvasta on yhteensä kahdessa jalassa?","10","8","12","5","keho"],
+[2,"Mikä vetää esineitä kohti Maata?","Painovoima","Tuuli","Ääni","Valo","tiede"],
+[3,"Mikä näistä muuttuu jääksi pakkasessa?","Vesi","Hiekka","Puu","Rauta","tiede"],
+[5,"Mitä magneetti vetää puoleensa?","Rautaa","Muovia","Puuta","Lasia","tiede"]
 ];
 /* --- 🧠 LAPSI NERO (vaikeat lasten nerokysymykset) --- */
 var KID_GENIUS_Q=[
-[1,"Paljonko on 15 × 4?","60","45","55","75"],
-[1,"Mikä on Ruotsin pääkaupunki?","Tukholma","Göteborg","Malmö","Uppsala"],
-[1,"Kuinka monta päivää on kolmessa viikossa?","21","18","24","28"],
-[1,"Mikä planeetta on Maasta seuraava Aurinkoa kauempana?","Mars","Venus","Merkurius","Jupiter"],
-[1,"Missä lämpötilassa vesi jäätyy?","0 °C","−10 °C","5 °C","−1 °C"],
-[1,"Mikä näistä eläimistä on nisäkäs?","Delfiini","Hai","Pingviini","Sammakko"],
-[1,"Mikä on Suomen toiseksi suurin järvi?","Päijänne","Inarijärvi","Oulujärvi","Pielinen"],
-[1,"Paljonko on puolet luvusta 86?","43","42","46","38"],
-[1,"Mikä kuukausi on vuoden kymmenes kuukausi?","Lokakuu","Syyskuu","Marraskuu","Elokuu"],
-[1,"Kuinka monta sivua on kuusikulmiossa?","6","5","7","8"],
-[1,"Mikä lintu on maailman nopein syöksyssä?","Muuttohaukka","Kotka","Pääsky","Lokki"],
-[1,"Mikä luku jatkaa sarjaa 5, 10, 15, 20, …?","25","24","30","22"],
-[2,"Paljonko on 13 × 7?","91","84","97","78"],
-[2,"Mikä on Tanskan pääkaupunki?","Kööpenhamina","Aarhus","Odense","Aalborg"],
-[2,"Kuinka monta minuuttia on kolmessa tunnissa?","180","160","200","240"],
-[2,"Mikä on maailman suurin kuuma aavikko?","Sahara","Gobi","Kalahari","Atacama"],
-[2,"Mikä on neliön pinta-ala, jos sen sivu on 9 cm?","81 cm²","36 cm²","72 cm²","18 cm²"],
-[2,"Kuinka monta astetta on oikokulma?","180","90","270","360"],
-[2,"Mikä on Suomen pisin joki?","Kemijoki","Tornionjoki","Kokemäenjoki","Oulujoki"],
-[2,"Mikä planeetta pyörii akselillaan lähes kyljellään?","Uranus","Neptunus","Saturnus","Venus"],
-[2,"Paljonko on 250 − 87?","163","173","153","167"],
-[2,"Mikä on Kreikan pääkaupunki?","Ateena","Thessaloniki","Patras","Heraklion"],
-[2,"Mikä luku jatkaa sarjaa 2, 4, 8, 16, …?","32","24","20","64"],
-[2,"Mitä kaasua keho käyttää hengityksessä energiantuotantoon?","Happea","Typpeä","Hiilidioksidia","Argonia"],
-[3,"Paljonko on 24 × 5?","120","100","125","115"],
-[3,"Mikä on Irlannin pääkaupunki?","Dublin","Belfast","Cork","Galway"],
-[3,"Kuinka monta sekuntia on viidessä minuutissa?","300","250","500","60"],
-[3,"Mikä on raudan kemiallinen merkki?","Fe","Ra","Ir","Pb"],
-[3,"Mikä on maailman pienin lintu?","Kimalaiskolibri","Hippiäinen","Peukaloinen","Varpunen"],
-[3,"Kello on 14.45. Kuinka kauan on kello 16.00:aan?","1 tunti 15 minuuttia","45 minuuttia","1 tunti 45 minuuttia","2 tuntia 15 minuuttia"],
-[3,"Mikä on Portugalin pääkaupunki?","Lissabon","Porto","Coimbra","Faro"],
-[3,"Kuinka monta millilitraa on yhdessä litrassa?","1 000","100","10 000","500"],
-[3,"Mikä on Australian suurin kaupunki?","Sydney","Canberra","Melbourne","Perth"],
-[3,"Paljonko on 15 % luvusta 300?","45","30","60","75"],
-[3,"Mikä on Suomen syvin järvi?","Päijänne","Saimaa","Inarijärvi","Lappajärvi"],
-[3,"Mikä luku jatkaa sarjaa 3, 6, 11, 18, 27, …?","38","36","40","35"],
-[4,"Paljonko on 17 × 8?","136","128","144","124"],
-[4,"Mikä on Uuden-Seelannin pääkaupunki?","Wellington","Auckland","Christchurch","Hamilton"],
-[4,"Kuinka monta astetta on täydessä ympyrässä?","360","180","270","720"],
-[4,"Mikä on hopean kemiallinen merkki?","Ag","Ho","Si","Hg"],
-[4,"Missä maassa on eniten asukkaita?","Intiassa","Kiinassa","Yhdysvalloissa","Indonesiassa"],
-[4,"Paljonko on kolme neljäsosaa luvusta 200?","150","125","175","100"],
-[4,"Mikä on Kanadan pääkaupunki?","Ottawa","Toronto","Vancouver","Montreal"],
-[4,"Mikä on valon nopeus tyhjiössä noin?","300 000 km/s","30 000 km/s","3 000 km/s","1 000 000 km/s"],
-[4,"Kuinka monta lokeroa ihmisen sydämessä on?","4","2","3","6"],
-[4,"Mikä on Turkin pääkaupunki?","Ankara","Istanbul","Izmir","Antalya"],
-[4,"Jos 5 konetta tekee 5 tuotetta 5 minuutissa, kuinka kauan 100 koneelta menee 100 tuotteen tekemiseen?","5 minuuttia","100 minuuttia","20 minuuttia","1 minuutti"],
-[4,"Minä vuonna Suomi itsenäistyi?","1917","1918","1905","1939"],
-[5,"Paljonko on 19 × 6?","114","104","124","96"],
-[5,"Mikä on Islannin pääkaupunki?","Reykjavík","Akureyri","Keflavík","Hafnarfjörður"],
-[5,"Kuinka monta nollaa on miljardissa?","9","8","10","12"],
-[5,"Mikä on Brasilian pääkaupunki?","Brasília","Rio de Janeiro","São Paulo","Salvador"],
-[5,"Paljonko on 25 % luvusta 640?","160","140","180","120"],
-[5,"Mikä on natriumin kemiallinen merkki?","Na","N","Ni","Ne"],
-[5,"Mikä on yleisen mittauksen mukaan maailman pisin joki?","Niili","Amazon","Mississippi","Jangtse"],
-[5,"Kuka kirjoitti Seitsemän veljestä?","Aleksis Kivi","Elias Lönnrot","Väinö Linna","Juhani Aho"],
-[5,"Kuinka monta kylkiluuparia ihmisellä on?","12","10","14","8"],
-[5,"Mikä planeetta on aurinkokunnan kuumin?","Venus","Merkurius","Mars","Jupiter"],
-[5,"Mikä luku jatkaa sarjaa 1, 1, 2, 3, 5, 8, …?","13","11","12","10"],
-[5,"Kuinka monta sekuntia on vuorokaudessa?","86 400","84 600","64 800","90 000"]
+[1,"Paljonko on 15 × 4?","60","45","55","75","matematiikka"],
+[1,"Mikä on Ruotsin pääkaupunki?","Tukholma","Göteborg","Malmö","Uppsala","maantieto"],
+[1,"Kuinka monta päivää on kolmessa viikossa?","21","18","24","28","matematiikka"],
+[1,"Mikä planeetta on Maasta seuraava Aurinkoa kauempana?","Mars","Venus","Merkurius","Jupiter","avaruus"],
+[1,"Missä lämpötilassa vesi jäätyy?","0 °C","−10 °C","5 °C","−1 °C","tiede"],
+[1,"Mikä näistä eläimistä on nisäkäs?","Delfiini","Hai","Pingviini","Sammakko","elaimet"],
+[1,"Mikä on Suomen toiseksi suurin järvi?","Päijänne","Inarijärvi","Oulujärvi","Pielinen","maantieto"],
+[1,"Paljonko on puolet luvusta 86?","43","42","46","38","matematiikka"],
+[1,"Mikä kuukausi on vuoden kymmenes kuukausi?","Lokakuu","Syyskuu","Marraskuu","Elokuu","uusivuosi"],
+[1,"Kuinka monta sivua on kuusikulmiossa?","6","5","7","8","matematiikka"],
+[1,"Mikä lintu on maailman nopein syöksyssä?","Muuttohaukka","Kotka","Pääsky","Lokki","elaimet"],
+[1,"Mikä luku jatkaa sarjaa 5, 10, 15, 20, …?","25","24","30","22","matematiikka"],
+[2,"Paljonko on 13 × 7?","91","84","97","78","matematiikka"],
+[2,"Mikä on Tanskan pääkaupunki?","Kööpenhamina","Aarhus","Odense","Aalborg","maantieto"],
+[2,"Kuinka monta minuuttia on kolmessa tunnissa?","180","160","200","240","matematiikka"],
+[2,"Mikä on maailman suurin kuuma aavikko?","Sahara","Gobi","Kalahari","Atacama","maantieto"],
+[2,"Mikä on neliön pinta-ala, jos sen sivu on 9 cm?","81 cm²","36 cm²","72 cm²","18 cm²","matematiikka"],
+[2,"Kuinka monta astetta on oikokulma?","180","90","270","360","matematiikka"],
+[2,"Mikä on Suomen pisin joki?","Kemijoki","Tornionjoki","Kokemäenjoki","Oulujoki","maantieto"],
+[2,"Mikä planeetta pyörii akselillaan lähes kyljellään?","Uranus","Neptunus","Saturnus","Venus","avaruus"],
+[2,"Paljonko on 250 − 87?","163","173","153","167","matematiikka"],
+[2,"Mikä on Kreikan pääkaupunki?","Ateena","Thessaloniki","Patras","Heraklion","maantieto"],
+[2,"Mikä luku jatkaa sarjaa 2, 4, 8, 16, …?","32","24","20","64","matematiikka"],
+[2,"Mitä kaasua keho käyttää hengityksessä energiantuotantoon?","Happea","Typpeä","Hiilidioksidia","Argonia","keho"],
+[3,"Paljonko on 24 × 5?","120","100","125","115","matematiikka"],
+[3,"Mikä on Irlannin pääkaupunki?","Dublin","Belfast","Cork","Galway","maantieto"],
+[3,"Kuinka monta sekuntia on viidessä minuutissa?","300","250","500","60","matematiikka"],
+[3,"Mikä on raudan kemiallinen merkki?","Fe","Ra","Ir","Pb","tiede"],
+[3,"Mikä on maailman pienin lintu?","Kimalaiskolibri","Hippiäinen","Peukaloinen","Varpunen","elaimet"],
+[3,"Kello on 14.45. Kuinka kauan on kello 16.00:aan?","1 tunti 15 minuuttia","45 minuuttia","1 tunti 45 minuuttia","2 tuntia 15 minuuttia","matematiikka"],
+[3,"Mikä on Portugalin pääkaupunki?","Lissabon","Porto","Coimbra","Faro","maantieto"],
+[3,"Kuinka monta millilitraa on yhdessä litrassa?","1 000","100","10 000","500","matematiikka"],
+[3,"Mikä on Australian suurin kaupunki?","Sydney","Canberra","Melbourne","Perth","maantieto"],
+[3,"Paljonko on 15 % luvusta 300?","45","30","60","75","matematiikka"],
+[3,"Mikä on Suomen syvin järvi?","Päijänne","Saimaa","Inarijärvi","Lappajärvi","maantieto"],
+[3,"Mikä luku jatkaa sarjaa 3, 6, 11, 18, 27, …?","38","36","40","35","matematiikka"],
+[4,"Paljonko on 17 × 8?","136","128","144","124","matematiikka"],
+[4,"Mikä on Uuden-Seelannin pääkaupunki?","Wellington","Auckland","Christchurch","Hamilton","maantieto"],
+[4,"Kuinka monta astetta on täydessä ympyrässä?","360","180","270","720","matematiikka"],
+[4,"Mikä on hopean kemiallinen merkki?","Ag","Ho","Si","Hg","tiede"],
+[4,"Missä maassa on eniten asukkaita?","Intiassa","Kiinassa","Yhdysvalloissa","Indonesiassa","maantieto"],
+[4,"Paljonko on kolme neljäsosaa luvusta 200?","150","125","175","100","matematiikka"],
+[4,"Mikä on Kanadan pääkaupunki?","Ottawa","Toronto","Vancouver","Montreal","maantieto"],
+[4,"Mikä on valon nopeus tyhjiössä noin?","300 000 km/s","30 000 km/s","3 000 km/s","1 000 000 km/s","tiede"],
+[4,"Kuinka monta lokeroa ihmisen sydämessä on?","4","2","3","6","keho"],
+[4,"Mikä on Turkin pääkaupunki?","Ankara","Istanbul","Izmir","Antalya","maantieto"],
+[4,"Jos 5 konetta tekee 5 tuotetta 5 minuutissa, kuinka kauan 100 koneelta menee 100 tuotteen tekemiseen?","5 minuuttia","100 minuuttia","20 minuuttia","1 minuutti","arvoitukset"],
+[4,"Minä vuonna Suomi itsenäistyi?","1917","1918","1905","1939","historia"],
+[5,"Paljonko on 19 × 6?","114","104","124","96","matematiikka"],
+[5,"Mikä on Islannin pääkaupunki?","Reykjavík","Akureyri","Keflavík","Hafnarfjörður","maantieto"],
+[5,"Kuinka monta nollaa on miljardissa?","9","8","10","12","matematiikka"],
+[5,"Mikä on Brasilian pääkaupunki?","Brasília","Rio de Janeiro","São Paulo","Salvador","maantieto"],
+[5,"Paljonko on 25 % luvusta 640?","160","140","180","120","matematiikka"],
+[5,"Mikä on natriumin kemiallinen merkki?","Na","N","Ni","Ne","tiede"],
+[5,"Mikä on yleisen mittauksen mukaan maailman pisin joki?","Niili","Amazon","Mississippi","Jangtse","maantieto"],
+[5,"Kuka kirjoitti Seitsemän veljestä?","Aleksis Kivi","Elias Lönnrot","Väinö Linna","Juhani Aho","historia"],
+[5,"Kuinka monta kylkiluuparia ihmisellä on?","12","10","14","8","keho"],
+[5,"Mikä planeetta on aurinkokunnan kuumin?","Venus","Merkurius","Mars","Jupiter","avaruus"],
+[5,"Mikä luku jatkaa sarjaa 1, 1, 2, 3, 5, 8, …?","13","11","12","10","matematiikka"],
+[5,"Kuinka monta sekuntia on vuorokaudessa?","86 400","84 600","64 800","90 000","matematiikka"],
+[1,"Kuinka monta jalkaa hämähäkillä on?","8","6","10","4","elaimet"],
+[3,"Mikä on Uuden-Seelannin kansallislintu, joka ei osaa lentää?","Kiivi","Emu","Strutsi","Pingviini","elaimet"],
+[5,"Mikä Suomen metsien suurin peto nukkuu talviunta?","Karhu","Susi","Ilves","Ahma","elaimet"],
+[2,"Millä planeetalla on suuri punainen pilkku?","Jupiterilla","Marsilla","Saturnuksella","Venuksella","avaruus"],
+[3,"Kuinka kauan Maalta kestää kiertää Auringon ympäri?","Noin vuosi","Noin kuukausi","Noin päivä","Noin 10 vuotta","avaruus"],
+[4,"Mikä Linnunrata on?","Galaksi, jossa Maa sijaitsee","Planeetta","Komeetta","Kuun kraatteri","avaruus"],
+[1,"Kuinka pitkä maraton on noin?","42 kilometriä","26 kilometriä","10 kilometriä","100 kilometriä","urheilu"],
+[2,"Missä lajissa voi tehdä hole-in-onen?","Golfissa","Tenniksessä","Keilauksessa","Biljardissa","urheilu"],
+[4,"Kuinka monta erää jääkiekko-ottelussa on varsinaisella peliajalla?","3","2","4","5","urheilu"],
+[2,"Mistä suklaa tehdään?","Kaakaopavuista","Kahvipavuista","Hasselpähkinöistä","Manteleista","ruoka"],
+[4,"Mikä maa tunnetaan sushista?","Japani","Kiina","Thaimaa","Korea","ruoka"],
+[5,"Mikä on painoon nähden maailman kallein mauste?","Sahrami","Vanilja","Kardemumma","Kaneli","ruoka"],
+[1,"Kuinka monta viivaa nuottiviivastossa on?","5","4","6","3","musiikki"],
+[2,"Mihin soitinperheeseen viulu kuuluu?","Jousisoittimiin","Puhallinsoittimiin","Lyömäsoittimiin","Kosketinsoittimiin","musiikki"],
+[3,"Mitä tempo tarkoittaa musiikissa?","Nopeutta","Voimakkuutta","Sävellajia","Soittimen kokoa","musiikki"],
+[3,"Kuka ohjasi elokuvan E.T.?","Steven Spielberg","James Cameron","Tim Burton","Peter Jackson","elokuvat"],
+[4,"Missä elokuvasarjassa on hahmo nimeltä Darth Vader?","Star Warsissa","Star Trekissä","Avatarissa","Matrixissa","elokuvat"],
+[5,"Mikä oli ensimmäinen kokonaan tietokoneella animoitu pitkä elokuva?","Toy Story","Shrek","Nemoa etsimässä","Frozen","elokuvat"],
+[1,"Mikä joki virtaa Egyptin läpi?","Niili","Amazon","Tonava","Volga","maantieto"],
+[3,"Mikä on Afrikan korkein vuori?","Kilimanjaro","Atlasvuoret","Mount Kenya","Ruwenzori","maantieto"],
+[4,"Mikä maa sijaitsee sekä Euroopassa että Aasiassa, ja sen pääkaupunki on Ankara?","Turkki","Kreikka","Egypti","Espanja","maantieto"],
+[2,"Kuka oli ensimmäinen ihminen avaruudessa?","Juri Gagarin","Neil Armstrong","Buzz Aldrin","Valentina Tereškova","historia"],
+[3,"Minä vuonna toinen maailmansota alkoi?","1939","1914","1945","1936","historia"],
+[5,"Mikä muinainen kansa rakensi Machu Picchun?","Inkat","Mayat","Asteekit","Egyptiläiset","historia"],
+[1,"Mitä kaasua kasvit tuottavat yhteyttämisessä ja me hengitämme?","Happea","Typpeä","Hiilidioksidia","Heliumia","luonto"],
+[3,"Mikä on Suomen kansalliseläin?","Karhu","Hirvi","Susi","Ilves","luonto"],
+[5,"Mikä puulaji kasvaa maailman korkeimmaksi?","Rannikkopunapuu","Koivu","Tammi","Kuusi","luonto"],
+[2,"Missä pelissä syödään pisteitä sokkelossa ja vältetään haamuja?","Pac-Manissa","Tetriksessä","Snakessa","Pongissa","pelit"],
+[3,"Kuinka monta korttia tavallisessa pelikorttipakassa on ilman jokereita?","52","48","54","40","pelit"],
+[4,"Missä lautapelissä rakennetaan sanoja kirjaimista ruudukkoon?","Scrabblessa","Aliaksessa","Cluedossa","Riskissä","pelit"],
+[1,"Jos uudenvuodenaatto on perjantai, mikä viikonpäivä uudenvuodenpäivä on?","Lauantai","Sunnuntai","Torstai","Maanantai","uusivuosi"],
+[2,"Miksi kutsutaan lupausta, jonka moni tekee vuodenvaihteessa?","Uudenvuodenlupaukseksi","Syntymäpäivälupaukseksi","Karkauslupaukseksi","Tinavaluksi","uusivuosi"],
+[4,"Kuinka monta tuntia on vuorokaudessa uudenvuodenpäivänäkin?","24","12","25","23","uusivuosi"],
+[2,"Arvoitus: mikä on sinun, mutta muut käyttävät sitä enemmän kuin sinä?","Nimesi","Varjosi","Kenkäsi","Reppusi","arvoitukset"],
+[4,"Arvoitus: mikä kasvaa, mitä enemmän siitä otetaan pois?","Kuoppa","Kasa","Varjo","Ääni","arvoitukset"],
+[5,"Arvoitus: kuinka monessa kuukaudessa vuodessa on 28 päivää?","Kaikissa 12 kuukaudessa","Vain helmikuussa","Yhdessä","Kuudessa","arvoitukset"],
+[1,"Paljonko on 7 × 8 + 6?","62","56","98","64","matematiikka"],
+[2,"Mikä on seuraava alkuluku luvun 7 jälkeen?","11","9","13","10","matematiikka"],
+[3,"Juna kulkee 60 km/h. Kuinka pitkälle se pääsee 2,5 tunnissa?","150 kilometriä","120 kilometriä","180 kilometriä","90 kilometriä","matematiikka"],
+[3,"Mitä tarkoittaa auton nopeusmittarin yksikkö km/h?","Kilometriä tunnissa","Kilometriä päivässä","Metriä sekunnissa","Kierrosta tunnissa","autot"],
+[4,"Mikä auton osa latautuu ajon aikana ja antaa virtaa käynnistykseen?","Akku","Rengas","Pakoputki","Jäähdytin","autot"],
+[5,"Mitä Formula 1 -auton DRS tekee?","Vähentää ilmanvastusta suoralla","Lisää polttoainetta","Kääntää renkaita","Jäähdyttää moottoria","autot"],
+[1,"Mikä on ihmisen suurin aistielin?","Iho","Silmä","Korva","Nenä","keho"],
+[3,"Mitkä solut kuljettavat happea veressä?","Punasolut","Valkosolut","Verihiutaleet","Hermosolut","keho"],
+[4,"Mikä on ihmisen pienin luu?","Jalustin korvassa","Sormiluu","Varvasluu","Kylkiluu","keho"],
+[2,"Mikä on veden kemiallinen kaava?","H2O","CO2","O2","NaCl","tiede"],
+[3,"Missä lämpötilassa Celsius- ja Fahrenheit-asteikot näyttävät saman luvun?","−40 astetta","0 astetta","32 astetta","−10 astetta","tiede"],
+[5,"Mikä alkuaine on sekä timantin että grafiitin aines?","Hiili","Pii","Rauta","Kalsium","tiede"]
 ];
 /* --- 🧑 AIKUINEN (vaikeutettu Versio 2:sta) --- */
 var ADULT_Q=[
-[1,"Mikä on Saksan pääkaupunki?","Berliini","München","Hampuri","Köln"],
-[1,"Mikä on Espanjan pääkaupunki?","Madrid","Barcelona","Valencia","Sevilla"],
-[1,"Mikä on Britannian pääkaupunki?","Lontoo","Dublin","Edinburgh","Cardiff"],
-[1,"Mikä on Japanin pääkaupunki?","Tokio","Kioto","Osaka","Nagoya"],
-[1,"Kuinka monta päivää on huhtikuussa?","30","31","29","28"],
-[1,"Paljonko on 20 % luvusta 150?","30","20","25","35"],
-[1,"Kuinka monta astetta on kolmion kulmien summa?","180","90","270","360"],
-[1,"Mikä on Suomen vanhin kaupunki?","Turku","Helsinki","Porvoo","Rauma"],
-[1,"Mikä on Suomen kansalliskukka?","Kielo","Ruusu","Tulppaani","Päivänkakkara"],
-[1,"Mitä Espanjassa syödään perinteisesti keskiyöllä uutena vuotena?","12 viinirypälettä","12 oliivia","12 mantelia","12 kirsikkaa"],
-[1,"Mikä kaasu on CO2?","Hiilidioksidi","Happi","Typpi","Metaani"],
-[1,"Kuinka usein on karkausvuosi?","Joka 4. vuosi","Joka vuosi","Joka 10. vuosi","Joka 2. vuosi"],
-[2,"Mikä on Suomen pisin joki?","Kemijoki","Tornionjoki","Kokemäenjoki","Oulujoki"],
-[2,"Mikä on Suomen korkein tunturi?","Halti","Ylläs","Levi","Saana"],
-[2,"Minkä alkuaineen merkki on Au?","Kullan","Hopean","Alumiinin","Kuparin"],
-[2,"Paljonko on 35 % luvusta 200?","70","60","75","80"],
-[2,"Kuka oli Suomen ensimmäinen presidentti?","K. J. Ståhlberg","Urho Kekkonen","Juho Kusti Paasikivi","Risto Ryti"],
-[2,"Kuka kokosi Kalevalan?","Elias Lönnrot","Aleksis Kivi","Jean Sibelius","Mikael Agricola"],
-[2,"Mikä on Kanadan pääkaupunki?","Ottawa","Toronto","Vancouver","Montreal"],
-[2,"Mikä on Australian pääkaupunki?","Canberra","Sydney","Melbourne","Perth"],
-[2,"Kuinka monta lokeroa ihmisen sydämessä on?","4","2","3","6"],
-[2,"Kuinka monta kylkiluuparia ihmisellä on?","12","10","14","8"],
-[2,"Minä vuonna Berliinin muuri kaatui?","1989","1979","1991","1985"],
-[2,"Kuka maalasi Mona Lisan?","Leonardo da Vinci","Pablo Picasso","Vincent van Gogh","Claude Monet"],
-[2,"Mikä on Turkin pääkaupunki?","Ankara","Istanbul","Izmir","Antalya"],
-[3,"Minkä alkuaineen merkki on Fe?","Raudan","Lyijyn","Tinan","Sinkin"],
-[3,"Paljonko on 2 potenssiin 5?","32","16","25","64"],
-[3,"Kuinka monta sekuntia on vuorokaudessa?","86 400","84 600","64 800","90 000"],
-[3,"Mikä on valon nopeus tyhjiössä noin?","300 000 km/s","30 000 km/s","3 000 km/s","1 000 000 km/s"],
-[3,"Mikä on äänen nopeus ilmassa noin?","343 m/s","243 m/s","443 m/s","1 000 m/s"],
-[3,"Mikä on piin likiarvo kahdella desimaalilla?","3,14","3,41","2,14","3,04"],
-[3,"Mikä on Suomen syvin järvi?","Päijänne","Saimaa","Inarijärvi","Lappajärvi"],
-[3,"Kuka kirjoitti Seitsemän veljestä?","Aleksis Kivi","Elias Lönnrot","Väinö Linna","Juhani Aho"],
-[3,"Mikä on Uuden-Seelannin pääkaupunki?","Wellington","Auckland","Christchurch","Hamilton"],
-[3,"Missä maassa uudenvuodenjuhlaa kutsutaan nimellä Hogmanay?","Skotlannissa","Irlannissa","Walesissa","Islannissa"],
-[3,"Mikä on Brasilian pääkaupunki?","Brasília","Rio de Janeiro","São Paulo","Salvador"],
-[3,"Minkä alkuaineen merkki on Na?","Natriumin","Typen","Nikkelin","Neonin"],
-[3,"Minä vuonna toinen maailmansota päättyi?","1945","1939","1941","1950"],
-[4,"Minkä alkuaineen järjestysluku on 1?","Vedyn","Heliumin","Hapen","Hiilen"],
-[4,"Paljonko on 13 × 17?","221","211","231","201"],
-[4,"Minä vuonna Suomi itsenäistyi?","1917","1918","1905","1939"],
-[4,"Mikä on yleisen mittauksen mukaan maailman pisin joki?","Niili","Amazon","Mississippi","Jangtse"],
-[4,"Missä maassa on eniten asukkaita?","Intiassa","Kiinassa","Yhdysvalloissa","Indonesiassa"],
-[4,"Minkä alkuaineen merkki on K?","Kaliumin","Kalsiumin","Koboltin","Krypton"],
-[4,"Kuinka monta nollaa on miljardissa?","9","8","10","12"],
-[4,"Paljonko on 25 % luvusta 640?","160","140","180","120"],
-[4,"Mikä on maailman syvin valtamerien hauta?","Mariaanien hauta","Tongahauda","Puerto Ricon hauta","Jaavan hauta"],
-[4,"Kuka kirjoitti Tuntemattoman sotilaan?","Väinö Linna","Aleksis Kivi","Mika Waltari","Juhani Aho"],
-[4,"Minkä alkuaineen merkki on Hg?","Elohopean","Hopean","Heliumin","Hafniumin"],
-[4,"Mikä on Suomen pohjoisin kunta?","Utsjoki","Inari","Enontekiö","Sodankylä"],
-[4,"Mitä kaasua on Maan ilmakehässä eniten?","Typpeä","Happea","Hiilidioksidia","Argonia"],
-[5,"Mikä on Islannin pääkaupunki?","Reykjavík","Akureyri","Keflavík","Hafnarfjörður"],
-[5,"Kuka sävelsi Finlandian?","Jean Sibelius","Edvard Grieg","Carl Nielsen","Toivo Kuula"],
-[5,"Mikä on kuparin kemiallinen merkki?","Cu","Cp","Ko","Cr"],
-[5,"Mikä on maailman suurin saari?","Grönlanti","Uusi-Guinea","Borneo","Madagaskar"],
-[5,"Missä maassa on Machu Picchu?","Perussa","Meksikossa","Boliviassa","Chilessä"],
-[5,"Kuka kirjoitti Sinuhe egyptiläisen?","Mika Waltari","Väinö Linna","Aleksis Kivi","Juhani Aho"],
-[5,"Mikä on Japanin rahayksikkö?","Jeni","Won","Yuan","Ringgit"],
-[5,"Kuinka monta pelaajaa lentopallojoukkueessa on kentällä yhtä aikaa?","6","5","7","4"],
-[5,"Minkä alkuaineen muoto timantti on?","Hiilen","Piin","Rikin","Kalsiumin"],
-[5,"Mikä on Etelä-Korean pääkaupunki?","Soul","Busan","Pjongjang","Incheon"],
-[5,"Paljonko on 15 % luvusta 480?","72","64","80","60"],
-[5,"Mikä joki virtaa Pariisin läpi?","Seine","Loire","Rhône","Garonne"],
-[5,"Mikä on Argentiinan pääkaupunki?","Buenos Aires","Córdoba","Rosario","Mendoza"]
+[1,"Mikä on Saksan pääkaupunki?","Berliini","München","Hampuri","Köln","maantieto"],
+[1,"Mikä on Espanjan pääkaupunki?","Madrid","Barcelona","Valencia","Sevilla","maantieto"],
+[1,"Mikä on Britannian pääkaupunki?","Lontoo","Dublin","Edinburgh","Cardiff","maantieto"],
+[1,"Mikä on Japanin pääkaupunki?","Tokio","Kioto","Osaka","Nagoya","maantieto"],
+[1,"Kuinka monta päivää on huhtikuussa?","30","31","29","28","uusivuosi"],
+[1,"Paljonko on 20 % luvusta 150?","30","20","25","35","matematiikka"],
+[1,"Kuinka monta astetta on kolmion kulmien summa?","180","90","270","360","matematiikka"],
+[1,"Mikä on Suomen vanhin kaupunki?","Turku","Helsinki","Porvoo","Rauma","historia"],
+[1,"Mikä on Suomen kansalliskukka?","Kielo","Ruusu","Tulppaani","Päivänkakkara","luonto"],
+[1,"Mitä Espanjassa syödään perinteisesti keskiyöllä uutena vuotena?","12 viinirypälettä","12 oliivia","12 mantelia","12 kirsikkaa","uusivuosi"],
+[1,"Mikä kaasu on CO2?","Hiilidioksidi","Happi","Typpi","Metaani","tiede"],
+[1,"Kuinka usein on karkausvuosi?","Joka 4. vuosi","Joka vuosi","Joka 10. vuosi","Joka 2. vuosi","uusivuosi"],
+[2,"Mikä on Suomen pisin joki?","Kemijoki","Tornionjoki","Kokemäenjoki","Oulujoki","maantieto"],
+[2,"Mikä on Suomen korkein tunturi?","Halti","Ylläs","Levi","Saana","maantieto"],
+[2,"Minkä alkuaineen merkki on Au?","Kullan","Hopean","Alumiinin","Kuparin","tiede"],
+[2,"Paljonko on 35 % luvusta 200?","70","60","75","80","matematiikka"],
+[2,"Kuka oli Suomen ensimmäinen presidentti?","K. J. Ståhlberg","Urho Kekkonen","Juho Kusti Paasikivi","Risto Ryti","historia"],
+[2,"Kuka kokosi Kalevalan?","Elias Lönnrot","Aleksis Kivi","Jean Sibelius","Mikael Agricola","historia"],
+[2,"Mikä on Kanadan pääkaupunki?","Ottawa","Toronto","Vancouver","Montreal","maantieto"],
+[2,"Mikä on Australian pääkaupunki?","Canberra","Sydney","Melbourne","Perth","maantieto"],
+[2,"Kuinka monta lokeroa ihmisen sydämessä on?","4","2","3","6","keho"],
+[2,"Kuinka monta kylkiluuparia ihmisellä on?","12","10","14","8","keho"],
+[2,"Minä vuonna Berliinin muuri kaatui?","1989","1979","1991","1985","historia"],
+[2,"Kuka maalasi Mona Lisan?","Leonardo da Vinci","Pablo Picasso","Vincent van Gogh","Claude Monet","historia"],
+[2,"Mikä on Turkin pääkaupunki?","Ankara","Istanbul","Izmir","Antalya","maantieto"],
+[3,"Minkä alkuaineen merkki on Fe?","Raudan","Lyijyn","Tinan","Sinkin","tiede"],
+[3,"Paljonko on 2 potenssiin 5?","32","16","25","64","matematiikka"],
+[3,"Kuinka monta sekuntia on vuorokaudessa?","86 400","84 600","64 800","90 000","matematiikka"],
+[3,"Mikä on valon nopeus tyhjiössä noin?","300 000 km/s","30 000 km/s","3 000 km/s","1 000 000 km/s","tiede"],
+[3,"Mikä on äänen nopeus ilmassa noin?","343 m/s","243 m/s","443 m/s","1 000 m/s","tiede"],
+[3,"Mikä on piin likiarvo kahdella desimaalilla?","3,14","3,41","2,14","3,04","matematiikka"],
+[3,"Mikä on Suomen syvin järvi?","Päijänne","Saimaa","Inarijärvi","Lappajärvi","maantieto"],
+[3,"Kuka kirjoitti Seitsemän veljestä?","Aleksis Kivi","Elias Lönnrot","Väinö Linna","Juhani Aho","historia"],
+[3,"Mikä on Uuden-Seelannin pääkaupunki?","Wellington","Auckland","Christchurch","Hamilton","maantieto"],
+[3,"Missä maassa uudenvuodenjuhlaa kutsutaan nimellä Hogmanay?","Skotlannissa","Irlannissa","Walesissa","Islannissa","uusivuosi"],
+[3,"Mikä on Brasilian pääkaupunki?","Brasília","Rio de Janeiro","São Paulo","Salvador","maantieto"],
+[3,"Minkä alkuaineen merkki on Na?","Natriumin","Typen","Nikkelin","Neonin","tiede"],
+[3,"Minä vuonna toinen maailmansota päättyi?","1945","1939","1941","1950","historia"],
+[4,"Minkä alkuaineen järjestysluku on 1?","Vedyn","Heliumin","Hapen","Hiilen","tiede"],
+[4,"Paljonko on 13 × 17?","221","211","231","201","matematiikka"],
+[4,"Minä vuonna Suomi itsenäistyi?","1917","1918","1905","1939","historia"],
+[4,"Mikä on yleisen mittauksen mukaan maailman pisin joki?","Niili","Amazon","Mississippi","Jangtse","maantieto"],
+[4,"Missä maassa on eniten asukkaita?","Intiassa","Kiinassa","Yhdysvalloissa","Indonesiassa","maantieto"],
+[4,"Minkä alkuaineen merkki on K?","Kaliumin","Kalsiumin","Koboltin","Krypton","tiede"],
+[4,"Kuinka monta nollaa on miljardissa?","9","8","10","12","matematiikka"],
+[4,"Paljonko on 25 % luvusta 640?","160","140","180","120","matematiikka"],
+[4,"Mikä on maailman syvin valtamerien hauta?","Mariaanien hauta","Tongahauda","Puerto Ricon hauta","Jaavan hauta","maantieto"],
+[4,"Kuka kirjoitti Tuntemattoman sotilaan?","Väinö Linna","Aleksis Kivi","Mika Waltari","Juhani Aho","historia"],
+[4,"Minkä alkuaineen merkki on Hg?","Elohopean","Hopean","Heliumin","Hafniumin","tiede"],
+[4,"Mikä on Suomen pohjoisin kunta?","Utsjoki","Inari","Enontekiö","Sodankylä","maantieto"],
+[4,"Mitä kaasua on Maan ilmakehässä eniten?","Typpeä","Happea","Hiilidioksidia","Argonia","tiede"],
+[5,"Mikä on Islannin pääkaupunki?","Reykjavík","Akureyri","Keflavík","Hafnarfjörður","maantieto"],
+[5,"Kuka sävelsi Finlandian?","Jean Sibelius","Edvard Grieg","Carl Nielsen","Toivo Kuula","musiikki"],
+[5,"Mikä on kuparin kemiallinen merkki?","Cu","Cp","Ko","Cr","tiede"],
+[5,"Mikä on maailman suurin saari?","Grönlanti","Uusi-Guinea","Borneo","Madagaskar","maantieto"],
+[5,"Missä maassa on Machu Picchu?","Perussa","Meksikossa","Boliviassa","Chilessä","historia"],
+[5,"Kuka kirjoitti Sinuhe egyptiläisen?","Mika Waltari","Väinö Linna","Aleksis Kivi","Juhani Aho","historia"],
+[5,"Mikä on Japanin rahayksikkö?","Jeni","Won","Yuan","Ringgit","maantieto"],
+[5,"Kuinka monta pelaajaa lentopallojoukkueessa on kentällä yhtä aikaa?","6","5","7","4","urheilu"],
+[5,"Minkä alkuaineen muoto timantti on?","Hiilen","Piin","Rikin","Kalsiumin","tiede"],
+[5,"Mikä on Etelä-Korean pääkaupunki?","Soul","Busan","Pjongjang","Incheon","maantieto"],
+[5,"Paljonko on 15 % luvusta 480?","72","64","80","60","matematiikka"],
+[5,"Mikä joki virtaa Pariisin läpi?","Seine","Loire","Rhône","Garonne","maantieto"],
+[5,"Mikä on Argentiinan pääkaupunki?","Buenos Aires","Córdoba","Rosario","Mendoza","maantieto"],
+[1,"Mikä näistä nisäkkäistä munii?","Nokkaeläin","Lepakko","Kenguru","Delfiini","elaimet"],
+[3,"Mikä on maailman suurin elävä lisko?","Komodonvaraani","Leguaani","Gekko","Kameleontti","elaimet"],
+[5,"Mikä lintu pystyy nukkumaan lennossa?","Tervapääsky","Lokki","Varis","Haukka","elaimet"],
+[2,"Kuinka kauan valo kestää Auringosta Maahan noin?","8 minuuttia","8 sekuntia","1 tunnin","1 päivän","avaruus"],
+[3,"Mikä oli ensimmäinen keinotekoinen satelliitti?","Sputnik 1","Explorer 1","Hubble","Voyager 1","avaruus"],
+[4,"Mikä Andromedan galaksi on?","Lähin suuri naapurigalaksimme","Planeetta","Tähtisumu Auringossa","Kuu","avaruus"],
+[1,"Kuinka monta minuuttia jalkapallo-ottelun varsinainen peliaika on?","90","60","80","100","urheilu"],
+[2,"Missä kaupungissa pidettiin ensimmäiset nykyaikaiset olympialaiset vuonna 1896?","Ateenassa","Lontoossa","Pariisissa","Roomassa","urheilu"],
+[4,"Mikä maa on voittanut eniten jalkapallon MM-kultia?","Brasilia","Saksa","Argentiina","Italia","urheilu"],
+[2,"Mikä on guacamolen pääraaka-aine?","Avokado","Tomaatti","Paprika","Kurkku","ruoka"],
+[4,"Mikä juusto kuuluu perinteisesti napolilaiseen pizzaan?","Mozzarella","Feta","Emmental","Gouda","ruoka"],
+[5,"Mistä maasta paella on peräisin?","Espanjasta","Italiasta","Portugalista","Ranskasta","ruoka"],
+[1,"Kuinka monta kosketinta pianossa on yleensä?","88","76","96","64","musiikki"],
+[2,"Kuka sävelsi oopperan Taikahuilu?","Wolfgang Amadeus Mozart","Ludwig van Beethoven","Johann Sebastian Bach","Georg Friedrich Händel","musiikki"],
+[3,"Mikä on maailman myydyin albumi?","Thriller","Back in Black","The Dark Side of the Moon","Rumours","musiikki"],
+[3,"Kuka ohjasi elokuvan Titanic (1997)?","James Cameron","Steven Spielberg","Ridley Scott","Christopher Nolan","elokuvat"],
+[4,"Mikä elokuva voitti ensimmäisen parhaan elokuvan Oscar-palkinnon?","Siivet (Wings)","Tuulen viemää","Casablanca","Ben-Hur","elokuvat"],
+[5,"Kuka näytteli Jokeria elokuvassa The Dark Knight?","Heath Ledger","Joaquin Phoenix","Jack Nicholson","Jared Leto","elokuvat"],
+[1,"Mikä on Euroopan pisin joki?","Volga","Tonava","Rein","Dnepr","maantieto"],
+[3,"Mikä on pinta-alaltaan pienin EU-maa?","Malta","Luxemburg","Kypros","Viro","maantieto"],
+[4,"Mikä salmi erottaa Espanjan ja Marokon?","Gibraltarinsalmi","Beringinsalmi","Doverinsalmi","Bosporinsalmi","maantieto"],
+[2,"Kuka oli Rooman ensimmäinen keisari?","Augustus","Julius Caesar","Nero","Trajanus","historia"],
+[3,"Mikä sota päättyi vuonna 1918?","Ensimmäinen maailmansota","Toinen maailmansota","Krimin sota","Napoleonin sodat","historia"],
+[5,"Kuka on ollut Suomen presidenttinä pisimpään?","Urho Kekkonen","J. K. Paasikivi","Mauno Koivisto","Tarja Halonen","historia"],
+[1,"Mikä aiheuttaa revontulet?","Auringon hiukkasten törmäys ilmakehään","Kuun valo","Salamat","Maan magneettikentän ääni","luonto"],
+[3,"Mikä on Suomen suurin kansallispuisto?","Lemmenjoen kansallispuisto","Urho Kekkosen kansallispuisto","Pallas-Yllästunturin kansallispuisto","Oulangan kansallispuisto","luonto"],
+[5,"Mikä on Suomen ainoa myrkkykäärme?","Kyy","Rantakäärme","Kangaskäärme","Vaskitsa","luonto"],
+[2,"Mikä on kaikkien aikojen myydyin videopeli?","Minecraft","Grand Theft Auto V","Tetris","Wii Sports","pelit"],
+[3,"Kuinka monta nappulaa kummallakin shakinpelaajalla on pelin alussa?","16","12","20","8","pelit"],
+[4,"Missä lautapelissä ratkaistaan murha kartanossa?","Cluedossa","Monopolyssa","Riskissä","Aliaksessa","pelit"],
+[1,"Missä kaupungissa kristallipallo pudotetaan Times Squarella keskiyöllä uudenvuodenaattona?","New Yorkissa","Lontoossa","Pariisissa","Sydneyssä","uusivuosi"],
+[2,"Mikä maa juhlii uutta vuotta ensimmäisenä aikavyöhykkeiden vuoksi?","Kiribati","Japani","Uusi-Seelanti","Australia","uusivuosi"],
+[4,"Mitä tinanvalannan jähmettynyt kuvio perinteisesti ennustaa?","Tulevan vuoden onnea ja kohtaloa","Seuraavan päivän säätä","Lottoriviä","Unien sisältöä","uusivuosi"],
+[2,"Arvoitus: mikä kulkee ylös ja alas mutta ei liiku?","Portaat","Hissi","Varjo","Tuuli","arvoitukset"],
+[4,"Arvoitus: mitä enemmän sitä on, sitä vähemmän näet?","Pimeyttä","Valoa","Lunta","Sadetta","arvoitukset"],
+[5,"Arvoitus: mihin kysymykseen ei voi vastata totuudenmukaisesti “kyllä”?","“Nukutko jo?”","“Oletko hereillä?”","“Pidätkö karkista?”","“Onko nyt yö?”","arvoitukset"],
+[1,"Paljonko on 9 × 12?","108","96","118","102","matematiikka"],
+[2,"Mikä on luvun 144 neliöjuuri?","12","14","16","11","matematiikka"],
+[3,"Takki maksaa 80 euroa ja alennus on 25 %. Paljonko maksat?","60 euroa","55 euroa","65 euroa","70 euroa","matematiikka"],
+[3,"Mitä auton ABS-järjestelmä tekee?","Estää pyöriä lukkiutumasta jarrutuksessa","Lisää moottorin tehoa","Ohjaa autoa itse","Lämmittää istuimia","autot"],
+[4,"Mitä automaattivaihteiston P-asento tarkoittaa?","Pysäköintiä","Peruutusta","Ajoa","Vapaata","autot"],
+[5,"Mikä automerkki valmistaa Corollaa?","Toyota","Honda","Nissan","Mazda","autot"],
+[1,"Mikä on ihmisen suurin elin?","Iho","Maksa","Keuhkot","Sydän","keho"],
+[3,"Mikä hormoni säätelee verensokeria alentavasti?","Insuliini","Adrenaliini","Melatoniini","Kortisoli","keho"],
+[4,"Mikä silmän osa säätelee silmään pääsevän valon määrää?","Iiris","Verkkokalvo","Sarveiskalvo","Näköhermo","keho"],
+[2,"Mikä on hiilen kemiallinen merkki?","C","H","Ca","Co","tiede"],
+[3,"Mikä on maailmankaikkeuden yleisin alkuaine?","Vety","Helium","Happi","Hiili","tiede"],
+[5,"Mitä DNA:n kirjaimet A, T, C ja G edustavat?","Emäksiä","Aminohappoja","Vitamiineja","Hormoneja","tiede"]
 ];
 /* --- 🧠 AIKUINEN NERO (tosi vaikeat nerokysymykset) --- */
 var ADULT_GENIUS_Q=[
-[1,"Mikä on Mongolian pääkaupunki?","Ulaanbaatar","Astana","Biškek","Dušanbe"],
-[1,"Kuka kirjoitti Rikoksen ja rangaistuksen?","Fjodor Dostojevski","Leo Tolstoi","Anton Tšehov","Ivan Turgenev"],
-[1,"Mikä on lyijyn kemiallinen merkki?","Pb","Ly","Ld","Po"],
-[1,"Mikä on maailman suurin järvi?","Kaspianmeri","Yläjärvi","Baikal","Victorianjärvi"],
-[1,"Minä vuonna ensimmäinen maailmansota alkoi?","1914","1918","1939","1905"],
-[1,"Mikä on Bhutanin pääkaupunki?","Thimphu","Kathmandu","Dhaka","Colombo"],
-[1,"Paljonko on 17 × 19?","323","313","333","297"],
-[1,"Mikä on tinan kemiallinen merkki?","Sn","Ti","Ta","Sb"],
-[1,"Kuka maalasi Tähtiyön?","Vincent van Gogh","Claude Monet","Paul Cézanne","Edvard Munch"],
-[1,"Mikä on Kazakstanin pääkaupunki?","Astana","Almaty","Šymkent","Aktobe"],
-[1,"Mikä alkuaine on elohopean lisäksi nestemäinen huoneenlämmössä?","Bromi","Jodi","Rikki","Fosfori"],
-[1,"Mikä on maailman vanhin yliopisto, joka on toiminut yhtäjaksoisesti?","Bolognan yliopisto","Oxfordin yliopisto","Pariisin yliopisto","Cambridgen yliopisto"],
-[2,"Mikä on Nigerian pääkaupunki?","Abuja","Lagos","Kano","Ibadan"],
-[2,"Kuka sävelsi yhdeksännen sinfonian, jossa on Oodi ilolle?","Ludwig van Beethoven","Wolfgang Amadeus Mozart","Johann Sebastian Bach","Franz Schubert"],
-[2,"Mikä on volframin kemiallinen merkki?","W","Vo","Vl","Tu"],
-[2,"Minä vuonna Länsi-Rooman valtakunta kaatui?","476","410","395","1453"],
-[2,"Mikä on Sri Lankan lainsäädännöllinen pääkaupunki?","Sri Jayawardenepura Kotte","Colombo","Kandy","Galle"],
-[2,"Paljonko on luvun 169 neliöjuuri?","13","12","14","17"],
-[2,"Mikä on maailman syvin järvi?","Baikal","Tanganjika","Kaspianmeri","Yläjärvi"],
-[2,"Kuka kirjoitti Don Quijoten?","Miguel de Cervantes","Lope de Vega","Federico García Lorca","Jorge Luis Borges"],
-[2,"Mikä on Myanmarin pääkaupunki?","Naypyidaw","Yangon","Mandalay","Bago"],
-[2,"Mikä on antimonin kemiallinen merkki?","Sb","An","At","Sn"],
-[2,"Mikä maa tuottaa maailmassa eniten kahvia?","Brasilia","Vietnam","Kolumbia","Etiopia"],
-[2,"Mikä on ihmisen suurin sisäelin?","Maksa","Keuhkot","Sydän","Munuaiset"],
-[3,"Mikä on Bolivian perustuslaillinen pääkaupunki?","Sucre","La Paz","Santa Cruz","Cochabamba"],
-[3,"Kuka löysi penisilliinin?","Alexander Fleming","Louis Pasteur","Robert Koch","Joseph Lister"],
-[3,"Mikä on kadmiumin kemiallinen merkki?","Cd","Ca","K","Cm"],
-[3,"Minä vuonna Helsinki perustettiin?","1550","1640","1809","1812"],
-[3,"Paljonko on 2 potenssiin 10?","1 024","512","2 048","1 000"],
-[3,"Mikä on maailman suurin koralliriutta?","Iso valliriutta","Belizen valliriutta","Punaisenmeren riutta","Uuden-Kaledonian riutta"],
-[3,"Kenelle Odysseian kirjoittaminen perinteisesti omistetaan?","Homerokselle","Vergiliukselle","Sofokleelle","Platonille"],
-[3,"Mikä on Ecuadorin pääkaupunki?","Quito","Guayaquil","Cuenca","Manta"],
-[3,"Mikä on sinkin kemiallinen merkki?","Zn","Si","Sn","Zr"],
-[3,"Mikä on ainoa nisäkäs, joka osaa lentää?","Lepakko","Liito-orava","Sokeripussi-orava","Kolibri"],
-[3,"Mikä on maailman eniten puhuttu äidinkieli?","Mandariinikiina","Englanti","Hindi","Espanja"],
-[3,"Minä vuonna Turun akatemia perustettiin?","1640","1550","1828","1917"],
-[4,"Mikä on Liechtensteinin pääkaupunki?","Vaduz","Schaan","Triesen","Balzers"],
-[4,"Kuka kehitti yleisen suhteellisuusteorian?","Albert Einstein","Isaac Newton","Niels Bohr","Max Planck"],
-[4,"Mikä on bariumin kemiallinen merkki?","Ba","Br","Be","Bi"],
-[4,"Minä vuonna Magna Carta allekirjoitettiin?","1215","1066","1415","1648"],
-[4,"Paljonko on 13 potenssiin 2?","169","156","182","144"],
-[4,"Mikä on maailman suurin niemimaa?","Arabian niemimaa","Intian niemimaa","Indokiinan niemimaa","Kamtsatkan niemimaa"],
-[4,"Kuka kirjoitti Faustin?","Johann Wolfgang von Goethe","Friedrich Schiller","Thomas Mann","Heinrich Heine"],
-[4,"Mikä on Slovenian pääkaupunki?","Ljubljana","Maribor","Celje","Koper"],
-[4,"Mikä on kromin kemiallinen merkki?","Cr","Ch","Co","Cu"],
-[4,"Mikä on kevyin alkuaine?","Vety","Helium","Litium","Happi"],
-[4,"Mikä on Afrikan suurin maa pinta-alaltaan?","Algeria","Kongon demokraattinen tasavalta","Sudan","Libya"],
-[4,"Kuka oli ensimmäinen nainen, joka sai Nobel-palkinnon?","Marie Curie","Irène Joliot-Curie","Bertha von Suttner","Selma Lagerlöf"],
-[5,"Mikä on Eritrean pääkaupunki?","Asmara","Massawa","Keren","Assab"],
-[5,"Kuka kirjoitti Sodan ja rauhan?","Leo Tolstoi","Fjodor Dostojevski","Anton Tšehov","Mihail Bulgakov"],
-[5,"Mikä on jodin kemiallinen merkki?","I","Jo","J","Id"],
-[5,"Minä vuonna Konstantinopoli kaatui osmaneille?","1453","1204","1389","1529"],
-[5,"Paljonko on 7 kertoma (7!)?","5 040","720","4 320","2 520"],
-[5,"Mikä on maailman suurin saarivaltio pinta-alaltaan?","Indonesia","Filippiinit","Japani","Madagaskar"],
-[5,"Kuka maalasi Guernican?","Pablo Picasso","Salvador Dalí","Joan Miró","Francisco Goya"],
-[5,"Mikä on Kirgisian pääkaupunki?","Biškek","Oš","Talas","Naryn"],
-[5,"Mikä on platinan kemiallinen merkki?","Pt","Pl","Pa","Pb"],
-[5,"Minkä maan kansallislippu ei ole nelisivuinen?","Nepalin","Bhutanin","Sri Lankan","Bangladeshin"],
-[5,"Mikä on maailman ensimmäinen kansallispuisto?","Yellowstone","Yosemite","Banff","Kruger"],
-[5,"Kuka keksi dynamiitin?","Alfred Nobel","Thomas Edison","Alexander Graham Bell","James Watt"],
-[5,"Mikä on Tadžikistanin pääkaupunki?","Dušanbe","Hudzand","Kulob","Qurghonteppa"]
+[1,"Mikä on Mongolian pääkaupunki?","Ulaanbaatar","Astana","Biškek","Dušanbe","maantieto"],
+[1,"Kuka kirjoitti Rikoksen ja rangaistuksen?","Fjodor Dostojevski","Leo Tolstoi","Anton Tšehov","Ivan Turgenev","historia"],
+[1,"Mikä on lyijyn kemiallinen merkki?","Pb","Ly","Ld","Po","tiede"],
+[1,"Mikä on maailman suurin järvi?","Kaspianmeri","Yläjärvi","Baikal","Victorianjärvi","maantieto"],
+[1,"Minä vuonna ensimmäinen maailmansota alkoi?","1914","1918","1939","1905","historia"],
+[1,"Mikä on Bhutanin pääkaupunki?","Thimphu","Kathmandu","Dhaka","Colombo","maantieto"],
+[1,"Paljonko on 17 × 19?","323","313","333","297","matematiikka"],
+[1,"Mikä on tinan kemiallinen merkki?","Sn","Ti","Ta","Sb","tiede"],
+[1,"Kuka maalasi Tähtiyön?","Vincent van Gogh","Claude Monet","Paul Cézanne","Edvard Munch","historia"],
+[1,"Mikä on Kazakstanin pääkaupunki?","Astana","Almaty","Šymkent","Aktobe","maantieto"],
+[1,"Mikä alkuaine on elohopean lisäksi nestemäinen huoneenlämmössä?","Bromi","Jodi","Rikki","Fosfori","tiede"],
+[1,"Mikä on maailman vanhin yliopisto, joka on toiminut yhtäjaksoisesti?","Bolognan yliopisto","Oxfordin yliopisto","Pariisin yliopisto","Cambridgen yliopisto","historia"],
+[2,"Mikä on Nigerian pääkaupunki?","Abuja","Lagos","Kano","Ibadan","maantieto"],
+[2,"Kuka sävelsi yhdeksännen sinfonian, jossa on Oodi ilolle?","Ludwig van Beethoven","Wolfgang Amadeus Mozart","Johann Sebastian Bach","Franz Schubert","musiikki"],
+[2,"Mikä on volframin kemiallinen merkki?","W","Vo","Vl","Tu","tiede"],
+[2,"Minä vuonna Länsi-Rooman valtakunta kaatui?","476","410","395","1453","historia"],
+[2,"Mikä on Sri Lankan lainsäädännöllinen pääkaupunki?","Sri Jayawardenepura Kotte","Colombo","Kandy","Galle","maantieto"],
+[2,"Paljonko on luvun 169 neliöjuuri?","13","12","14","17","matematiikka"],
+[2,"Mikä on maailman syvin järvi?","Baikal","Tanganjika","Kaspianmeri","Yläjärvi","maantieto"],
+[2,"Kuka kirjoitti Don Quijoten?","Miguel de Cervantes","Lope de Vega","Federico García Lorca","Jorge Luis Borges","historia"],
+[2,"Mikä on Myanmarin pääkaupunki?","Naypyidaw","Yangon","Mandalay","Bago","maantieto"],
+[2,"Mikä on antimonin kemiallinen merkki?","Sb","An","At","Sn","tiede"],
+[2,"Mikä maa tuottaa maailmassa eniten kahvia?","Brasilia","Vietnam","Kolumbia","Etiopia","ruoka"],
+[2,"Mikä on ihmisen suurin sisäelin?","Maksa","Keuhkot","Sydän","Munuaiset","keho"],
+[3,"Mikä on Bolivian perustuslaillinen pääkaupunki?","Sucre","La Paz","Santa Cruz","Cochabamba","maantieto"],
+[3,"Kuka löysi penisilliinin?","Alexander Fleming","Louis Pasteur","Robert Koch","Joseph Lister","tiede"],
+[3,"Mikä on kadmiumin kemiallinen merkki?","Cd","Ca","K","Cm","tiede"],
+[3,"Minä vuonna Helsinki perustettiin?","1550","1640","1809","1812","historia"],
+[3,"Paljonko on 2 potenssiin 10?","1 024","512","2 048","1 000","matematiikka"],
+[3,"Mikä on maailman suurin koralliriutta?","Iso valliriutta","Belizen valliriutta","Punaisenmeren riutta","Uuden-Kaledonian riutta","luonto"],
+[3,"Kenelle Odysseian kirjoittaminen perinteisesti omistetaan?","Homerokselle","Vergiliukselle","Sofokleelle","Platonille","historia"],
+[3,"Mikä on Ecuadorin pääkaupunki?","Quito","Guayaquil","Cuenca","Manta","maantieto"],
+[3,"Mikä on sinkin kemiallinen merkki?","Zn","Si","Sn","Zr","tiede"],
+[3,"Mikä on ainoa nisäkäs, joka osaa lentää?","Lepakko","Liito-orava","Sokeripussi-orava","Kolibri","elaimet"],
+[3,"Mikä on maailman eniten puhuttu äidinkieli?","Mandariinikiina","Englanti","Hindi","Espanja","maantieto"],
+[3,"Minä vuonna Turun akatemia perustettiin?","1640","1550","1828","1917","historia"],
+[4,"Mikä on Liechtensteinin pääkaupunki?","Vaduz","Schaan","Triesen","Balzers","maantieto"],
+[4,"Kuka kehitti yleisen suhteellisuusteorian?","Albert Einstein","Isaac Newton","Niels Bohr","Max Planck","tiede"],
+[4,"Mikä on bariumin kemiallinen merkki?","Ba","Br","Be","Bi","tiede"],
+[4,"Minä vuonna Magna Carta allekirjoitettiin?","1215","1066","1415","1648","historia"],
+[4,"Paljonko on 13 potenssiin 2?","169","156","182","144","matematiikka"],
+[4,"Mikä on maailman suurin niemimaa?","Arabian niemimaa","Intian niemimaa","Indokiinan niemimaa","Kamtsatkan niemimaa","maantieto"],
+[4,"Kuka kirjoitti Faustin?","Johann Wolfgang von Goethe","Friedrich Schiller","Thomas Mann","Heinrich Heine","historia"],
+[4,"Mikä on Slovenian pääkaupunki?","Ljubljana","Maribor","Celje","Koper","maantieto"],
+[4,"Mikä on kromin kemiallinen merkki?","Cr","Ch","Co","Cu","tiede"],
+[4,"Mikä on kevyin alkuaine?","Vety","Helium","Litium","Happi","tiede"],
+[4,"Mikä on Afrikan suurin maa pinta-alaltaan?","Algeria","Kongon demokraattinen tasavalta","Sudan","Libya","maantieto"],
+[4,"Kuka oli ensimmäinen nainen, joka sai Nobel-palkinnon?","Marie Curie","Irène Joliot-Curie","Bertha von Suttner","Selma Lagerlöf","historia"],
+[5,"Mikä on Eritrean pääkaupunki?","Asmara","Massawa","Keren","Assab","maantieto"],
+[5,"Kuka kirjoitti Sodan ja rauhan?","Leo Tolstoi","Fjodor Dostojevski","Anton Tšehov","Mihail Bulgakov","historia"],
+[5,"Mikä on jodin kemiallinen merkki?","I","Jo","J","Id","tiede"],
+[5,"Minä vuonna Konstantinopoli kaatui osmaneille?","1453","1204","1389","1529","historia"],
+[5,"Paljonko on 7 kertoma (7!)?","5 040","720","4 320","2 520","matematiikka"],
+[5,"Mikä on maailman suurin saarivaltio pinta-alaltaan?","Indonesia","Filippiinit","Japani","Madagaskar","maantieto"],
+[5,"Kuka maalasi Guernican?","Pablo Picasso","Salvador Dalí","Joan Miró","Francisco Goya","historia"],
+[5,"Mikä on Kirgisian pääkaupunki?","Biškek","Oš","Talas","Naryn","maantieto"],
+[5,"Mikä on platinan kemiallinen merkki?","Pt","Pl","Pa","Pb","tiede"],
+[5,"Minkä maan kansallislippu ei ole nelisivuinen?","Nepalin","Bhutanin","Sri Lankan","Bangladeshin","maantieto"],
+[5,"Mikä on maailman ensimmäinen kansallispuisto?","Yellowstone","Yosemite","Banff","Kruger","luonto"],
+[5,"Kuka keksi dynamiitin?","Alfred Nobel","Thomas Edison","Alexander Graham Bell","James Watt","tiede"],
+[5,"Mikä on Tadžikistanin pääkaupunki?","Dušanbe","Hudzand","Kulob","Qurghonteppa","maantieto"],
+[1,"Kuinka monta kaulanikamaa kirahvilla on?","7","12","5","20","elaimet"],
+[3,"Mikä on pituudeltaan maailman suurin käärme?","Verkkopyton","Anakonda","Kuningaskobra","Boa","elaimet"],
+[5,"Minkä eläimen urokset kantavat poikasia pussissaan?","Merihevosen","Pingviinin","Sammakon","Lepakon","elaimet"],
+[2,"Mikä on Auringon jälkeen lähin tähti?","Proxima Centauri","Sirius","Alfa Centauri A","Barnardin tähti","avaruus"],
+[3,"Mikä planeetta pyörii akselillaan vastakkaiseen suuntaan useimpiin planeettoihin verrattuna?","Venus","Mars","Jupiter","Merkurius","avaruus"],
+[4,"Mitä syntyy, kun tähti romahtaa niin tiiviiksi, ettei valokaan pääse pakoon?","Musta aukko","Planeetta","Komeetta","Kuu","avaruus"],
+[1,"Mikä on miesten 100 metrin juoksun maailmanennätys?","9,58 sekuntia","9,85 sekuntia","10,02 sekuntia","9,20 sekuntia","urheilu"],
+[2,"Missä lajissa käytetään termiä “eagle” kaksi alle parin tuloksesta?","Golfissa","Tenniksessä","Sulkapallossa","Keilauksessa","urheilu"],
+[4,"Kuka suomalainen on voittanut eniten olympiamitaleja?","Paavo Nurmi","Lasse Virén","Mika Myllylä","Marja-Liisa Kirvesniemi","urheilu"],
+[2,"Mikä aine antaa chilille sen tulisuuden?","Kapsaisiini","Piperiini","Kofeiini","Mentoli","ruoka"],
+[4,"Mistä tofua tehdään?","Soijapavuista","Riisistä","Vehnästä","Maissista","ruoka"],
+[5,"Mikä maa tunnetaan hákarl-hainlihasta?","Islanti","Norja","Ruotsi","Tanska","ruoka"],
+[1,"Kuka sävelsi Neljä vuodenaikaa?","Antonio Vivaldi","Johann Sebastian Bach","Wolfgang Amadeus Mozart","Georg Friedrich Händel","musiikki"],
+[2,"Kuinka monta sinfoniaa Beethoven sävelsi?","9","7","5","12","musiikki"],
+[3,"Mitä merkintä “forte” tarkoittaa nuoteissa?","Voimakkaasti","Hiljaa","Nopeasti","Hitaasti","musiikki"],
+[3,"Kuka ohjasi elokuvan 2001: Avaruusseikkailu?","Stanley Kubrick","Ridley Scott","Steven Spielberg","Fritz Lang","elokuvat"],
+[4,"Kuka näytteli Vito Corleonea Kummisedässä?","Marlon Brando","Al Pacino","Robert De Niro","James Caan","elokuvat"],
+[5,"Mikä elokuva tunnetaan ensimmäisenä puhe-elokuvana?","Jazzlaulaja (The Jazz Singer)","Citizen Kane","Casablanca","Tuulen viemää","elokuvat"],
+[1,"Mikä on Etelä-Amerikan suurin maa?","Brasilia","Argentiina","Peru","Kolumbia","maantieto"],
+[3,"Mikä on ainoa maa, joka rajoittuu sekä Kaspianmereen että Persianlahteen?","Iran","Irak","Turkmenistan","Azerbaidžan","maantieto"],
+[4,"Mikä on maailman pohjoisin pääkaupunki?","Reykjavík","Helsinki","Oslo","Tallinna","maantieto"],
+[2,"Kuka oli Britannian pääministeri suurimman osan toista maailmansotaa?","Winston Churchill","Neville Chamberlain","Clement Attlee","Anthony Eden","historia"],
+[3,"Minä vuonna Suomen sisällissota käytiin?","1918","1917","1939","1944","historia"],
+[5,"Kuka perusti Mongolivaltakunnan?","Tšingis-kaani","Kublai-kaani","Attila","Timur","historia"],
+[1,"Mikä on maailman suurin trooppinen sademetsä?","Amazonin sademetsä","Kongon sademetsä","Borneon sademetsä","Daintreen sademetsä","luonto"],
+[3,"Mikä puulaji on Suomessa yleisin puuston tilavuudella mitattuna?","Mänty","Kuusi","Koivu","Haapa","luonto"],
+[5,"Mikä kasvi tunnetaan maailman nopeimmin kasvavana?","Bambu","Eukalyptus","Auringonkukka","Mansikka","luonto"],
+[2,"Missä pelisarjassa päähenkilö on Link?","The Legend of Zeldassa","Final Fantasyssa","Pokémonissa","Super Mariossa","pelit"],
+[3,"Kuinka monta risteyspistettä perinteisessä 19 × 19 -go-laudassa on?","361","324","400","289","pelit"],
+[4,"Mitä shakissa tarkoittaa “en passant”?","Sotilaan ohestalyöntiä","Tornitusta","Mattia","Patia","pelit"],
+[1,"Kuinka monta sekuntia karkausvuodessa on?","31 622 400","31 536 000","30 000 000","32 000 000","uusivuosi"],
+[2,"Missä maassa uutta vuotta juhlitaan Songkran-vesijuhlalla huhtikuussa?","Thaimaassa","Japanissa","Kiinassa","Vietnamissa","uusivuosi"],
+[4,"Missä kaupungissa uudenvuoden ilotulitus ammutaan Harbour Bridgen yllä?","Sydneyssä","New Yorkissa","Lontoossa","Dubaissa","uusivuosi"],
+[2,"Arvoitus: mikä on edessäsi, mutta et näe sitä?","Tulevaisuus","Varjosi","Nenänpääsi","Selkäsi","arvoitukset"],
+[4,"Arvoitus: mitä voit pitää vasemmassa kädessäsi mutta et oikeassa?","Oikeaa kyynärpäätäsi","Vasenta kättäsi","Sormustasi","Kynää","arvoitukset"],
+[5,"Mies katsoo kuvaa ja sanoo: “Minulla ei ole veljiä, mutta tämän miehen isä on isäni poika.” Kuka kuvassa on?","Hänen poikansa","Hän itse","Hänen isänsä","Hänen setänsä","arvoitukset"],
+[1,"Paljonko on 25 × 16?","400","360","420","380","matematiikka"],
+[2,"Mikä luku jatkaa sarjaa 1, 4, 9, 16, 25, …?","36","30","32","49","matematiikka"],
+[3,"Kolme työntekijää tekee työn kuudessa päivässä. Kuinka kauan kahdelta työntekijältä menee samalla tahdilla?","9 päivää","4 päivää","12 päivää","8 päivää","matematiikka"],
+[3,"Mitä auton moottorin 2,0 litran tilavuus tarkoittaa?","Sylinterien iskutilavuutta","Polttoainetankin kokoa","Öljyn määrää","Jäähdytysnesteen määrää","autot"],
+[4,"Mikä on kaikkien aikojen myydyin automalli?","Toyota Corolla","Ford F-sarja","Volkswagen Kupla","Honda Civic","autot"],
+[5,"Mikä polttoaine syttyy dieselmoottorissa puristuksen kuumuudesta ilman sytytystulppaa?","Dieselöljy","Bensiini","E85-etanolibensiini","Vety","autot"],
+[1,"Kuinka monta kromosomia tavallisessa ihmisen kehosolussa on?","46","23","44","48","keho"],
+[3,"Mikä lihas mainitaan usein ihmisen vahvimmaksi suhteessa kokoonsa?","Purulihas","Kielilihakset","Sydänlihas","Pakaralihas","keho"],
+[4,"Mikä aivojen osa säätelee tasapainoa ja koordinaatiota?","Pikkuaivot","Isoaivot","Aivorunko","Hypotalamus","keho"],
+[2,"Mikä hiukkanen kantaa atomissa negatiivista sähkövarausta?","Elektroni","Protoni","Neutroni","Fotoni","tiede"],
+[3,"Mikä on absoluuttinen nollapiste Celsius-asteina?","−273,15 °C","−100 °C","0 °C","−373,15 °C","tiede"],
+[5,"Mikä on ainoa metalli, joka on nestemäinen tavallisessa huoneenlämmössä?","Elohopea","Bromi","Gallium","Lyijy","tiede"]
 ];
-var LEVEL_TIME={1:30,2:25,3:20,4:16,5:12};
 var AI_ACC={1:0.85,2:0.75,3:0.65,4:0.55,5:0.45};
 var SAVE_KEY="uudenvuodenHorppySave_v1";
 var GLASS=12;
@@ -524,20 +745,22 @@ var save={kidNames:["Lapsi 1","Lapsi 2","Lapsi 3","Lapsi 4","Lapsi 5","Lapsi 6",
   kidGeniusNames:["Lapsi Nero 1","Lapsi Nero 2","Lapsi Nero 3","Lapsi Nero 4","Lapsi Nero 5","Lapsi Nero 6","Lapsi Nero 7","Lapsi Nero 8"],
   adultNames:["Aikuinen 1","Aikuinen 2","Aikuinen 3","Aikuinen 4","Aikuinen 5","Aikuinen 6","Aikuinen 7","Aikuinen 8"],
   adultGeniusNames:["Aikuinen Nero 1","Aikuinen Nero 2","Aikuinen Nero 3","Aikuinen Nero 4","Aikuinen Nero 5","Aikuinen Nero 6","Aikuinen Nero 7","Aikuinen Nero 8"],
-  kids:1,kidGeniuses:0,adults:1,adultGeniuses:0,wins:{},sound:true,game:null,version:3};
+  kids:1,kidGeniuses:0,adults:1,adultGeniuses:0,wins:{},sound:true,readAloud:true,game:null,version:5};
 try{var raw=localStorage.getItem(SAVE_KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){
   for(var k in p){if(p[k]!==undefined)save[k]=p[k];}
   /* Versio 1:n ja 2:n migraatio: nimet/voitot/ääni/valinnat säilyvät.
      V2:n lapset -> Lapsi, aikuiset -> Aikuinen, Nero-määrät alkavat nollasta. */
   if(Array.isArray(p.names)){for(var ni=0;ni<Math.min(8,p.names.length);ni++){if(p.names[ni])save.adultNames[ni]=p.names[ni];}}
   delete save.names;delete save.mode;delete save.count;
-  if(save.game&&save.game.version===2&&!save.game.over){
-    var g2=save.game;g2.version=3;
+  if(save.game&&(save.game.version===4||save.game.version===3)&&!save.game.over){
+    save.game.version=5; /* Versio 5: kategoriat + paljon uusia kysymyksiä (vanhat indeksit ennallaan) */
+  }else if(save.game&&save.game.version===2&&!save.game.over){
+    var g2=save.game;g2.version=5;
     g2.used={kid:g2.usedKid||[],kidGenius:[],adult:g2.usedAdult||[],adultGenius:[]};
     delete g2.usedKid;delete g2.usedAdult;
     if(g2.phase==="question")g2.qIdx=-1; /* uusi kysymys uudesta pankista jatkettaessa */
     else g2.qTextCustom="(edellinen kysymys)";
-  }else if(!save.game||save.game.version!==3)save.game=null;
+  }else if(!save.game||save.game.version!==5)save.game=null;
 }}}catch(e){}
 ["kidNames","kidGeniusNames","adultNames","adultGeniusNames"].forEach(function(k){
   if(!Array.isArray(save[k]))save[k]=[];});
@@ -555,7 +778,13 @@ while(totalPlayers()>8){
   else if(save.kidGeniuses>0)save.kidGeniuses--;
   else if(save.kids>0)save.kids--;else save.adults--;}
 if(!save.wins||typeof save.wins!=="object")save.wins={};
-save.version=3;
+if(typeof save.readAloud!=="boolean")save.readAloud=true;
+if(save.game&&!save.game.lastCategory&&save.game.qIdx>=0&&save.game.players&&save.game.players[save.game.turn]){
+  var _banks={kid:KID_Q,kidGenius:KID_GENIUS_Q,adult:ADULT_Q,adultGenius:ADULT_GENIUS_Q};
+  var _q=(_banks[save.game.players[save.game.turn].type]||ADULT_Q)[save.game.qIdx];
+  if(_q)save.game.lastCategory=_q[6]||"";
+}
+save.version=5;
 function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
 
 /* ============ ÄÄNET ============ */
@@ -590,6 +819,59 @@ var sfx={
   firework:function(){noiseBurst(0,0.7,0.4,700);noiseBurst(0.25,0.6,0.3,900);[1046,1318,1568,2093].forEach(function(f,i){tone(f,0.1+i*0.14,.35,"triangle",.18);});},
   click:function(){tone(700,0,.07,"triangle",.15);}
 };
+
+/* ============ PUHEÄÄNI (kysymysten ääneen luku) ============ */
+function speechOK(){
+  return ("speechSynthesis" in window)&&!!window.speechSynthesis&&
+    typeof window.speechSynthesis.speak==="function";
+}
+function pickFinnishVoice(){
+  try{
+    var voices=window.speechSynthesis.getVoices()||[];
+    for(var i=0;i<voices.length;i++){
+      var lang=(voices[i].lang||"").toLowerCase().replace("_","-");
+      if(lang==="fi-fi"||lang.indexOf("fi-")===0||lang==="fi")return voices[i];
+    }
+    for(var j=0;j<voices.length;j++){
+      if(/suomi|finnish/i.test(voices[j].name||""))return voices[j];
+    }
+  }catch(e){}
+  return null;
+}
+if(speechOK()&&"onvoiceschanged" in window.speechSynthesis){
+  try{window.speechSynthesis.onvoiceschanged=function(){pickFinnishVoice();};}catch(e){}
+}
+function stopSpeech(){
+  if(!speechOK())return;
+  try{window.speechSynthesis.cancel();}catch(e){}
+}
+function speakText(text,force){
+  if(!speechOK())return false;
+  if(!force&&!save.readAloud)return false;
+  try{
+    window.speechSynthesis.cancel();
+    var u;
+    if(typeof window.SpeechSynthesisUtterance!=="undefined")
+      u=new window.SpeechSynthesisUtterance(text);
+    else u={text:text};
+    u.lang="fi-FI";u.rate=0.95;u.pitch=1;
+    var v=pickFinnishVoice();if(v)u.voice=v;
+    window.speechSynthesis.speak(u);
+    return true;
+  }catch(e){return false;}
+}
+function speakQuestion(force){
+  if(!G)return false;
+  var letters=["A","B","C","D"];
+  var opts=G.options.map(function(o,i){return letters[i]+": "+o;}).join(". ");
+  return speakText(categoryOf(curQ()).label+"-kysymys: "+curQ()[1]+" Vaihtoehdot: "+opts+".",!!force);
+}
+function updateReadToggle(){
+  var b=$("readToggleBtn");if(!b)return;
+  b.textContent=save.readAloud?"🗣️ Ääneen luku: PÄÄLLÄ":"🔇 Ääneen luku: POIS";
+  b.classList.toggle("off",!save.readAloud);
+  b.setAttribute("aria-pressed",save.readAloud?"true":"false");
+}
 
 /* ============ ILOTULITUKSET ============ */
 var cv=$("sky"),ctx=cv.getContext("2d"),parts=[],rockets=[];
@@ -632,7 +914,7 @@ function celebrate(n){for(var i=0;i<(n||5);i++)(function(i){setTimeout(function(
 
 /* ============ PELIN TILA ============ */
 var G=null;           /* käynnissä oleva peli */
-var timerInt=null,timeLeft=0,aiTimeout=null,forcedDice=null;
+var aiTimeout=null,forcedDice=null;
 
 function levelForRound(r){return Math.min(5,1+Math.floor((r-1)/3));}
 function cur(){return G.players[G.turn];}
@@ -645,7 +927,7 @@ var TYPES={
 function typeOf(p){return TYPES[p.type]||TYPES.adult;}
 function bankFor(p){return typeOf(p).bank;}
 function curQ(){
-  if(G.qTextCustom)return [0,G.qTextCustom,G.options[G.correctPos]||"","","",""];
+  if(G.qTextCustom)return [0,G.qTextCustom,G.options[G.correctPos]||"","","","",G.lastCategory||"matematiikka"];
   return bankFor(cur())[G.qIdx];
 }
 function typeIcon(p){return typeOf(p).icon;}
@@ -674,7 +956,7 @@ function newGame(){
     players.push({name:save.adultGeniusNames[i]||("Aikuinen Nero "+(i+1)),type:"adultGenius",drunk:0,points:0,candies:0,isAI:false});
   if(players.length===1)
     players.push({name:"Muse 🤖",type:"adult",drunk:0,points:0,candies:0,isAI:true});
-  G={version:3,players:players,turn:0,round:1,
+  G={version:5,players:players,turn:0,round:1,lastCategory:"",
      used:{kid:[],kidGenius:[],adult:[],adultGenius:[]},
      phase:"question",qIdx:-1,options:[],correctPos:0,
      picked:-1,diceValue:0,msg:"",msgGood:true,over:false,qTextCustom:""};
@@ -684,16 +966,33 @@ function pickQuestion(level,type){
   var bank=TYPES[type].bank;
   if(!G.used)G.used={kid:[],kidGenius:[],adult:[],adultGenius:[]};
   if(!Array.isArray(G.used[type]))G.used[type]=[];
-  var used=G.used[type];
-  var pool=[],i;
-  for(i=0;i<bank.length;i++)if(bank[i][0]===level&&used.indexOf(i)<0)pool.push(i);
-  if(!pool.length){
-    var kept=used.filter(function(x){return bank[x][0]!==level;});
-    G.used[type]=kept;used=kept;
-    for(i=0;i<bank.length;i++)if(bank[i][0]===level)pool.push(i);
+  var used=G.used[type],i;
+  /* ei toistoa: ensin kaikki vielä käyttämättömät kysymykset koko pankista */
+  var unused=[];
+  for(i=0;i<bank.length;i++)if(used.indexOf(i)<0)unused.push(i);
+  if(!unused.length){ /* pankki loppuun pelattu — vasta sitten saa toistua */
+    G.used[type]=[];used=G.used[type];
+    for(i=0;i<bank.length;i++)unused.push(i);
+  }
+  var pool=unused.filter(function(x){return bank[x][0]===level;});
+  if(!pool.length){ /* tason kysymykset loppuivat: lähin taso, ei toistoa */
+    for(var d=1;d<=4&&!pool.length;d++)
+      pool=unused.filter(function(x){return Math.abs(bank[x][0]-level)===d;});
+  }
+  /* peräkkäiset kysymykset eri kategoriasta aina kun mahdollista */
+  var diffCat=pool.filter(function(x){return bank[x][6]!==G.lastCategory;});
+  if(diffCat.length)pool=diffCat;
+  else{ /* tason loput samaa kategoriaa: lähin taso, jolta löytyy eri kategoria */
+    for(var d2=1;d2<=4;d2++){
+      var alt=unused.filter(function(x){
+        return Math.abs(bank[x][0]-level)===d2&&bank[x][6]!==G.lastCategory;});
+      if(alt.length){pool=alt;break;}
+    }
   }
   var idx=pool[Math.floor(Math.random()*pool.length)];
-  used.push(idx);return idx;
+  used.push(idx);
+  G.lastCategory=bank[idx][6]||"";
+  return idx;
 }
 function startTurn(first){
   var level=levelForRound(G.round);
@@ -703,7 +1002,7 @@ function startTurn(first){
   G.options=opts;G.correctPos=opts.indexOf(q[2]);
   G.picked=-1;G.diceValue=0;G.phase="question";G.msg="";G.qTextCustom="";
   show("game");render();
-  startTimer();
+  speakQuestion(false);
   if(cur().isAI)scheduleAI();
   saveGame();
 }
@@ -734,11 +1033,12 @@ function render(){
   $("turnBanner").textContent=G.over?"":(cur().isAI?"🤖 Muse — aikuisten kysymys":typeIcon(cur())+" "+cur().name+" — "+typeOf(cur()).qLabel);
   $("roundChip").textContent="🔁 Kierros "+G.round;
   $("levelChip").textContent="⚡ Taso "+level+"/5 • "+typeOf(cur()).icon+" "+typeOf(cur()).label;
-  $("timeChip").textContent="⏱️ "+Math.ceil(timeLeft)+" s";
+  var _cat=categoryOf(curQ());
+  $("catChip").textContent=_cat.icon+" "+_cat.label;
   $("qText").textContent=curQ()[1];
   var box=$("opts");box.innerHTML="";
   G.options.forEach(function(opt,i){
-    var b=document.createElement("button");b.className="opt";b.textContent=opt;
+    var b=document.createElement("button");b.className="opt";b.textContent="ABCD"[i]+") "+opt;
     if(G.phase!=="question"){
       b.disabled=true;
       if(i===G.correctPos)b.classList.add("right");
@@ -758,31 +1058,11 @@ function render(){
       $("diceRule").innerHTML="🎲 Yritä LISÄkarkkia nopalla: <b>4, 5 tai 6 = toinen 🍬 KARKKI!</b><br>1–3 = ei lisäkarkkia.";}
   }else dz.classList.add("hidden");
   $("nextBtn").classList.toggle("hidden",!(G.phase==="feedback"&&!cur().isAI));
-  updateTimerBar();
+  updateReadToggle();
 }
-function updateTimerBar(){
-  var total=LEVEL_TIME[levelForRound(G.round)];
-  var pct=Math.max(0,Math.min(100,timeLeft/total*100));
-  var bar=$("timerBar");bar.style.width=pct+"%";
-  bar.className=pct<30?"low":"";bar.id="timerBar";
-  $("timeChip").textContent="⏱️ "+Math.ceil(Math.max(timeLeft,0))+" s";
-}
-function startTimer(){
-  stopTimer();
-  timeLeft=LEVEL_TIME[levelForRound(G.round)];
-  var last=Date.now();
-  timerInt=setInterval(function(){
-    var now=Date.now();timeLeft-=(now-last)/1000;last=now;
-    if(timeLeft<=0){timeLeft=0;updateTimerBar();stopTimer();if(G.phase==="question")answer(-1);}
-    else updateTimerBar();
-  },100);
-  updateTimerBar();
-}
-function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null;}}
-
 function answer(i){
   if(!G||G.phase!=="question")return;
-  stopTimer();clearTimeout(aiTimeout);
+  clearTimeout(aiTimeout);
   G.picked=i;
   var p=cur(),q=curQ();
   if(i===G.correctPos){
@@ -795,10 +1075,12 @@ function answer(i){
   }else{
     p.drunk=Math.min(GLASS,p.drunk+2);
     G.phase="feedback";G.msgGood=false;
-    G.msg=(i<0?"⏰ Aika loppui! ":"❌ VÄÄRIN! ")+"Joudut ottamaan ison hörpyn (2 hörppyä) 🥤🥤 Ei karkkia eikä pistettä. Oikea vastaus: "+q[2]+(p.drunk>=GLASS?" Lasi on TYHJÄ! 🎉":"");
+    G.msg="❌ VÄÄRIN! Joudut ottamaan ison hörpyn (2 hörppyä) 🥤🥤 Ei karkkia eikä pistettä. Oikea vastaus: "+q[2]+(p.drunk>=GLASS?" Lasi on TYHJÄ! 🎉":"");
     sfx.wrong();setTimeout(sfx.bigSip,400);
   }
   render();saveGame();
+  if(G.phase==="dice")speakText("Oikein! Saat karkin.",false);
+  else speakText("Väärin. Iso hörppy. Oikea vastaus on "+q[2]+".",false);
   if(p.isAI){
     if(G.phase==="dice")aiTimeout=setTimeout(function(){rollDice();},1500);
     else aiTimeout=setTimeout(endTurn,2600);
@@ -813,6 +1095,7 @@ function drawDie(v){
 }
 function rollDice(){
   if(!G||G.phase!=="dice")return;
+  stopSpeech();
   G.phase="rolling";render();
   $("diceZone").classList.remove("hidden");
   var die=$("die");die.classList.remove("hidden");die.classList.add("rolling");
@@ -840,6 +1123,7 @@ function rollDice(){
     $("die").classList.remove("hidden");drawDie(v);
     $("diceRule").innerHTML=diceOutcome(v)?"🍬 <b>LISÄKARKKI!</b> (noppa "+v+" ≥ 4)":"😢 Ei lisäkarkkia (noppa "+v+" &lt; 4)";
     saveGame();
+    speakText(diceOutcome(v)?"Noppa "+v+". Lisäkarkki!":"Noppa "+v+". Ei lisäkarkkia.",false);
     aiTimeout=setTimeout(endTurn,p.isAI?2400:2600);
   },1100);
 }
@@ -848,7 +1132,7 @@ function skipDice(){
   sfx.click();endTurn();
 }
 function endTurn(){
-  clearTimeout(aiTimeout);stopTimer();
+  clearTimeout(aiTimeout);stopSpeech();
   if(!G||G.over)return;
   var p=cur();
   if(p.drunk>=GLASS){win(p);return;}
@@ -858,7 +1142,7 @@ function endTurn(){
   var newLevel=levelForRound(G.round);
   if(newLevel>oldLevel){
     sfx.level();celebrate(4);
-    $("levelUpText").innerHTML="⚡ TASO "+newLevel+"! ⚡<br><span style='font-size:.55em;color:#fff'>Kysymykset vaikeutuvat ja aika lyhenee: "+LEVEL_TIME[newLevel]+" s</span>";
+    $("levelUpText").innerHTML="⚡ TASO "+newLevel+"! ⚡<br><span style='font-size:.55em;color:#fff'>Kysymykset vaikeutuvat — ei aikarajaa, mieti rauhassa!</span>";
     $("levelUp").classList.remove("hidden");
     saveGame();
     setTimeout(function(){$("levelUp").classList.add("hidden");startTurn();},2100);
@@ -875,6 +1159,7 @@ function win(p){
   $("winTable").innerHTML=rows.map(function(x){
     return '<tr class="'+(x===p?"winner":"")+'"><td>'+(x===p?"🏆 ":"")+typeIcon(x)+" "+esc(x.name)+'</td><td>'+x.points+'</td><td>'+x.candies+'</td><td>'+x.drunk+'/'+GLASS+'</td></tr>';
   }).join("");
+  speakText(p.name+" voitti! Lasi tyhjä ensimmäisenä. Hyvää uutta vuotta!",false);
   sfx.firework();celebrate(9);
   setTimeout(function(){sfx.firework();celebrate(6);},1400);
 }
@@ -925,7 +1210,7 @@ function renderMenu(){
   for(i=0;i<save.adults;i++)nameInput(save.adultNames,i,"🧑 Aikuinen "+(i+1));
   for(i=0;i<save.adultGeniuses;i++)nameInput(save.adultGeniusNames,i,"🧠 Aikuinen Nero "+(i+1));
   renderWins();
-  $("continueBtn").classList.toggle("hidden",!(save.game&&save.game.version===3&&!save.game.over));
+  $("continueBtn").classList.toggle("hidden",!(save.game&&save.game.version===5&&!save.game.over));
   $("soundBtn").textContent=save.sound?"🔊":"🔇";
 }
 function changeCount(which,delta){
@@ -948,7 +1233,11 @@ $("adultPlus").addEventListener("click",function(){changeCount("adults",1);});
 $("adultGeniusMinus").addEventListener("click",function(){changeCount("adultGeniuses",-1);});
 $("adultGeniusPlus").addEventListener("click",function(){changeCount("adultGeniuses",1);});
 $("rulesBtn").addEventListener("click",function(){$("rulesBox").classList.toggle("hidden");sfx.click();});
-$("testSoundBtn").addEventListener("click",function(){audio();sfx.candy();setTimeout(sfx.firework,450);launch(true);});
+$("testSoundBtn").addEventListener("click",function(){
+  audio();sfx.candy();setTimeout(sfx.firework,450);launch(true);
+  if(!speakText("Hyvää uutta vuotta!",true))
+    $("testSoundBtn").textContent="🔊 Ääniefektit toimivat — puheääntä ei tueta tällä laitteella";
+});
 $("soundBtn").addEventListener("click",function(){
   save.sound=!save.sound;persist();renderMenu();if(save.sound)sfx.click();});
 $("fsBtn").addEventListener("click",function(){
@@ -959,30 +1248,50 @@ $("fsBtn").addEventListener("click",function(){
 });
 $("startBtn").addEventListener("click",function(){audio();sfx.firework();celebrate(3);newGame();});
 $("continueBtn").addEventListener("click",function(){
-  if(!save.game||save.game.version!==3)return;audio();G=save.game;
+  if(!save.game||save.game.version!==5)return;audio();G=save.game;
   if(G.qIdx<0){startTurn();return;}
   show("game");
   if(G.phase==="rolling")G.phase="dice";
   render();
-  if(G.phase==="question"){startTimer();if(cur().isAI)scheduleAI();}
+  if(G.phase==="question"){speakQuestion(false);if(cur().isAI)scheduleAI();}
   else if(G.phase==="dice"&&cur().isAI)aiTimeout=setTimeout(rollDice,1200);
   else if(G.phase==="diceResult"){$("diceZone").classList.remove("hidden");$("die").classList.remove("hidden");drawDie(G.diceValue||1);
     aiTimeout=setTimeout(endTurn,2200);}
   else if(G.phase==="feedback"&&cur().isAI)aiTimeout=setTimeout(endTurn,2000);
 });
+$("readBtn").addEventListener("click",function(){
+  var note=$("speechNote");
+  if(!speechOK()){
+    note.textContent="⚠️ Puheääntä ei tueta tällä laitteella tai selaimella — kysymys näkyy silti ruudulla.";
+    note.classList.remove("hidden");return;
+  }
+  note.classList.add("hidden");
+  speakQuestion(true);
+});
+$("readToggleBtn").addEventListener("click",function(){
+  save.readAloud=!save.readAloud;persist();updateReadToggle();sfx.click();
+  if(!save.readAloud)stopSpeech();
+  else if(G&&G.phase==="question")speakQuestion(true);
+});
 $("rollBtn").addEventListener("click",rollDice);
 $("skipBtn").addEventListener("click",skipDice);
 $("nextBtn").addEventListener("click",function(){sfx.click();endTurn();});
 $("quitBtn").addEventListener("click",function(){
-  stopTimer();clearTimeout(aiTimeout);saveGame();show("menu");renderMenu();});
+  stopSpeech();clearTimeout(aiTimeout);saveGame();show("menu");renderMenu();});
 $("againBtn").addEventListener("click",function(){audio();celebrate(3);newGame();});
-$("homeBtn").addEventListener("click",function(){show("menu");renderMenu();});
+$("homeBtn").addEventListener("click",function(){stopSpeech();show("menu");renderMenu();});
 
 /* testikoukut (ei näkyvissä pelissä) */
 window.__horppy={
   state:function(){return G;},
   save:function(){return save;},
   diceOutcome:diceOutcome,
+  version:5,
+  hasTimer:false,
+  speechSupported:speechOK,
+  speakQuestion:speakQuestion,
+  stopSpeech:stopSpeech,
+  readAloud:function(){return save.readAloud;},
   forceDice:function(v){forcedDice=v;},
   kidCount:KID_Q.length,
   kidGeniusCount:KID_GENIUS_Q.length,
@@ -994,6 +1303,9 @@ window.__horppy={
   adultBank:ADULT_Q,
   adultGeniusBank:ADULT_GENIUS_Q,
   banks:{kid:KID_Q,kidGenius:KID_GENIUS_Q,adult:ADULT_Q,adultGenius:ADULT_GENIUS_Q},
+  categories:CATEGORIES,
+  categoryCounts:function(){function c(bank){var o={};bank.forEach(function(q){o[q[6]]=(o[q[6]]||0)+1;});return o;}
+    return {kid:c(KID_Q),kidGenius:c(KID_GENIUS_Q),adult:c(ADULT_Q),adultGenius:c(ADULT_GENIUS_Q)};},
   levels:function(){function c(bank){var o={};bank.forEach(function(q){o[q[0]]=(o[q[0]]||0)+1;});return o;}
     return {kid:c(KID_Q),kidGenius:c(KID_GENIUS_Q),adult:c(ADULT_Q),adultGenius:c(ADULT_GENIUS_Q)};}
 };
