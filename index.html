@@ -849,7 +849,8 @@
     z-index:2;font-size:19px;padding:15px 22px;border-radius:16px}
   @media (prefers-reduced-motion:reduce){
     #xmasScene .xsChar,#xmasScene .xsFlake,#xmasScene .xsLights i,#xmasScene .xsBubble{animation:none}}
-  /* Päivitys 31: UUSI VUOSI 🎆 — lähtölaskenta, juhlabanneri,
+  /* Päivitys 32: UUSI VUOSI JO NYT 🎆 — juhla päällä heti avauksessa,
+     keskiyön lähtölaskenta, juhlabanneri,
      konfetti ja oma rakettinappi. Kerros ei koskaan estä kosketusta
      eikä peitä ohjaimia; iso teksti on vain hetken ruudulla. */
   #nyOverlay{position:fixed;inset:0;z-index:34;display:none;pointer-events:none;
@@ -868,6 +869,12 @@
     font-size:clamp(17px,4.8vw,26px);line-height:1.3;
     text-shadow:0 2px 12px rgba(0,0,0,.85),0 0 22px rgba(255,190,60,.55)}
   #nyOverlay.bannerMode #nySub{top:calc(13vh + clamp(110px,24vw,190px))}
+  /* Päivitys 32: alkusivun ja kauppaan tulon tervehdys on pienempi
+     ja ylhäällä, ettei se peitä PELAA-nappia tai näkymän keskustaa */
+  #nyOverlay.smallBanner #nyBig{margin-top:4.5vh;
+    font-size:clamp(29px,8.2vw,56px);line-height:1.08}
+  #nyOverlay.smallBanner #nySub{top:calc(4.5vh + clamp(72px,18vw,124px));
+    font-size:clamp(15px,4.2vw,21px)}
   .nyConfetti{position:absolute;top:-4vh;width:11px;height:16px;border-radius:2px;
     pointer-events:none;animation:nyConfFall linear forwards}
   @keyframes nyConfFall{to{transform:translateY(112vh) translateX(6vw) rotate(720deg)}}
@@ -880,7 +887,8 @@
   #nyBtn .eventIcon{font-size:32px;flex:none;filter:drop-shadow(0 0 9px rgba(255,215,106,.9))}
   #nyBtn b{font-size:clamp(17px,4.6vw,22px);letter-spacing:.2px}
   #nyBtn small{display:block;font-size:12.5px;font-weight:850;color:#ffe9b8;opacity:.95}
-  #nyBtn.on{background:linear-gradient(135deg,#6e1d1d,#8a4a14)}
+  #nyBtn.on{background:linear-gradient(135deg,#3b1d6e,#8a1d5c 55%,#b3541e);
+    box-shadow:0 0 30px rgba(255,215,106,.75),0 8px 22px rgba(0,0,0,.4)}
   /* Oma raketti: oikealla TOIMI-napin yläpuolella, ei keskustassa */
   #nyFireBtn{pointer-events:auto;display:none;min-height:54px;padding:9px 15px;
     border-radius:999px;font-size:16.5px;font-weight:1000;color:#fff7e6;
@@ -1644,7 +1652,7 @@
     <aside class="homeHero" aria-label="Kauppasi tiedot">
       <div class="homeLogoWrap">
         <div class="logo">MARKET<br><span class="pros">PROS</span></div>
-        <div class="updateWrap"><span class="update">🌐 NETTI-VERSIO · 4-NUMEROINEN KOODI · PÄIVITYS 31 🎆</span></div>
+        <div class="updateWrap"><span class="update">🌐 NETTI-VERSIO · 4-NUMEROINEN KOODI · PÄIVITYS 32 🎆</span></div>
       </div>
       <div class="homeShowcase" id="homeShowcase" data-model="classic" aria-hidden="true">
         <div class="homeSun"></div><div class="homeMiniCloud">☁️</div>
@@ -1665,8 +1673,8 @@
         <div class="homeStat"><span class="statIcon">🪙</span><span class="statValue" id="homeTokens">0</span><span class="statLabel">TOKENIT</span></div>
         <div class="homeStat"><span class="statIcon">⭐</span><span class="statValue" id="homeLevel">Lv 1</span><span class="statLabel" id="homeLevelSub">TASO · 0/40 XP</span><span class="homeXpBar"><i id="homeXpFill"></i></span></div>
       </div>
-      <p class="subtitle" id="seasonSubtitle">🎆 <b>Uudenvuoden tapahtuma on täällä!</b> Lähtölaskenta, ilotulitukset ja juhlat omassa kaupassasi. Rahat ja tallennukset säilyvät.</p>
-      <div class="homePills" aria-hidden="true"><span>🎆 Uusi vuosi</span><span>🎇 Ammu raketteja</span><span>🚀 Antilag</span><span>💾 Tallennukset säilyvät</span></div>
+      <p class="subtitle" id="seasonSubtitle">🎆 <b>UUSI VUOSI ON PÄÄLLÄ JO NYT!</b> Ilotulitukset, konfetti ja juhla ovat jo käynnissä kaupassasi — paina PELAA! Rahat ja tallennukset säilyvät.</p>
+      <div class="homePills" aria-hidden="true"><span>🎆 Uusi vuosi PÄÄLLÄ JO NYT</span><span>🎇 Ammu raketteja</span><span>🚀 Antilag</span><span>💾 Tallennukset säilyvät</span></div>
     </aside>
     <main class="homeMain">
       <div class="homePanels">
@@ -1677,7 +1685,7 @@
           </div>
 
           <button id="continueBtn" class="green"><span class="playIcon">▶</span><span class="homeCardText"><b>PELAA — Jatka peliä</b><small>Kauppasi odottaa sinua</small></span></button>
-          <button id="nyBtn" onclick="toggleNewYear()"><span class="eventIcon">🎆</span><span class="homeCardText"><b>UUSI VUOSI -TAPAHTUMA — ALOITA NYT</b><small>Lähtölaskenta 10 → 1 ja ilotulitukset omassa kaupassasi 🎇</small></span></button>
+          <button id="nyBtn" class="on" onclick="toggleNewYear()"><span class="eventIcon">🎆</span><span class="homeCardText"><b>UUSI VUOSI ON PÄÄLLÄ JO NYT — LOPETA</b><small>Ilotulitukset paukkuvat jo kaupassasi 🎇 Paina PELAA!</small></span></button>
           <div class="homeEventRow">
             <button id="xmasBtn" class="homeEventBtn" onclick="toggleXmasEvent()"><span class="eventIcon">🎄</span><span class="homeCardText"><b>JOULUTAPAHTUMA</b><small>Aloita tai lopeta</small></span></button>
             <button id="wishBtn" class="homeEventBtn" onclick="openWish()"><span class="eventIcon">🎁</span><span class="homeCardText"><b>TOIVO JOULUPUKILTA</b><small>Yksi toive per joulu</small></span></button>
@@ -1788,7 +1796,7 @@
           <div class="panelHead"><h2>📖 Ohjeet</h2><p>Kaikki pelin ohjeet ja päivitysuutiset yhdessä paikassa.</p></div>
     <details class="howto">
       <summary>📖 Ohjeet — näin pelaat</summary>
-      🎆 <b>Päivitys 31 — UUSI VUOSI:</b> Uudenvuoden tapahtuma käynnistyy <b>itsestään uudenvuodenyönä 1.1. klo 00.00</b>, jos peli on auki (lähtölaskenta alkaa 23.59.50). Voit myös aloittaa heti alkusivun <b>🎆 UUSI VUOSI -TAPAHTUMA — ALOITA NYT</b> -napista jo uudenvuodenaattona ja lopettaa tapahtuman samasta napista tai kesken pelin ☰-valikosta — ja käynnistää sen uudelleen milloin vain. Ensin iso <b>lähtölaskenta 10 → 1</b>, sitten <b>HYVÄÄ UUTTA VUOTTA!</b> -juhla: suuret kirkkaat ilotulitukset näkyvät taivaalla <b>kaupan sisältä ikkunoiden läpi ja ulkoa pihalta</b>, kaupassa ja pihalla on konfettia, ilmapalloja, kultaisia nauhoja ja UUSI VUOSI -kyltit, ja asiakkaat sekä työntekijät juhlivat puhekuplilla. Ammu omia raketteja <b>🎇 Ammu ilotulitus</b> -napilla tai <b>J-näppäimellä</b>. Moninpelissä jokainen juhlii omassa kaupassaan — tapahtuma ei vuoda toisten kauppoihin. Tapahtuma on istuntokohtainen eikä koske rahoja tai tallennusta. Rahat, kaupat ja tallennukset säilyvät 💾<br>
+      🎆 <b>Päivitys 32 — UUSI VUOSI JO NYT:</b> Uudenvuoden juhla on <b>päällä heti itsestään, kun avaat pelin</b> — ei tarvitse painaa mitään eikä odottaa lähtölaskentaa. Paina <b>PELAA</b>, niin ilotulitukset paukkuvat jo kaupassasi. Alkusivulla lukee <b>🎆 UUSI VUOSI ON PÄÄLLÄ JO NYT</b>. Tapahtuman voi <b>lopettaa alkusivun 🎆-napista tai kesken pelin ☰-valikosta</b> ja käynnistää uudelleen samasta napista milloin vain — jos lopetat sen itse, se <b>ei käynnisty uudelleen itsestään samassa istunnossa</b>. Jos peli on auki uudenvuodenyönä, <b>lähtölaskenta 10 → 1</b> alkaa 23.59.50 ja keskiyöllä 1.1. klo 00.00 tulee <b>HYVÄÄ UUTTA VUOTTA!</b> -juhla: suuret kirkkaat ilotulitukset näkyvät taivaalla <b>kaupan sisältä ikkunoiden läpi ja ulkoa pihalta</b>, kaupassa ja pihalla on konfettia, ilmapalloja, kultaisia nauhoja ja UUSI VUOSI -kyltit, ja asiakkaat sekä työntekijät juhlivat puhekuplilla. Ammu omia raketteja <b>🎇 Ammu ilotulitus</b> -napilla tai <b>J-näppäimellä</b>. Moninpelissä jokainen juhlii omassa kaupassaan — tapahtuma ei vuoda toisten kauppoihin. Tapahtuma on istuntokohtainen eikä koske rahoja tai tallennusta. Rahat, kaupat ja tallennukset säilyvät 💾<br>
       ✨🏪 <b>Päivitys 30 — UUSI ALKUSIVU:</b> Päävalikko on rakennettu kokonaan uusiksi: iso MARKET PROS -logo, elävä kauppa ja kaupunki taustalla, rahat/tokenit/taso kortteina, iso PELAA-nappi ja selkeät välilehdet Koti / Moninpeli / Asetukset / Ohjeet. Vuodenajan mukaan taustalla kimaltelee tai sataa lunta ❄️ Kaikki vanhat toiminnot säilyvät: uusi peli vahvistuksella, sandbox, koodit, Daily Rewards, kalenteri, moninpeli, grafiikka, HUD-koko, vuodenaika ja äänet. Päivitys 29:n antilag säilyy 🚀 Rahat ja tallennukset säilyvät 💾<br>
       🚀✨ <b>Päivitys 29 — ANTILAG + ISO PARANNUS:</b> Peli piirtää nyt vain näkyvät pinnat, isot seinät ja lattiat rakennetaan kevyemmin, kaukaiset asiakkaat ja kaupunki kevenevät automaattisesti ja BEST PERFORMANCE laskee laatua heti kun FPS putoaa — tavoite vähintään 50 FPS. LOW on oikeasti kevyt. 📈 FPS-laskurin voi laittaa aina näkyviin grafiikka-asetuksista (päävalikko tai ☰-valikko). ✨ Uusi valaistus tekee kaupasta aidomman: iltahämärä on pehmeä ja oranssi, tähdet syttyvät vähitellen ja asiakkaat katselevat ympärilleen. Rahat, kaupat ja tallennukset säilyvät 💾<br>
       🧱🎄 <b>Päivitys 28 — seinät korjattu ja joulu poistuu 26.12.:</b> Kauppojen seinien läpi ei enää pääse mistään: klassinen kauppa, kauppakeskus, crate-kaupat (1-kerroksinen, valmiiksi tehty, 3-kerroksinen, Jättikauppa) ja kaikkien pelaajien kaupat on korjattu, myös yläkerrokset, portaikot, hissi, varasto, lisätila ja etupihan aidat. Sisään pääsee vain oviaukoista ja portista, ja seinää pitkin liukuu siististi jumittumatta. Myös trukilla ei enää ajeta seinän tai aidan läpi. 🎄 <b>Joulukalenteri ja joulutapahtuman jutut</b> (koristeet, joulumusiikki, asiakkaiden tervehdykset ja videokohtaus) <b>poistuvat automaattisesti 26.12. klo 00.00</b>. Jos et ole vielä ottanut kalenteriluukkuja, joululahjaa, toivetta tai joulupukin ruokia, ne <b>jäävät lunastettaviksi 26.12. jälkeenkin</b> kunnes otat ne — ja poistuvat vasta lunastuksen jälkeen. Jo otetut eivät tule uudestaan. Rahat, tokenit, kaupat ja tallennukset säilyvät.<br>
@@ -3998,11 +4006,16 @@ function buildXmasEvent(t){
   });
 }
 
-/* ===== Päivitys 31: UUSI VUOSI 🎆🎇 =====
-   Julkinen uudenvuoden tapahtuma. Käynnistyy itsestään
-   uudenvuodenyönä 1.1. klo 00.00 paikallista aikaa (lähtölaskenta
-   23.59.50 alkaen), jos peli on auki — tai heti alkusivun napista
-   testiksi jo uudenvuodenaattona. Tapahtuma on istuntokohtainen:
+/* ===== Päivitys 32: UUSI VUOSI JO NYT 🎆🎇 =====
+   Julkinen uudenvuoden tapahtuma. Juhla on päällä HETI itsestään,
+   kun peli avataan ja kun PELAA-napista mennään kauppaan — ilman
+   lähtölaskennan odotusta ja ilman napin painallusta. Pelaaja voi
+   lopettaa tapahtuman alkusivun 🎆-napista tai ☰-valikosta ja
+   käynnistää sen uudelleen samasta napista; itse lopetettua
+   tapahtumaa EI käynnistetä uudelleen itsestään samassa
+   istunnossa (NY.stopped). Keskiyön 1.1. klo 00.00 lähtölaskenta
+   (23.59.50 alkaen) ja juhla säilyvät niille, joilla peli on auki
+   silloin. Tapahtuma on istuntokohtainen:
    sitä EI tallenneta, se ei koske rahoja/kauppoja/tuotteita eikä
    muuta tallennusavainta marketProsSave_v1. Moninpelissä jokainen
    juhlii omassa kaupassaan: koristeet ja ilotulitukset piirretään
@@ -4014,7 +4027,8 @@ function buildXmasEvent(t){
    grafiikkatason mukaan — BEST PERFORMANCE pysyy kevyenä. */
 const NY={on:false,phase:'off',year:2027,countEnd:0,lastCount:11,
   partyT:0,bannerT:0,launchT:0,salvo:0,salvoT:0,bubbleT:0,ownCd:0,
-  dark:0,autoYear:0,rockets:[],parts:[],flashes:[]};
+  dark:0,autoYear:0,stopped:false,entered:false,
+  rockets:[],parts:[],flashes:[]};
 const NY_COLS=['#ffd76a','#ff5252','#57e389','#4db2ff','#ff8ad8',
   '#c084fc','#ffffff','#ffb03a'];
 function nyPartyYear(d){ d=d||new Date();
@@ -4027,10 +4041,10 @@ function refreshNyBtn(){
   const b=$('nyBtn'); if(!b) return;
   b.classList.toggle('on',NY.on);
   b.innerHTML='<span class="eventIcon">🎆</span><span class="homeCardText"><b>'+
-    (NY.on?'UUSI VUOSI -TAPAHTUMA — LOPETA'
+    (NY.on?'UUSI VUOSI ON PÄÄLLÄ JO NYT — LOPETA'
           :'UUSI VUOSI -TAPAHTUMA — ALOITA NYT')+'</b><small>'+
-    (NY.on?'Juhlat käynnissä omassa kaupassasi 🎇'
-          :'Lähtölaskenta 10 → 1 ja ilotulitukset omassa kaupassasi 🎇')+
+    (NY.on?'Ilotulitukset paukkuvat jo kaupassasi 🎇 Paina PELAA!'
+          :'Ilotulitukset ja juhla heti omassa kaupassasi 🎇')+
     '</small></span>';
 }
 let nyHudShown=null;
@@ -4040,10 +4054,11 @@ function nySyncHud(){
   nyHudShown=show;
   const b=$('nyFireBtn'); if(b) b.classList.toggle('show',show);
 }
-function nyOverlayShow(big,sub,banner){
+function nyOverlayShow(big,sub,banner,small){
   const el=$('nyOverlay'); if(!el) return;
   el.classList.add('show');
   el.classList.toggle('bannerMode',!!banner);
+  el.classList.toggle('smallBanner',!!small);
   const b=$('nyBig');
   b.textContent=big;
   b.classList.toggle('banner',!!banner);
@@ -4051,7 +4066,8 @@ function nyOverlayShow(big,sub,banner){
   $('nySub').textContent=sub||'';
 }
 function nyOverlayHide(){
-  const el=$('nyOverlay'); if(el) el.classList.remove('show','bannerMode');
+  const el=$('nyOverlay');
+  if(el) el.classList.remove('show','bannerMode','smallBanner');
 }
 function nyDomConfetti(){
   const el=$('nyOverlay'); if(!el) return;
@@ -4074,36 +4090,66 @@ function nyDomConfetti(){
 function toggleNewYear(fromPause){
   initAudio();
   if(NY.on){ stopNewYear(fromPause); return; }
-  startNewYear(false);
+  NY.stopped=false; /* pelaaja käynnistää itse: automaatio sallittu taas */
+  startNewYear('manual');
   if(fromPause) closeModal();
 }
-function startNewYear(auto){
-  if(NY.on) return;
-  initAudio();
-  NY.on=true; NY.phase='count'; NY.year=nyPartyYear(); NY.partyT=0;
+/* mode: 'auto' = juhla heti päälle itsestään (pelin avaus / PELAA),
+   'manual' = pelaaja painoi 🎆-nappia (juhla heti + kauppaan),
+   'midnight' = keskiyön lähtölaskenta 23.59.50 → 00.00. */
+function startNewYear(mode){
+  if(mode==='midnight'){
+    if(NY.phase==='count') return;
+  } else if(NY.on) return;
+  if(mode==='manual') initAudio();
+  NY.on=true; NY.year=nyPartyYear(); NY.partyT=0;
   NY.rockets=[]; NY.parts=[]; NY.flashes=[];
   NY.salvo=0; NY.lastCount=11; NY.bannerT=0; NY.ownCd=0;
-  let enterDelay=0;
-  if(!playing){
-    /* Alkusivun napista suoraan omaan kauppaan juhlimaan */
-    const cb=$('continueBtn');
-    if(load()&&cb&&!cb.disabled){ cb.click(); enterDelay=900; }
-  }
-  const now=performance.now();
-  let target=now+10000+enterDelay;
-  if(auto){
+  if(mode==='midnight'){
+    NY.phase='count';
     /* Lähtölaskenta päättyy täsmälleen keskiyöllä 1.1. klo 00.00 */
     const d=new Date();
     const mid=new Date(d.getMonth()===11?d.getFullYear()+1:d.getFullYear(),
       0,1,0,0,0).getTime();
-    if(mid>Date.now()) target=now+(mid-Date.now());
+    NY.countEnd=performance.now()+Math.max(0,mid-Date.now());
+    nyOverlayShow('🎆','Uusi vuosi '+NY.year+' lähestyy — lähtölaskenta käynnissä!',false);
+    refreshNyBtn(); nySyncHud();
+    toast('🎆 Uudenvuoden lähtölaskenta käynnissä — keskiyö lähestyy!',true);
+    return;
   }
-  NY.countEnd=target;
-  nyOverlayShow('🎆','Uudenvuoden tapahtuma alkaa omassa kaupassasi…',false);
+  /* Juhla HETI päälle, ei lähtölaskentaa 🎆 */
+  if(mode==='manual'&&!playing){
+    /* Alkusivun napista suoraan omaan kauppaan juhlimaan */
+    const cb=$('continueBtn');
+    if(load()&&cb&&!cb.disabled) cb.click();
+    if(playing) NY.entered=true; /* tervehdysbanneri näkyy jo nyt */
+  }
   refreshNyBtn(); nySyncHud();
-  toast(auto?'🎆 Uudenvuoden tapahtuma alkaa — lähtölaskenta käynnissä!'
-    :'🎆 UUSI VUOSI -tapahtuma alkaa omassa kaupassasi — lähtölaskenta 10 → 1!',
-    true);
+  startNyParty(mode==='auto'
+    ? 'UUSI VUOSI ON PÄÄLLÄ JO NYT! 🎆'
+    : 'HYVÄÄ UUTTA VUOTTA '+NY.year+'! 🎆');
+}
+/* Päivitys 32: juhla päälle itsestään pelin avauksessa ja PELAAsta,
+   ellei pelaaja ole lopettanut sitä itse tässä istunnossa. */
+function nyEnsurePartyNow(){
+  if(NY.on||NY.stopped) return;
+  startNewYear('auto');
+}
+/* Ensimmäinen kauppaan meno juhlan ollessa päällä: uusi tervehdys,
+   rakettisalvea ja tuore juhla-aika, jotta ilotulitukset näkyvät
+   heti sisältä ja ulkoa. */
+function nyCelebrateEntry(){
+  if(!NY.on||NY.phase!=='party') return;
+  NY.partyT=0; NY.salvo=Math.max(NY.salvo,5); NY.salvoT=0;
+  NY.launchT=Math.min(NY.launchT,0.3); NY.bubbleT=Math.min(NY.bubbleT,1.4);
+  if(!NY.entered){
+    NY.entered=true; NY.bannerT=3.4;
+    nyOverlayShow('UUSI VUOSI ON PÄÄLLÄ JO NYT! 🎆',
+      '🎇 Ammu omia raketteja napilla tai J-näppäimellä — '+
+      'ilotulitukset näkyvät ikkunoista ja pihalta!',true,true);
+    nyDomConfetti();
+  }
+  refreshNyBtn(); nySyncHud();
 }
 function nyInAutoWindow(d){
   const m=d.getMonth(), day=d.getDate();
@@ -4112,34 +4158,48 @@ function nyInAutoWindow(d){
          (m===0&&day===1&&mins<10);
 }
 function stopNewYear(fromPause){
-  NY.on=false; NY.phase='off';
+  NY.on=false; NY.phase='off'; NY.stopped=true;
   NY.rockets=[]; NY.parts=[]; NY.flashes=[]; NY.salvo=0;
-  /* Keskiyön ikkunassa lopetettua tapahtumaa ei käynnistetä
-     automaattisesti uudelleen samana yönä. */
+  /* Itse lopetettua tapahtumaa ei käynnistetä uudelleen itsestään
+     samassa istunnossa — ei PELAAsta eikä keskiyöllä. */
   if(nyInAutoWindow(new Date())) NY.autoYear=NY.year;
   nyOverlayHide(); refreshNyBtn(); nySyncHud();
   toast('🎆 Uudenvuoden tapahtuma loppui omassa kaupassasi. '+
-    'Voit käynnistää sen uudelleen valikosta!',true);
+    'Se ei käynnisty itsestään uudelleen tässä istunnossa — '+
+    'käynnistä se 🎆-napista kun haluat!',true);
   if(fromPause&&playing) openPauseMenu(); else if(!playing) updateMenu();
 }
-/* Automaattikäynnistys uudenvuodenyönä, jos peli on auki */
+/* Keskiyön lähtölaskenta, jos peli on auki 23.59.50 eikä pelaaja
+   ole lopettanut tapahtumaa itse. Juhla voi olla jo päällä —
+   lähtölaskenta ottaa silloin vuoron ja päättyy keskiyön juhlaan. */
 function nyAutoCheck(){
+  if(NY.stopped||NY.phase==='count') return;
   const d=new Date(), y=nyPartyYear(d);
-  if(NY.on||NY.autoYear===y||!nyInAutoWindow(d)) return;
+  if(NY.autoYear===y) return;
+  const mid=new Date(d.getMonth()===11?d.getFullYear()+1:d.getFullYear(),
+    0,1,0,0,0).getTime();
+  const msLeft=mid-Date.now();
+  if(msLeft<=0||msLeft>10500) return;
   NY.autoYear=y;
-  startNewYear(true);
+  startNewYear('midnight');
 }
 setInterval(()=>{ try{ nyAutoCheck(); }catch(e){} },400);
-function startNyParty(){
-  NY.phase='party'; NY.partyT=0; NY.bannerT=5.4;
+function startNyParty(bannerText){
+  NY.phase='party'; NY.partyT=0; NY.bannerT=playing?5.4:3.0;
   NY.salvo=6; NY.salvoT=0; NY.launchT=1.6; NY.bubbleT=0.6;
-  nyOverlayShow('HYVÄÄ UUTTA VUOTTA '+NY.year+'! 🎆',
-    '🎇 Ammu omia raketteja napilla tai J-näppäimellä — '+
-    'ilotulitukset näkyvät ikkunoista ja pihalta!',true);
+  const big=bannerText||('HYVÄÄ UUTTA VUOTTA '+NY.year+'! 🎆');
+  nyOverlayShow(big,
+    playing
+      ? '🎇 Ammu omia raketteja napilla tai J-näppäimellä — '+
+        'ilotulitukset näkyvät ikkunoista ja pihalta!'
+      : '🎆 Ilotulitukset paukkuvat jo kaupassasi — paina PELAA!',
+    true,!playing);
   nyDomConfetti();
   try{ sfx.nyBeep(true); sfx.nyFanfare(); }catch(e){}
-  toast('🎆 HYVÄÄ UUTTA VUOTTA '+NY.year+'! '+
-    'Ilotulitukset näkyvät kaupan ikkunoista ja etupihalta 🎇',true);
+  toast('🎆 '+big.replace(' 🎆','')+' '+
+    (playing
+      ? 'Ilotulitukset näkyvät kaupan ikkunoista ja etupihalta 🎇'
+      : 'Paina PELAA, niin näet ilotulitukset kaupassasi 🎇'),true);
 }
 function nyLaunchRocket(own){
   const key=myShopKey();
@@ -4179,7 +4239,7 @@ function shootOwnFirework(){
   initAudio();
   if(!playing) return;
   if(!NY.on){
-    toast('🎆 Aloita ensin UUSI VUOSI -tapahtuma alkusivulta tai ☰-valikosta!',true);
+    toast('🎆 Käynnistä UUSI VUOSI -tapahtuma 🎆-napista alkusivulta tai ☰-valikosta!',true);
     return;
   }
   if(NY.phase==='count'){
@@ -17303,6 +17363,9 @@ function startGame(){
   else if(xmasOver()&&wishPending(myShop()))
     setTimeout(()=>{ if(playing) toast('🎁 Et ole vielä toivonut joulupukilta — toive odottaa sinua ☰-valikossa, kunnes otat sen! 🎅',true); },3800);
   refreshXmasBtn(); refreshWishBtn(); refreshCalBadge();
+  /* Päivitys 32: uudenvuoden juhla on päällä heti kauppaan
+     tultaessa — ellei pelaaja lopettanut sitä itse. */
+  nyEnsurePartyNow(); nyCelebrateEntry();
 }
 function openPauseMenu(){
   initAudio();
@@ -17339,7 +17402,7 @@ function openPauseMenu(){
           :wishDoneThisYear(mine)?'🎁 Toive tehty tänä jouluna 🎅'
           :'🎁 TOIVO JOULUPUKILTA')+'</button>')+
     '<button class="gold" onclick="toggleNewYear(true)">'+
-      (NY.on?'🎆 Uusi vuosi -tapahtuma — LOPETA'
+      (NY.on?'🎆 Uusi vuosi PÄÄLLÄ JO NYT — LOPETA'
             :'🎆 UUSI VUOSI -TAPAHTUMA — ALOITA NYT')+'</button>'+
     '<button class="gold" onclick="openDailyRewards(false)">🎁 Daily Rewards'+(dailyInfo().claimable?' — palkinto odottaa! 🔴':'')+'</button>'+
     '<button class="gold" onclick="openQuests()">🎯 Tehtävät &amp; tokenit 🪙 '+(mine.tokens||0)+
@@ -17473,8 +17536,13 @@ function updateMenu(){
           .filter(Boolean).join(', ')+' — ne odottavat sinua!'
         : ' 🎄 Joulutapahtuma on päättynyt, kaikki lahjat on otettu.')
       : ' 🎄 Joulutapahtuma poistuu <b>26.12. klo 00.00</b> — ottamattomat lahjat jäävät lunastettaviksi.';
-    seasonSub.innerHTML='🎆 <b>Päivitys 31 — UUSI VUOSI!</b> Aloita uudenvuoden '+
-      'tapahtuma napista tai odota uudenvuodenyötä klo 00.00. '+seasonText+xmasText+
+    seasonSub.innerHTML=(NY.on
+      ? '🎆 <b>Päivitys 32 — UUSI VUOSI ON PÄÄLLÄ JO NYT!</b> Ilotulitukset, '+
+        'konfetti ja juhla ovat jo käynnissä kaupassasi — paina PELAA! '+
+        'Voit lopettaa tapahtuman 🎆-napista. '
+      : '🎆 <b>Päivitys 32 — Uusi vuosi on pysäytetty.</b> Käynnistä juhla '+
+        'uudelleen 🎆-napista milloin vain. ')
+      +seasonText+xmasText+
       ' 🚀 Antilag ja 🧱 korjatut seinät säilyvät. Rahat ja tallennukset säilyvät 💾';
   }
   refreshSeasonUI();
@@ -22717,6 +22785,8 @@ document.addEventListener('visibilitychange',()=>{
   applyStage(); applyHudSize();
   updateMenu(); updateHUD(); refreshAtlas();
   applyGfx();
+  /* Päivitys 32: uudenvuoden juhla päälle HETI pelin avauksessa 🎆 */
+  nyEnsurePartyNow(); updateMenu();
   requestAnimationFrame(loop);
   /* Päivitys 27: 24.12. peli avautuu Hyvää joulua -videokohtauksella */
   if(isSantaGiftDay()) setTimeout(showXmasScene,450);
@@ -22841,6 +22911,8 @@ window.__mp={ get state(){return state;}, get player(){return player;},
   updateSantaGift, shopFloorYAt, playerFloor, pathViaFloors, customerFloor,
   useLift, FLOOR_H,
   get santaGiftVisits(){return santaGiftVisits;},
+  /* Päivitys 32 UUSI VUOSI JO NYT */
+  get NY(){return NY;}, toggleNewYear, shootOwnFirework,
   /* Päivitys 30 UUSI ALKUSIVU */
   showMenuPanel, refreshMenuHome,
   /* Päivitys 29 ANTILAG */
