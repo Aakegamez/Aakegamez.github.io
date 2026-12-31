@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Uudenvuoden Hörppy ja Karkki</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#070b26;--panel:rgba(20,26,64,.88);--panel2:rgba(32,40,92,.92);
+  --ink:#fff7e0;--muted:#c9cdf5;--gold:#ffd23f;--pink:#ff5d8f;--cyan:#3fe0ff;
+  --green:#3ddc84;--red:#ff5252;--purple:#9b5dff;
+  --bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);
+  background:radial-gradient(1200px 700px at 50% -10%,#2a2a72 0%,#12164a 45%,var(--bg) 100%);
+  min-height:100dvh;padding-bottom:calc(14px + var(--bottom));overflow-x:hidden;
+}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1020px;margin:0 auto;padding:10px 12px 0}
+.topbar{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.badge{background:rgba(0,0,0,.45);border:2px solid var(--gold);color:var(--gold);
+  font-weight:900;border-radius:999px;padding:5px 12px;font-size:14px;letter-spacing:.06em}
+.iconbtns{display:flex;gap:8px}
+button{font-family:inherit;cursor:pointer;border:none;border-radius:16px;color:var(--ink);
+  font-weight:800;min-height:48px;padding:10px 16px;font-size:17px;transition:transform .08s,filter .15s}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.45;cursor:default}
+.iconbtn{background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.35);min-width:52px;font-size:20px;padding:8px 10px}
+h1{margin:8px 0 2px;text-align:center;font-size:clamp(30px,7vw,52px);line-height:1.08;
+  text-shadow:0 0 22px rgba(255,210,63,.55),0 3px 0 rgba(0,0,0,.35)}
+.sub{text-align:center;color:var(--muted);font-size:clamp(15px,3.6vw,19px);margin:2px 0 12px;font-weight:700}
+.panel{background:var(--panel);border:2px solid rgba(255,210,63,.35);border-radius:22px;
+  padding:16px;box-shadow:0 12px 34px rgba(0,0,0,.45);backdrop-filter:blur(3px)}
+.hidden{display:none!important}
+.modeRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.modeBtn{background:var(--panel2);border:3px solid rgba(255,255,255,.25);font-size:clamp(16px,4vw,20px);padding:14px 8px;line-height:1.25}
+.modeBtn.sel{border-color:var(--gold);background:linear-gradient(180deg,#4a3a8f,#2c2470);box-shadow:0 0 18px rgba(255,210,63,.35)}
+.countRow{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0 12px;flex-wrap:wrap}
+.countRow .lbl{font-weight:900;font-size:18px}
+.countBtn{background:var(--panel2);border:3px solid rgba(255,255,255,.25);min-width:58px;font-size:20px}
+.countBtn.sel{border-color:var(--cyan);background:#174a6b}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.nameBox{background:rgba(0,0,0,.3);border-radius:16px;padding:10px}
+.nameBox label{display:block;font-weight:900;margin-bottom:6px;font-size:15px;color:var(--muted)}
+.nameBox input{width:100%;font-size:19px;font-weight:800;padding:11px;border-radius:12px;
+  border:2px solid rgba(255,255,255,.35);background:#0d1238;color:var(--ink);min-height:50px}
+.winsLine{text-align:center;color:var(--gold);font-weight:800;margin:4px 0 10px;min-height:22px}
+.bigBtn{display:block;width:100%;font-size:clamp(21px,5.4vw,27px);padding:16px;border-radius:20px;margin-top:10px}
+.startBtn{background:linear-gradient(180deg,#ffb03a,#ff7a1a);color:#2b1400;box-shadow:0 8px 0 #a34a00,0 14px 26px rgba(0,0,0,.4)}
+.contBtn{background:linear-gradient(180deg,#3fe0ff,#1a9fd8);color:#04222e;box-shadow:0 8px 0 #0d5f82}
+.rulesBtn{background:var(--panel2);border:2px solid rgba(255,255,255,.3)}
+.rules{margin-top:12px;background:rgba(0,0,0,.35);border-radius:16px;padding:14px 16px;font-size:16.5px;line-height:1.5}
+.rules b{color:var(--gold)}
+.rules ul{margin:6px 0;padding-left:22px}
+/* --- peli --- */
+.hud{display:grid;gap:8px;margin-bottom:10px}
+.hud.n2{grid-template-columns:1fr 1fr}
+.hud.n3{grid-template-columns:1fr 1fr 1fr}
+.hud.n4{grid-template-columns:1fr 1fr 1fr 1fr}
+.pcard{background:var(--panel);border:3px solid rgba(255,255,255,.18);border-radius:18px;
+  padding:8px 10px;display:flex;gap:10px;align-items:center;min-width:0}
+.pcard.turn{border-color:var(--gold);box-shadow:0 0 18px rgba(255,210,63,.5)}
+.pcard .who{flex:1;min-width:0}
+.pcard .pname{font-weight:900;font-size:clamp(15px,3.8vw,19px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .stats{font-size:clamp(12px,3.1vw,16px);font-weight:800;color:var(--muted);white-space:nowrap;letter-spacing:-.02em}
+.glass{position:relative;width:34px;height:54px;flex:0 0 auto;border:3px solid rgba(255,255,255,.75);
+  border-top:none;border-radius:4px 4px 10px 10px;overflow:hidden;background:rgba(255,255,255,.08)}
+.glass .juice{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#ff9ec4,#ff5d8f 55%,#d81b60);
+  transition:height .7s ease}
+.glass .bub{position:absolute;border-radius:50%;background:rgba(255,255,255,.75)}
+.glassNum{font-weight:900;font-size:14px;text-align:center;color:var(--cyan)}
+.turnBanner{text-align:center;font-size:clamp(19px,5vw,26px);font-weight:900;margin:4px 0 8px;
+  text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.metaRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.chip{background:rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.3);border-radius:999px;
+  padding:5px 14px;font-weight:900;font-size:15px}
+.chip.lvl{border-color:var(--pink);color:#ffb3c9}
+.timerWrap{height:16px;background:rgba(0,0,0,.55);border-radius:999px;overflow:hidden;border:2px solid rgba(255,255,255,.25);margin-bottom:12px}
+#timerBar{height:100%;width:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:999px}
+#timerBar.low{background:linear-gradient(90deg,var(--red),#ff8a3d)}
+.qtext{font-size:clamp(21px,5.6vw,30px);font-weight:900;line-height:1.3;text-align:center;margin:6px 0 16px;min-height:2.2em;
+  display:flex;align-items:center;justify-content:center}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:linear-gradient(180deg,#333d8f,#232a66);border:3px solid rgba(255,255,255,.3);
+  font-size:clamp(17px,4.6vw,21px);padding:16px 10px;border-radius:18px;line-height:1.25;min-height:64px}
+.opt:hover:not(:disabled){border-color:var(--cyan)}
+.opt.right{background:linear-gradient(180deg,#2fae5f,#177a3d);border-color:var(--green)}
+.opt.wrong{background:linear-gradient(180deg,#c62828,#7f1414);border-color:var(--red)}
+.feedback{text-align:center;font-size:clamp(19px,5vw,25px);font-weight:900;margin:14px 0 4px;line-height:1.35}
+.feedback.good{color:var(--green)} .feedback.bad{color:#ff8a8a}
+.diceZone{text-align:center;margin-top:10px}
+.diceRule{font-size:clamp(17px,4.6vw,21px);font-weight:900;color:var(--gold);margin-bottom:10px;line-height:1.35}
+.die{width:104px;height:104px;margin:6px auto;background:#fff;border-radius:22px;position:relative;
+  box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 -6px 0 rgba(0,0,0,.15)}
+.die.rolling{animation:shake .12s infinite}
+@keyframes shake{0%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(7deg) translateY(-7px)}100%{transform:rotate(-7deg) translateY(0)}}
+.pip{position:absolute;width:19px;height:19px;border-radius:50%;background:#1a1a3e;transform:translate(-50%,-50%)}
+.diceBtns{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:12px}
+.rollBtn{background:linear-gradient(180deg,#ff5d8f,#d81b60);font-size:clamp(19px,5vw,24px);padding:16px;box-shadow:0 7px 0 #8e0f3e}
+.skipBtn{background:var(--panel2);border:2px solid rgba(255,255,255,.3);font-size:19px}
+.nextBtn{background:linear-gradient(180deg,#3fe0ff,#1a9fd8);color:#04222e;box-shadow:0 7px 0 #0d5f82}
+.quitBtn{background:transparent;border:2px solid rgba(255,255,255,.3);color:var(--muted);font-size:15px;min-height:44px;margin-top:14px;width:100%}
+#levelUp{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;
+  background:rgba(4,6,26,.72);pointer-events:none}
+#levelUp .box{text-align:center;font-size:clamp(30px,9vw,54px);font-weight:900;color:var(--gold);
+  text-shadow:0 0 30px rgba(255,93,143,.8);padding:20px;line-height:1.25;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.winTitle{text-align:center;font-size:clamp(30px,8.5vw,50px);font-weight:900;margin:10px 0 4px;
+  color:var(--gold);text-shadow:0 0 26px rgba(255,210,63,.7)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:clamp(15px,4vw,19px);font-weight:800}
+th,td{padding:10px 6px;text-align:center;border-bottom:2px solid rgba(255,255,255,.15)}
+th{color:var(--muted);font-size:14px}
+td:first-child,th:first-child{text-align:left}
+tr.winner td{color:var(--gold)}
+@media (max-width:640px){
+  .names{grid-template-columns:1fr 1fr}
+  .opts{grid-template-columns:1fr}
+  .opt{min-height:58px}
+  .hud.n3,.hud.n4{grid-template-columns:1fr 1fr}
+  .pcard{padding:7px 8px;gap:7px}
+}
+@media (max-height:500px) and (orientation:landscape){
+  h1{font-size:30px}.qtext{min-height:0}.glass{width:30px;height:44px}
+  .die{width:80px;height:80px}
+}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="wrap">
+  <div class="topbar">
+    <span class="badge">VERSIO 1</span>
+    <div class="iconbtns">
+      <button class="iconbtn" id="soundBtn" aria-label="Ääni päälle tai pois">🔊</button>
+      <button class="iconbtn" id="fsBtn" aria-label="Koko näyttö">📱</button>
+    </div>
+  </div>
+  <h1>🎆 Hyvää uutta vuotta! 🎆</h1>
+  <p class="sub">🥤 Hörppy ja Karkki 🍬 — juo lasisi tyhjäksi ensimmäisenä ja voita!</p>
+
+  <!-- ETUSIVU -->
+  <section id="menuScr" class="panel">
+    <div class="modeRow">
+      <button class="modeBtn" id="modeSolo">🤖 Yksinpeli<br>Musea vastaan</button>
+      <button class="modeBtn" id="modeMulti">👨‍👩‍👧‍👦 2–4 pelaajaa<br>samalla laitteella</button>
+    </div>
+    <div class="countRow hidden" id="countRow">
+      <span class="lbl">Pelaajia:</span>
+      <button class="countBtn" data-n="2">2</button>
+      <button class="countBtn" data-n="3">3</button>
+      <button class="countBtn" data-n="4">4</button>
+    </div>
+    <div class="names" id="namesBox"></div>
+    <div class="winsLine" id="winsLine"></div>
+    <button class="bigBtn contBtn hidden" id="continueBtn">▶️ Jatka kesken olevaa peliä</button>
+    <button class="bigBtn startBtn" id="startBtn">🎉 Aloita peli!</button>
+    <button class="bigBtn rulesBtn" id="rulesBtn">📜 Säännöt</button>
+    <button class="bigBtn rulesBtn" id="testSoundBtn">🔊 Testaa ääni</button>
+    <div class="rules hidden" id="rulesBox">
+      <b>Näin pelataan:</b>
+      <ul>
+        <li>Jokaisella on lasi, jossa on <b>12 hörppyä</b> mehua 🥤. Se voittaa, kuka juo lasinsa <b>tyhjäksi ensimmäisenä</b>!</li>
+        <li>Vuorollasi vastaat kysymykseen. <b>Oikein</b> = +1 piste ja <b>1 hörppy</b>.</li>
+        <li>Oikean vastauksen jälkeen saat yrittää nopalla karkkia: <b>4, 5 tai 6 = 🍬 karkki</b> (+2 pistettä), 1–3 = ei karkkia.</li>
+        <li><b>Väärin</b> (tai aika loppuu) = <b>iso hörppy</b> eli 2 hörppyä, mutta <b>ei pistettä</b> eikä noppaa.</li>
+        <li>Peli <b>vaikeenee</b>: tasot 1–5, kysymykset kovenevat ja vastausaika lyhenee 30 sekunnista 12 sekuntiin.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PELI -->
+  <section id="gameScr" class="hidden">
+    <div class="hud" id="hud"></div>
+    <div class="panel">
+      <div class="turnBanner" id="turnBanner"></div>
+      <div class="metaRow">
+        <span class="chip" id="roundChip"></span>
+        <span class="chip lvl" id="levelChip"></span>
+        <span class="chip" id="timeChip"></span>
+      </div>
+      <div class="timerWrap"><div id="timerBar"></div></div>
+      <div class="qtext" id="qText"></div>
+      <div class="opts" id="opts"></div>
+      <div class="feedback hidden" id="feedback"></div>
+      <div class="diceZone hidden" id="diceZone">
+        <div class="diceRule" id="diceRule">🎲 Heitä noppaa: <b>4, 5 tai 6 = 🍬 KARKKI!</b><br>1–3 = ei karkkia.</div>
+        <div class="die hidden" id="die"></div>
+        <div class="diceBtns" id="diceBtns">
+          <button class="rollBtn" id="rollBtn">🎲 Heitä noppa!</button>
+          <button class="skipBtn" id="skipBtn">Ohita ➡️</button>
+        </div>
+      </div>
+      <button class="bigBtn nextBtn hidden" id="nextBtn">Seuraava ➡️</button>
+      <button class="quitBtn" id="quitBtn">🏠 Lopeta peli ja palaa etusivulle</button>
+    </div>
+  </section>
+
+  <!-- VOITTO -->
+  <section id="winScr" class="panel hidden">
+    <div class="winTitle" id="winTitle"></div>
+    <p class="sub" id="winSub"></p>
+    <table>
+      <thead><tr><th>Pelaaja</th><th>🥤 Hörpyt</th><th>⭐ Pisteet</th><th>🍬 Karkit</th></tr></thead>
+      <tbody id="winTable"></tbody>
+    </table>
+    <button class="bigBtn startBtn" id="againBtn">🔁 Pelaa uudestaan</button>
+    <button class="bigBtn rulesBtn" id="homeBtn">🏠 Etusivulle</button>
+  </section>
+</div>
+
+<div id="levelUp" class="hidden"><div class="box" id="levelUpText"></div></div>
+
+<script>
+"use strict";
+/* ============ KYSYMYKSET: [taso, kysymys, oikea, väärä1, väärä2, väärä3] ============ */
+var QUESTIONS=[
+[1,"Minä päivänä on uudenvuodenaatto?","31. joulukuuta","24. joulukuuta","1. tammikuuta","6. joulukuuta"],
+[1,"Mikä kuukausi alkaa, kun uusi vuosi alkaa?","Tammikuu","Helmikuu","Joulukuu","Marraskuu"],
+[1,"Mitä kello näyttää keskiyöllä, kun vuosi vaihtuu?","00.00","12.12","23.59","01.01"],
+[1,"Kuinka monta kuukautta on vuodessa?","12","10","11","13"],
+[1,"Mikä on Suomen pääkaupunki?","Helsinki","Tampere","Turku","Oulu"],
+[1,"Kuinka monta päivää on viikossa?","7","5","6","8"],
+[1,"Mikä on nopan suurin silmäluku?","6","5","10","12"],
+[1,"Minkä väristä lumi on?","Valkoista","Sinistä","Harmaata","Keltaista"],
+[1,"Missä Joulupukki asuu?","Korvatunturilla","Helsingissä","Pohjoisnavalla","Lapin keskellä metsässä"],
+[1,"Kuinka monta jalkaa koiralla on?","4","2","6","3"],
+[1,"Mitä vedestä tulee, kun se jäätyy?","Jäätä","Lunta","Höyryä","Sumua"],
+[1,"Mikä eläin sanoo hau hau?","Koira","Kissa","Hevonen","Sammakko"],
+[1,"Kuinka monta sormea on yhdessä kädessä?","5","4","6","10"],
+[1,"Minä päivänä on uudenvuodenpäivä?","1. tammikuuta","31. joulukuuta","2. tammikuuta","25. joulukuuta"],
+[1,"Mikä kipinöi kauniisti uudenvuodenaattona kädessä pidettynä?","Tähtisadetikku","Kynttilä","Taskulamppu","Tulitikku"],
+[1,"Mitä ilmapalloon puhalletaan?","Ilmaa","Vettä","Hiekkaa","Mehua"],
+[1,"Mistä mehu yleensä tehdään?","Hedelmistä","Kivistä","Puusta","Jäästä"],
+[1,"Mikä makea herkku napsahtaa, kun sen kääreen avaa uudenvuodenaattona?","Karkki","Peruna","Porkkana","Leipä"],
+[1,"Mikä paukkuu ja loistaa taivaalla keskiyöllä?","Ilotulitus","Sade","Ukkonen kesällä","Revontulet"],
+[1,"Kuinka monta hörppyä on tässä pelissä lasissa alussa?","12","6","10","20"],
+[2,"Kuinka usein on karkausvuosi?","Joka 4. vuosi","Joka vuosi","Joka 10. vuosi","Joka 2. vuosi"],
+[2,"Kuinka monta päivää on tammikuussa?","31","30","28","29"],
+[2,"Kuinka monta minuuttia on tunnissa?","60","100","30","90"],
+[2,"Mikä on aurinkokunnan suurin planeetta?","Jupiter","Mars","Venus","Maa"],
+[2,"Mikä on Suomen suurin järvi?","Saimaa","Päijänne","Inarijärvi","Oulujärvi"],
+[2,"Mikä kuukausi tulee joulukuun jälkeen?","Tammikuu","Marraskuu","Helmikuu","Lokakuu"],
+[2,"Mistä H2O on kemiallinen merkki?","Vedestä","Hapesta","Kullasta","Raudasta"],
+[2,"Kuinka monta sivua on kolmiossa?","3","4","5","2"],
+[2,"Paljonko on 7 + 8?","15","14","16","13"],
+[2,"Paljonko on 9 × 3?","27","24","36","21"],
+[2,"Mikä on Suomen rahayksikkö?","Euro","Kruunu","Dollari","Markka"],
+[2,"Missä maassa kengurut elävät?","Australiassa","Afrikassa","Brasiliassa","Intiassa"],
+[2,"Mikä lintu ei osaa lentää?","Pingviini","Varpunen","Pöllö","Lokki"],
+[2,"Mistä suunnasta aurinko nousee?","Idästä","Lännestä","Pohjoisesta","Etelästä"],
+[2,"Kuinka monta tuntia on vuorokaudessa?","24","12","20","48"],
+[2,"Mikä on maailman suurin valtameri?","Tyynimeri","Atlantti","Intian valtameri","Jäämeri"],
+[2,"Mikä on Ranskan pääkaupunki?","Pariisi","Lontoo","Rooma","Madrid"],
+[2,"Kuinka monta pelaajaa jalkapallojoukkueessa on kentällä?","11","10","9","12"],
+[2,"Mikä valoilmiö loistaa talvitaivaalla Lapissa?","Revontulet","Sateenkaari","Auringonpimennys","Salama"],
+[2,"Mikä Suomen lipun väreistä on toinen?","Sininen","Punainen","Keltainen","Vihreä"],
+[3,"Kuinka monta päivää on karkausvuodessa?","366","365","364","360"],
+[3,"Mikä on Suomen korkein tunturi?","Halti","Ylläs","Levi","Saana"],
+[3,"Minkä alkuaineen merkki on Au?","Kullan","Hopean","Alumiinin","Kuparin"],
+[3,"Paljonko on 15 % luvusta 200?","30","15","45","20"],
+[3,"Kuinka monta astetta on suorakulma?","90","45","180","60"],
+[3,"Mikä on Maata lähin tähti?","Aurinko","Pohjantähti","Sirius","Kuu"],
+[3,"Mikä on Italian pääkaupunki?","Rooma","Venetsia","Milano","Napoli"],
+[3,"Kuka kokosi Kalevalan?","Elias Lönnrot","Aleksis Kivi","Jean Sibelius","Mikael Agricola"],
+[3,"Kuinka monta sydäntä mustekalalla on?","3","1","2","8"],
+[3,"Mikä on nopein maaeläin?","Gepardi","Leijona","Hevonen","Susi"],
+[3,"Mikä planeetta on punainen?","Mars","Venus","Jupiter","Saturnus"],
+[3,"Milloin on Suomen itsenäisyyspäivä?","6. joulukuuta","6. marraskuuta","1. toukokuuta","24. joulukuuta"],
+[3,"Kuinka monta nollaa on miljoonassa?","6","5","7","9"],
+[3,"Missä lämpötilassa vesi kiehuu?","100 °C","80 °C","90 °C","120 °C"],
+[3,"Mikä on maailman suurin nisäkäs?","Sinivalas","Afrikannorsu","Kirahvi","Virtahepo"],
+[3,"Paljonko on 12 × 12?","144","124","132","156"],
+[3,"Mikä elin pumppaa verta kehossa?","Sydän","Keuhkot","Maksa","Aivot"],
+[3,"Missä maassa ovat Gizan pyramidit?","Egyptissä","Meksikossa","Kreikassa","Perussa"],
+[3,"Kuinka monta kirjainta on sanassa uudenvuodenaatto?","16","15","17","14"],
+[3,"Mikä päivä on viikonpäivistä heti uudenvuodenaaton jälkeen, jos aatto on torstai?","Perjantai","Keskiviikko","Lauantai","Sunnuntai"],
+[4,"Kuinka monta sekuntia on tunnissa?","3 600","600","360","6 000"],
+[4,"Mikä on Suomen pisin joki?","Kemijoki","Tornionjoki","Kokemäenjoki","Oulujoki"],
+[4,"Minkä alkuaineen merkki on Fe?","Raudan","Lyijyn","Tinan","Sinkin"],
+[4,"Paljonko on 2 potenssiin 5?","32","16","25","64"],
+[4,"Minä vuonna ihminen käveli ensimmäisen kerran Kuussa?","1969","1959","1979","1989"],
+[4,"Kuinka monta astetta on kolmion kulmien summa?","180","90","270","360"],
+[4,"Mikä on maailman korkein vuori?","Mount Everest","K2","Kilimanjaro","Mont Blanc"],
+[4,"Mikä on Japanin rahayksikkö?","Jeni","Won","Yuan","Ringgit"],
+[4,"Kuinka monta luuta aikuisessa ihmisessä on noin?","206","106","306","86"],
+[4,"Mikä lintu on nopein syöksyssä?","Muuttohaukka","Kotka","Pääsky","Haikara"],
+[4,"Mitä kieltä Brasiliassa puhutaan?","Portugalia","Espanjaa","Ranskaa","Italiaa"],
+[4,"Kuka oli Suomen ensimmäinen presidentti?","K. J. Ståhlberg","Urho Kekkonen","Juho Kusti Paasikivi","Risto Ryti"],
+[4,"Paljonko on 17 × 6?","102","96","112","92"],
+[4,"Mikä planeetta on lähimpänä Aurinkoa?","Merkurius","Venus","Mars","Maa"],
+[4,"Mikä on valon nopeus noin?","300 000 km/s","30 000 km/s","3 000 km/s","1 000 000 km/s"],
+[4,"Kuka maalasi Mona Lisan?","Leonardo da Vinci","Pablo Picasso","Vincent van Gogh","Claude Monet"],
+[4,"Mikä on maailman suurin kuuma aavikko?","Sahara","Gobi","Kalahari","Atacama"],
+[4,"Kuinka monta pelaajaa koripallojoukkueessa on kentällä?","5","6","7","4"],
+[4,"Mikä on Australian pääkaupunki?","Canberra","Sydney","Melbourne","Perth"],
+[4,"Milloin on talvipäivänseisaus pohjoisella pallonpuoliskolla?","Joulukuussa","Kesäkuussa","Maaliskuussa","Syyskuussa"],
+[5,"Minkä alkuaineen järjestysluku on 1?","Vedyn","Heliumin","Hapen","Hiilen"],
+[5,"Paljonko on 13 × 17?","221","211","231","201"],
+[5,"Mikä on Suomen syvin järvi?","Päijänne","Saimaa","Inarijärvi","Lappajärvi"],
+[5,"Minä vuonna Suomi itsenäistyi?","1917","1918","1905","1939"],
+[5,"Mikä on piin likiarvo?","3,14","3,41","2,14","3,04"],
+[5,"Mikä on maailman pisin joki yleisen mittauksen mukaan?","Niili","Amazon","Mississippi","Jangtse"],
+[5,"Missä maassa on eniten asukkaita?","Intiassa","Kiinassa","Yhdysvalloissa","Indonesiassa"],
+[5,"Kuka kirjoitti Seitsemän veljestä?","Aleksis Kivi","Elias Lönnrot","Väinö Linna","Juhani Aho"],
+[5,"Kuinka monta lokeroa ihmisen sydämessä on?","4","2","3","6"],
+[5,"Mikä on äänen nopeus ilmassa noin?","343 m/s","243 m/s","443 m/s","1 000 m/s"],
+[5,"Mikä kaasu on CO2?","Hiilidioksidi","Happi","Typpi","Metaani"],
+[5,"Millä planeetalla on näyttävimmät renkaat?","Saturnuksella","Jupiterilla","Uranuksella","Neptunuksella"],
+[5,"Kuinka monta sekuntia on vuorokaudessa?","86 400","84 600","64 800","90 000"],
+[5,"Paljonko on 25 % luvusta 640?","160","140","180","120"],
+[5,"Mikä on Kanadan pääkaupunki?","Ottawa","Toronto","Vancouver","Montreal"],
+[5,"Mikä on maailman pienin maa?","Vatikaani","Monaco","Malta","Liechtenstein"],
+[5,"Kuinka monta nollaa on miljardissa?","9","8","10","12"],
+[5,"Mikä lintu osaa lentää taaksepäin?","Kolibri","Pääsky","Kiuru","Tikka"],
+[5,"Mitä Espanjassa syödään perinteisesti keskiyöllä uutena vuotena?","12 viinirypälettä","12 oliivia","12 mantelia","12 kirsikkaa"],
+[5,"Kuka tunnetaan puhelimen keksijänä?","Alexander Graham Bell","Thomas Edison","Nikola Tesla","Albert Einstein"]
+];
+var LEVEL_TIME={1:30,2:25,3:20,4:16,5:12};
+var AI_ACC={1:0.85,2:0.75,3:0.65,4:0.55,5:0.45};
+var SAVE_KEY="uudenvuodenHorppySave_v1";
+var GLASS=12;
+
+function $(id){return document.getElementById(id);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+/* ============ TALLENNUS ============ */
+var save={names:["Aku","Pelaaja 2","Pelaaja 3","Pelaaja 4"],mode:"solo",count:2,wins:{},sound:true,game:null};
+try{var raw=localStorage.getItem(SAVE_KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){for(var k in save){if(p[k]!==undefined)save[k]=p[k];}}}}catch(e){}
+function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch(e){}}
+
+/* ============ ÄÄNET ============ */
+var AC=null;
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC;}
+function tone(f,t0,dur,type,vol){
+  if(!save.sound)return;var ac=audio();if(!ac)return;
+  var o=ac.createOscillator(),g=ac.createGain();o.type=type||"sine";o.frequency.value=f;
+  var s=ac.currentTime+t0;g.gain.setValueAtTime(0.0001,s);
+  g.gain.exponentialRampToValueAtTime(vol||0.22,s+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,s+dur);
+  o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+dur+0.05);
+}
+function noiseBurst(t0,dur,vol,fc){
+  if(!save.sound)return;var ac=audio();if(!ac)return;
+  var n=Math.floor(ac.sampleRate*dur),buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);
+  for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+  var src=ac.createBufferSource();src.buffer=buf;
+  var f=ac.createBiquadFilter();f.type="lowpass";f.frequency.value=fc||900;
+  var g=ac.createGain();g.gain.value=vol||0.3;
+  src.connect(f);f.connect(g);g.connect(ac.destination);src.start(ac.currentTime+t0);
+}
+var sfx={
+  right:function(){tone(660,0,.16,"triangle",.25);tone(880,.12,.2,"triangle",.25);tone(1320,.24,.3,"triangle",.22);},
+  wrong:function(){tone(220,0,.28,"sawtooth",.14);tone(160,.18,.4,"sawtooth",.14);},
+  sip:function(){tone(520,0,.1,"sine",.2);tone(760,.09,.14,"sine",.2);},
+  bigSip:function(){tone(420,0,.12,"sine",.22);tone(600,.11,.12,"sine",.22);tone(840,.22,.2,"sine",.22);},
+  dice:function(){for(var i=0;i<7;i++)noiseBurst(i*0.11,0.05,0.18,2400);},
+  candy:function(){[880,1100,1320,1760].forEach(function(f,i){tone(f,i*0.1,.22,"triangle",.24);});},
+  noCandy:function(){tone(440,0,.18,"triangle",.2);tone(349,.16,.3,"triangle",.2);},
+  level:function(){[523,659,784,1046].forEach(function(f,i){tone(f,i*0.13,.3,"square",.1);});},
+  firework:function(){noiseBurst(0,0.7,0.4,700);noiseBurst(0.25,0.6,0.3,900);[1046,1318,1568,2093].forEach(function(f,i){tone(f,0.1+i*0.14,.35,"triangle",.18);});},
+  click:function(){tone(700,0,.07,"triangle",.15);}
+};
+
+/* ============ ILOTULITUKSET ============ */
+var cv=$("sky"),ctx=cv.getContext("2d"),parts=[],rockets=[];
+function resize(){cv.width=innerWidth;cv.height=innerHeight;}
+addEventListener("resize",resize);resize();
+var COLORS=["#ffd23f","#ff5d8f","#3fe0ff","#3ddc84","#9b5dff","#ff8a3d","#ffffff"];
+function launch(big){
+  rockets.push({x:innerWidth*(0.12+Math.random()*0.76),y:innerHeight+10,
+    vy:-(innerHeight*(0.011+Math.random()*0.005)),targetY:innerHeight*(0.12+Math.random()*0.4),
+    color:COLORS[Math.floor(Math.random()*COLORS.length)],big:!!big});
+}
+function explode(r){
+  var n=r.big?130:70;
+  for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,sp=(0.6+Math.random()*3.6)*(r.big?1.5:1);
+    parts.push({x:r.x,y:r.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:0.008+Math.random()*0.012,
+      color:Math.random()<0.25?"#ffffff":r.color,size:1.6+Math.random()*2.4});}
+}
+var starSeed=[];for(var si=0;si<110;si++)starSeed.push({x:Math.random(),y:Math.random()*0.85,r:Math.random()*1.5+0.4,ph:Math.random()*6.28});
+var lastLaunch=0;
+function skyLoop(t){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  for(var i=0;i<starSeed.length;i++){var s=starSeed[i];
+    ctx.globalAlpha=0.35+0.35*Math.sin(t/700+s.ph);ctx.fillStyle="#fff";
+    ctx.beginPath();ctx.arc(s.x*cv.width,s.y*cv.height,s.r,0,6.29);ctx.fill();}
+  ctx.globalAlpha=1;
+  if(t-lastLaunch>2600){lastLaunch=t;launch(false);}
+  rockets=rockets.filter(function(r){
+    r.y+=r.vy;ctx.fillStyle=r.color;ctx.beginPath();ctx.arc(r.x,r.y,3,0,6.29);ctx.fill();
+    if(r.y<=r.targetY){explode(r);return false;}return true;});
+  parts=parts.filter(function(p){
+    p.x+=p.vx;p.y+=p.vy;p.vy+=0.035;p.vx*=0.99;p.life-=p.decay;
+    if(p.life<=0)return false;
+    ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.color;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,6.29);ctx.fill();return true;});
+  ctx.globalAlpha=1;
+  requestAnimationFrame(skyLoop);
+}
+requestAnimationFrame(skyLoop);
+function celebrate(n){for(var i=0;i<(n||5);i++)(function(i){setTimeout(function(){launch(true);},i*280);})(i);}
+
+/* ============ PELIN TILA ============ */
+var G=null;           /* käynnissä oleva peli */
+var timerInt=null,timeLeft=0,aiTimeout=null,forcedDice=null;
+
+function levelForRound(r){return Math.min(5,1+Math.floor((r-1)/3));}
+function cur(){return G.players[G.turn];}
+
+function newGame(){
+  var players=[];
+  if(save.mode==="solo"){
+    players.push({name:save.names[0]||"Aku",drunk:0,points:0,candies:0,isAI:false});
+    players.push({name:"Muse 🤖",drunk:0,points:0,candies:0,isAI:true});
+  }else{
+    for(var i=0;i<save.count;i++)
+      players.push({name:save.names[i]||("Pelaaja "+(i+1)),drunk:0,points:0,candies:0,isAI:false});
+  }
+  G={players:players,turn:0,round:1,used:[],phase:"question",qIdx:-1,options:[],correctPos:0,
+     picked:-1,diceValue:0,msg:"",msgGood:true,over:false};
+  startTurn(true);
+}
+function pickQuestion(level){
+  var pool=[],i;
+  for(i=0;i<QUESTIONS.length;i++)if(QUESTIONS[i][0]===level&&G.used.indexOf(i)<0)pool.push(i);
+  if(!pool.length){ /* pakka loppui tältä tasolta: nollaa tason käytetyt */
+    G.used=G.used.filter(function(x){return QUESTIONS[x][0]!==level;});
+    for(i=0;i<QUESTIONS.length;i++)if(QUESTIONS[i][0]===level)pool.push(i);
+  }
+  var idx=pool[Math.floor(Math.random()*pool.length)];
+  G.used.push(idx);return idx;
+}
+function startTurn(first){
+  var level=levelForRound(G.round);
+  G.qIdx=pickQuestion(level);
+  var q=QUESTIONS[G.qIdx];
+  var opts=shuffle([q[2],q[3],q[4],q[5]]);
+  G.options=opts;G.correctPos=opts.indexOf(q[2]);
+  G.picked=-1;G.diceValue=0;G.phase="question";G.msg="";
+  show("game");render();
+  startTimer();
+  if(cur().isAI)scheduleAI();
+  saveGame();
+}
+function saveGame(){save.game=G;persist();}
+function show(scr){
+  $("menuScr").classList.toggle("hidden",scr!=="menu");
+  $("gameScr").classList.toggle("hidden",scr!=="game");
+  $("winScr").classList.toggle("hidden",scr!=="win");
+}
+function render(){
+  var level=levelForRound(G.round);
+  /* HUD */
+  var hud=$("hud");hud.innerHTML="";
+  hud.className="hud n"+G.players.length;
+  G.players.forEach(function(p,i){
+    var left=GLASS-p.drunk;
+    var d=document.createElement("div");
+    d.className="pcard"+(i===G.turn&&!G.over?" turn":"");
+    var bubbles="";
+    for(var b=0;b<5;b++)bubbles+='<span class="bub" style="left:'+(12+b*17)+'%;bottom:'+(8+((b*29)%55))+'%;width:5px;height:5px"></span>';
+    d.innerHTML='<div><div class="glass"><div class="juice" style="height:'+(left/GLASS*100)+'%">'+bubbles+'</div></div>'+
+      '<div class="glassNum">'+left+' 🥤</div></div>'+
+      '<div class="who"><div class="pname">'+(i===G.turn&&!G.over?"👉 ":"")+esc(p.name)+'</div>'+
+      '<div class="stats">⭐ '+p.points+' &nbsp;🍬 '+p.candies+' &nbsp;🥤 '+p.drunk+'/'+GLASS+'</div></div>';
+    hud.appendChild(d);
+  });
+  $("turnBanner").textContent=G.over?"":(cur().isAI?"🤖 Muse miettii…":"👉 Vuorossa: "+cur().name);
+  $("roundChip").textContent="🔁 Kierros "+G.round;
+  $("levelChip").textContent="⚡ Taso "+level+"/5";
+  $("timeChip").textContent="⏱️ "+Math.ceil(timeLeft)+" s";
+  $("qText").textContent=QUESTIONS[G.qIdx][1];
+  var box=$("opts");box.innerHTML="";
+  G.options.forEach(function(opt,i){
+    var b=document.createElement("button");b.className="opt";b.textContent=opt;
+    if(G.phase!=="question"){
+      b.disabled=true;
+      if(i===G.correctPos)b.classList.add("right");
+      else if(i===G.picked)b.classList.add("wrong");
+    }else if(cur().isAI){b.disabled=true;}
+    b.addEventListener("click",function(){answer(i);});
+    box.appendChild(b);
+  });
+  var fb=$("feedback");
+  if(G.msg){fb.textContent=G.msg;fb.className="feedback "+(G.msgGood?"good":"bad");}
+  else fb.className="feedback hidden";
+  var dz=$("diceZone");
+  if(G.phase==="dice"||G.phase==="diceResult"){
+    dz.classList.remove("hidden");
+    $("diceBtns").classList.toggle("hidden",G.phase!=="dice"||cur().isAI);
+    if(G.phase==="dice"){$("die").classList.add("hidden");
+      $("diceRule").innerHTML="🎲 Heitä noppaa: <b>4, 5 tai 6 = 🍬 KARKKI!</b><br>1–3 = ei karkkia.";}
+  }else dz.classList.add("hidden");
+  $("nextBtn").classList.toggle("hidden",!(G.phase==="feedback"&&!cur().isAI));
+  updateTimerBar();
+}
+function updateTimerBar(){
+  var total=LEVEL_TIME[levelForRound(G.round)];
+  var pct=Math.max(0,Math.min(100,timeLeft/total*100));
+  var bar=$("timerBar");bar.style.width=pct+"%";
+  bar.className=pct<30?"low":"";bar.id="timerBar";
+  $("timeChip").textContent="⏱️ "+Math.ceil(Math.max(timeLeft,0))+" s";
+}
+function startTimer(){
+  stopTimer();
+  timeLeft=LEVEL_TIME[levelForRound(G.round)];
+  var last=Date.now();
+  timerInt=setInterval(function(){
+    var now=Date.now();timeLeft-=(now-last)/1000;last=now;
+    if(timeLeft<=0){timeLeft=0;updateTimerBar();stopTimer();if(G.phase==="question")answer(-1);}
+    else updateTimerBar();
+  },100);
+  updateTimerBar();
+}
+function stopTimer(){if(timerInt){clearInterval(timerInt);timerInt=null;}}
+
+function answer(i){
+  if(!G||G.phase!=="question")return;
+  stopTimer();clearTimeout(aiTimeout);
+  G.picked=i;
+  var p=cur(),q=QUESTIONS[G.qIdx];
+  if(i===G.correctPos){
+    p.points+=1;p.drunk=Math.min(GLASS,p.drunk+1);
+    G.phase="dice";G.msgGood=true;
+    G.msg="✅ OIKEIN! +1 piste ja 1 hörppy 🥤"+(p.drunk>=GLASS?" Lasi on TYHJÄ! 🎉":"");
+    sfx.right();setTimeout(sfx.sip,350);launch(false);
+  }else{
+    p.drunk=Math.min(GLASS,p.drunk+2);
+    G.phase="feedback";G.msgGood=false;
+    G.msg=(i<0?"⏰ Aika loppui! ":"❌ VÄÄRIN! ")+"Iso hörppy (2 hörppyä) 🥤🥤 Ei pistettä. Oikea vastaus: "+q[2];
+    sfx.wrong();setTimeout(sfx.bigSip,400);
+  }
+  render();saveGame();
+  if(p.isAI){
+    if(G.phase==="dice")aiTimeout=setTimeout(function(){rollDice();},1500);
+    else aiTimeout=setTimeout(endTurn,2600);
+  }
+}
+function diceOutcome(v){return v>=4;}
+function drawDie(v){
+  var pos={1:[[50,50]],2:[[28,28],[72,72]],3:[[26,26],[50,50],[74,74]],
+    4:[[28,28],[72,28],[28,72],[72,72]],5:[[26,26],[74,26],[50,50],[26,74],[74,74]],
+    6:[[28,24],[72,24],[28,50],[72,50],[28,76],[72,76]]}[v];
+  $("die").innerHTML=pos.map(function(p){return '<span class="pip" style="left:'+p[0]+'%;top:'+p[1]+'%"></span>';}).join("");
+}
+function rollDice(){
+  if(!G||G.phase!=="dice")return;
+  G.phase="rolling";render();
+  $("diceZone").classList.remove("hidden");
+  var die=$("die");die.classList.remove("hidden");die.classList.add("rolling");
+  $("diceBtns").classList.add("hidden");
+  $("diceRule").innerHTML="🎲 Noppa pyörii… <b>4 tai yli = 🍬 karkki!</b>";
+  sfx.dice();
+  var spins=0;
+  var iv=setInterval(function(){drawDie(1+Math.floor(Math.random()*6));spins++;},110);
+  setTimeout(function(){
+    clearInterval(iv);die.classList.remove("rolling");
+    var v=forcedDice!==null?forcedDice:(1+Math.floor(Math.random()*6));
+    forcedDice=null;G.diceValue=v;drawDie(v);
+    var p=cur();G.phase="diceResult";
+    if(diceOutcome(v)){
+      p.candies+=1;p.points+=2;G.msgGood=true;
+      G.msg="🎲 Noppa: "+v+" — KARKKI! 🍬 +1 karkki ja +2 pistettä!";
+      sfx.candy();celebrate(3);
+    }else{
+      G.msgGood=false;
+      G.msg="🎲 Noppa: "+v+" — ei karkkia tällä kertaa. (Tarvittiin 4 tai yli.)";
+      sfx.noCandy();
+    }
+    render();
+    $("diceZone").classList.remove("hidden");
+    $("die").classList.remove("hidden");drawDie(v);
+    $("diceRule").innerHTML=diceOutcome(v)?"🍬 <b>KARKKI!</b> (noppa "+v+" ≥ 4)":"😢 Ei karkkia (noppa "+v+" &lt; 4)";
+    saveGame();
+    aiTimeout=setTimeout(endTurn,p.isAI?2400:2600);
+  },1100);
+}
+function skipDice(){
+  if(!G||G.phase!=="dice")return;
+  sfx.click();endTurn();
+}
+function endTurn(){
+  clearTimeout(aiTimeout);stopTimer();
+  if(!G||G.over)return;
+  var p=cur();
+  if(p.drunk>=GLASS){win(p);return;}
+  var oldLevel=levelForRound(G.round);
+  G.turn++;
+  if(G.turn>=G.players.length){G.turn=0;G.round++;}
+  var newLevel=levelForRound(G.round);
+  if(newLevel>oldLevel){
+    sfx.level();celebrate(4);
+    $("levelUpText").innerHTML="⚡ TASO "+newLevel+"! ⚡<br><span style='font-size:.55em;color:#fff'>Kysymykset vaikeutuvat ja aika lyhenee: "+LEVEL_TIME[newLevel]+" s</span>";
+    $("levelUp").classList.remove("hidden");
+    saveGame();
+    setTimeout(function(){$("levelUp").classList.add("hidden");startTurn();},2100);
+  }else startTurn();
+}
+function win(p){
+  G.over=true;G.phase="over";
+  save.wins[p.name]=(save.wins[p.name]||0)+1;
+  save.game=null;persist();
+  show("win");
+  $("winTitle").textContent="🏆 "+p.name+" VOITTI! 🏆";
+  $("winSub").textContent="🥤 Lasi tyhjä ensimmäisenä! Hyvää uutta vuotta! 🎆";
+  var rows=G.players.slice().sort(function(a,b){return b.drunk-a.drunk||b.points-a.points;});
+  $("winTable").innerHTML=rows.map(function(x){
+    return '<tr class="'+(x===p?"winner":"")+'"><td>'+(x===p?"🏆 ":"")+esc(x.name)+'</td><td>'+x.drunk+'/'+GLASS+'</td><td>'+x.points+'</td><td>'+x.candies+'</td></tr>';
+  }).join("");
+  sfx.firework();celebrate(9);
+  setTimeout(function(){sfx.firework();celebrate(6);},1400);
+}
+function scheduleAI(){
+  clearTimeout(aiTimeout);
+  var level=levelForRound(G.round);
+  var delay=1400+Math.random()*1600;
+  aiTimeout=setTimeout(function(){
+    if(!G||G.phase!=="question"||!cur().isAI)return;
+    if(Math.random()<AI_ACC[level])answer(G.correctPos);
+    else{
+      var wrong=[0,1,2,3].filter(function(i){return i!==G.correctPos;});
+      answer(wrong[Math.floor(Math.random()*wrong.length)]);
+    }
+  },delay);
+}
+
+/* ============ ETUSIVU ============ */
+function renderMenu(){
+  $("modeSolo").classList.toggle("sel",save.mode==="solo");
+  $("modeMulti").classList.toggle("sel",save.mode==="multi");
+  $("countRow").classList.toggle("hidden",save.mode!=="multi");
+  document.querySelectorAll(".countBtn").forEach(function(b){
+    b.classList.toggle("sel",parseInt(b.dataset.n,10)===save.count);});
+  var n=save.mode==="solo"?1:save.count;
+  var box=$("namesBox");box.innerHTML="";
+  box.style.gridTemplateColumns=n===1?"1fr":"1fr 1fr";
+  for(var i=0;i<n;i++)(function(i){
+    var d=document.createElement("div");d.className="nameBox";
+    d.innerHTML="<label>"+(save.mode==="solo"?"Sinun nimesi (vastassa Muse 🤖)":"Pelaaja "+(i+1))+'</label>';
+    var inp=document.createElement("input");
+    inp.value=save.names[i]||"";inp.maxLength=16;inp.placeholder="Nimi";
+    inp.addEventListener("input",function(){save.names[i]=inp.value;persist();renderWins();});
+    d.appendChild(inp);box.appendChild(d);
+  })(i);
+  renderWins();
+  $("continueBtn").classList.toggle("hidden",!(save.game&&!save.game.over));
+  $("soundBtn").textContent=save.sound?"🔊":"🔇";
+}
+function renderWins(){
+  var parts=Object.keys(save.wins).filter(function(k){return save.wins[k]>0;})
+    .map(function(k){return "🏆 "+esc(k)+": "+save.wins[k];});
+  $("winsLine").innerHTML=parts.length?("Voitot: "+parts.join(" &nbsp;•&nbsp; ")):"";
+}
+$("modeSolo").addEventListener("click",function(){save.mode="solo";persist();sfx.click();renderMenu();});
+$("modeMulti").addEventListener("click",function(){save.mode="multi";persist();sfx.click();renderMenu();});
+document.querySelectorAll(".countBtn").forEach(function(b){
+  b.addEventListener("click",function(){save.count=parseInt(b.dataset.n,10);persist();sfx.click();renderMenu();});});
+$("rulesBtn").addEventListener("click",function(){$("rulesBox").classList.toggle("hidden");sfx.click();});
+$("testSoundBtn").addEventListener("click",function(){audio();sfx.candy();setTimeout(sfx.firework,450);launch(true);});
+$("soundBtn").addEventListener("click",function(){
+  save.sound=!save.sound;persist();renderMenu();if(save.sound)sfx.click();});
+$("fsBtn").addEventListener("click",function(){
+  try{
+    if(document.fullscreenElement)document.exitFullscreen();
+    else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();
+  }catch(e){}
+});
+$("startBtn").addEventListener("click",function(){audio();sfx.firework();celebrate(3);newGame();});
+$("continueBtn").addEventListener("click",function(){
+  if(!save.game)return;audio();G=save.game;show("game");
+  if(G.phase==="rolling")G.phase="dice";
+  render();
+  if(G.phase==="question"){startTimer();if(cur().isAI)scheduleAI();}
+  else if(G.phase==="dice"&&cur().isAI)aiTimeout=setTimeout(rollDice,1200);
+  else if(G.phase==="diceResult"){$("diceZone").classList.remove("hidden");$("die").classList.remove("hidden");drawDie(G.diceValue||1);
+    aiTimeout=setTimeout(endTurn,2200);}
+  else if(G.phase==="feedback"&&cur().isAI)aiTimeout=setTimeout(endTurn,2000);
+});
+$("rollBtn").addEventListener("click",rollDice);
+$("skipBtn").addEventListener("click",skipDice);
+$("nextBtn").addEventListener("click",function(){sfx.click();endTurn();});
+$("quitBtn").addEventListener("click",function(){
+  stopTimer();clearTimeout(aiTimeout);saveGame();show("menu");renderMenu();});
+$("againBtn").addEventListener("click",function(){audio();celebrate(3);newGame();});
+$("homeBtn").addEventListener("click",function(){show("menu");renderMenu();});
+
+/* testikoukut (ei näkyvissä pelissä) */
+window.__horppy={
+  state:function(){return G;},
+  diceOutcome:diceOutcome,
+  forceDice:function(v){forcedDice=v;},
+  questionCount:QUESTIONS.length,
+  levels:function(){var c={};QUESTIONS.forEach(function(q){c[q[0]]=(c[q[0]]||0)+1;});return c;}
+};
+
+renderMenu();show("menu");
+setTimeout(function(){launch(true);},600);
+setTimeout(function(){launch(false);},1300);
+</script>
+</body>
+</html>
